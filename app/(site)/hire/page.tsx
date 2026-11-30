@@ -4,7 +4,7 @@ import { HireRyanPage } from "@/components/hire/HireRyanPage";
 
 export const metadata: Metadata = {
   ...createPageMetadata({
-    title: "CV",
+    title: "Ryan Davidson - Developer",
     description:
       "Ryan Davidson - designer and developer in Northern Ireland. Qualifications, experience, and selected work.",
     path: "/hire",
