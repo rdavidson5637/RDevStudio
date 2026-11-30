@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { CASE_STUDIES, type CaseStudy } from "@/components/studio/case-studies";
 import { STUDIO_RHYTHM, STUDIO_WHATSAPP_URL } from "@/components/studio/content";
-import { WhatsAppIcon } from "@/components/studio/icons";
+import { ExternalLinkIcon, WhatsAppIcon } from "@/components/studio/icons";
 import { ProjectPreview } from "@/components/studio/ProjectVisual";
 import { QuoteForm } from "@/components/studio/QuoteForm";
 import { CONTACT_EMAIL } from "@/lib/constants";
@@ -63,8 +63,14 @@ function WorkRow({ study, flip }: { study: CaseStudy; flip: boolean }) {
 
         <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
           {live ? (
-            <a href={live.href} target="_blank" rel="noopener noreferrer" className="mb-text-link">
+            <a
+              href={live.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mb-btn-secondary"
+            >
               {live.label}
+              <ExternalLinkIcon className="h-3.5 w-3.5 shrink-0" />
               <span className="sr-only"> (opens in a new tab)</span>
             </a>
           ) : null}
@@ -162,23 +168,6 @@ export default function HomePage() {
               </li>
             ))}
 
-            {/* TODO(ryan): MGSL hub screenshots and a line on what the hub does */}
-            <li>
-              <article className="grid gap-8 md:grid-cols-12 md:items-center md:gap-10">
-                <div className="min-w-0 md:col-span-7">
-                  <div className="mb-todo-box flex aspect-[16/10] items-center justify-center p-6 text-center">
-                    PHOTO NEEDED: MGSL hub, a screen from inside after logging in
-                  </div>
-                </div>
-                <div className="min-w-0 md:col-span-5">
-                  <h3 className="mb-h3 text-[var(--mb-ink)]">MGSL hub</h3>
-                  <p className="mb-caption mt-1 text-[var(--mb-tertiary)]">
-                    MGSL, the music and video brand I run with friends. Password protected.
-                  </p>
-                  <p className="mb-prose mt-4">TODO: one line from Ryan on what the hub does.</p>
-                </div>
-              </article>
-            </li>
           </ol>
 
           <Link href="/work" className="mb-text-link mt-14">

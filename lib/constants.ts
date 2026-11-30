@@ -102,7 +102,7 @@ export const LAB_NAV_LINKS = [
   { href: "/pub-quiz", label: "Pub Quiz" },
   { href: "/games/longest-word", label: "Longest Word" },
   { href: "/draft", label: "Draft Analyser" },
-  { href: "/toolkit", label: "Business Toolkit" },
+  { href: "/toolkit", label: "Tools" },
 ] as const;
 
 export const SECONDARY_NAV_HUBS = [
