@@ -1,12 +1,18 @@
+import type { Metadata } from "next";
 import { LogoRoastApp } from "@/components/logo-roast/LogoRoastApp";
 import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata = createPageMetadata({
-  title: "Logo Roast",
-  description:
-    "Upload a PNG, JPG, WebP, or GIF for a written critique. If the roast service is not connected, the page says so.",
-  path: "/toolkit/logo-roast",
-});
+// Noindex: kept live but out of search, the sitemap and the /toolkit index
+// (indexed: false in lib/business-toolkit/catalog.ts).
+export const metadata: Metadata = {
+  ...createPageMetadata({
+    title: "Logo Roast",
+    description:
+      "Upload a PNG, JPG, WebP, or GIF for a written critique. If the roast service is not connected, the page says so.",
+    path: "/toolkit/logo-roast",
+  }),
+  robots: { index: false, follow: false },
+};
 
 export default function LogoRoastPage() {
   return (

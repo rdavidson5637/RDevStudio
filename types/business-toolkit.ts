@@ -19,6 +19,14 @@ export type BusinessTool = {
   featured: boolean;
   badge?: ToolBadge;
   status?: ToolStatus;
+  /**
+   * false = the page stays live but is noindex, left out of the sitemap and
+   * left off the /toolkit index. The tool's page.tsx must set
+   * robots: { index: false, follow: false } to match. Omitted = indexed.
+   */
+  indexed?: boolean;
+  /** Hand-set sitemap date. Bump when the page content changes. */
+  lastModified: string;
   keywords: string[];
 };
 
