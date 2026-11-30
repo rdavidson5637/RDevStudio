@@ -7,6 +7,9 @@ export const SITE_DESCRIPTION =
   "Websites, social media, and content for Northern Ireland small businesses and charities. Designed and built in Carrickfergus.";
 export const EMAIL = "ryan@rdevstudio.co.uk";
 export const CONTACT_EMAIL = "ryan@rdevstudio.co.uk";
+/** Business mobile (giffgaff). Never put a personal number on the site. */
+export const BUSINESS_PHONE_DISPLAY = "0751 964 0420";
+export const BUSINESS_PHONE_TEL = "tel:+447519640420";
 export const GITHUB_URL = "https://github.com/rdavidson5637";
 /** Public Formspree id. Set NEXT_PUBLIC_FORMSPREE_ID in Vercel. Not hardcoded. */
 export const FORMSPREE_FORM_ID = process.env.NEXT_PUBLIC_FORMSPREE_ID ?? "";

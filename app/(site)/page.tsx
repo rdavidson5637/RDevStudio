@@ -6,7 +6,12 @@ import { ExternalLinkIcon, WhatsAppIcon } from "@/components/studio/icons";
 import { FAQStructuredData } from "@/components/FAQStructuredData";
 import { ProjectPreview } from "@/components/studio/ProjectVisual";
 import { QuoteForm } from "@/components/studio/QuoteForm";
-import { CONTACT_EMAIL, STOUT_FINDER } from "@/lib/constants";
+import {
+  BUSINESS_PHONE_DISPLAY,
+  BUSINESS_PHONE_TEL,
+  CONTACT_EMAIL,
+  STOUT_FINDER,
+} from "@/lib/constants";
 import { GAMES_CATALOG } from "@/lib/games-catalog";
 import { HOME_FAQ } from "@/lib/home-faq";
 import { createPageMetadata } from "@/lib/metadata";
@@ -380,6 +385,12 @@ export default function HomePage() {
             <div className="lg:col-span-5">
               <h3 className="mb-h3 text-[var(--mb-ink)]">Tell me what you need</h3>
               <p className="mb-body mt-2">I reply within one working day.</p>
+              <p className="mb-body mt-1">
+                Or call{" "}
+                <a href={BUSINESS_PHONE_TEL} className="mb-text-link">
+                  {BUSINESS_PHONE_DISPLAY}
+                </a>
+              </p>
               <p className="mb-body mt-4">
                 Send a short note and I&apos;ll come back with next steps and a fixed quote. WhatsApp
                 is quickest if you want to send a link or a photo.
