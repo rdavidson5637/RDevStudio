@@ -3,10 +3,12 @@ import Link from "next/link";
 import { CASE_STUDIES, type CaseStudy } from "@/components/studio/case-studies";
 import { STUDIO_RHYTHM, STUDIO_WHATSAPP_URL } from "@/components/studio/content";
 import { ExternalLinkIcon, WhatsAppIcon } from "@/components/studio/icons";
+import { FAQStructuredData } from "@/components/FAQStructuredData";
 import { ProjectPreview } from "@/components/studio/ProjectVisual";
 import { QuoteForm } from "@/components/studio/QuoteForm";
 import { CONTACT_EMAIL, STOUT_FINDER } from "@/lib/constants";
 import { GAMES_CATALOG } from "@/lib/games-catalog";
+import { HOME_FAQ } from "@/lib/home-faq";
 import { createPageMetadata } from "@/lib/metadata";
 
 export const metadata = createPageMetadata({
@@ -295,7 +297,32 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. Ryan and Rudi, then the quote form. Slate: the Naples footer is the page's one light block. */}
+      {/* 5. Questions people ask before they get in touch. HOME_FAQ also drives the FAQPage JSON-LD. */}
+      <section
+        id="faq"
+        aria-labelledby="faq-heading"
+        className="mb-section-pad scroll-mt-24 border-t border-[var(--mb-line)]"
+      >
+        <FAQStructuredData items={HOME_FAQ} />
+        <div className="mb-shell grid max-w-6xl gap-10 sm:px-6 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <h2 id="faq-heading" className="mb-h2 text-[var(--mb-ink)]">
+              Common questions
+            </h2>
+          </div>
+
+          <ul className="divide-y divide-[var(--mb-line)] border-y border-[var(--mb-line)] lg:col-span-8">
+            {HOME_FAQ.map((item) => (
+              <li key={item.question} className="py-5">
+                <h3 className="mb-faq-q text-[var(--mb-ink)]">{item.question}</h3>
+                <p className="mb-prose mt-1.5 max-w-[var(--mb-measure)]">{item.answer}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* 6. Ryan and Rudi, then the quote form. Slate: the Naples footer is the page's one light block. */}
       <section
         id="quote"
         aria-labelledby="quote-heading"
@@ -352,6 +379,7 @@ export default function HomePage() {
           <div className="mt-16 grid gap-10 border-t border-[var(--mb-line)] pt-12 lg:grid-cols-12 lg:gap-14">
             <div className="lg:col-span-5">
               <h3 className="mb-h3 text-[var(--mb-ink)]">Tell me what you need</h3>
+              <p className="mb-body mt-2">I reply within one working day.</p>
               <p className="mb-body mt-4">
                 Send a short note and I&apos;ll come back with next steps and a fixed quote. WhatsApp
                 is quickest if you want to send a link or a photo.
