@@ -29,6 +29,20 @@ export type CaseLink = {
   external?: boolean;
 };
 
+/**
+ * The "How it's built" block. Facts only, from the case study, the code or a
+ * README. Leave `problem` or `repos` out rather than guess: the block simply
+ * skips that row.
+ */
+export type BuildNotes = {
+  /** Two or three short lines on how the parts fit together. */
+  architecture: readonly string[];
+  /** One hard problem and how it was fixed. */
+  problem?: { problem: string; fix: string };
+  /** Public GitHub links only. Private repos are left off. */
+  repos?: readonly CaseLink[];
+};
+
 export type CaseSection = {
   kicker: string;
   heading: string;
@@ -59,6 +73,7 @@ export type CaseStudy = {
   panel?: PreviewPanel;
   visualNote: string;
   sections: readonly CaseSection[];
+  build: BuildNotes;
   related?: { slug: string; name: string; relation: string };
   quoteTopic: QuoteTopic;
   closing?: { heading: string; body: string; cta: string };
@@ -199,6 +214,17 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
         ],
       },
     ],
+    build: {
+      architecture: [
+        "An Express server on Node.js with a database behind it. The pages are plain JavaScript and PicoCSS, with no build step.",
+        "Authentication, rate limiting and a strict content security policy sit in the server middleware.",
+      ],
+      problem: {
+        problem:
+          "The sanctuary has no developer on staff. Whatever I left them had to still make sense in a few years, to whoever opens the folder next.",
+        fix: "No front-end framework and no build step, so there is nothing to update, nothing to break and nothing to relearn. PicoCSS keeps the markup readable without a pile of classes.",
+      },
+    },
     related: {
       slug: "assisi",
       name: "Assisi site and brand",
@@ -252,6 +278,12 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
         ],
       },
     ],
+    build: {
+      architecture: [
+        "A full rebuild of the public website, done alongside a new brand.",
+        "Phone and desktop layouts were planned from the start, with the animals and ways to help kept out of deep menus.",
+      ],
+    },
     related: {
       slug: "shelterlink",
       name: "ShelterLink",
@@ -312,6 +344,17 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
         ],
       },
     ],
+    build: {
+      architecture: [
+        "A phone-first Next.js site in TypeScript, styled with Tailwind. The preview runs on Vercel.",
+        "Adoption listings, rehoming applications for dogs, cats and horses, and volunteer forms with a separate path for under-18s.",
+      ],
+      problem: {
+        problem:
+          "A rehoming or volunteer application that fails quietly is an animal or a helper the sanctuary never hears about.",
+        fix: "The forms fall back to email rather than fail silently, so no application gets lost.",
+      },
+    },
     related: {
       slug: "assisi",
       name: "Assisi site and brand",
@@ -368,6 +411,70 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
         ],
       },
     ],
+    build: {
+      architecture: [
+        "A phone-first Next.js app styled with Tailwind. Data sits in Supabase behind checked server functions.",
+        "Players open a team link from WhatsApp and tap their name. The coach works from a private link.",
+      ],
+      problem: {
+        problem:
+          "Players need to say if they are in, see where they are playing and know what they owe, without another account to remember.",
+        fix: "There are no traditional accounts. A device token in an httpOnly cookie identifies a player, and the coach uses a private link.",
+      },
+    },
+    quoteTopic: "Something else",
+  },
+  {
+    slug: "stout-finder",
+    name: "Stout Finder",
+    type: "Pub app",
+    group: "showcase",
+    context: "My own product",
+    role: "Design and development, solo",
+    year: "2026",
+    status: "Live at stoutfinder.com",
+    statusDetail:
+      "Live at stoutfinder.com. It is my own product, not a client build, and it runs as its own app separate from this site.",
+    summary: "Which stouts are on in which pub, from pints people log themselves.",
+    stack: [],
+    link: { href: "https://stoutfinder.com", label: "Open Stout Finder", external: true },
+    shots: [
+      {
+        src: "/images/stout-finder/pub-1280.png",
+        alt: "Stout Finder page for Ownie's in Carrickfergus, showing which stouts are on, when each was last reported, and a map below",
+        caption: "A pub page",
+        width: 1280,
+        height: 800,
+      },
+    ],
+    visualNote: "Screens from the live app.",
+    sections: [
+      {
+        kicker: "Context",
+        heading: "What it does",
+        paragraphs: [
+          "Stout Finder shows which pubs have Beamish, Guinness, Murphy's and the rest on, and when someone last checked.",
+          "The list comes from pints people log themselves. If nobody has logged a stout at a pub, it says no reports rather than guessing.",
+        ],
+      },
+      {
+        kicker: "Delivery",
+        heading: "What is in it",
+        list: [
+          "A page for each pub with the stouts on and when each was last reported",
+          "Log a pint from the pub page",
+          "Brand tabs for each stout",
+          "A dark map with pint glasses on the pubs",
+          "Directions and share from each pub",
+        ],
+      },
+    ],
+    build: {
+      architecture: [
+        "Each pub has a page listing the stouts and when each one was last reported, with a map underneath.",
+        "The reports are pints people log themselves. It runs as its own app at stoutfinder.com, separate from this site.",
+      ],
+    },
     quoteTopic: "Something else",
   },
   {
@@ -403,6 +510,12 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
         ],
       },
     ],
+    build: {
+      architecture: [
+        "A Next.js site styled with Tailwind, online at rvscoldbrew.vercel.app.",
+        "The home page leads with the drinks, then the menu, opening hours, the unit number and directions. Built to load quickly on a phone.",
+      ],
+    },
     quoteTopic: "New website",
   },
   {
@@ -454,6 +567,17 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
         link: { href: "https://harbour-hair-studio11.vercel.app/", label: "Visit the build", external: true },
       },
     ],
+    build: {
+      architecture: [
+        "Three separate Next.js 14 sites on the App Router, in TypeScript with Tailwind and Framer Motion.",
+        "Each one is its own repo and its own Vercel deployment.",
+      ],
+      repos: [
+        { href: "https://github.com/rdavidson5637/CarrickPlumbingCo", label: "rdavidson5637/CarrickPlumbingCo", external: true },
+        { href: "https://github.com/rdavidson5637/TheAnchorRestaurant", label: "rdavidson5637/TheAnchorRestaurant", external: true },
+        { href: "https://github.com/rdavidson5637/HarbourHairStudio", label: "rdavidson5637/HarbourHairStudio", external: true },
+      ],
+    },
     quoteTopic: "New website",
   },
   {
@@ -546,6 +670,20 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
         ],
       },
     ],
+    build: {
+      architecture: [
+        "A Node.js and Express server that calls the Claude API. The front end uses the GOV.UK Design System.",
+        "A pasted journal message is classified for safeguarding and topic first, then only the matching GOV.UK guidance is loaded for the draft.",
+      ],
+      problem: {
+        problem:
+          "Standard letters carry fixed legal wording and rights information. If a model wrote them, that wording could drift between runs.",
+        fix: "The model only pulls values out of the pasted case into a form. The letter itself is plain string replacement in code, with dates and amounts formatted in code and inconsistencies flagged above it.",
+      },
+      repos: [
+        { href: "https://github.com/rdavidson5637/uc-caseworker-tool", label: "rdavidson5637/uc-caseworker-tool", external: true },
+      ],
+    },
     quoteTopic: "Something else",
   },
 ] as const;

@@ -3,6 +3,7 @@
 import { Suspense } from "react";
 
 import { PubQuizLanding } from "@/components/quiz/PubQuizLanding";
+import { GameHowItsBuilt } from "@/components/studio/HowItsBuilt";
 
 export default function PubQuizLandingPage() {
   return (
@@ -14,6 +15,7 @@ export default function PubQuizLandingPage() {
       }
     >
       <PubQuizLanding />
+      <GameHowItsBuilt game="pub-quiz" />
     </Suspense>
   );
 }
