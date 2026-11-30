@@ -25,7 +25,7 @@ export const metadata = createPageMetadata({
 const FEATURED = CASE_STUDIES.find((study) => study.slug === "rondo");
 
 /** Order Ryan asked for: these, then games. Stout Finder sits in the games list, not the hero. */
-const WORK_SLUGS = ["shelterlink", "rondo", "crosskennan", "rvs-cold-brew", "assisi"] as const;
+const WORK_SLUGS = ["rvs-cold-brew", "rondo", "shelterlink", "crosskennan", "assisi"] as const;
 
 const WORK = WORK_SLUGS.map((slug) => CASE_STUDIES.find((study) => study.slug === slug)).filter(
   (study): study is CaseStudy => study !== undefined,
