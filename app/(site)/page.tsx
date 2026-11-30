@@ -83,9 +83,9 @@ function WorkRow({ study, flip }: { study: CaseStudy; flip: boolean }) {
           <Link
             href={`/work/${study.slug}`}
             className="mb-text-link text-[var(--mb-muted)]"
-            aria-label={`How I built ${study.name}`}
           >
             How I built it
+            <span className="sr-only">: {study.name}</span>
           </Link>
         </div>
       </div>

@@ -45,11 +45,11 @@ export function SiteShell({
         <div className="mb-shell flex max-w-6xl items-center justify-between gap-2 py-3 sm:gap-3">
           <Link
             href="/"
-            aria-label={`${SITE_NAME} - Home`}
             className="inline-flex min-h-[44px] min-w-0 shrink flex-col justify-center leading-tight text-[var(--mb-ink)] transition-colors hover:text-[var(--mb-link)]"
           >
             <span className="mb-wordmark sm:whitespace-nowrap">{SITE_NAME}</span>
             <span className="mb-caption whitespace-nowrap">Carrickfergus, NI</span>
+            <span className="sr-only"> - Home</span>
           </Link>
 
           <SiteDesktopNav />

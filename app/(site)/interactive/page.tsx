@@ -30,7 +30,7 @@ export default function InteractiveToolsPage() {
           </p>
           <Link
             href="/lab"
-            className="mt-4 inline-flex text-sm font-semibold text-accent underline-offset-2 hover:underline"
+            className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-accent underline-offset-2 hover:underline"
           >
             Open the Lab
           </Link>
