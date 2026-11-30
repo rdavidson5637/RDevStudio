@@ -1,5 +1,3 @@
-import { SITE_URL } from "@/lib/site";
-
 export const HIRE_CHAOS_TRANSITION = "Still here? Fine. Here's the rest.";
 
 export const HIRE_MILESTONES_TITLE = "Milestones";
@@ -12,9 +10,7 @@ export const HIRE_PROFILE =
 export const HIRE_STATS = [
   "MSc Software Development, Queen's University Belfast - Commendation",
   "BSc Forensic Science (LJMU)",
-  "Full-stack product builder",
   "ShelterLink dissertation project",
-  "RDev Studio founder",
 ] as const;
 
 export const HIRE_ABOUT_POINTS = [
@@ -43,141 +39,175 @@ export const HIRE_QUALIFICATIONS = [
   },
 ] as const;
 
-export const HIRE_EXPERIENCE = [
-  {
-    title: "Admin Officer - Civil Service (DWP)",
-    period: "August 2025 - Present",
-    summary:
-      "Manage correspondence and communications across a busy department, balancing accuracy, sensitivity, and speed. Handle sensitive personal data with discretion and support process improvement.",
-    skills: [
-      "Communication",
-      "Data protection",
-      "Process improvement",
-      "Working under pressure",
-    ],
+export const HIRE_EXPERIENCE = {
+  current: {
+    title:
+      "Administrative Officer, Northern Ireland Civil Service (Department for Communities)",
+    period: "Aug 2025 - present",
+    summary: "Permanent from Nov 2026. Caseload of 1,700+ claimants.",
   },
-  {
-    title: "Tesco Colleague",
-    period: "October 2024 - February 2025",
-    summary:
-      "Customer-facing role requiring clear communication and problem-solving under pressure.",
-    skills: ["Customer service", "Teamwork", "Problem solving"],
-  },
-  {
-    title: "Warehouse Operative - Amazon",
-    period: "August 2021 - October 2021",
-    summary:
-      "Picked, packed, and processed customer orders accurately and efficiently at pace.",
-    skills: ["Accuracy", "Teamwork", "Operational targets"],
-  },
-  {
-    title: "Poll Clerk - Liverpool City Council",
-    period: "May 2021",
-    summary:
-      "Verified voter identification, managed check-in, and guided members of the public.",
-    skills: ["Public-facing", "Attention to detail", "Guidance"],
-  },
-  {
-    title: "Dot Com Department - Tesco Carrickfergus",
-    period: "March 2020 - September 2020",
-    summary:
-      "Processed online orders, managed inventory, and coordinated with delivery teams.",
-    skills: ["Operations", "Inventory", "Coordination"],
-  },
-] as const;
+  earlier: "Earlier: Tesco, Amazon, Liverpool City Council (poll clerk), 2020-2025.",
+} as const;
 
-export const HIRE_PROJECTS = [
+export type HireProjectLink = {
+  label: string;
+  href: string;
+  external: boolean;
+};
+
+export type HireProject = {
+  id: string;
+  tag: string;
+  title: string;
+  /** What it is, in one line. */
+  description: string;
+  /** Status label. Only what Ryan has said is true. */
+  highlight?: string;
+  stack?: readonly string[];
+  problem?: string;
+  fix?: string;
+  image?: string;
+  /** Logos fit inside the frame instead of filling it. */
+  imageFit?: "contain";
+  links: readonly HireProjectLink[];
+};
+
+export const HIRE_PROJECTS: readonly HireProject[] = [
   {
-    id: "assisi",
-    tag: "ShelterLink - University Dissertation",
-    title: "Assisi Volunteering Platform",
+    id: "rondo",
+    tag: "Grassroots football",
+    title: "Rondo",
     description:
-      "A volunteer management platform with real-world impact. Shift scheduling, role management, and an admin dashboard built for Assisi Animal Sanctuary.",
-    highlight: "Dissertation project",
-    highlights: [
-      "Real-world impact",
-      "Volunteer management",
-      "Platform development",
+      "A free coaching app for grassroots football: availability, training plans, line-ups, match day and fees.",
+    highlight: "Live pilot with Grove United 3rds",
+    stack: ["Next.js", "Tailwind", "Supabase"],
+    problem:
+      "Players will not make another account just to say if they are in on Saturday.",
+    fix: "No traditional accounts. A player taps their name from the WhatsApp team link and a device token in an httpOnly cookie remembers them. The coach uses a private link, and the data sits in Supabase behind checked server functions.",
+    links: [
+      { label: "Open Rondo", href: "https://rondo-cyan.vercel.app", external: true },
     ],
+  },
+  {
+    id: "stout-finder",
+    tag: "My own product",
+    title: "Stout Finder",
+    description:
+      "Which stouts are on in which pub, from pints people log themselves.",
+    links: [
+      { label: "Open Stout Finder", href: "https://stoutfinder.com", external: true },
+    ],
+  },
+  {
+    id: "shelterlink",
+    tag: "MSc dissertation - Assisi Animal Sanctuary",
+    title: "ShelterLink",
+    description:
+      "Volunteer rotas, roles and an admin dashboard for Assisi Animal Sanctuary in Belfast.",
+    highlight: "Dissertation project",
+    stack: ["Node.js", "Express", "MySQL", "Vanilla JS", "PicoCSS"],
+    problem:
+      "The sanctuary has no developer on staff, so whatever I left had to still make sense in a few years to whoever opens the folder next.",
+    fix: "Plain JavaScript with no build step and PicoCSS on the front end: nothing to update, nothing to break, nothing to relearn. Auth, rate limiting and a strict content security policy are in because it holds volunteer details.",
     image: "/images/work/shelterlink.png",
-    href: "/work/shelterlink",
-    external: false,
-    github: "https://github.com/rdavidson5637/ShelterLinkMain",
+    links: [
+      { label: "Open shelterlink.online", href: "https://shelterlink.online", external: true },
+      { label: "GitHub", href: "https://github.com/rdavidson5637/ShelterLinkMain", external: true },
+    ],
+  },
+  {
+    id: "draft-games",
+    tag: "Browser games",
+    title: "Champions Draft + Rugby Draft",
+    description:
+      "Spin squads, draft a football XI or a rugby XV, then take it through a league or a tournament.",
+    stack: ["Next.js", "TypeScript", "Squad data in JSON"],
+    problem:
+      "A simulated rugby match has to finish with a rugby score, not a football score times five.",
+    fix: "Tries are drawn from a Poisson distribution set by the two sides' ratings (one side's backs against the other's forwards, plus home advantage). Conversions and penalties go on top, and the try margin is capped.",
+    image: "/images/games/champions-draft.jpg",
+    links: [
+      { label: "Play Champions Draft", href: "/champions-draft", external: false },
+      { label: "Play Rugby Draft", href: "/rugby-draft", external: false },
+      { label: "Champions Draft on GitHub", href: "https://github.com/rdavidson5637/Champions-draft", external: true },
+      { label: "Rugby Draft on GitHub", href: "https://github.com/rdavidson5637/rugby-draft", external: true },
+    ],
+  },
+  {
+    id: "draft-analyser",
+    tag: "FPL Draft",
+    title: "Draft Analyser",
+    description:
+      "An FPL Draft squad board with availability scores, projected points and a start/sit optimiser.",
+    stack: ["Next.js", "Supabase/Postgres", "Pusher", "FPL API", "Claude API"],
+    problem:
+      "Both FPL APIs block browsers, and cron on Vercel Hobby only runs once a day.",
+    fix: "Nothing in the page calls FPL. A daily cron writes into Supabase and the pages read Postgres. The live gameweek route fetches on the server, stores the snapshot and pushes it over Pusher, and the tab polls once a minute as well.",
+    links: [
+      { label: "Open the analyser", href: "/draft", external: false },
+      { label: "GitHub", href: "https://github.com/rdavidson5637/RDevStudio", external: true },
+    ],
+  },
+  {
+    id: "pub-quiz",
+    tag: "Multiplayer game",
+    title: "Pub Quiz",
+    description: "Host a quiz night on one screen. Everyone else joins on their phone with a code.",
+    stack: ["Next.js", "Pusher", "Upstash Redis", "Claude API"],
+    problem:
+      "Serverless functions forget everything between requests, but a quiz night needs one game state shared across every phone.",
+    fix: "Game state is saved to Redis with an in-memory cache in front of it. Every change goes out to players over Pusher, and the correct answer is stripped from each question before it is broadcast.",
+    image: "/images/games/pub-quiz.jpg",
+    links: [
+      { label: "Play Pub Quiz", href: "/pub-quiz", external: false },
+      { label: "GitHub", href: "https://github.com/rdavidson5637/RDevStudio", external: true },
+    ],
+  },
+  {
+    id: "uc-caseworker-tool",
+    tag: "Personal project",
+    title: "UC Caseworker tool",
+    description:
+      "Helps Universal Credit caseworkers with journal replies, case notes and standard letters. The caseworker reviews every output.",
+    highlight: "Test build, synthetic data only",
+    stack: ["Node.js", "Express", "Claude API", "GOV.UK Design System"],
+    problem:
+      "A model drafting replies to benefit claimants must not invent policy or rewrite legal wording.",
+    fix: "Each message is classified first, so only the matching GOV.UK guidance is loaded and the model drafts from that alone. Letters are deterministic string replacement in code, and safeguarding risks raise a banner before any draft shows.",
+    image: "/images/work/uc-caseworker-journal.jpg",
+    links: [
+      { label: "GitHub", href: "https://github.com/rdavidson5637/uc-caseworker-tool", external: true },
+    ],
   },
   {
     id: "rvs",
-    tag: "RDev Studio client - Belfast",
+    tag: "Client - Great Northern Mall, Belfast",
     title: "RV's Cold Brew",
     description:
-      "A Belfast cold brew and matcha counter. Menu, hours and where to find Unit 11. Square is linked and the last details are being finished.",
+      "A site for a cold brew and matcha counter: menu, hours and where to find Unit 11.",
     highlight: "Client work",
-    highlights: ["Business website", "Design & implementation", "Social media"],
+    stack: ["Next.js", "Tailwind", "Vercel"],
     image: "/images/work/rvs-coldbrew.png",
-    imageFit: "contain" as const,
-    imageBg: "#0a1a1f",
-    href: "https://rvscoldbrew.vercel.app",
-    external: true,
-  },
-  {
-    id: "rdev",
-    tag: "Personal Brand & Portfolio",
-    title: "RDev Studio",
-    description:
-      "One-person studio targeting NI small businesses with website design/build, social media, and content creation. Home to Champions Draft and ongoing experiments.",
-    highlight: "Freelance studio",
-    highlights: ["NI small businesses", "Websites & content"],
-    image: "/images/logo/rdevstudio-logo.png",
-    imageFit: "contain" as const,
-    imageBg: "#112f2c",
-    href: "/",
-    external: false,
-  },
-  {
-    id: "champions-draft",
-    tag: "Personal Project",
-    title: "Champions Draft",
-    description:
-      "A football draft game where players pick squads from a pool of international players and compete across a tournament. Built and shipped to real users.",
-    highlight: "Live & played",
-    highlights: ["Football", "Tournament modes", "Free to play"],
-    image: "/images/games/champions-draft.jpg",
-    href: `${SITE_URL}/champions-draft`,
-    external: true,
+    imageFit: "contain",
     links: [
-      {
-        label: "Play",
-        href: `${SITE_URL}/champions-draft`,
-        external: true,
-      },
+      { label: "Open the site", href: "https://rvscoldbrew.vercel.app", external: true },
     ],
-    github: "https://github.com/rdavidson5637/Champions-draft",
   },
-  {
-    id: "rugby-draft",
-    tag: "Personal Project",
-    title: "Rugby Draft",
-    description:
-      "A rugby-specific draft game extending the Champions Draft concept - World Cup, Six Nations, and Champions Cup modes. 15 positions, full stats system, bonus point scoring.",
-    highlight: "Live & played",
-    highlights: ["World Cup", "Six Nations", "Champions Cup"],
-    image: "/images/games/rugby-draft.jpg",
-    links: [{ label: "Play", href: "/rugby-draft", external: false }],
-    github: "https://github.com/rdavidson5637/rugby-draft",
-  },
-] as const;
+];
 
 export const HIRE_SKILLS = {
-  "Product & Design": [
-    "UX design",
-    "User research",
-    "Onboarding flows",
-    "Figma",
-    "Information architecture",
+  Languages: ["TypeScript", "JavaScript", "SQL", "Java", "Python"],
+  Frontend: ["React", "Next.js (App Router)", "Tailwind"],
+  "Backend and data": [
+    "Node.js",
+    "Express",
+    "Supabase/Postgres (RLS)",
+    "MySQL",
+    "REST APIs",
   ],
-  "AI Tooling": ["Cursor", "Claude"],
-  Frontend: ["HTML5", "CSS3", "JavaScript", "React", "Responsive design"],
-  Backend: ["Node.js", "Express", "REST APIs", "MySQL", "Session management"],
-  Other: ["Git", "Agile", "AWS", "Docker", "Python", "SQL"],
+  "Real-time and maps": ["Pusher", "Leaflet"],
+  "Deploy and tools": ["Vercel", "Git/GitHub", "Cursor", "Claude API"],
+  Design: ["Figma", "UX research"],
 } as const;
 
 export const ACHIEVEMENTS = [
