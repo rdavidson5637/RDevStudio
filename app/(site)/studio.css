@@ -182,18 +182,6 @@
   text-wrap: balance;
 }
 
-/* Stout Finder screenshot in the hero: square corners, one hairline, border state on hover */
-.mb-hero-shot {
-  border: 1px solid var(--mb-line-strong);
-  background-color: var(--mb-surface);
-  transition: border-color 180ms ease;
-}
-
-.mb-hero-shot:hover,
-.mb-hero-shot:focus-visible {
-  border-color: var(--mb-accent);
-}
-
 /* Header wordmark (display, one size step below h3) */
 .mb-wordmark {
   font-family: var(--font-display), "Big Shoulders", Impact, sans-serif;

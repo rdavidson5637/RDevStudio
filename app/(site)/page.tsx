@@ -5,20 +5,24 @@ import { STUDIO_RHYTHM, STUDIO_WHATSAPP_URL } from "@/components/studio/content"
 import { ExternalLinkIcon, WhatsAppIcon } from "@/components/studio/icons";
 import { ProjectPreview } from "@/components/studio/ProjectVisual";
 import { QuoteForm } from "@/components/studio/QuoteForm";
-import { CONTACT_EMAIL } from "@/lib/constants";
+import { CONTACT_EMAIL, STOUT_FINDER } from "@/lib/constants";
 import { GAMES_CATALOG } from "@/lib/games-catalog";
 import { createPageMetadata } from "@/lib/metadata";
 
 export const metadata = createPageMetadata({
-  title: "Stout Finder, ShelterLink and Rondo, built in Carrickfergus",
+  title: "Websites and web apps for Northern Ireland businesses and charities",
   description:
-    "RDev Studio is Ryan Davidson in Carrickfergus. He built Stout Finder, ShelterLink for Assisi Animal Sanctuary and Rondo for grassroots football, and builds websites for NI businesses, charities and rescues. Free for registered charities.",
+    "Websites and web apps for Northern Ireland businesses and charities. Built in Carrickfergus. Recent work: RV's Cold Brew, Rondo, ShelterLink. Registered charities get theirs free.",
   path: "/",
 });
 
-const STOUT_FINDER_URL = "https://stoutfinder.com";
+/**
+ * Hero featured card. RV's Cold Brew replaces Rondo here once RV's is live on its own domain
+ * (still on rvscoldbrew.vercel.app). Until then it is Rondo.
+ */
+const FEATURED = CASE_STUDIES.find((study) => study.slug === "rondo");
 
-/** Order Ryan asked for: own product in the hero, then these, then games. */
+/** Order Ryan asked for: these, then games. Stout Finder sits in the games list, not the hero. */
 const WORK_SLUGS = ["shelterlink", "rondo", "crosskennan", "rvs-cold-brew", "assisi"] as const;
 
 const WORK = WORK_SLUGS.map((slug) => CASE_STUDIES.find((study) => study.slug === slug)).filter(
@@ -90,60 +94,58 @@ function WorkRow({ study, flip }: { study: CaseStudy; flip: boolean }) {
 export default function HomePage() {
   return (
     <div>
-      {/* 1. Hero: the named work, then Stout Finder as the one big thing on the page */}
+      {/* 1. Hero: what I build and where, then Rondo as the featured card (RV's takes the spot once it is on its own domain) */}
       <section
         aria-labelledby="hero-heading"
         className="mb-shell mb-page-intro grid max-w-6xl gap-10 sm:px-6 lg:grid-cols-12 lg:gap-x-12 lg:gap-y-10"
       >
         <div className="lg:col-span-7 lg:row-start-1">
           <h1 id="hero-heading" className="mb-hero-title max-w-[16ch] text-[var(--mb-ink)]">
-            Stout Finder, ShelterLink and Rondo were all built in Carrickfergus.
+            Websites and web apps for Northern Ireland businesses and charities.
           </h1>
           <p className="mb-lede mt-6 max-w-[var(--mb-measure)]">
-            I&apos;m Ryan Davidson. I design and build websites and web apps for Northern Ireland
-            businesses, charities and rescues. Registered charities get theirs free.
+            Built in Carrickfergus. Recent work: RV&apos;s Cold Brew, Rondo, ShelterLink.
+          </p>
+          <p className="mb-body mt-3 max-w-[var(--mb-measure)]">
+            Registered charities get theirs free.
           </p>
         </div>
 
-        <a
-          href={STOUT_FINDER_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mb-hero-shot block w-full max-w-[420px] lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1 lg:justify-self-end"
-          aria-label="Open stoutfinder.com in a new tab"
-        >
-          <Image
-            src="/images/stout-finder/home-390.png"
-            alt="Stout Finder home page on a phone: who has Beamish on, with a stout picker and a map of pubs around Belfast."
-            width={390}
-            height={844}
-            sizes="(max-width: 1024px) 420px, 420px"
-            priority
-            className="block h-auto w-full"
-          />
-        </a>
+        {FEATURED ? (
+          <>
+            <div className="min-w-0 w-full lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1 lg:self-center">
+              <ProjectPreview study={FEATURED} size="featured" />
+            </div>
 
-        <div className="lg:col-span-7 lg:row-start-2 lg:self-end">
-          <p className="mb-h3 text-[var(--mb-ink)]">Stout Finder</p>
-          <p className="mb-prose mt-2 max-w-[var(--mb-measure)]">
-            My own site. It shows which stouts are on in which pub, from pints people log
-            themselves.
-          </p>
-          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <a
-              href={STOUT_FINDER_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mb-btn-secondary w-full sm:w-auto"
-            >
-              Open Stout Finder
-              <span className="sr-only"> (opens in a new tab)</span>
-            </a>
-            <a href="#quote" className="mb-btn-primary w-full sm:w-auto">
-              Ask me for a quote
-            </a>
-          </div>
-        </div>
+            <div className="lg:col-span-7 lg:row-start-2 lg:self-end">
+              <h2 className="mb-h3 text-[var(--mb-ink)]">
+                <Link href={`/work/${FEATURED.slug}`} className="mb-title-link">
+                  {FEATURED.name}
+                </Link>
+              </h2>
+              <p className="mb-caption mt-1 text-[var(--mb-tertiary)]">
+                {FEATURED.context}. {FEATURED.status}.
+              </p>
+              <p className="mb-prose mt-2 max-w-[var(--mb-measure)]">{FEATURED.summary}</p>
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+                {FEATURED.link?.external ? (
+                  <a
+                    href={FEATURED.link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mb-btn-secondary w-full sm:w-auto"
+                  >
+                    {FEATURED.link.label}
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                ) : null}
+                <a href="#quote" className="mb-btn-primary w-full sm:w-auto">
+                  Ask me for a quote
+                </a>
+              </div>
+            </div>
+          </>
+        ) : null}
       </section>
 
       {/* 2. Client work: alternating rows, real screens where approved */}
@@ -185,7 +187,7 @@ export default function HomePage() {
         <div className="mb-shell grid max-w-6xl gap-10 sm:px-6 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <h2 id="games-heading" className="mb-h2 text-[var(--mb-ink)]">
-              Games I made that run in your browser
+              Games and projects I made that run in your browser
             </h2>
             <p className="mb-body mt-4">
               Free to play, no sign-up. The Lab has the rest, including Longest Word and the Draft
@@ -222,6 +224,29 @@ export default function HomePage() {
                 </li>
               );
             })}
+            <li className="grid grid-cols-[7rem_minmax(0,1fr)] items-center gap-5 py-5 sm:grid-cols-[10rem_minmax(0,1fr)_auto] sm:gap-6">
+              <Image
+                src="/images/stout-finder/pub-1280.png"
+                alt="Stout Finder screenshot"
+                width={1280}
+                height={800}
+                sizes="160px"
+                className="aspect-[16/9] w-full border border-[var(--mb-line)] object-cover"
+              />
+              <div className="min-w-0">
+                <h3 className="mb-step-title text-[var(--mb-ink)]">{STOUT_FINDER.label}</h3>
+                <p className="mb-prose mt-1">{STOUT_FINDER.description}</p>
+              </div>
+              <a
+                href={STOUT_FINDER.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mb-text-link col-span-2 sm:col-span-1 sm:justify-self-end"
+              >
+                Open Stout Finder
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </li>
           </ul>
         </div>
       </section>
