@@ -20,7 +20,7 @@ export type PreviewPanel = {
   title: string;
   lede: string;
   items: readonly string[];
-  footer: string;
+  footer?: string;
 };
 
 export type CaseLink = {
@@ -163,6 +163,109 @@ const UC_SHOTS: readonly Shot[] = [
 
 export const CASE_STUDIES: readonly CaseStudy[] = [
   {
+    slug: "rvs-cold-brew",
+    name: "RV's Cold Brew",
+    type: "Brand site",
+    group: "client",
+    context: "RV's Cold Brew, Great Northern Mall, Belfast",
+    role: "Design and development",
+    year: "2026",
+    status: "Live site - nearly finished",
+    statusDetail:
+      "Nearly finished. Square is linked and the last details are being finished.",
+    summary:
+      "A Belfast cold brew and matcha counter. Menu, hours and where to find Unit 11.",
+    stack: ["Next.js", "Tailwind"],
+    link: { href: "https://rvscoldbrew.vercel.app", label: "Open the site", external: true },
+    shots: RVS_SHOTS,
+    visualNote: "Screens from the live site.",
+    sections: [
+      {
+        kicker: "Context",
+        heading: "The counter",
+        paragraphs: [
+          "RV's pours cold brew and ceremonial Okumidori matcha from Unit 11 in Great Northern Mall, beside Grand Central. They needed a site that shows the drinks properly and how to get there, not a template with a logo swapped in.",
+        ],
+      },
+      {
+        kicker: "Delivery",
+        heading: "The site",
+        paragraphs: [
+          "It leads with the product, then the menu, opening hours, the unit number, and directions. Copy stays short. Built to load quickly on a phone.",
+        ],
+      },
+    ],
+    build: {
+      architecture: [
+        "A Next.js site styled with Tailwind, online at rvscoldbrew.vercel.app.",
+        "The home page leads with the drinks, then the menu, opening hours, the unit number and directions. Built to load quickly on a phone.",
+      ],
+    },
+    quoteTopic: "New website",
+  },
+  {
+    slug: "rondo",
+    name: "Rondo",
+    type: "Coaching app",
+    group: "showcase",
+    context: "Grassroots football, NIFD pilot with Grove United 3rds",
+    role: "Design and development, solo",
+    year: "2026",
+    status: "Live pilot - Grove Utd 3rds",
+    statusDetail:
+      "Live as a pilot with Grove United 3rds as part of NIFD. Further clubs wait on review.",
+    summary:
+      "A free coaching app for grassroots football. Players tap in from WhatsApp. Coaches plan training, share line-ups, run the match and track fees.",
+    stack: ["Next.js", "Tailwind", "Supabase"],
+    link: { href: "https://rondo-cyan.vercel.app", label: "Open the pilot", external: true },
+    panel: {
+      label: "rondo-cyan.vercel.app",
+      title: "Coaching app for grassroots football",
+      lede: "Availability, training, line-ups, match day and fees in one phone-first app.",
+      items: ["Player availability", "Training planner", "Line-ups and match day", "Subs and fees"],
+      footer: "Live pilot: Grove United 3rds",
+    },
+    visualNote: "Open the pilot to see the player and coach views.",
+    sections: [
+      {
+        kicker: "Context",
+        heading: "The problem on a Tuesday night",
+        paragraphs: [
+          "Grassroots coaches run availability, training, line-ups, match reports and fees across WhatsApp threads and spreadsheets. Players need a simple way to say if they are in, see where they are playing, and know what they owe - without another account to remember.",
+        ],
+      },
+      {
+        kicker: "Delivery",
+        heading: "What I built",
+        paragraphs: [
+          "Rondo is a phone-first app. Players open a team link, tap their name, set availability, see match details, offer or grab lifts, and check fees. Coaches add the week in one go, plan sessions around who is actually coming, build a line-up, run the match from the touchline, and track subs.",
+          "There are no traditional accounts. A device token in an httpOnly cookie identifies a player; the coach uses a private link. Data sits in Supabase behind checked server functions. Anyone can browse the public drill library.",
+        ],
+        listHeading: "What is in it",
+        list: [
+          "Player availability from a WhatsApp team link",
+          "Training planner that fits who is coming",
+          "Line-up builder and live match tracker",
+          "Subs and match fee tracking",
+          "Public drill library",
+          "Push reminders for unanswered availability",
+        ],
+      },
+    ],
+    build: {
+      architecture: [
+        "A phone-first Next.js app styled with Tailwind. Data sits in Supabase behind checked server functions.",
+        "Players open a team link from WhatsApp and tap their name. The coach works from a private link.",
+      ],
+      problem: {
+        problem:
+          "Players need to say if they are in, see where they are playing and know what they owe, without another account to remember.",
+        fix: "There are no traditional accounts. A device token in an httpOnly cookie identifies a player, and the coach uses a private link.",
+      },
+    },
+    quoteTopic: "Something else",
+  },
+  {
     slug: "shelterlink",
     name: "ShelterLink",
     type: "Volunteer web app",
@@ -170,9 +273,9 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
     context: "Assisi Animal Sanctuary, Belfast (charity)",
     role: "Design and development, solo",
     year: "2025-26",
-    status: "Ready for live use",
+    status: "Built - with Assisi for review",
     statusDetail:
-      "Started as my MSc dissertation at Queen's University Belfast, where I graduated with Commendation. The platform is ready for live use. Assisi is not running it day to day yet.",
+      "Started as my MSc dissertation at Queen's University Belfast, where I graduated with Commendation. The platform is built and with Assisi for review. They are not running it day to day yet.",
     summary:
       "Volunteer rotas, roles, and an admin dashboard for Assisi Animal Sanctuary.",
     stack: ["Node.js", "Express", "MySQL", "Vanilla JS", "PicoCSS"],
@@ -233,70 +336,6 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
     quoteTopic: "Charity or rescue",
   },
   {
-    slug: "assisi",
-    name: "Assisi site and brand",
-    type: "Charity site and brand",
-    group: "showcase",
-    context: "Assisi Animal Sanctuary, Belfast (charity)",
-    role: "Design and development, solo",
-    year: "2025-26",
-    status: "Built - awaiting sign-off",
-    statusDetail:
-      "Built and awaiting the sanctuary's sign-off. Screenshots and a public link go up once they have approved them.",
-    summary:
-      "A rebuilt website and brand for Assisi Animal Sanctuary in Belfast, designed for phone and desktop from the start.",
-    stack: ["Website rebuild", "Brand", "Phone first"],
-    panel: {
-      label: "Assisi Animal Sanctuary",
-      title: "Website and brand rebuild",
-      lede: "Calm, clear paths for adopters, donors and supporters on a phone as easily as on a desktop.",
-      items: ["Meet the animals", "Ways to help", "Get in touch"],
-      footer: "Screens shared once the sanctuary signs off",
-    },
-    visualNote: "Screenshots stay off this site until the sanctuary approves them.",
-    sections: [
-      {
-        kicker: "Context",
-        heading: "What they needed",
-        paragraphs: [
-          "A sanctuary site has to stay calm and clear. Adopters, donors and supporters should find animals and ways to help without hunting through menus, on a phone as easily as on a desktop.",
-        ],
-      },
-      {
-        kicker: "Delivery",
-        heading: "What I built",
-        paragraphs: [
-          "A full rebuild of the public website and a new brand to go with it. Layout and copy aim at the jobs people actually come to do: meet animals, learn how to help, and get in touch.",
-        ],
-        listHeading: "What is in it",
-        list: [
-          "Full rebuild of the public website",
-          "New brand to go with the site",
-          "Phone and desktop layouts from the start",
-          "Clear paths for adopters, donors and supporters",
-          "Animals and ways to help without deep menus",
-        ],
-      },
-    ],
-    build: {
-      architecture: [
-        "A full rebuild of the public website, done alongside a new brand.",
-        "Phone and desktop layouts were planned from the start, with the animals and ways to help kept out of deep menus.",
-      ],
-    },
-    related: {
-      slug: "shelterlink",
-      name: "ShelterLink",
-      relation: "Also for Assisi: ShelterLink, their volunteer rota platform.",
-    },
-    quoteTopic: "Charity or rescue",
-    closing: {
-      heading: "Run a rescue or a charity?",
-      body: "Registered charities get their site free. Tell me what you need and I will walk you through how this one was put together.",
-      cta: "Ask for a walkthrough",
-    },
-  },
-  {
     slug: "crosskennan",
     name: "Crosskennan Lane Animal Sanctuary",
     type: "Charity website",
@@ -304,7 +343,7 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
     context: "Crosskennan Lane Animal Sanctuary, near Antrim (charity)",
     role: "Design and development, solo",
     year: "2026",
-    status: "Preview online",
+    status: "Preview - in review",
     statusDetail:
       "A preview is online and in review with the sanctuary. Listings, horse profiles and forms are being finished before it moves to the sanctuary's own domain.",
     summary:
@@ -363,66 +402,67 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
     quoteTopic: "Charity or rescue",
   },
   {
-    slug: "rondo",
-    name: "Rondo",
-    type: "Coaching app",
+    slug: "assisi",
+    name: "Assisi site and brand",
+    type: "Charity site and brand",
     group: "showcase",
-    context: "Grassroots football, NIFD pilot with Grove United 3rds",
+    context: "Assisi Animal Sanctuary, Belfast (charity)",
     role: "Design and development, solo",
-    year: "2026",
-    status: "Live pilot",
+    year: "2025-26",
+    status: "Built - awaiting sign-off",
     statusDetail:
-      "Live as a pilot with Grove United 3rds as part of NIFD. Further clubs wait on review.",
+      "Built and awaiting the sanctuary's sign-off. Screenshots and a public link go up once they have approved them.",
     summary:
-      "A free coaching app for grassroots football. Players tap in from WhatsApp. Coaches plan training, share line-ups, run the match and track fees.",
-    stack: ["Next.js", "Tailwind", "Supabase"],
-    link: { href: "https://rondo-cyan.vercel.app", label: "Open the pilot", external: true },
+      "A rebuilt website and brand for Assisi Animal Sanctuary in Belfast, designed for phone and desktop from the start.",
+    stack: ["Website rebuild", "Brand", "Phone first"],
     panel: {
-      label: "rondo-cyan.vercel.app",
-      title: "Coaching app for grassroots football",
-      lede: "Availability, training, line-ups, match day and fees in one phone-first app.",
-      items: ["Player availability", "Training planner", "Line-ups and match day", "Subs and fees"],
-      footer: "Live pilot: Grove United 3rds",
+      label: "Assisi Animal Sanctuary",
+      title: "Website and brand rebuild",
+      lede: "Calm, clear paths for adopters, donors and supporters on a phone as easily as on a desktop.",
+      items: ["Meet the animals", "Ways to help", "Get in touch"],
     },
-    visualNote: "Open the pilot to see the player and coach views.",
+    visualNote: "Screenshots stay off this site until the sanctuary approves them.",
     sections: [
       {
         kicker: "Context",
-        heading: "The problem on a Tuesday night",
+        heading: "What they needed",
         paragraphs: [
-          "Grassroots coaches run availability, training, line-ups, match reports and fees across WhatsApp threads and spreadsheets. Players need a simple way to say if they are in, see where they are playing, and know what they owe - without another account to remember.",
+          "A sanctuary site has to stay calm and clear. Adopters, donors and supporters should find animals and ways to help without hunting through menus, on a phone as easily as on a desktop.",
         ],
       },
       {
         kicker: "Delivery",
         heading: "What I built",
         paragraphs: [
-          "Rondo is a phone-first app. Players open a team link, tap their name, set availability, see match details, offer or grab lifts, and check fees. Coaches add the week in one go, plan sessions around who is actually coming, build a line-up, run the match from the touchline, and track subs.",
-          "There are no traditional accounts. A device token in an httpOnly cookie identifies a player; the coach uses a private link. Data sits in Supabase behind checked server functions. Anyone can browse the public drill library.",
+          "A full rebuild of the public website and a new brand to go with it. Layout and copy aim at the jobs people actually come to do: meet animals, learn how to help, and get in touch.",
         ],
         listHeading: "What is in it",
         list: [
-          "Player availability from a WhatsApp team link",
-          "Training planner that fits who is coming",
-          "Line-up builder and live match tracker",
-          "Subs and match fee tracking",
-          "Public drill library",
-          "Push reminders for unanswered availability",
+          "Full rebuild of the public website",
+          "New brand to go with the site",
+          "Phone and desktop layouts from the start",
+          "Clear paths for adopters, donors and supporters",
+          "Animals and ways to help without deep menus",
         ],
       },
     ],
     build: {
       architecture: [
-        "A phone-first Next.js app styled with Tailwind. Data sits in Supabase behind checked server functions.",
-        "Players open a team link from WhatsApp and tap their name. The coach works from a private link.",
+        "A full rebuild of the public website, done alongside a new brand.",
+        "Phone and desktop layouts were planned from the start, with the animals and ways to help kept out of deep menus.",
       ],
-      problem: {
-        problem:
-          "Players need to say if they are in, see where they are playing and know what they owe, without another account to remember.",
-        fix: "There are no traditional accounts. A device token in an httpOnly cookie identifies a player, and the coach uses a private link.",
-      },
     },
-    quoteTopic: "Something else",
+    related: {
+      slug: "shelterlink",
+      name: "ShelterLink",
+      relation: "Also for Assisi: ShelterLink, their volunteer rota platform.",
+    },
+    quoteTopic: "Charity or rescue",
+    closing: {
+      heading: "Run a rescue or a charity?",
+      body: "Registered charities get their site free. Tell me what you need and I will walk you through how this one was put together.",
+      cta: "Ask for a walkthrough",
+    },
   },
   {
     slug: "stout-finder",
@@ -476,47 +516,6 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
       ],
     },
     quoteTopic: "Something else",
-  },
-  {
-    slug: "rvs-cold-brew",
-    name: "RV's Cold Brew",
-    type: "Brand site",
-    group: "client",
-    context: "RV's Cold Brew, Great Northern Mall, Belfast",
-    role: "Design and development",
-    year: "2026",
-    status: "Live site - nearly finished",
-    statusDetail:
-      "Nearly finished. Square is linked and the last details are being finished.",
-    summary:
-      "A Belfast cold brew and matcha counter. Menu, hours and where to find Unit 11.",
-    stack: ["Next.js", "Tailwind"],
-    link: { href: "https://rvscoldbrew.vercel.app", label: "Open the site", external: true },
-    shots: RVS_SHOTS,
-    visualNote: "Screens from the live site.",
-    sections: [
-      {
-        kicker: "Context",
-        heading: "The counter",
-        paragraphs: [
-          "RV's pours cold brew and ceremonial Okumidori matcha from Unit 11 in Great Northern Mall, beside Grand Central. They needed a site that shows the drinks properly and how to get there, not a template with a logo swapped in.",
-        ],
-      },
-      {
-        kicker: "Delivery",
-        heading: "The site",
-        paragraphs: [
-          "It leads with the product, then the menu, opening hours, the unit number, and directions. Copy stays short. Built to load quickly on a phone.",
-        ],
-      },
-    ],
-    build: {
-      architecture: [
-        "A Next.js site styled with Tailwind, online at rvscoldbrew.vercel.app.",
-        "The home page leads with the drinks, then the menu, opening hours, the unit number and directions. Built to load quickly on a phone.",
-      ],
-    },
-    quoteTopic: "New website",
   },
   {
     slug: "concept-builds",
@@ -709,9 +708,9 @@ export function getAdjacentCaseStudies(slug: string) {
 
 /** Projects shown on the home page, in order. */
 export const HOME_CASE_SLUGS = [
-  "shelterlink",
   "rvs-cold-brew",
-  "assisi",
-  "crosskennan",
   "rondo",
+  "shelterlink",
+  "crosskennan",
+  "assisi",
 ] as const;
