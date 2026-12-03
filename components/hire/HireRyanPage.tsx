@@ -113,7 +113,7 @@ export function HireRyanPage() {
               {HIRE_STATS.map((stat) => (
                 <div key={stat} className="interactive-surface px-5 py-4">
                   <dt className="sr-only">Credential</dt>
-                  <dd className="text-sm font-medium text-primary/90">
+                  <dd className="text-sm font-medium text-primary">
                     {stat}
                   </dd>
                 </div>
@@ -139,7 +139,7 @@ export function HireRyanPage() {
             {HIRE_ABOUT_POINTS.map((point) => (
               <li
                 key={point}
-                className="flex items-start gap-3 rounded-xl border border-border bg-paper/60 px-5 py-4"
+                className="flex items-start gap-3 rounded-xl border border-border bg-studio-bg px-5 py-4"
               >
                 <span
                   className="mt-2 h-2 w-2 shrink-0 rounded-full bg-blue-500"
@@ -323,7 +323,7 @@ export function HireRyanPage() {
                   {skills.map((skill) => (
                     <li
                       key={skill}
-                      className="rounded-lg border border-border bg-paper/70 px-3 py-2 text-sm font-medium text-primary"
+                      className="rounded-lg border border-border bg-studio-bg px-3 py-2 text-sm font-medium text-primary"
                     >
                       {skill}
                     </li>
@@ -454,7 +454,7 @@ export function HireRyanPage() {
                       <p className="text-amber-400">
                         ⚠ SYSTEM WARNING: {item.code}
                       </p>
-                      <p className="mt-1 text-primary/90">{body}</p>
+                      <p className="mt-1 text-primary">{body}</p>
                     </div>
                   );
                 })}
@@ -496,7 +496,7 @@ export function HireRyanPage() {
                 {HIRE_FINAL_REASONS.map((reason) => (
                   <li
                     key={reason}
-                    className="flex items-center gap-3 rounded-lg border border-border bg-paper/60 px-4 py-3 text-primary"
+                    className="flex items-center gap-3 rounded-lg border border-border bg-studio-bg px-4 py-3 text-primary"
                   >
                     <span className="text-accent" aria-hidden="true">
                       →
