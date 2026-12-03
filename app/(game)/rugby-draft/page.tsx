@@ -1,4 +1,5 @@
 import GameShell from "@/components/rugby-draft/GameShell";
+import { GameHowItsBuilt } from "@/components/studio/HowItsBuilt";
 import { createPageMetadata } from "@/lib/metadata";
 
 export const metadata = createPageMetadata({
@@ -9,5 +10,10 @@ export const metadata = createPageMetadata({
 });
 
 export default function RugbyDraftPage() {
-  return <GameShell />;
+  return (
+    <>
+      <GameShell />
+      <GameHowItsBuilt game="rugby-draft" />
+    </>
+  );
 }
