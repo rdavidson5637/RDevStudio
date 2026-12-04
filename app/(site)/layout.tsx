@@ -1,5 +1,6 @@
 import { ChunkLoadRecovery } from "@/components/ChunkLoadRecovery";
 import { SiteShell } from "@/components/studio/SiteChrome";
+import { TabTitle } from "@/components/studio/TabTitle";
 import "./studio.css";
 
 export default function SiteLayout({
@@ -7,5 +8,16 @@ export default function SiteLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  return <SiteShell before={<ChunkLoadRecovery />}>{children}</SiteShell>;
+  return (
+    <SiteShell
+      before={
+        <>
+          <ChunkLoadRecovery />
+          <TabTitle />
+        </>
+      }
+    >
+      {children}
+    </SiteShell>
+  );
 }
