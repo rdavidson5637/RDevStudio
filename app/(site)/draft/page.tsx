@@ -11,6 +11,7 @@ import { buildTickerRow } from "@/lib/draft/ticker";
 import { getStatusTimeline } from "@/lib/draft/timeline";
 import { getRecentNews } from "@/lib/draft/news/queries";
 import { ReportedNews } from "@/components/draft/ReportedNews";
+import { GameHowItsBuilt } from "@/components/studio/HowItsBuilt";
 
 export const metadata = createPageMetadata({
   title: "Draft Analyser",
@@ -21,7 +22,14 @@ export const metadata = createPageMetadata({
 
 export default async function DraftOverviewPage() {
   const synced = await hasSyncedOnce();
-  if (!synced) return <EmptyState />;
+  if (!synced) {
+    return (
+      <>
+        <EmptyState />
+        <GameHowItsBuilt game="draft-analyser" framed={false} />
+      </>
+    );
+  }
 
   const event = await getCurrentEvent();
   let ticker = null;
@@ -111,6 +119,8 @@ export default async function DraftOverviewPage() {
           <StatusTimeline events={timeline} />
         </div>
       </section>
+
+      <GameHowItsBuilt game="draft-analyser" framed={false} />
     </div>
   );
 }

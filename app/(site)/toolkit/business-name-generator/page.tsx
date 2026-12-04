@@ -1,12 +1,18 @@
+import type { Metadata } from "next";
 import { BusinessNameGeneratorApp } from "@/components/business-name/BusinessNameGeneratorApp";
 import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata = createPageMetadata({
-  title: "Business Name Generator",
-  description:
-    "Shuffle name ideas from your keywords and the industry. It does not check if a name is free.",
-  path: "/toolkit/business-name-generator",
-});
+// Noindex: kept live but out of search, the sitemap and the /toolkit index
+// (indexed: false in lib/business-toolkit/catalog.ts).
+export const metadata: Metadata = {
+  ...createPageMetadata({
+    title: "Business Name Generator",
+    description:
+      "Shuffle name ideas from your keywords and the industry. It does not check if a name is free.",
+    path: "/toolkit/business-name-generator",
+  }),
+  robots: { index: false, follow: false },
+};
 
 export default function Page() {
   return (

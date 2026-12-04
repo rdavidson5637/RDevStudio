@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LongestWord } from "@/components/games/LongestWord";
+import { GameHowItsBuilt } from "@/components/studio/HowItsBuilt";
 import { createPageMetadata } from "@/lib/metadata";
 
 export const metadata = createPageMetadata({
@@ -41,6 +42,8 @@ export default function LongestWordPage() {
             ← All games
           </Link>
         </section>
+
+        <GameHowItsBuilt game="longest-word" framed={false} />
       </div>
     </div>
   );

@@ -34,9 +34,11 @@ function PanelBody({ panel, tall = false }: { panel: PreviewPanel; tall?: boolea
         </ul>
       </div>
 
-      <p className="mb-preview-note border-t border-[var(--mb-line)] pt-3 font-medium">
-        {panel.footer}
-      </p>
+      {panel.footer ? (
+        <p className="mb-preview-note border-t border-[var(--mb-line)] pt-3 font-medium">
+          {panel.footer}
+        </p>
+      ) : null}
     </div>
   );
 }

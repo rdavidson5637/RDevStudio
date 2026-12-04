@@ -12,6 +12,7 @@ import {
   WhatsAppIcon,
 } from "@/components/studio/icons";
 import { CaseShowcase } from "@/components/studio/ProjectVisual";
+import { CaseHowItsBuilt } from "@/components/studio/HowItsBuilt";
 
 function pad(value: number) {
   return value < 10 ? `0${value}` : String(value);
@@ -271,6 +272,12 @@ export function CaseStudyView({ slug }: { slug: string }) {
               );
             })}
 
+            <CaseHowItsBuilt
+              stack={study.stack}
+              build={study.build}
+              kicker={`${pad(study.sections.length + 1)} / Build`}
+            />
+
             {study.related ? (
               <div className="flex flex-wrap items-center justify-between gap-3 border-y border-[var(--mb-line)] py-4">
                 <p className="mb-prose">{study.related.relation}</p>
@@ -283,26 +290,28 @@ export function CaseStudyView({ slug }: { slug: string }) {
 
           {/* Sidebar */}
           <aside className="space-y-8 lg:sticky lg:top-24">
-            <section
-              aria-labelledby="case-stack-heading"
-              className="border-t border-[var(--mb-line-strong)] pt-5"
-            >
-              <h2 id="case-stack-heading" className="mb-h3 text-[var(--mb-ink)]">
-                Stack and focus
-              </h2>
-              <p className="mb-stack mt-3 text-[var(--mb-muted)]">
-                {study.stack.map((tag, i) => (
-                  <span key={tag}>
-                    {i > 0 ? (
-                      <span className="mb-stack-sep" aria-hidden="true">
-                        /
-                      </span>
+            {study.stack.length > 0 ? (
+              <section
+                aria-labelledby="case-stack-heading"
+                className="border-t border-[var(--mb-line-strong)] pt-5"
+              >
+                <h2 id="case-stack-heading" className="mb-h3 text-[var(--mb-ink)]">
+                  Stack and focus
+                </h2>
+                <p className="mb-stack mt-3 text-[var(--mb-muted)]">
+                  {study.stack.map((tag, i) => (
+                    <span key={tag}>
+                      {i > 0 ? (
+                        <span className="mb-stack-sep" aria-hidden="true">
+                          /
+                        </span>
                     ) : null}
                     {tag}
                   </span>
                 ))}
               </p>
             </section>
+            ) : null}
 
             <section
               aria-labelledby="case-status-heading"

@@ -6,6 +6,9 @@ import { PUB_QUIZ } from "@/lib/pub-quiz-feature";
 export const metadata: Metadata = {
   title: `${PUB_QUIZ.title} | RDev Studio`,
   description: PUB_QUIZ.description,
+  // Without this the page inherits the root canonical ("/") and tells search
+  // engines /pub-quiz is a copy of the homepage.
+  alternates: { canonical: "/pub-quiz" },
 };
 
 export default function PubQuizLayout({

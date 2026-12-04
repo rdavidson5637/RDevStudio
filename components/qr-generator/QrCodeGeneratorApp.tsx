@@ -83,7 +83,7 @@ export function QrCodeGeneratorApp() {
                   type="button"
                   onClick={() => setQrType(type)}
                   aria-pressed={qrType === type}
-                  className={`rounded-md border px-4 py-2 text-sm font-semibold transition-colors ${
+                  className={`min-h-11 rounded-md border px-4 py-2 text-sm font-semibold transition-colors ${
                     qrType === type
                       ? "border-accent bg-accent text-on-accent"
                       : "border-border-strong bg-paper text-primary hover:border-accent"

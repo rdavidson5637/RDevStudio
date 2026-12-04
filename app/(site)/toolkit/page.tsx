@@ -1,16 +1,18 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { Section } from "@/components/ui/Section";
-import { BUSINESS_TOOLS } from "@/lib/business-toolkit/catalog";
+import { getIndexedTools } from "@/lib/business-toolkit/catalog";
 import { createPageMetadata } from "@/lib/metadata";
 
 export const metadata = createPageMetadata({
   title: "Tools",
   description:
-    "Free tools for small businesses and developers. Audits, generators, and utilities from RDev Studio.",
+    "Free checks for small business websites and Google listings, from RDev Studio.",
   path: "/toolkit",
 });
 
+// Only indexed tools are listed here. The noindex tools (indexed: false in the
+// catalogue) stay live at their URLs but are not linked from this page.
 const GROUPS = [
   {
     title: "For small business owners",
@@ -18,11 +20,6 @@ const GROUPS = [
       "website-grader",
       "ai-landing-page-auditor",
       "google-business-profile-audit",
-      "invoice-generator",
-      "review-response-generator",
-      "business-name-generator",
-      "logo-roast",
-      "qr-code-generator",
     ],
   },
   {
@@ -30,33 +27,31 @@ const GROUPS = [
     slugs: [
       "seo-checker",
       "accessibility-checker",
-      "sitemap-generator",
-      "robots-txt-generator",
-      "favicon-generator",
     ],
   },
   {
     title: "Free utilities",
-    slugs: ["colour-palette-generator", "gradient-generator"],
+    slugs: [] as string[],
   },
 ];
 
 export default function ToolkitPage() {
+  const tools = getIndexedTools();
   const claimed = new Set(GROUPS.flatMap((group) => group.slugs));
-  const leftover = BUSINESS_TOOLS.filter((tool) => !claimed.has(tool.slug)).map((tool) => tool.slug);
+  const leftover = tools.filter((tool) => !claimed.has(tool.slug)).map((tool) => tool.slug);
 
   const groups = GROUPS.map((group) => {
     const slugs = group.title === "Free utilities" ? [...group.slugs, ...leftover] : group.slugs;
     return {
       title: group.title,
-      tools: BUSINESS_TOOLS.filter((tool) => slugs.includes(tool.slug)),
+      tools: tools.filter((tool) => slugs.includes(tool.slug)),
     };
   }).filter((group) => group.tools.length > 0);
 
   return (
     <Section className="bg-bg text-studio-text">
       <h1 className="display-lg text-studio-text">Tools</h1>
-      <p className="type-body mt-5 max-w-xl text-studio-muted">Free to use, no sign-up. Audits, generators, and a few utilities.</p>
+      <p className="type-body mt-5 max-w-xl text-studio-muted">Free to use, no sign-up. Checks for a website or a Google listing.</p>
       <div className="mt-8">
         <Button href="/contact">Get a fixed quote</Button>
       </div>

@@ -1,11 +1,17 @@
+import type { Metadata } from "next";
 import { GradientGeneratorApp } from "@/components/gradient-generator/GradientGeneratorApp";
 import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata = createPageMetadata({
-  title: "Gradient Generator",
-  description: "Build CSS and Tailwind gradients with live preview.",
-  path: "/toolkit/gradient-generator",
-});
+// Noindex: kept live but out of search, the sitemap and the /toolkit index
+// (indexed: false in lib/business-toolkit/catalog.ts).
+export const metadata: Metadata = {
+  ...createPageMetadata({
+    title: "Gradient Generator",
+    description: "Build CSS and Tailwind gradients with live preview.",
+    path: "/toolkit/gradient-generator",
+  }),
+  robots: { index: false, follow: false },
+};
 
 export default function Page() {
   return (
