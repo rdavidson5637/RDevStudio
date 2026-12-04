@@ -2,6 +2,7 @@ import * as SunCalc from "suncalc";
 import { getMoonInfo, getTwilightInfo } from "./astronomy";
 import { parseForecastResponse } from "./open-meteo";
 import type {
+  BestWindow,
   HourlyNightScore,
   LightPollutionLevel,
   OpenMeteoForecastResponse,
@@ -50,6 +51,115 @@ export const LIGHT_POLLUTION_OPTIONS: ReadonlyArray<{
 
 const ALL_NIGHT_CLOUD_OVERRIDE_PERCENT = 80;
 const FULL_DARKNESS_HOURS = 6;
+const HOUR_MS = 3_600_000;
+const TWO_HOURS_MS = 2 * HOUR_MS;
+const WINDOW_END_TOLERANCE_MS = 15 * 60_000;
+
+export function findBestTwoHourWindow(
+  hourly: HourlyNightScore[],
+  darkStart: Date | null,
+  darkEnd: Date | null,
+): BestWindow | null {
+  if (hourly.length === 0) return null;
+
+  const sorted = [...hourly].sort((a, b) => a.timestampMs - b.timestampMs);
+  const darkEndMs = darkEnd?.getTime() ?? null;
+
+  type Candidate = {
+    startMs: number;
+    endMs: number;
+    exactScore: number;
+    avgEffectiveCloud: number;
+    avgTotalCloud: number;
+    hours: HourlyNightScore[];
+  };
+
+  const fullPairs: Candidate[] = [];
+  const allPairs: Candidate[] = [];
+
+  for (let i = 0; i < sorted.length - 1; i++) {
+    const first = sorted[i];
+    const second = sorted[i + 1];
+    if (second.timestampMs - first.timestampMs !== HOUR_MS) continue;
+
+    const startMs = first.timestampMs;
+    const rawEndMs = startMs + TWO_HOURS_MS;
+    const exactScore = (first.hourScore + second.hourScore) / 2;
+    const exactSubPoints =
+      (first.cloudPoints + first.moonPoints + second.cloudPoints + second.moonPoints) / 2;
+    const avgEffectiveCloud = (first.cloudEffective + second.cloudEffective) / 2;
+    const avgTotalCloud = (first.cloudTotal + second.cloudTotal) / 2;
+
+    // Prefer pairs that stay inside the dark window; keep exact sub-point precision in exactScore tie-break.
+    const candidate: Candidate = {
+      startMs,
+      endMs: darkEndMs !== null && rawEndMs > darkEndMs + WINDOW_END_TOLERANCE_MS ? darkEndMs : rawEndMs,
+      exactScore: exactScore + exactSubPoints * 0.001,
+      avgEffectiveCloud,
+      avgTotalCloud,
+      hours: [first, second],
+    };
+
+    allPairs.push(candidate);
+    if (darkEndMs === null || rawEndMs <= darkEndMs + WINDOW_END_TOLERANCE_MS) {
+      fullPairs.push({ ...candidate, endMs: rawEndMs });
+    }
+  }
+
+  const pool = fullPairs.length > 0 ? fullPairs : allPairs;
+
+  if (pool.length > 0) {
+    pool.sort((a, b) => {
+      if (Math.abs(b.exactScore - a.exactScore) > 1e-6) {
+        return b.exactScore - a.exactScore;
+      }
+      if (Math.abs(a.avgEffectiveCloud - b.avgEffectiveCloud) > 1e-6) {
+        return a.avgEffectiveCloud - b.avgEffectiveCloud;
+      }
+      return a.startMs - b.startMs;
+    });
+
+    const best = pool[0];
+    const durationMinutes = Math.max(30, Math.round((best.endMs - best.startMs) / 60_000));
+    return {
+      startIso: new Date(best.startMs).toISOString(),
+      endIso: new Date(best.endMs).toISOString(),
+      startMs: best.startMs,
+      endMs: best.endMs,
+      durationMinutes,
+      score: Math.round(average(best.hours.map((h) => h.hourScore))),
+      avgTotalCloud: Math.round(best.avgTotalCloud),
+      avgEffectiveCloud: Math.round(best.avgEffectiveCloud),
+      moonAboveHorizon: best.hours.some((h) => h.moonAboveHorizon),
+      hours: best.hours,
+    };
+  }
+
+  // Fallback for very short dark windows (< 2 consecutive hourly points).
+  const bestSingle = [...sorted].sort((a, b) => {
+    if (b.hourScore !== a.hourScore) return b.hourScore - a.hourScore;
+    if (a.cloudEffective !== b.cloudEffective) return a.cloudEffective - b.cloudEffective;
+    return a.timestampMs - b.timestampMs;
+  })[0];
+
+  const startMs = darkStart ? Math.max(darkStart.getTime(), bestSingle.timestampMs) : bestSingle.timestampMs;
+  const endMs =
+    darkEndMs !== null ? Math.min(darkEndMs, startMs + HOUR_MS) : startMs + HOUR_MS;
+  const safeEndMs = endMs > startMs ? endMs : startMs + HOUR_MS;
+
+  return {
+    startIso: new Date(startMs).toISOString(),
+    endIso: new Date(safeEndMs).toISOString(),
+    startMs,
+    endMs: safeEndMs,
+    durationMinutes: Math.max(30, Math.round((safeEndMs - startMs) / 60_000)),
+    score: bestSingle.hourScore,
+    avgTotalCloud: Math.round(bestSingle.cloudTotal),
+    avgEffectiveCloud: Math.round(bestSingle.cloudEffective),
+    moonAboveHorizon: bestSingle.moonAboveHorizon,
+    hours: [bestSingle],
+  };
+}
 
 export interface ScoreNightInput {
   lat: number;
@@ -132,6 +242,7 @@ export function scoreStargazingNight({
       avgEffectiveCloud: null,
       avgTotalCloud: null,
       hourly: [],
+      bestWindow: null,
       nightAnchorIso: twilight.windowStart.toISOString(),
     };
   }
@@ -229,6 +340,8 @@ export function scoreStargazingNight({
     verdict = "No";
   }
 
+  const bestWindow = findBestTwoHourWindow(hourly, twilight.darkStart, twilight.darkEnd);
+
   return {
     verdict,
     score: total,
@@ -248,6 +361,7 @@ export function scoreStargazingNight({
     avgEffectiveCloud,
     avgTotalCloud,
     hourly,
+    bestWindow,
     nightAnchorIso: twilight.windowStart.toISOString(),
   };
 }

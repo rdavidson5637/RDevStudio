@@ -117,6 +117,19 @@ export interface HourlyNightScore {
   hourScore: number;
 }
 
+export interface BestWindow {
+  startIso: string;
+  endIso: string;
+  startMs: number;
+  endMs: number;
+  durationMinutes: number;
+  score: number;
+  avgTotalCloud: number;
+  avgEffectiveCloud: number;
+  moonAboveHorizon: boolean;
+  hours: HourlyNightScore[];
+}
+
 export type StargazingVerdict = "Yes" | "Maybe" | "No" | "Too light";
 
 export interface StargazingScoreBreakdown {
@@ -140,5 +153,57 @@ export interface StargazingResult {
   avgEffectiveCloud: number | null;
   avgTotalCloud: number | null;
   hourly: HourlyNightScore[];
+  bestWindow: BestWindow | null;
   nightAnchorIso: string;
+}
+
+export type CompassDirection =
+  | "N"
+  | "NNE"
+  | "NE"
+  | "ENE"
+  | "E"
+  | "ESE"
+  | "SE"
+  | "SSE"
+  | "S"
+  | "SSW"
+  | "SW"
+  | "WSW"
+  | "W"
+  | "WNW"
+  | "NW"
+  | "NNW";
+
+export type IssTleSource = "celestrak" | "ariss-fallback";
+
+export interface IssTlePayload {
+  name: string;
+  noradId: number;
+  line1: string;
+  line2: string;
+  epochIso: string;
+  fetchedAtIso: string;
+  source: IssTleSource;
+  sourceUrl: string;
+}
+
+export interface IssVisiblePass {
+  startTimeIso: string;
+  startTimeMs: number;
+  startAzimuthDeg: number;
+  startDirection: CompassDirection;
+  startElevationDeg: number;
+  maxTimeIso: string;
+  maxTimeMs: number;
+  maxElevationDeg: number;
+  maxAzimuthDeg: number;
+  maxDirection: CompassDirection;
+  endTimeIso: string;
+  endTimeMs: number;
+  endAzimuthDeg: number;
+  endDirection: CompassDirection;
+  endElevationDeg: number;
+  durationSeconds: number;
+  directionSummary: string;
 }
