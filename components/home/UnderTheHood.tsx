@@ -42,7 +42,7 @@ export function UnderTheHood() {
       <p className="mt-6">
         <Link
           href={GITHUB_URL}
-          className="inline-flex min-h-11 items-center text-sm text-studio-text underline decoration-studio-line-strong underline-offset-4 hover:text-studio-accent"
+          className="inline-flex min-h-11 min-w-11 items-center text-sm text-studio-text underline decoration-studio-line-strong underline-offset-4 hover:text-studio-accent"
           target="_blank"
           rel="noopener noreferrer"
         >

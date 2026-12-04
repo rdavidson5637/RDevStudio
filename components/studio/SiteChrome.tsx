@@ -3,6 +3,8 @@ import { STUDIO_WHATSAPP_URL } from "@/components/studio/content";
 import { WhatsAppIcon } from "@/components/studio/icons";
 import { SiteDesktopNav, SiteMobileNav } from "@/components/studio/SiteNav";
 import {
+  BUSINESS_PHONE_DISPLAY,
+  BUSINESS_PHONE_TEL,
   CONTACT_EMAIL,
   GITHUB_URL,
   LAB_NAV_LINKS,
@@ -45,11 +47,11 @@ export function SiteShell({
         <div className="mb-shell flex max-w-6xl items-center justify-between gap-2 py-3 sm:gap-3">
           <Link
             href="/"
-            aria-label={`${SITE_NAME} - Home`}
             className="inline-flex min-h-[44px] min-w-0 shrink flex-col justify-center leading-tight text-[var(--mb-ink)] transition-colors hover:text-[var(--mb-link)]"
           >
             <span className="mb-wordmark sm:whitespace-nowrap">{SITE_NAME}</span>
             <span className="mb-caption whitespace-nowrap">Carrickfergus, NI</span>
+            <span className="sr-only"> - Home</span>
           </Link>
 
           <SiteDesktopNav />
@@ -90,12 +92,14 @@ export function SiteShell({
                 Websites, social and content for Northern Ireland businesses and charities. One person, based in Carrickfergus.
               </p>
             </div>
-            <a
-              href={`mailto:${CONTACT_EMAIL}`}
-              className="mb-text-link md:justify-self-end"
-            >
-              {CONTACT_EMAIL}
-            </a>
+            <div className="flex flex-col items-start gap-x-6 sm:flex-row sm:flex-wrap md:justify-self-end">
+              <a href={`mailto:${CONTACT_EMAIL}`} className="mb-text-link">
+                {CONTACT_EMAIL}
+              </a>
+              <a href={BUSINESS_PHONE_TEL} className="mb-text-link">
+                {BUSINESS_PHONE_DISPLAY}
+              </a>
+            </div>
           </div>
 
           <div className="grid gap-6 border-t border-[var(--mb-line)] pt-4 md:grid-cols-2 md:gap-12">

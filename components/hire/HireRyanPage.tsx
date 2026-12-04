@@ -113,7 +113,7 @@ export function HireRyanPage() {
               {HIRE_STATS.map((stat) => (
                 <div key={stat} className="interactive-surface px-5 py-4">
                   <dt className="sr-only">Credential</dt>
-                  <dd className="text-sm font-medium text-primary/90">
+                  <dd className="text-sm font-medium text-primary">
                     {stat}
                   </dd>
                 </div>
@@ -139,7 +139,7 @@ export function HireRyanPage() {
             {HIRE_ABOUT_POINTS.map((point) => (
               <li
                 key={point}
-                className="flex items-start gap-3 rounded-xl border border-border bg-paper/60 px-5 py-4"
+                className="flex items-start gap-3 rounded-xl border border-border bg-studio-bg px-5 py-4"
               >
                 <span
                   className="mt-2 h-2 w-2 shrink-0 rounded-full bg-blue-500"
@@ -199,30 +199,16 @@ export function HireRyanPage() {
             aria-hidden="true"
           />
           <div className="mt-10 space-y-6">
-            {HIRE_EXPERIENCE.map((role) => (
-              <article
-                key={role.title}
-                className="interactive-surface px-6 py-8 sm:px-8"
-              >
-                <h3 className="font-display text-2xl font-bold text-primary">
-                  {role.title}
-                </h3>
-                <p className="mt-1 text-sm font-medium text-accent">
-                  {role.period}
-                </p>
-                <p className="lead-text mt-3">{role.summary}</p>
-                <ul className="mt-5 flex flex-wrap gap-2">
-                  {role.skills.map((skill) => (
-                    <li
-                      key={skill}
-                      className="rounded-full border border-border px-3 py-1 text-xs font-medium text-secondary"
-                    >
-                      {skill}
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            ))}
+            <article className="interactive-surface px-6 py-8 sm:px-8">
+              <h3 className="font-display text-2xl font-bold text-primary">
+                {HIRE_EXPERIENCE.current.title}
+              </h3>
+              <p className="mt-1 text-sm font-medium text-accent">
+                {HIRE_EXPERIENCE.current.period}
+              </p>
+              <p className="lead-text mt-3">{HIRE_EXPERIENCE.current.summary}</p>
+            </article>
+            <p className="lead-text">{HIRE_EXPERIENCE.earlier}</p>
           </div>
         </div>
       </section>
@@ -232,138 +218,95 @@ export function HireRyanPage() {
         <div className="container-wide">
           <SectionHeader label="Portfolio" title="Featured Projects" />
           <div className="mt-10 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {HIRE_PROJECTS.map((project) => {
-              const hasActionLinks =
-                ("links" in project && project.links.length > 0) ||
-                ("github" in project && project.github);
-
-              const preview =
-                "image" in project && project.image ? (
-                  <div
-                    className="relative aspect-[16/10] overflow-hidden border-b border-border"
-                    style={{
-                      backgroundColor:
-                        "imageBg" in project ? project.imageBg : undefined,
-                    }}
-                  >
+            {HIRE_PROJECTS.map((project) => (
+              <article
+                key={project.id}
+                className="interactive-surface group h-full overflow-hidden"
+              >
+                {project.image && (
+                  <div className="relative aspect-[16/10] overflow-hidden border-b border-border">
                     <Image
                       src={project.image}
-                      alt={project.title}
+                      alt={`${project.title} screenshot`}
                       fill
-                      className={`transition-transform duration-slow ease-out group-hover:scale-[1.03] ${
-                        "imageFit" in project && project.imageFit === "contain"
+                      className={
+                        project.imageFit === "contain"
                           ? "object-contain p-6"
                           : "object-cover"
-                      }`}
+                      }
                       sizes="(max-width: 1024px) 100vw, 33vw"
                     />
                   </div>
-                ) : (
-                  // Replace with screenshot once available
-                  <div className="block h-40 w-full rounded-md border-b border-border bg-[#0A0A0A]" />
-                );
-
-              const card = (
-                <article className="interactive-surface card-hover group h-full overflow-hidden">
-                  {preview}
-                  <div className="p-6">
-                    <p className="text-xs font-semibold uppercase tracking-widest text-accent">
-                      {project.tag}
-                    </p>
-                    <h3 className="mt-2 font-display text-xl font-bold text-primary">
-                      {project.title}
-                    </h3>
-                    <p className="lead-text mt-3 text-sm">
-                      {project.description}
-                    </p>
+                )}
+                <div className="p-6">
+                  <p className="text-xs font-semibold uppercase tracking-widest text-accent">
+                    {project.tag}
+                  </p>
+                  <h3 className="mt-2 font-display text-xl font-bold text-primary">
+                    {project.title}
+                  </h3>
+                  <p className="lead-text mt-3 text-sm">{project.description}</p>
+                  {project.highlight && (
                     <p className="mt-4">
-                      <span
-                        className={`inline-block rounded-md px-2.5 py-1 text-xs font-medium ${
-                          "highlightStyle" in project &&
-                          project.highlightStyle === "outlined"
-                            ? "border border-amber-400 text-amber-400"
-                            : "bg-raised text-secondary"
-                        }`}
-                      >
+                      <span className="inline-block rounded-md bg-raised px-2.5 py-1 text-xs font-medium text-secondary">
                         {project.highlight}
                       </span>
                     </p>
-                    <ul className="mt-4 flex flex-wrap gap-2">
-                      {project.highlights.map((item) => (
-                        <li
-                          key={item}
-                          className="rounded-md bg-raised px-2.5 py-1 text-xs text-secondary"
-                        >
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                    {hasActionLinks && (
-                      <div className="mt-5 flex flex-wrap gap-3">
-                        {"links" in project &&
-                          project.links?.map((link) => (
-                            <a
-                              key={link.label}
-                              href={link.href}
-                              target={link.external ? "_blank" : undefined}
-                              rel={
-                                link.external
-                                  ? "noopener noreferrer"
-                                  : undefined
-                              }
-                              className="inline-flex min-h-11 items-center text-sm font-medium text-accent transition-colors hover:text-primary"
-                            >
-                              {link.label} →
-                            </a>
-                          ))}
-                        {"github" in project && project.github && (
-                          <a
-                            href={project.github}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex min-h-11 items-center text-sm font-medium text-secondary transition-colors hover:text-primary"
+                  )}
+                  {project.stack && (
+                    <>
+                      <h4 className="sr-only">Stack</h4>
+                      <ul className="mt-4 flex flex-wrap gap-2">
+                        {project.stack.map((item) => (
+                          <li
+                            key={item}
+                            className="rounded-md bg-raised px-2.5 py-1 text-xs text-secondary"
                           >
-                            GitHub →
-                          </a>
-                        )}
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
+                    </>
+                  )}
+                  {project.problem && project.fix && (
+                    <dl className="mt-5 space-y-3 text-sm">
+                      <div>
+                        <dt className="font-semibold text-primary">Hard problem</dt>
+                        <dd className="mt-1 text-secondary">{project.problem}</dd>
                       </div>
+                      <div>
+                        <dt className="font-semibold text-primary">Fix</dt>
+                        <dd className="mt-1 text-secondary">{project.fix}</dd>
+                      </div>
+                    </dl>
+                  )}
+                  <div className="mt-5 flex flex-wrap gap-x-5 gap-y-1">
+                    {project.links.map((link) =>
+                      link.external ? (
+                        <a
+                          key={link.href}
+                          href={link.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex min-h-11 items-center text-sm font-medium text-accent transition-colors hover:text-primary"
+                        >
+                          {link.label} →
+                          <span className="sr-only"> (opens in a new tab)</span>
+                        </a>
+                      ) : (
+                        <Link
+                          key={link.href}
+                          href={link.href}
+                          className="inline-flex min-h-11 items-center text-sm font-medium text-accent transition-colors hover:text-primary"
+                        >
+                          {link.label} →
+                        </Link>
+                      ),
                     )}
                   </div>
-                </article>
-              );
-
-              if (hasActionLinks) {
-                return (
-                  <div key={project.id} className="block">
-                    {card}
-                  </div>
-                );
-              }
-
-              if ("href" in project && project.href) {
-                if ("external" in project && project.external) {
-                  return (
-                    <a
-                      key={project.id}
-                      href={project.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="block"
-                    >
-                      {card}
-                    </a>
-                  );
-                }
-
-                return (
-                  <Link key={project.id} href={project.href} className="block">
-                    {card}
-                  </Link>
-                );
-              }
-
-              return null;
-            })}
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>
@@ -380,7 +323,7 @@ export function HireRyanPage() {
                   {skills.map((skill) => (
                     <li
                       key={skill}
-                      className="rounded-lg border border-border bg-paper/70 px-3 py-2 text-sm font-medium text-primary"
+                      className="rounded-lg border border-border bg-studio-bg px-3 py-2 text-sm font-medium text-primary"
                     >
                       {skill}
                     </li>
@@ -511,7 +454,7 @@ export function HireRyanPage() {
                       <p className="text-amber-400">
                         ⚠ SYSTEM WARNING: {item.code}
                       </p>
-                      <p className="mt-1 text-primary/90">{body}</p>
+                      <p className="mt-1 text-primary">{body}</p>
                     </div>
                   );
                 })}
@@ -553,7 +496,7 @@ export function HireRyanPage() {
                 {HIRE_FINAL_REASONS.map((reason) => (
                   <li
                     key={reason}
-                    className="flex items-center gap-3 rounded-lg border border-border bg-paper/60 px-4 py-3 text-primary"
+                    className="flex items-center gap-3 rounded-lg border border-border bg-studio-bg px-4 py-3 text-primary"
                   >
                     <span className="text-accent" aria-hidden="true">
                       →

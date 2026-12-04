@@ -103,7 +103,7 @@ export function TierListBuilderApp() {
                   onDragStart={() => setDragItem(item)}
                   onDragEnd={() => setDragItem(null)}
                   onClick={() => handleItemTap(item)}
-                  className={`rounded-md border bg-paper px-3 py-2 text-sm font-medium text-primary touch-manipulation ${
+                  className={`min-h-11 rounded-md border bg-paper px-3 py-2 text-sm font-medium text-primary touch-manipulation ${
                     selectedItem === item
                       ? "border-accent ring-2 ring-accent/30"
                       : "border-border-strong cursor-grab active:cursor-grabbing"
@@ -167,7 +167,7 @@ export function TierListBuilderApp() {
                     event.stopPropagation();
                     removeFromTiers(item);
                   }}
-                  className={`rounded-md border bg-paper px-3 py-1.5 text-sm text-primary touch-manipulation ${
+                  className={`min-h-11 rounded-md border bg-paper px-3 py-1.5 text-sm text-primary touch-manipulation ${
                     selectedItem === item
                       ? "border-accent ring-2 ring-accent/30"
                       : "border-border"
