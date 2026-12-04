@@ -10,6 +10,7 @@ export const metadata: Metadata = {
     description:
       "Build and download a robots.txt file with allow, disallow, and sitemap rules.",
     path: "/toolkit/robots-txt-generator",
+    useRouteOgImage: true,
   }),
   robots: { index: false, follow: false },
 };

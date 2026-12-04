@@ -3,8 +3,10 @@ import { createPageMetadata } from "@/lib/metadata";
 
 export const metadata = createPageMetadata({
   title: "Tournament Builder",
-  description: "Generate tournament groups from 8 teams.",
+  description:
+    "Split 8 teams into tournament groups in the browser for local leagues and pub tournaments. Free interactive tool from RDev Studio, no sign-up.",
   path: "/interactive/tournament-builder",
+  useRouteOgImage: true,
 });
 
 export default function Page() {

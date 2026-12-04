@@ -6,6 +6,7 @@ export const metadata = createPageMetadata({
   description:
     "A checklist for a Google Business Profile. The page does not invent a score from a website address.",
   path: "/toolkit/google-business-profile-audit",
+  useRouteOgImage: true,
 });
 
 export default function GbpAuditPage() {

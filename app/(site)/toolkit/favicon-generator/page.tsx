@@ -9,6 +9,7 @@ export const metadata: Metadata = {
     title: "Favicon Generator",
     description: "Upload an image and download PNG favicons at 16, 32, 180, and 512 pixels.",
     path: "/toolkit/favicon-generator",
+    useRouteOgImage: true,
   }),
   robots: { index: false, follow: false },
 };

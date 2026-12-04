@@ -10,6 +10,7 @@ export const metadata: Metadata = {
     description:
       "Upload a PNG, JPG, WebP, or GIF for a written critique. If the roast service is not connected, the page says so.",
     path: "/toolkit/logo-roast",
+    useRouteOgImage: true,
   }),
   robots: { index: false, follow: false },
 };

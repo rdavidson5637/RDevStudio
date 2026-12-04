@@ -6,7 +6,7 @@ export const metadata = createPageMetadata({
   description:
     "Which stouts are on in which pub, from pints people log themselves. Ryan Davidson's own app, live at stoutfinder.com.",
   path: "/work/stout-finder",
-  ogImage: "/work/stout-finder/opengraph-image",
+  useRouteOgImage: true,
 });
 
 export default function StoutFinderCaseStudyPage() {

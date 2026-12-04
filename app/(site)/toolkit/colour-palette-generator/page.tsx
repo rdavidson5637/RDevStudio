@@ -9,6 +9,7 @@ export const metadata: Metadata = {
     title: "Colour Palette Generator",
     description: "Generate harmonious colour palettes from a base hex colour.",
     path: "/toolkit/colour-palette-generator",
+    useRouteOgImage: true,
   }),
   robots: { index: false, follow: false },
 };

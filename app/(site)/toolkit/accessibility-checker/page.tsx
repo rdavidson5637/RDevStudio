@@ -6,6 +6,7 @@ export const metadata = createPageMetadata({
   description:
     "Reads a page for a language, a title, a heading, a viewport, and image alt text. It does not measure contrast or keyboard use.",
   path: "/toolkit/accessibility-checker",
+  useRouteOgImage: true,
 });
 
 export default function AccessibilityCheckerPage() {

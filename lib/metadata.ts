@@ -6,17 +6,21 @@ type PageMeta = {
   description?: string;
   path: string;
   ogImage?: string;
+  /** Set true on routes that have a colocated opengraph-image.tsx so Next.js injects the hashed route URL. */
+  useRouteOgImage?: boolean;
 };
 
 export function createPageMetadata({
   title,
   description = SITE_DESCRIPTION,
   path,
-  ogImage = "/opengraph-image",
+  ogImage,
+  useRouteOgImage = false,
 }: PageMeta): Metadata {
   const isHome = path === "/";
   const pageTitle = isHome ? SITE_TITLE : title;
   const url = `${SITE_URL}${path === "/" ? "" : path}`;
+  const resolvedImage = useRouteOgImage ? undefined : (ogImage ?? "/opengraph-image");
 
   return {
     title: isHome ? { absolute: SITE_TITLE } : title,
@@ -31,13 +35,15 @@ export function createPageMetadata({
       siteName: SITE_NAME,
       locale: "en_GB",
       type: "website",
-      images: [{ url: ogImage, width: 1200, height: 630 }],
+      ...(resolvedImage
+        ? { images: [{ url: resolvedImage, width: 1200, height: 630 }] }
+        : {}),
     },
     twitter: {
       card: "summary_large_image",
       title: pageTitle,
       description,
-      images: [ogImage],
+      ...(resolvedImage ? { images: [resolvedImage] } : {}),
     },
   };
 }

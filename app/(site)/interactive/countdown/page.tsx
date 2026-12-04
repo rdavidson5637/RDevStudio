@@ -6,6 +6,7 @@ export const metadata = createPageMetadata({
   title: "Countdown Timer",
   description: "Live countdown timer for events - shareable and fullscreen.",
   path: "/interactive/countdown",
+  useRouteOgImage: true,
 });
 
 export default function Page() {

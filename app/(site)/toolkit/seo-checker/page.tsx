@@ -6,6 +6,7 @@ export const metadata = createPageMetadata({
   description:
     "Reads a page for a title, a meta description, a heading, a canonical, and HTTPS.",
   path: "/toolkit/seo-checker",
+  useRouteOgImage: true,
 });
 
 export default function SeoCheckerPage() {

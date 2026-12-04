@@ -10,6 +10,7 @@ export const metadata: Metadata = {
     description:
       "Paste a review and get a short draft that quotes it. Read the draft before you post it.",
     path: "/toolkit/review-response-generator",
+    useRouteOgImage: true,
   }),
   robots: { index: false, follow: false },
 };

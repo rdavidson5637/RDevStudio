@@ -12,7 +12,7 @@ import { createPageMetadata } from "@/lib/metadata";
 export const metadata = createPageMetadata({
   title: "Services",
   description:
-    "Website design, care plans, social media management, and content creation for Northern Ireland small businesses and charities. Fixed quotes, based in Carrickfergus.",
+    "Website design, care plans, social media, and content for Northern Ireland small businesses and charities. Fixed quotes, built in Carrickfergus.",
   path: "/services",
 });
 
