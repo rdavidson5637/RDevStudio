@@ -35,9 +35,7 @@ export function WorkCarousel({ items }: { items: readonly WorkCarouselItem[] }) 
   );
 
   if (count === 0) return null;
-  const active = items[index];
-  const { study } = active;
-  const live = study.link?.external ? study.link : undefined;
+  const study = items[index].study;
 
   return (
     <div
@@ -81,58 +79,74 @@ export function WorkCarousel({ items }: { items: readonly WorkCarouselItem[] }) 
         {`Project ${index + 1} of ${count}: ${study.name}`}
       </div>
 
-      <article
-        key={study.slug}
-        role="group"
-        aria-roledescription="slide"
-        aria-label={`${index + 1} of ${count}: ${study.name}`}
-        className="grid gap-8 md:grid-cols-12 md:items-center md:gap-10"
-      >
-        <div className="min-w-0 md:col-span-7">
-          <ProjectPreview study={study} size="compact" />
-        </div>
+      {/* Every slide is in the page HTML so each case study link is crawlable;
+          only the current one is shown. */}
+      {items.map((item, slideIndex) => {
+        const slideStudy = item.study;
+        const slideLive = slideStudy.link?.external ? slideStudy.link : undefined;
+        const current = slideIndex === index;
+        return (
+          <article
+            key={slideStudy.slug}
+            role="group"
+            aria-roledescription="slide"
+            aria-label={`${slideIndex + 1} of ${count}: ${slideStudy.name}`}
+            hidden={!current}
+            className={`${current ? "grid" : "hidden"} gap-8 md:grid-cols-12 md:items-center md:gap-10`}
+          >
+            <div className="min-w-0 md:col-span-7">
+              <ProjectPreview study={slideStudy} size="compact" />
+            </div>
 
-        <div className="min-w-0 md:col-span-5">
-          <h3 className="mb-h3 text-[var(--mb-ink)]">
-            <Link href={`/work/${study.slug}`} className="mb-title-link">
-              {study.name}
-            </Link>
-          </h3>
-          <p className="mb-caption mt-1 text-[var(--mb-tertiary)]">{study.context}.</p>
-          <p className="mb-status-line mt-2">{active.statusLabel}</p>
-          <p className="mb-prose mt-4">{study.summary}</p>
+            <div className="min-w-0 md:col-span-5">
+              <h3 className="mb-h3 text-[var(--mb-ink)]">
+                <Link href={`/work/${slideStudy.slug}`} className="mb-title-link">
+                  {slideStudy.name}
+                </Link>
+              </h3>
+              <p className="mb-caption mt-1 text-[var(--mb-tertiary)]">{slideStudy.context}.</p>
+              <p className="mb-status-line mt-2">{item.statusLabel}</p>
+              <p className="mb-prose mt-4">{slideStudy.summary}</p>
 
-          <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
-            <Link href={`/work/${study.slug}`} className="mb-btn-secondary">
-              View case study
-            </Link>
-            {live ? (
-              <a
-                href={live.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mb-text-link text-[var(--mb-muted)]"
-              >
-                {live.label}
-                <ExternalLinkIcon className="h-3.5 w-3.5 shrink-0" />
-                <span className="sr-only"> (opens in a new tab)</span>
-              </a>
-            ) : null}
-          </div>
-        </div>
-      </article>
+              <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
+                <Link href={`/work/${slideStudy.slug}`} className="mb-btn-secondary">
+                  View case study
+                </Link>
+                {slideLive ? (
+                  <a
+                    href={slideLive.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mb-text-link text-[var(--mb-muted)]"
+                  >
+                    {slideLive.label}
+                    <ExternalLinkIcon className="h-3.5 w-3.5 shrink-0" />
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                ) : null}
+              </div>
+            </div>
+          </article>
+        );
+      })}
 
-      <div className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-3 border-t border-[var(--mb-line)] pt-6">
+      {/* Phones: Previous and Next share the first row, the numbers sit below.
+          Wider screens: one row, numbers between the two buttons. */}
+      <div className="mt-10 grid grid-cols-[auto_1fr_auto] items-center gap-x-4 gap-y-3 border-t border-[var(--mb-line)] pt-6">
         <button
           type="button"
           onClick={() => goTo(index - 1)}
           aria-label={`Previous project, ${items[(index - 1 + count) % count].study.name}`}
-          className="mb-btn-secondary min-w-11"
+          className="mb-btn-secondary col-start-1 row-start-1 min-w-11"
         >
           Previous
         </button>
 
-        <div className="flex flex-wrap items-center gap-1" aria-label="Choose project">
+        <div
+          role="group"
+          aria-label="Choose project"
+          className="col-span-3 row-start-2 flex flex-wrap items-center gap-1 sm:col-span-1 sm:col-start-2 sm:row-start-1"
+        >
           {items.map((item, slideIndex) => (
             <button
               key={item.study.slug}
@@ -150,17 +164,16 @@ export function WorkCarousel({ items }: { items: readonly WorkCarouselItem[] }) 
               <span className="sr-only">: {item.study.name}</span>
             </button>
           ))}
+          <p className="mb-caption ml-2" aria-hidden="true">
+            {index + 1} of {count}
+          </p>
         </div>
-
-        <p className="mb-caption" aria-hidden="true">
-          {index + 1} of {count}
-        </p>
 
         <button
           type="button"
           onClick={() => goTo(index + 1)}
           aria-label={`Next project, ${items[(index + 1) % count].study.name}`}
-          className="mb-btn-secondary ml-auto min-w-11"
+          className="mb-btn-secondary col-start-3 row-start-1 min-w-11 justify-self-end"
         >
           Next
         </button>
