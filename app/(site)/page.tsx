@@ -1,12 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
-import { CASE_STUDIES, HOME_CASE_SLUGS } from "@/components/studio/case-studies";
+import { CASE_STUDIES, HOME_CASE_SLUGS, type CaseStudy } from "@/components/studio/case-studies";
 import { STUDIO_RHYTHM, STUDIO_WHATSAPP_URL } from "@/components/studio/content";
 import { WhatsAppIcon } from "@/components/studio/icons";
 import { FAQStructuredData } from "@/components/FAQStructuredData";
 import { ProjectPreview } from "@/components/studio/ProjectVisual";
 import { QuoteForm } from "@/components/studio/QuoteForm";
-import { WorkCarousel, type WorkCarouselItem } from "@/components/studio/WorkCarousel";
+import { WorkCarousel } from "@/components/studio/WorkCarousel";
 import {
   BUSINESS_PHONE_DISPLAY,
   BUSINESS_PHONE_TEL,
@@ -36,9 +36,9 @@ const FEATURED = CASE_STUDIES.find((study) => study.slug === "rondo");
  * from CASE_STUDIES via HOME_CASE_SLUGS so the carousel cannot drift from
  * /work or the individual case study pages.
  */
-const WORK: readonly WorkCarouselItem[] = HOME_CASE_SLUGS.flatMap((slug) => {
+const WORK: readonly CaseStudy[] = HOME_CASE_SLUGS.flatMap((slug) => {
   const study = CASE_STUDIES.find((item) => item.slug === slug);
-  return study ? [{ study, statusLabel: study.status }] : [];
+  return study ? [study] : [];
 });
 
 const GAME_NAMES: Record<string, string> = {

@@ -100,6 +100,7 @@ export default function WorkPage() {
                 >
                   {featured.link.label}
                   <ExternalLinkIcon className="h-3.5 w-3.5 shrink-0" />
+                  <span className="sr-only"> (opens in a new tab)</span>
                 </a>
               ) : null}
             </div>
