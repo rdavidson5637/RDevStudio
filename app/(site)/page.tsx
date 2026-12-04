@@ -1,10 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
-import { CASE_STUDIES, type CaseStudy } from "@/components/studio/case-studies";
+import { CASE_STUDIES } from "@/components/studio/case-studies";
 import { STUDIO_RHYTHM, STUDIO_WHATSAPP_URL } from "@/components/studio/content";
-import { ExternalLinkIcon, WhatsAppIcon } from "@/components/studio/icons";
-import { ProjectPreview } from "@/components/studio/ProjectVisual";
+import { WhatsAppIcon } from "@/components/studio/icons";
 import { QuoteForm } from "@/components/studio/QuoteForm";
+import { WorkCarousel, type WorkCarouselItem } from "@/components/studio/WorkCarousel";
 import { CONTACT_EMAIL } from "@/lib/constants";
 import { GAMES_CATALOG } from "@/lib/games-catalog";
 import { createPageMetadata } from "@/lib/metadata";
@@ -18,12 +18,27 @@ export const metadata = createPageMetadata({
 
 const STOUT_FINDER_URL = "https://stoutfinder.com";
 
-/** Order Ryan asked for: own product in the hero, then these, then games. */
-const WORK_SLUGS = ["shelterlink", "rondo", "crosskennan", "rvs-cold-brew", "assisi"] as const;
+/**
+ * Selected Work carousel order from RD-CAROUSEL-01 (same order as RD-WORK-01).
+ * Name, summary, context, link and visual all come from CASE_STUDIES so the
+ * carousel cannot drift from the case study pages. Status labels are the
+ * RD-WORK-01 strings: on main the case-studies status fields do not carry
+ * those strings yet, so they are set here until RD-WORK-01 lands on main.
+ * RV's Cold Brew is the exception: the brief says leave its label as-is
+ * until the domain move, so it reads the study status directly.
+ */
+const SELECTED_WORK: readonly { slug: string; statusLabel?: string }[] = [
+  { slug: "rvs-cold-brew" },
+  { slug: "rondo", statusLabel: "Live pilot - Grove Utd 3rds" },
+  { slug: "shelterlink", statusLabel: "Built - with Assisi for review" },
+  { slug: "crosskennan", statusLabel: "Preview - in review" },
+  { slug: "assisi" },
+];
 
-const WORK = WORK_SLUGS.map((slug) => CASE_STUDIES.find((study) => study.slug === slug)).filter(
-  (study): study is CaseStudy => study !== undefined,
-);
+const WORK: readonly WorkCarouselItem[] = SELECTED_WORK.flatMap(({ slug, statusLabel }) => {
+  const study = CASE_STUDIES.find((item) => item.slug === slug);
+  return study ? [{ study, statusLabel: statusLabel ?? study.status }] : [];
+});
 
 const GAME_NAMES: Record<string, string> = {
   "champions-draft": "Champions Draft",
@@ -40,52 +55,6 @@ const HANDOVER = [
     detail: "An optional care plan if you want me to keep it updated. Nothing more to pay if you don't.",
   },
 ] as const;
-
-function WorkRow({ study, flip }: { study: CaseStudy; flip: boolean }) {
-  const live = study.link?.external ? study.link : undefined;
-
-  return (
-    <article className="grid gap-8 md:grid-cols-12 md:items-center md:gap-10">
-      <div className={`min-w-0 md:col-span-7 ${flip ? "md:order-2" : ""}`}>
-        <ProjectPreview study={study} size="compact" />
-      </div>
-
-      <div className={`min-w-0 md:col-span-5 ${flip ? "md:order-1" : ""}`}>
-        <h3 className="mb-h3 text-[var(--mb-ink)]">
-          <Link href={`/work/${study.slug}`} className="mb-title-link">
-            {study.name}
-          </Link>
-        </h3>
-        <p className="mb-caption mt-1 text-[var(--mb-tertiary)]">
-          {study.context}. {study.status}.
-        </p>
-        <p className="mb-prose mt-4">{study.summary}</p>
-
-        <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
-          {live ? (
-            <a
-              href={live.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mb-btn-secondary"
-            >
-              {live.label}
-              <ExternalLinkIcon className="h-3.5 w-3.5 shrink-0" />
-              <span className="sr-only"> (opens in a new tab)</span>
-            </a>
-          ) : null}
-          <Link
-            href={`/work/${study.slug}`}
-            className="mb-text-link text-[var(--mb-muted)]"
-            aria-label={`How I built ${study.name}`}
-          >
-            How I built it
-          </Link>
-        </div>
-      </div>
-    </article>
-  );
-}
 
 export default function HomePage() {
   return (
@@ -161,14 +130,7 @@ export default function HomePage() {
             links to the real thing where it&apos;s public.
           </p>
 
-          <ol className="mt-12 space-y-16 sm:space-y-20">
-            {WORK.map((study, index) => (
-              <li key={study.slug}>
-                <WorkRow study={study} flip={index % 2 === 1} />
-              </li>
-            ))}
-
-          </ol>
+          <WorkCarousel items={WORK} />
 
           <Link href="/work" className="mb-text-link mt-14">
             Every project, including concept builds for trades and a salon
