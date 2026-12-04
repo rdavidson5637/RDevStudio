@@ -60,6 +60,7 @@ const STATIC_ROUTES: SiteRoute[] = [
   { path: "/interactive/quiz-builder", lastModified: "2026-12-04" },
   { path: "/interactive/bingo-card-generator", lastModified: "2026-12-04" },
   { path: "/toolkit", lastModified: "2026-12-04" },
+  { path: "/stars", lastModified: "2026-12-04" },
 ];
 
 /** Every indexable route: the static list plus the indexed toolkit tools. */
