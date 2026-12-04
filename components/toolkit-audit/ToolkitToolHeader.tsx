@@ -20,7 +20,7 @@ export function ToolkitToolHeader({
     <>
       <Link
         href={backHref}
-        className="text-sm font-medium text-secondary transition-colors hover:text-accent"
+        className="inline-flex min-h-11 items-center text-sm font-medium text-secondary transition-colors hover:text-accent"
       >
         ← {backLabel}
       </Link>

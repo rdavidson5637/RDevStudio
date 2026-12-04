@@ -16,7 +16,7 @@ export function InteractiveToolHeader({
     <>
       <Link
         href="/interactive"
-        className="text-sm font-medium text-secondary transition-colors hover:text-accent"
+        className="inline-flex min-h-11 items-center text-sm font-medium text-secondary transition-colors hover:text-accent"
       >
         ← Interactive Tools
       </Link>
