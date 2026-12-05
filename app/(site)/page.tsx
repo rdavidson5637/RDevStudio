@@ -20,7 +20,7 @@ import { createPageMetadata } from "@/lib/metadata";
 export const metadata = createPageMetadata({
   title: "Websites and web apps for Northern Ireland businesses and charities",
   description:
-    "Websites and web apps for Northern Ireland businesses and charities. Built in Carrickfergus. Recent work: RV's Cold Brew, Rondo, ShelterLink. Registered charities get theirs free.",
+    "Websites and web apps for NI businesses and charities, built in Carrickfergus. Work includes RV's Cold Brew, Rondo and ShelterLink. Free for charities.",
   path: "/",
 });
 

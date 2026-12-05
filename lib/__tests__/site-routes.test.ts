@@ -1,8 +1,10 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
+import robots from "@/app/robots";
 import sitemap from "@/app/sitemap";
 import { BUSINESS_TOOLS } from "@/lib/business-toolkit/catalog";
+import { createPageMetadata } from "@/lib/metadata";
 import { SITE_URL } from "@/lib/site";
 import { SITE_ROUTES } from "@/lib/site-routes";
 
@@ -70,5 +72,76 @@ describe("site routes and sitemap", () => {
       const noindex = /robots:\s*\{\s*index:\s*false/.test(source);
       expect(noindex, tool.href).toBe(tool.indexed === false);
     }
+  });
+
+  it("keeps /hire marked noindex while Ryan's indexing decision is open", () => {
+    const hirePage = pageFileFor("/hire");
+    expect(hirePage).toBeDefined();
+    const source = readFileSync(hirePage as string, "utf8");
+    expect(source).toMatch(/robots:\s*\{\s*index:\s*false,\s*follow:\s*false\s*\}/);
+  });
+
+  it("advertises the www sitemap in robots.txt and allows crawling", () => {
+    const config = robots();
+    expect(config.sitemap).toBe(`${SITE_URL}/sitemap.xml`);
+    expect(config.rules).toEqual({ userAgent: "*", allow: "/" });
+  });
+
+  it("never lists a noindex route in the sitemap", () => {
+    for (const route of SITE_ROUTES) {
+      const file = pageFileFor(route.path);
+      expect(file, route.path).toBeDefined();
+      const source = readFileSync(file as string, "utf8");
+      expect(/robots:\s*\{\s*index:\s*false/.test(source), route.path).toBe(false);
+    }
+  });
+
+  it("never duplicates the RDev Studio title suffix in route metadata", () => {
+    const pubQuizLayout = readFileSync(
+      path.join(process.cwd(), "app", "(game)", "pub-quiz", "layout.tsx"),
+      "utf8",
+    );
+    expect(pubQuizLayout).toContain("createPageMetadata(");
+    expect(pubQuizLayout).not.toContain("| RDev Studio");
+  });
+
+  it("uses useRouteOgImage on every route group page with a colocated opengraph-image.tsx", () => {
+    const ogFiles: string[] = [];
+    const walk = (dir: string) => {
+      for (const entry of readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) walk(full);
+        else if (entry.name === "opengraph-image.tsx") ogFiles.push(full);
+      }
+    };
+    walk(path.join(process.cwd(), "app", "(site)"));
+
+    expect(ogFiles.length).toBeGreaterThan(0);
+    for (const ogFile of ogFiles) {
+      const pageFile = path.join(path.dirname(ogFile), "page.tsx");
+      expect(existsSync(pageFile), ogFile).toBe(true);
+      const source = readFileSync(pageFile, "utf8");
+      expect(source, pageFile).toContain("useRouteOgImage: true");
+      expect(source, pageFile).not.toMatch(/ogImage:\s*["'][^"']*opengraph-image["']/);
+    }
+  });
+
+  it("omits explicit OG images only when useRouteOgImage is set", () => {
+    const defaultMeta = createPageMetadata({
+      title: "About",
+      description: "About RDev Studio.",
+      path: "/about",
+    });
+    expect(defaultMeta.openGraph?.images).toBeDefined();
+    expect(defaultMeta.twitter?.images).toBeDefined();
+
+    const routeOgMeta = createPageMetadata({
+      title: "Rondo",
+      description: "Grassroots football coaching app.",
+      path: "/work/rondo",
+      useRouteOgImage: true,
+    });
+    expect(routeOgMeta.openGraph?.images).toBeUndefined();
+    expect(routeOgMeta.twitter?.images).toBeUndefined();
   });
 });

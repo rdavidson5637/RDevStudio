@@ -10,6 +10,7 @@ export const metadata: Metadata = {
     description:
       "Build an invoice in the browser and print it, or save a PDF from the print dialog.",
     path: "/toolkit/invoice-generator",
+    useRouteOgImage: true,
   }),
   robots: { index: false, follow: false },
 };

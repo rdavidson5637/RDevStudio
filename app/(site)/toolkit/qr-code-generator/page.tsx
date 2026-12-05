@@ -10,6 +10,7 @@ export const metadata: Metadata = {
     title: "QR Code Generator",
     description: "Free QR code generator for URLs, Wi-Fi, and text.",
     path: "/toolkit/qr-code-generator",
+    useRouteOgImage: true,
   }),
   robots: { index: false, follow: false },
 };

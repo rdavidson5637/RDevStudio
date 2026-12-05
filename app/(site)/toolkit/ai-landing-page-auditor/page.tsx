@@ -6,6 +6,7 @@ export const metadata = createPageMetadata({
   description:
     "Reads a page for a heading, a description, a way to respond, and a privacy link. It does not invent findings.",
   path: "/toolkit/ai-landing-page-auditor",
+  useRouteOgImage: true,
 });
 
 export default function LandingPageAuditorPage() {

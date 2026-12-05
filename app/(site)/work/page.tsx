@@ -14,7 +14,7 @@ export const metadata = createPageMetadata({
   description:
     "Client and charity case studies, plus local-business concept builds by Ryan Davidson at RDev Studio.",
   path: "/work",
-  ogImage: "/work/opengraph-image",
+  useRouteOgImage: true,
 });
 
 function pad(value: number) {

@@ -9,6 +9,7 @@ export const metadata: Metadata = {
     title: "Sitemap Generator",
     description: "Paste a list of URLs and download an XML sitemap. It does not crawl the site.",
     path: "/toolkit/sitemap-generator",
+    useRouteOgImage: true,
   }),
   robots: { index: false, follow: false },
 };
