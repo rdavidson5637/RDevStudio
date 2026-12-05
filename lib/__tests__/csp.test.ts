@@ -7,7 +7,8 @@ import nextConfig from "../../next.config.mjs";
  *
  * - https://formspree.io: @formspree/react useForm and LeadCaptureCard
  * - https://api.dictionaryapi.dev: Longest Word word check
- * - https://api.open-meteo.com: Stargazing Tonight hourly cloud cover
+ * - https://api.open-meteo.com: Stargazing Tonight hourly cloud cover and Sea Swim weather forecast
+ * - https://marine-api.open-meteo.com: Sea Swim waves, swell and sea surface temperature
  * - https://geocoding-api.open-meteo.com: Stargazing Tonight manual place search
  * - pusher.com: pusher-js WebSocket and its HTTPS fallback
  * - https://va.vercel-scripts.com: Vercel Analytics debug script in dev
@@ -25,6 +26,7 @@ const REQUIRED_CONNECT_SRC = [
   "https://formspree.io",
   "https://api.dictionaryapi.dev",
   "https://api.open-meteo.com",
+  "https://marine-api.open-meteo.com",
   "https://geocoding-api.open-meteo.com",
 ] as const;
 

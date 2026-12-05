@@ -1,0 +1,374 @@
+"use client";
+
+import Link from "next/link";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import {
+  OFFSHORE_HALF_CONE_DEG,
+  bearingToCompass,
+  classifyWindRelativeToBeach,
+  normalizeBearing,
+} from "@/lib/swim/coordinates";
+import { buildSwimForecastUrl, parseSwimForecastResponse } from "@/lib/swim/open-meteo-forecast";
+import { buildMarineUrl, parseMarineResponse } from "@/lib/swim/open-meteo-marine";
+import { buildSourceFreshnessList } from "@/lib/swim/sources";
+import type {
+  EpaBeachSnapshot,
+  ForecastConditions,
+  MarineConditions,
+  OpenMeteoMarineResponse,
+  OpenMeteoSwimForecastResponse,
+  SwimBeach,
+} from "@/lib/swim/types";
+
+interface SwimBeachDetailClientProps {
+  beach: SwimBeach;
+}
+
+function formatAsOf(iso: string | null): string {
+  if (!iso) return "Not available";
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return iso;
+  return (
+    new Intl.DateTimeFormat("en-GB", {
+      dateStyle: "medium",
+      timeStyle: "short",
+      timeZone: "UTC",
+    }).format(date) + " UTC"
+  );
+}
+
+function formatMetric(value: number | null, unit: string, digits = 1): string {
+  if (value === null || !Number.isFinite(value)) return "Unknown";
+  return `${value.toFixed(digits)} ${unit}`;
+}
+
+function formatExposureLabel(exposure: "offshore" | "onshore" | "cross-shore"): string {
+  if (exposure === "offshore") return "Offshore (blowing from land)";
+  if (exposure === "onshore") return "Onshore (blowing from sea)";
+  return "Cross-shore";
+}
+
+export function SwimBeachDetailClient({ beach }: SwimBeachDetailClientProps) {
+  const [marine, setMarine] = useState<MarineConditions | null>(null);
+  const [forecast, setForecast] = useState<ForecastConditions | null>(null);
+  const [epa, setEpa] = useState<EpaBeachSnapshot | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [errors, setErrors] = useState<string[]>([]);
+
+  const loadData = useCallback(
+    async (signal?: AbortSignal) => {
+      setLoading(true);
+      const nextErrors: string[] = [];
+      const fetchedAtIso = new Date().toISOString();
+
+      const tasks: Array<Promise<void>> = [];
+
+      if (beach.marineCoverage) {
+        tasks.push(
+          fetch(buildMarineUrl(beach.lat, beach.lon), { signal })
+            .then(async (res) => {
+              if (!res.ok) throw new Error(`Marine API HTTP ${res.status}`);
+              const json = (await res.json()) as OpenMeteoMarineResponse;
+              setMarine(parseMarineResponse(json, fetchedAtIso));
+            })
+            .catch((err) => {
+              if (signal?.aborted) return;
+              setMarine(null);
+              nextErrors.push(
+                err instanceof Error ? err.message : "Could not load Open-Meteo Marine data.",
+              );
+            }),
+        );
+      } else {
+        setMarine(null);
+      }
+
+      tasks.push(
+        fetch(buildSwimForecastUrl(beach.lat, beach.lon), { signal })
+          .then(async (res) => {
+            if (!res.ok) throw new Error(`Forecast API HTTP ${res.status}`);
+            const json = (await res.json()) as OpenMeteoSwimForecastResponse;
+            setForecast(parseSwimForecastResponse(json, fetchedAtIso));
+          })
+          .catch((err) => {
+            if (signal?.aborted) return;
+            setForecast(null);
+            nextErrors.push(
+              err instanceof Error ? err.message : "Could not load Open-Meteo Forecast data.",
+            );
+          }),
+      );
+
+      if (beach.authority === "EPA") {
+        tasks.push(
+          fetch(`/api/swim/epa?beachId=${encodeURIComponent(beach.id)}`, { signal })
+            .then(async (res) => {
+              if (!res.ok) throw new Error(`EPA water quality HTTP ${res.status}`);
+              const json = (await res.json()) as EpaBeachSnapshot;
+              setEpa(json);
+            })
+            .catch((err) => {
+              if (signal?.aborted) return;
+              setEpa(null);
+              nextErrors.push(
+                err instanceof Error ? err.message : "Could not load EPA water quality data.",
+              );
+            }),
+        );
+      } else {
+        setEpa(null);
+      }
+
+      await Promise.all(tasks);
+      if (!signal?.aborted) {
+        setErrors(nextErrors);
+        setLoading(false);
+      }
+    },
+    [beach],
+  );
+
+  useEffect(() => {
+    const controller = new AbortController();
+    void loadData(controller.signal);
+    return () => controller.abort();
+  }, [loadData]);
+
+  const windRelative = useMemo(() => {
+    if (forecast?.windDirectionDeg === null || forecast?.windDirectionDeg === undefined) {
+      return null;
+    }
+    return classifyWindRelativeToBeach(forecast.windDirectionDeg, beach.facingBearing);
+  }, [forecast?.windDirectionDeg, beach.facingBearing]);
+
+  const landwardBearing = normalizeBearing(beach.facingBearing + 180);
+  const offshoreMin = normalizeBearing(landwardBearing - OFFSHORE_HALF_CONE_DEG);
+  const offshoreMax = normalizeBearing(landwardBearing + OFFSHORE_HALF_CONE_DEG);
+
+  const freshnessEntries = useMemo(
+    () => buildSourceFreshnessList({ beach, marine, forecast, epa }),
+    [beach, marine, forecast, epa],
+  );
+
+  return (
+    <div className="mb-shell mb-page-intro max-w-6xl pb-12 sm:px-6 sm:pb-16">
+      <Link
+        href="/swim"
+        className="mb-text-link inline-flex min-h-[44px] items-center text-sm"
+      >
+        Back to all 187 beaches
+      </Link>
+
+      <div className="mt-3 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p className="mb-kicker">
+            Co. {beach.county} ({beach.authority}, {beach.jurisdiction})
+          </p>
+          <h1 className="mb-h1 mt-2 text-[var(--mb-ink)]">{beach.name}</h1>
+        </div>
+        <button
+          type="button"
+          onClick={() => void loadData()}
+          disabled={loading}
+          className="mb-btn-primary self-start disabled:opacity-60 sm:self-auto"
+        >
+          {loading ? "Loading sources..." : "Refresh data"}
+        </button>
+      </div>
+
+      {errors.length > 0 && (
+        <div
+          role="status"
+          className="mt-6 border border-[var(--mb-line-strong)] bg-[var(--mb-surface)] p-4 text-[var(--mb-muted)]"
+        >
+          <p className="font-bold text-[var(--mb-ink)]">Some live sources did not respond</p>
+          <ul className="mt-2 list-disc pl-5 text-sm">
+            {errors.map((msg) => (
+              <li key={msg}>{msg}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      <section aria-labelledby="beach-geometry-heading" className="mt-10">
+        <h2 id="beach-geometry-heading" className="mb-h2 text-[var(--mb-ink)]">
+          Location and facing
+        </h2>
+        <dl className="mt-4 divide-y divide-[var(--mb-line)] border-y border-[var(--mb-line)]">
+          <div className="grid gap-1 py-3 sm:grid-cols-[16rem_minmax(0,1fr)] sm:gap-6">
+            <dt className="text-[var(--mb-tertiary)]">Coordinates (WGS84)</dt>
+            <dd className="text-[var(--mb-ink)]">
+              {beach.lat.toFixed(5)} N, {Math.abs(beach.lon).toFixed(5)} W
+            </dd>
+          </div>
+          <div className="grid gap-1 py-3 sm:grid-cols-[16rem_minmax(0,1fr)] sm:gap-6">
+            <dt className="text-[var(--mb-tertiary)]">Beach facing bearing</dt>
+            <dd className="text-[var(--mb-ink)]">
+              {beach.facingBearing} deg ({bearingToCompass(beach.facingBearing)}) out to water
+            </dd>
+          </div>
+          <div className="grid gap-1 py-3 sm:grid-cols-[16rem_minmax(0,1fr)] sm:gap-6">
+            <dt className="text-[var(--mb-tertiary)]">Offshore wind sector</dt>
+            <dd className="text-[var(--mb-ink)]">
+              Wind blowing from {offshoreMin} deg to {offshoreMax} deg (within +/-60 deg of
+              landward {landwardBearing} deg {bearingToCompass(landwardBearing)})
+            </dd>
+          </div>
+          <div className="grid gap-1 py-3 sm:grid-cols-[16rem_minmax(0,1fr)] sm:gap-6">
+            <dt className="text-[var(--mb-tertiary)]">Official record</dt>
+            <dd className="text-[var(--mb-ink)]">
+              <a
+                href={beach.sourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mb-text-link inline-flex min-h-[44px] items-center"
+              >
+                {beach.authority === "EPA" ? "View on beaches.ie" : "View DAERA bathing water page"}
+              </a>{" "}
+              <span className="text-[var(--mb-tertiary)]">({beach.sourceId})</span>
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section aria-labelledby="live-readings-heading" className="mt-10">
+        <h2 id="live-readings-heading" className="mb-h2 text-[var(--mb-ink)]">
+          Current readings
+        </h2>
+        <p className="mb-caption mt-2">
+          Raw source readings only. Swim ratings and tide times are added in the next tasks.
+        </p>
+
+        <dl className="mt-4 divide-y divide-[var(--mb-line)] border-y border-[var(--mb-line)]">
+          <div className="grid gap-1 py-3 sm:grid-cols-[16rem_minmax(0,1fr)] sm:gap-6">
+            <dt className="text-[var(--mb-tertiary)]">Wave height and swell</dt>
+            <dd className="text-[var(--mb-ink)]">
+              {!beach.marineCoverage
+                ? "Not applicable (inland freshwater lake)"
+                : loading && !marine
+                  ? "Loading..."
+                  : marine?.available
+                    ? `${formatMetric(marine.waveHeightM, "m")} total wave, ${formatMetric(marine.swellWaveHeightM, "m")} swell`
+                    : "Unknown"}
+            </dd>
+          </div>
+          <div className="grid gap-1 py-3 sm:grid-cols-[16rem_minmax(0,1fr)] sm:gap-6">
+            <dt className="text-[var(--mb-tertiary)]">Sea surface temperature</dt>
+            <dd className="text-[var(--mb-ink)]">
+              {!beach.marineCoverage
+                ? "Not applicable (inland freshwater lake)"
+                : loading && !marine
+                  ? "Loading..."
+                  : marine?.available
+                    ? formatMetric(marine.seaSurfaceTemperatureC, "C")
+                    : "Unknown"}
+            </dd>
+          </div>
+          <div className="grid gap-1 py-3 sm:grid-cols-[16rem_minmax(0,1fr)] sm:gap-6">
+            <dt className="text-[var(--mb-tertiary)]">Wind and gusts</dt>
+            <dd className="text-[var(--mb-ink)]">
+              {loading && !forecast
+                ? "Loading..."
+                : forecast?.available
+                  ? `${formatMetric(forecast.windSpeedKmh, "km/h")} (gusts ${formatMetric(forecast.windGustsKmh, "km/h")}) from ${forecast.windDirectionDeg ?? "?"} deg ${forecast.windDirectionDeg !== null ? bearingToCompass(forecast.windDirectionDeg) : ""}`
+                  : "Unknown"}
+            </dd>
+          </div>
+          <div className="grid gap-1 py-3 sm:grid-cols-[16rem_minmax(0,1fr)] sm:gap-6">
+            <dt className="text-[var(--mb-tertiary)]">Wind relative to beach</dt>
+            <dd className="text-[var(--mb-ink)]">
+              {loading && !forecast
+                ? "Loading..."
+                : windRelative
+                  ? formatExposureLabel(windRelative.exposure)
+                  : "Unknown"}
+            </dd>
+          </div>
+          <div className="grid gap-1 py-3 sm:grid-cols-[16rem_minmax(0,1fr)] sm:gap-6">
+            <dt className="text-[var(--mb-tertiary)]">Rain in last 48 hours</dt>
+            <dd className="text-[var(--mb-ink)]">
+              {loading && !forecast
+                ? "Loading..."
+                : forecast?.available
+                  ? formatMetric(forecast.rainLast48hMm, "mm")
+                  : "Unknown"}
+            </dd>
+          </div>
+          <div className="grid gap-1 py-3 sm:grid-cols-[16rem_minmax(0,1fr)] sm:gap-6">
+            <dt className="text-[var(--mb-tertiary)]">Air temperature</dt>
+            <dd className="text-[var(--mb-ink)]">
+              {loading && !forecast
+                ? "Loading..."
+                : forecast?.available
+                  ? formatMetric(forecast.airTempC, "C")
+                  : "Unknown"}
+            </dd>
+          </div>
+          <div className="grid gap-1 py-3 sm:grid-cols-[16rem_minmax(0,1fr)] sm:gap-6">
+            <dt className="text-[var(--mb-tertiary)]">Water quality</dt>
+            <dd className="text-[var(--mb-ink)]">
+              {beach.authority === "DAERA"
+                ? "Unknown (DAERA water quality source is wired in SWIM-DATA-02)"
+                : loading && !epa
+                  ? "Loading..."
+                  : epa?.latestMeasurement
+                    ? `${epa.latestMeasurement.status} (sample ${epa.latestMeasurement.resultDate}; annual: ${epa.annualClassification ?? "Not classified"})`
+                    : beach.epaAnnualClassification
+                      ? `${beach.epaAnnualClassification} (${beach.epaClassificationYear ?? "latest annual"}; no sample in recent pages)`
+                      : "Unknown"}
+            </dd>
+          </div>
+          {beach.authority === "EPA" && (
+            <div className="grid gap-1 py-3 sm:grid-cols-[16rem_minmax(0,1fr)] sm:gap-6">
+              <dt className="text-[var(--mb-tertiary)]">EPA alerts</dt>
+              <dd className="text-[var(--mb-ink)]">
+                {loading && !epa
+                  ? "Loading..."
+                  : !epa
+                    ? "Unknown"
+                    : epa.activeAlerts.length === 0
+                      ? "No active EPA alerts"
+                      : epa.activeAlerts.map((a) => `${a.type}: ${a.title}`).join("; ")}
+              </dd>
+            </div>
+          )}
+        </dl>
+      </section>
+
+      <section aria-labelledby="data-as-of-heading" className="mt-10">
+        <h2 id="data-as-of-heading" className="mb-h2 text-[var(--mb-ink)]">
+          Data as of
+        </h2>
+        <p className="mb-caption mt-2">
+          Timestamp reported by each data source for this beach.
+        </p>
+
+        <dl className="mt-4 divide-y divide-[var(--mb-line)] border-y border-[var(--mb-line)]">
+          {freshnessEntries.map((entry) => (
+            <div
+              key={entry.key}
+              className="grid gap-1 py-3 sm:grid-cols-[18rem_minmax(0,1fr)] sm:items-baseline sm:gap-6"
+            >
+              <dt className="font-bold text-[var(--mb-ink)]">{entry.label}</dt>
+              <dd className="text-[var(--mb-muted)]">
+                <span className="text-[var(--mb-ink)]">
+                  {entry.status === "ok"
+                    ? formatAsOf(entry.asOf)
+                    : entry.status === "not_applicable"
+                      ? "Not applicable"
+                      : entry.status === "pending"
+                        ? "Pending (SWIM-DATA-02)"
+                        : "Unavailable"}
+                </span>{" "}
+                <span>from {entry.sourceName}</span>
+                {entry.note && (
+                  <span className="mb-caption mt-1 block">{entry.note}</span>
+                )}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    </div>
+  );
+}
