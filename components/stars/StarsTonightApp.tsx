@@ -6,14 +6,21 @@ import {
   QUICK_LOCATIONS,
   getDarkSitesWithDistance,
 } from "@/lib/stars/dark-sites";
+import { isIssTleCacheFresh, predictVisibleIssPasses } from "@/lib/stars/iss";
 import {
   buildForecastUrl,
   buildGeocodingUrl,
   parseGeocodingResponse,
 } from "@/lib/stars/open-meteo";
 import { LIGHT_POLLUTION_OPTIONS, scoreStargazingNight } from "@/lib/stars/scoring";
-import { loadSavedLocation, saveLocation } from "@/lib/stars/storage";
+import {
+  loadCachedIssTle,
+  loadSavedLocation,
+  saveCachedIssTle,
+  saveLocation,
+} from "@/lib/stars/storage";
 import type {
+  IssTlePayload,
   LightPollutionLevel,
   OpenMeteoForecastResponse,
   OpenMeteoGeocodingResponse,
@@ -28,6 +35,42 @@ function formatClock(date: Date | null): string {
     minute: "2-digit",
     hour12: false,
   }).format(date);
+}
+
+function formatPassDayAndClock(date: Date, referenceDate: Date): string {
+  const clock = formatClock(date);
+  const sameDay =
+    date.getFullYear() === referenceDate.getFullYear() &&
+    date.getMonth() === referenceDate.getMonth() &&
+    date.getDate() === referenceDate.getDate();
+
+  if (sameDay) {
+    return `Today ${clock}`;
+  }
+
+  const tomorrow = new Date(referenceDate);
+  tomorrow.setDate(referenceDate.getDate() + 1);
+  const isTomorrow =
+    date.getFullYear() === tomorrow.getFullYear() &&
+    date.getMonth() === tomorrow.getMonth() &&
+    date.getDate() === tomorrow.getDate();
+
+  if (isTomorrow) {
+    return `Tomorrow ${clock}`;
+  }
+
+  const day = new Intl.DateTimeFormat("en-GB", {
+    weekday: "short",
+    day: "numeric",
+    month: "short",
+  }).format(date);
+  return `${day} ${clock}`;
+}
+
+function formatPassDuration(seconds: number): string {
+  if (seconds < 60) return `${seconds} sec`;
+  const mins = Math.round(seconds / 60);
+  return `${mins} min`;
 }
 
 function formatDarkDuration(hours: number): string {
@@ -52,6 +95,10 @@ export function StarsTonightApp() {
   const [fetchedAt, setFetchedAt] = useState<Date | null>(null);
   const [loadingForecast, setLoadingForecast] = useState(true);
   const [forecastError, setForecastError] = useState<string | null>(null);
+
+  const [issTle, setIssTle] = useState<IssTlePayload | null>(null);
+  const [loadingIss, setLoadingIss] = useState(true);
+  const [issError, setIssError] = useState<string | null>(null);
 
   const [geoLoading, setGeoLoading] = useState(false);
   const [geoError, setGeoError] = useState<string | null>(null);
@@ -105,12 +152,60 @@ export function StarsTonightApp() {
     }
   }, []);
 
+  const fetchIssTle = useCallback(async (forceRefresh = false, signal?: AbortSignal) => {
+    if (!forceRefresh) {
+      const cached = loadCachedIssTle();
+      if (cached && isIssTleCacheFresh(cached)) {
+        setIssTle(cached);
+        setIssError(null);
+        setLoadingIss(false);
+        return;
+      }
+    }
+
+    setLoadingIss(true);
+    setIssError(null);
+    try {
+      const response = await fetch("/api/stars/iss", { signal });
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+      }
+      const data = (await response.json()) as IssTlePayload;
+      if (!data.line1 || !data.line2) {
+        throw new Error("ISS response was missing orbital elements.");
+      }
+      saveCachedIssTle(data);
+      setIssTle(data);
+    } catch (err) {
+      if (signal?.aborted) return;
+      setIssTle(null);
+      setIssError(
+        err instanceof Error
+          ? `Could not load ISS orbital data (${err.message}).`
+          : "Could not load ISS orbital data right now.",
+      );
+    } finally {
+      if (!signal?.aborted) {
+        setLoadingIss(false);
+      }
+    }
+  }, []);
+
   useEffect(() => {
     if (!hydrated) return;
     const controller = new AbortController();
     void fetchForecast(location.lat, location.lon, controller.signal);
     return () => controller.abort();
   }, [hydrated, location.lat, location.lon, fetchForecast]);
+
+  useEffect(() => {
+    if (!hydrated) return;
+    const controller = new AbortController();
+    void fetchIssTle(false, controller.signal);
+    return () => controller.abort();
+  }, [hydrated, fetchIssTle]);
+
+  const referenceDate = useMemo(() => fetchedAt ?? new Date(), [fetchedAt]);
 
   const result = useMemo(() => {
     if (!forecast) return null;
@@ -119,9 +214,30 @@ export function StarsTonightApp() {
       lon: location.lon,
       lightPollution: location.lightPollution,
       forecast,
-      referenceDate: fetchedAt ?? new Date(),
+      referenceDate,
     });
-  }, [forecast, location.lat, location.lon, location.lightPollution, fetchedAt]);
+  }, [forecast, location.lat, location.lon, location.lightPollution, referenceDate]);
+
+  const issPasses = useMemo(() => {
+    if (!issTle) return [];
+    return predictVisibleIssPasses({
+      tle: issTle,
+      lat: location.lat,
+      lon: location.lon,
+      startDate: referenceDate,
+      windowHours: 24,
+    });
+  }, [issTle, location.lat, location.lon, referenceDate]);
+
+  const bestWindowHourSet = useMemo(() => {
+    const set = new Set<string>();
+    if (result?.bestWindow) {
+      for (const hour of result.bestWindow.hours) {
+        set.add(hour.timeIso);
+      }
+    }
+    return set;
+  }, [result]);
 
   const darkSites = useMemo(
     () => getDarkSitesWithDistance(location.lat, location.lon),
@@ -223,8 +339,8 @@ export function StarsTonightApp() {
         <p className="mb-kicker">Stargazing tonight</p>
         <h1 className="mb-h1 mt-2 text-[var(--mb-ink)]">Is it worth going out tonight?</h1>
         <p className="mb-lede mt-4">
-          Cloud layers from Open-Meteo and sun and moon calculations on your device. Scored over the
-          darkest hours while the sun is at least 12 degrees below the horizon.
+          One clear answer for tonight: hourly cloud layers from Open-Meteo, best 2-hour window,
+          moon and twilight on your device, and visible ISS passes in the next 24 hours.
         </p>
 
         <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)]">
@@ -275,6 +391,53 @@ export function StarsTonightApp() {
                 </div>
 
                 <p className="mb-prose mt-4">{result.summary}</p>
+
+                <div
+                  className="mt-5 border-t border-[var(--mb-line)] pt-4"
+                  data-testid="stars-best-window"
+                >
+                  {result.isTooLight ? (
+                    <>
+                      <p className="mb-kicker-muted">Best 2-hour window</p>
+                      <p className="mb-step-title mt-1">No dark window tonight</p>
+                      <p className="mb-caption mt-1">
+                        The sun stays above -12 degrees all night at this latitude.
+                      </p>
+                    </>
+                  ) : result.bestWindow ? (
+                    <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+                      <div>
+                        <p className="mb-kicker-muted">
+                          {result.cloudOverride
+                            ? "Least cloudy 2-hour window"
+                            : result.bestWindow.durationMinutes >= 120
+                              ? "Best 2-hour window"
+                              : "Best dark window"}
+                        </p>
+                        <p className="mb-h3 mt-1 text-[var(--mb-ink)]">
+                          {formatClock(new Date(result.bestWindow.startMs))} to{" "}
+                          {formatClock(new Date(result.bestWindow.endMs))}
+                        </p>
+                      </div>
+                      <div className="sm:text-right">
+                        <p className="mb-fact-value">
+                          {result.bestWindow.score} / 100 in this window
+                        </p>
+                        <p className="mb-caption">
+                          {result.bestWindow.avgTotalCloud}% cloud -{" "}
+                          {result.bestWindow.moonAboveHorizon ? "moon up" : "moon below horizon"}
+                        </p>
+                      </div>
+                    </div>
+                  ) : (
+                    <>
+                      <p className="mb-kicker-muted">Best 2-hour window</p>
+                      <p className="mb-caption mt-1">
+                        Waiting for hourly cloud points inside tonight&apos;s dark window.
+                      </p>
+                    </>
+                  )}
+                </div>
 
                 {result.twilight.darkStart && result.twilight.darkEnd && !result.isTooLight ? (
                   <p className="mb-caption mt-4">
@@ -576,10 +739,100 @@ export function StarsTonightApp() {
         </section>
       ) : null}
 
+      <section
+        aria-labelledby="iss-passes-heading"
+        className="border-t border-[var(--mb-line)] bg-[var(--mb-surface)]"
+        data-testid="stars-iss-section"
+      >
+        <div className="mb-shell mb-section-pad max-w-6xl sm:px-6">
+          <h2 id="iss-passes-heading" className="mb-h2 text-[var(--mb-ink)]">
+            ISS passes in the next 24 hours
+          </h2>
+          <p className="mb-prose mt-2">
+            Only passes while the sky at {location.name} is dark and the space station is sunlit
+            above 10 degrees count. Propagated on your device from daily-cached orbital data.
+          </p>
+
+          {loadingIss && !issTle ? (
+            <p className="mb-body mt-6" role="status" aria-live="polite">
+              Checking visible ISS passes for {location.name}.
+            </p>
+          ) : issError ? (
+            <div className="mt-6" role="alert">
+              <p className="mb-body">{issError}</p>
+              <div className="mt-4">
+                <button
+                  type="button"
+                  onClick={() => void fetchIssTle(true)}
+                  className="mb-btn-secondary"
+                >
+                  Try again
+                </button>
+              </div>
+            </div>
+          ) : issPasses.length === 0 ? (
+            <div className="mt-6 border-y border-[var(--mb-line)] py-5">
+              <p className="mb-step-title">No visible ISS passes in the next 24 hours</p>
+              <p className="mb-prose mt-1">
+                Over the next 24 hours the station only crosses {location.name} in daylight or
+                inside Earth&apos;s shadow.
+              </p>
+            </div>
+          ) : (
+            <div className="mt-6 divide-y divide-[var(--mb-line)] border-y border-[var(--mb-line)]">
+              <div className="hidden grid-cols-[minmax(0,1.2fr)_8rem_minmax(0,1fr)] gap-4 py-3 sm:grid">
+                <span className="mb-kicker-muted">Start time</span>
+                <span className="mb-kicker-muted">Max height</span>
+                <span className="mb-kicker-muted sm:text-right">Direction</span>
+              </div>
+              {issPasses.map((pass) => (
+                <div
+                  key={pass.startTimeIso}
+                  className="grid gap-3 py-4 sm:grid-cols-[minmax(0,1.2fr)_8rem_minmax(0,1fr)] sm:items-baseline sm:gap-4"
+                  data-testid="stars-iss-pass-row"
+                >
+                  <div>
+                    <p className="mb-fact-value">
+                      {formatPassDayAndClock(new Date(pass.startTimeMs), referenceDate)}
+                    </p>
+                    <p className="mb-caption">
+                      Visible for {formatPassDuration(pass.durationSeconds)} (ends{" "}
+                      {formatClock(new Date(pass.endTimeMs))})
+                    </p>
+                  </div>
+                  <div className="grid grid-cols-2 gap-4 sm:contents">
+                    <div>
+                      <p className="mb-caption sm:hidden">Max height</p>
+                      <p className="mb-fact-value">{pass.maxElevationDeg} deg</p>
+                      <p className="mb-caption">Peak at {formatClock(new Date(pass.maxTimeMs))}</p>
+                    </div>
+                    <div className="sm:text-right">
+                      <p className="mb-caption sm:hidden">Direction</p>
+                      <p className="mb-fact-value">{pass.directionSummary}</p>
+                      <p className="mb-caption">Highest in {pass.maxDirection}</p>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {issTle ? (
+            <p className="mb-caption mt-4">
+              Orbital elements cached once a day (
+              {issTle.source === "celestrak"
+                ? "CelesTrak GP/TLE"
+                : "ARISS NORAD TLE mirror fallback"}
+              , refreshed {formatClock(new Date(issTle.fetchedAtIso))}).
+            </p>
+          ) : null}
+        </div>
+      </section>
+
       {result ? (
         <section
           aria-labelledby="hourly-cloud-heading"
-          className="border-t border-[var(--mb-line)] bg-[var(--mb-surface)]"
+          className="border-t border-[var(--mb-line)]"
         >
           <div className="mb-shell mb-section-pad max-w-6xl sm:px-6">
             <h2 id="hourly-cloud-heading" className="mb-h2 text-[var(--mb-ink)]">
@@ -602,41 +855,52 @@ export function StarsTonightApp() {
               </p>
             ) : (
               <div className="mt-6 divide-y divide-[var(--mb-line)] border-y border-[var(--mb-line)]">
-                <div className="hidden grid-cols-[5rem_5rem_minmax(0,1fr)_5.5rem_5rem] gap-4 py-3 sm:grid">
+                <div className="hidden grid-cols-[5.5rem_5rem_minmax(0,1fr)_5.5rem_5rem] gap-4 py-3 sm:grid">
                   <span className="mb-kicker-muted">Time</span>
                   <span className="mb-kicker-muted">Total</span>
                   <span className="mb-kicker-muted">Low / mid / high</span>
                   <span className="mb-kicker-muted">Moon</span>
                   <span className="mb-kicker-muted text-right">Score</span>
                 </div>
-                {result.hourly.map((hour) => (
-                  <div
-                    key={hour.timeIso}
-                    className="grid grid-cols-[4.5rem_minmax(0,1fr)_4.5rem] items-baseline gap-x-3 gap-y-1 py-3.5 sm:grid-cols-[5rem_5rem_minmax(0,1fr)_5.5rem_5rem] sm:gap-4"
-                  >
-                    <span className="mb-fact-value">
-                      {formatClock(new Date(hour.timestampMs))}
-                    </span>
-                    <span className="mb-fact-value hidden sm:inline">{hour.cloudTotal}%</span>
-                    <span className="mb-caption sm:text-sm sm:text-[var(--mb-muted)]">
-                      <span className="font-bold text-[var(--mb-ink)] sm:hidden">
-                        {hour.cloudTotal}% total -{" "}
+                {result.hourly.map((hour) => {
+                  const inBestWindow = bestWindowHourSet.has(hour.timeIso);
+                  return (
+                    <div
+                      key={hour.timeIso}
+                      className={
+                        inBestWindow
+                          ? "grid grid-cols-[4.5rem_minmax(0,1fr)_4.5rem] items-baseline gap-x-3 gap-y-1 bg-[var(--mb-surface)] px-2 py-3.5 sm:grid-cols-[5.5rem_5rem_minmax(0,1fr)_5.5rem_5rem] sm:gap-4"
+                          : "grid grid-cols-[4.5rem_minmax(0,1fr)_4.5rem] items-baseline gap-x-3 gap-y-1 px-2 py-3.5 sm:grid-cols-[5.5rem_5rem_minmax(0,1fr)_5.5rem_5rem] sm:gap-4"
+                      }
+                    >
+                      <span className="mb-fact-value">
+                        {formatClock(new Date(hour.timestampMs))}
                       </span>
-                      Low {hour.cloudLow}%, mid {hour.cloudMid}%, high {hour.cloudHigh}%
-                    </span>
-                    <span className="mb-caption hidden sm:inline">
-                      {hour.moonAboveHorizon ? "Up" : "Below"}
-                    </span>
-                    <span className="mb-fact-value text-right">{hour.hourScore} / 100</span>
-                  </div>
-                ))}
+                      <span className="mb-fact-value hidden sm:inline">{hour.cloudTotal}%</span>
+                      <span className="mb-caption sm:text-sm sm:text-[var(--mb-muted)]">
+                        <span className="font-bold text-[var(--mb-ink)] sm:hidden">
+                          {hour.cloudTotal}% total -{" "}
+                        </span>
+                        Low {hour.cloudLow}%, mid {hour.cloudMid}%, high {hour.cloudHigh}%
+                        {inBestWindow ? " (best window)" : ""}
+                      </span>
+                      <span className="mb-caption hidden sm:inline">
+                        {hour.moonAboveHorizon ? "Up" : "Below"}
+                      </span>
+                      <span className="mb-fact-value text-right">{hour.hourScore} / 100</span>
+                    </div>
+                  );
+                })}
               </div>
             )}
           </div>
         </section>
       ) : null}
 
-      <section aria-labelledby="dark-sites-heading" className="border-t border-[var(--mb-line)]">
+      <section
+        aria-labelledby="dark-sites-heading"
+        className="border-t border-[var(--mb-line)] bg-[var(--mb-surface)]"
+      >
         <div className="mb-shell mb-section-pad max-w-6xl sm:px-6">
           <h2 id="dark-sites-heading" className="mb-h2 text-[var(--mb-ink)]">
             Dark sky sites
@@ -652,7 +916,7 @@ export function StarsTonightApp() {
               return (
                 <article
                   key={site.id}
-                  className="mb-panel border border-[var(--mb-line)]"
+                  className="border border-[var(--mb-line)] bg-[var(--mb-bg)] p-5 sm:p-8"
                   data-testid={`dark-site-${site.id}`}
                 >
                   <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
@@ -703,17 +967,14 @@ export function StarsTonightApp() {
         </div>
       </section>
 
-      <section
-        aria-labelledby="data-sources-heading"
-        className="border-t border-[var(--mb-line)] bg-[var(--mb-surface)]"
-      >
+      <section aria-labelledby="data-sources-heading" className="border-t border-[var(--mb-line)]">
         <div className="mb-shell mb-section-pad max-w-6xl sm:px-6">
           <h2 id="data-sources-heading" className="mb-h2 text-[var(--mb-ink)]">
             Data from
           </h2>
           <p className="mb-prose mt-2">
-            Free sources only. Cloud and place lookups run straight from your browser; sun and moon
-            positions are calculated on your device.
+            Free sources only. Cloud and place lookups run straight from your browser; sun, moon
+            and ISS pass geometry are calculated on your device.
           </p>
 
           <dl className="mt-6 divide-y divide-[var(--mb-line)] border-y border-[var(--mb-line)]">
@@ -744,6 +1005,53 @@ export function StarsTonightApp() {
                 </a>
               </dt>
               <dd className="mb-prose">Manual town and city search fallback.</dd>
+            </div>
+            <div className="grid gap-1 py-4 sm:grid-cols-[15rem_minmax(0,1fr)] sm:items-baseline sm:gap-6">
+              <dt className="mb-step-title">
+                <a
+                  href="https://celestrak.org/NORAD/elements/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mb-text-link"
+                >
+                  CelesTrak GP/TLE
+                </a>
+              </dt>
+              <dd className="mb-prose">
+                Primary ISS orbital elements (NORAD 25544), refreshed once a day and cached.
+              </dd>
+            </div>
+            <div className="grid gap-1 py-4 sm:grid-cols-[15rem_minmax(0,1fr)] sm:items-baseline sm:gap-6">
+              <dt className="mb-step-title">
+                <a
+                  href="https://live.ariss.org/iss.txt"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mb-text-link"
+                >
+                  ARISS NORAD TLE
+                </a>
+              </dt>
+              <dd className="mb-prose">
+                Fallback ISS orbital elements mirror used only if CelesTrak is temporarily
+                unavailable.
+              </dd>
+            </div>
+            <div className="grid gap-1 py-4 sm:grid-cols-[15rem_minmax(0,1fr)] sm:items-baseline sm:gap-6">
+              <dt className="mb-step-title">
+                <a
+                  href="https://github.com/shashwatak/satellite-js"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mb-text-link"
+                >
+                  satellite.js
+                </a>
+              </dt>
+              <dd className="mb-prose">
+                SGP4 orbital propagation and Earth-shadow sunlight check calculated locally on your
+                device.
+              </dd>
             </div>
             <div className="grid gap-1 py-4 sm:grid-cols-[15rem_minmax(0,1fr)] sm:items-baseline sm:gap-6">
               <dt className="mb-step-title">
