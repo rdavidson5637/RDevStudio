@@ -1,0 +1,330 @@
+export type SwimJurisdiction = "IE" | "NI";
+export type SwimAuthority = "EPA" | "DAERA";
+export type SwimWaterType = "coastal" | "transitional" | "lake";
+export type WindExposure = "offshore" | "onshore" | "cross-shore";
+
+export interface SwimBeach {
+  id: string;
+  slug: string;
+  name: string;
+  county: string;
+  localAuthority: string;
+  jurisdiction: SwimJurisdiction;
+  authority: SwimAuthority;
+  sourceId: string;
+  lat: number;
+  lon: number;
+  /** Compass bearing in degrees [0, 360) facing out from the shore toward open water. */
+  facingBearing: number;
+  waterType: SwimWaterType;
+  /** True for all coastal/transitional beaches verified against Open-Meteo Marine; false for inland lakes. */
+  marineCoverage: boolean;
+  epaAnnualClassification: string | null;
+  epaClassificationYear: number | null;
+  hasAllSeasonRestriction: boolean;
+  isBlueFlag: boolean;
+  sourceUrl: string;
+  /** ISO UTC timestamp for when this beach record was last updated in the official source. */
+  seedAsOf: string;
+}
+
+export interface SwimSeedMetadata {
+  generatedAt: string;
+  sources: {
+    epaLocations: {
+      name: string;
+      url: string;
+      licence: string;
+      asOf: string;
+      count: number;
+    };
+    openDataNi: {
+      name: string;
+      url: string;
+      licence: string;
+      asOf: string;
+      count: number;
+    };
+    openMeteoMarineVerification: {
+      name: string;
+      url: string;
+      licence: string;
+      verifiedAt: string;
+      coveredCount: number;
+      inlandLakeExcludedCount: number;
+    };
+    coastline: {
+      name: string;
+      url: string;
+      licence: string;
+    };
+  };
+}
+
+export interface SwimBeachSeedFile extends SwimSeedMetadata {
+  beaches: SwimBeach[];
+}
+
+export interface WindRelativeResult {
+  exposure: WindExposure;
+  /** Bearing [0, 360) pointing inland (opposite of beach facingBearing). */
+  landwardBearing: number;
+  /** Smallest angular difference in degrees [0, 180] between windFromDeg and landwardBearing. */
+  angleFromOffshoreDeg: number;
+  /** Smallest angular difference in degrees [0, 180] between windFromDeg and facingBearing. */
+  angleFromOnshoreDeg: number;
+}
+
+export interface OpenMeteoMarineResponse {
+  latitude: number;
+  longitude: number;
+  utc_offset_seconds: number;
+  timezone?: string;
+  current?: {
+    time: string;
+    wave_height?: number | null;
+    wave_direction?: number | null;
+    wave_period?: number | null;
+    swell_wave_height?: number | null;
+    swell_wave_direction?: number | null;
+    swell_wave_period?: number | null;
+    sea_surface_temperature?: number | null;
+  };
+  hourly?: {
+    time: string[];
+    wave_height?: Array<number | null>;
+    wave_direction?: Array<number | null>;
+    wave_period?: Array<number | null>;
+    swell_wave_height?: Array<number | null>;
+    swell_wave_direction?: Array<number | null>;
+    swell_wave_period?: Array<number | null>;
+    sea_surface_temperature?: Array<number | null>;
+  };
+}
+
+export interface HourlyMarinePoint {
+  timeIso: string;
+  timestampMs: number;
+  waveHeightM: number | null;
+  waveDirectionDeg: number | null;
+  wavePeriodS: number | null;
+  swellWaveHeightM: number | null;
+  swellWaveDirectionDeg: number | null;
+  swellWavePeriodS: number | null;
+  seaSurfaceTemperatureC: number | null;
+}
+
+export interface MarineConditions {
+  available: boolean;
+  dataAsOf: string | null;
+  gridLat: number;
+  gridLon: number;
+  waveHeightM: number | null;
+  waveDirectionDeg: number | null;
+  wavePeriodS: number | null;
+  swellWaveHeightM: number | null;
+  swellWaveDirectionDeg: number | null;
+  swellWavePeriodS: number | null;
+  seaSurfaceTemperatureC: number | null;
+  hourly: HourlyMarinePoint[];
+}
+
+export interface OpenMeteoSwimForecastResponse {
+  latitude: number;
+  longitude: number;
+  utc_offset_seconds: number;
+  timezone?: string;
+  current?: {
+    time: string;
+    temperature_2m?: number | null;
+    precipitation?: number | null;
+    wind_speed_10m?: number | null;
+    wind_gusts_10m?: number | null;
+    wind_direction_10m?: number | null;
+    weather_code?: number | null;
+  };
+  hourly?: {
+    time: string[];
+    temperature_2m?: Array<number | null>;
+    precipitation?: Array<number | null>;
+    wind_speed_10m?: Array<number | null>;
+    wind_gusts_10m?: Array<number | null>;
+    wind_direction_10m?: Array<number | null>;
+    weather_code?: Array<number | null>;
+  };
+}
+
+export interface HourlySwimForecastPoint {
+  timeIso: string;
+  timestampMs: number;
+  airTempC: number | null;
+  precipitationMm: number | null;
+  windSpeedKmh: number | null;
+  windGustsKmh: number | null;
+  windDirectionDeg: number | null;
+  weatherCode: number | null;
+}
+
+export interface ForecastConditions {
+  available: boolean;
+  dataAsOf: string | null;
+  airTempC: number | null;
+  windSpeedKmh: number | null;
+  windGustsKmh: number | null;
+  windDirectionDeg: number | null;
+  weatherCode: number | null;
+  /** Sum of hourly precipitation (mm) over the 48 hours leading up to dataAsOf. */
+  rainLast48hMm: number | null;
+  /** WMO weather codes for the next 3 hours (including current hour) for thunder checks. */
+  next3HoursWeatherCodes: number[];
+  hourly: HourlySwimForecastPoint[];
+}
+
+export interface EpaLocationRaw {
+  location_id: number;
+  beach_id: string;
+  beach_name: string;
+  county_name: string;
+  local_authority_name: string;
+  easting: number;
+  northing: number;
+  beach_type: string;
+  current_annual_water_quality_classification?: string | null;
+  current_annual_classification_year?: number | null;
+  has_all_season_bathing_restriction_in_place?: string | null;
+  reason_for_all_season_bathing_restriction?: string | null;
+  is_blue_flag?: string | null;
+  last_updated?: string | null;
+}
+
+export interface EpaLocationsResponse {
+  count: number;
+  length: number;
+  page: number;
+  list: EpaLocationRaw[];
+}
+
+export interface EpaMeasurementRaw {
+  monitoring_result_id: number;
+  beach_id: string;
+  beach_name: string;
+  county_name: string;
+  local_authority_name: string;
+  sample_code: string;
+  result_date: string;
+  e_coli_result: string;
+  intestinal_enterococci_result: string;
+  sample_water_quality_status: string;
+}
+
+export interface EpaMeasurementsResponse {
+  count: number;
+  length: number;
+  page: number;
+  list: EpaMeasurementRaw[];
+}
+
+export interface EpaAlertRaw {
+  alert_id?: number;
+  id?: number;
+  beach_id?: string;
+  beach_name?: string;
+  alert_type?: string;
+  alert_category?: string;
+  restriction_type?: string;
+  title?: string;
+  description?: string;
+  message?: string;
+  date_issued?: string;
+  start_date?: string;
+  end_date?: string | null;
+  last_updated?: string;
+  status?: string;
+}
+
+export interface EpaAlertsResponse {
+  count: number;
+  length: number;
+  page: number;
+  list: EpaAlertRaw[];
+}
+
+export interface EpaMeasurement {
+  id: number;
+  beachId: string;
+  resultDate: string;
+  eColi: string;
+  intestinalEnterococci: string;
+  status: string;
+}
+
+export interface EpaAlert {
+  id: number | null;
+  beachId: string;
+  type: string;
+  title: string;
+  description: string | null;
+  issuedAt: string | null;
+  endDate: string | null;
+  active: boolean;
+}
+
+export interface EpaBeachSnapshot {
+  beachId: string;
+  annualClassification: string | null;
+  annualClassificationYear: number | null;
+  hasAllSeasonRestriction: boolean;
+  restrictionReason: string | null;
+  latestMeasurement: EpaMeasurement | null;
+  activeAlerts: EpaAlert[];
+  dataAsOf: {
+    location: string | null;
+    measurement: string | null;
+    alerts: string;
+  };
+}
+
+export interface OpenDataNiFeatureRaw {
+  type: "Feature";
+  properties: {
+    OBJECTID_1?: number;
+    Name: string;
+    PA_CD: string | null;
+    MS_CD: string | null;
+    HYPERLINK: string | null;
+    DESIG_DATE: string | null;
+    BEGIN_LIFE: string | null;
+    centroidX: number;
+    centroidY: number;
+    GlobalID: string;
+  };
+  geometry: {
+    type: "Polygon" | "MultiPolygon";
+    coordinates: unknown;
+  };
+}
+
+export interface OpenDataNiGeoJson {
+  type: "FeatureCollection";
+  features: OpenDataNiFeatureRaw[];
+}
+
+export type SourceFreshnessStatus = "ok" | "not_applicable" | "pending" | "unavailable";
+
+export interface SourceFreshnessEntry {
+  key: "seed" | "marine" | "forecast" | "waterQuality" | "alerts";
+  label: string;
+  sourceName: string;
+  sourceUrl: string;
+  asOf: string | null;
+  status: SourceFreshnessStatus;
+  note?: string;
+}
+
+export interface SwimDataSourceCredit {
+  id: string;
+  name: string;
+  url: string;
+  licence: string;
+  description: string;
+}
