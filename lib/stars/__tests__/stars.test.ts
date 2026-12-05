@@ -1,0 +1,420 @@
+import { describe, expect, it } from "vitest";
+import forecastFixture from "../__fixtures__/open-meteo-forecast-belfast.json";
+import geocodingFixture from "../__fixtures__/open-meteo-geocoding-belfast.json";
+import { getMoonInfo, getMoonPhaseName, getTwilightInfo } from "../astronomy";
+import {
+  DARK_SITES,
+  OM_DARK_SKY_PARK,
+  getDarkSitesWithDistance,
+  haversineKm,
+} from "../dark-sites";
+import {
+  buildForecastUrl,
+  buildGeocodingUrl,
+  computeEffectiveCloud,
+  parseForecastResponse,
+  parseGeocodingResponse,
+} from "../open-meteo";
+import { LIGHT_POLLUTION_POINTS, scoreStargazingNight } from "../scoring";
+import { loadSavedLocation, saveLocation } from "../storage";
+import type { OpenMeteoForecastResponse, StarLocation } from "../types";
+
+const BELFAST = { lat: 54.5973, lon: -5.9301 };
+
+function makeUniformForecast(
+  startDateIso: string,
+  hours: number,
+  cloud: { total: number; low: number; mid: number; high: number },
+): OpenMeteoForecastResponse {
+  const startMs = Date.parse(startDateIso);
+  const time: string[] = [];
+  const cloud_cover: number[] = [];
+  const cloud_cover_low: number[] = [];
+  const cloud_cover_mid: number[] = [];
+  const cloud_cover_high: number[] = [];
+
+  for (let i = 0; i < hours; i++) {
+    const dt = new Date(startMs + i * 3600_000);
+    time.push(dt.toISOString().slice(0, 16));
+    cloud_cover.push(cloud.total);
+    cloud_cover_low.push(cloud.low);
+    cloud_cover_mid.push(cloud.mid);
+    cloud_cover_high.push(cloud.high);
+  }
+
+  return {
+    latitude: BELFAST.lat,
+    longitude: BELFAST.lon,
+    utc_offset_seconds: 0,
+    timezone: "GMT",
+    hourly: {
+      time,
+      cloud_cover,
+      cloud_cover_low,
+      cloud_cover_mid,
+      cloud_cover_high,
+    },
+  };
+}
+
+describe("STARS-01 acceptance tests", () => {
+  it("gives No when cloud is 100% all night", () => {
+    // 2026-01-18 is a New Moon in winter (long dark night)
+    const forecast = makeUniformForecast("2026-01-18T00:00:00Z", 48, {
+      total: 100,
+      low: 100,
+      mid: 100,
+      high: 100,
+    });
+
+    const result = scoreStargazingNight({
+      lat: OM_DARK_SKY_PARK.lat,
+      lon: OM_DARK_SKY_PARK.lon,
+      lightPollution: "dark_site",
+      forecast,
+      referenceDate: new Date("2026-01-18T12:00:00Z"),
+    });
+
+    expect(result.isTooLight).toBe(false);
+    expect(result.cloudOverride).toBe(true);
+    expect(result.verdict).toBe("No");
+    expect(result.breakdown.cloud).toBe(0);
+  });
+
+  it("forces No when cloud stays above 80% all night regardless of numeric score", () => {
+    // New moon (20) + dark site (20) + winter darkness (10) + 85% cloud (~7 pts) = ~57 pts
+    // Without the >80% all-night rule this would be Maybe; the rule must force No.
+    const forecast = makeUniformForecast("2026-01-18T00:00:00Z", 48, {
+      total: 85,
+      low: 85,
+      mid: 0,
+      high: 0,
+    });
+
+    const result = scoreStargazingNight({
+      lat: OM_DARK_SKY_PARK.lat,
+      lon: OM_DARK_SKY_PARK.lon,
+      lightPollution: "dark_site",
+      forecast,
+      referenceDate: new Date("2026-01-18T12:00:00Z"),
+    });
+
+    expect(result.score).not.toBeNull();
+    expect(result.score as number).toBeGreaterThanOrEqual(45);
+    expect(result.cloudOverride).toBe(true);
+    expect(result.verdict).toBe("No");
+  });
+
+  it("gives Yes with 90+ for clear sky, new moon, dark site", () => {
+    // 2026-01-18 19:52 UTC is a published New Moon
+    const forecast = makeUniformForecast("2026-01-18T00:00:00Z", 48, {
+      total: 0,
+      low: 0,
+      mid: 0,
+      high: 0,
+    });
+
+    const result = scoreStargazingNight({
+      lat: OM_DARK_SKY_PARK.lat,
+      lon: OM_DARK_SKY_PARK.lon,
+      lightPollution: "dark_site",
+      forecast,
+      referenceDate: new Date("2026-01-18T12:00:00Z"),
+    });
+
+    expect(result.isTooLight).toBe(false);
+    expect(result.cloudOverride).toBe(false);
+    expect(result.verdict).toBe("Yes");
+    expect(result.score).toBeGreaterThanOrEqual(90);
+    expect(result.breakdown.cloud).toBe(50);
+    expect(result.breakdown.moon).toBeGreaterThanOrEqual(19);
+    expect(result.breakdown.lightPollution).toBe(20);
+    expect(result.breakdown.darkness).toBe(10);
+  });
+
+  it("matches published moon phases for 3+ known dates", () => {
+    // Published USNO / Timeanddate UTC primary phase instants:
+    // 1. Full Moon:     2025-01-13 22:27 UTC
+    // 2. New Moon:      2025-01-29 12:36 UTC
+    // 3. First Quarter: 2025-02-05 08:02 UTC
+    // 4. Last Quarter:  2025-02-20 17:32 UTC
+    const cases = [
+      {
+        iso: "2025-01-13T22:27:00Z",
+        expectedName: "Full Moon",
+        minIllum: 0.98,
+        maxIllum: 1.0,
+      },
+      {
+        iso: "2025-01-29T12:36:00Z",
+        expectedName: "New Moon",
+        minIllum: 0.0,
+        maxIllum: 0.02,
+      },
+      {
+        iso: "2025-02-05T08:02:00Z",
+        expectedName: "First Quarter",
+        minIllum: 0.48,
+        maxIllum: 0.52,
+      },
+      {
+        iso: "2025-02-20T17:32:00Z",
+        expectedName: "Last Quarter",
+        minIllum: 0.48,
+        maxIllum: 0.52,
+      },
+    ] as const;
+
+    for (const item of cases) {
+      const moon = getMoonInfo(new Date(item.iso), BELFAST.lat, BELFAST.lon);
+      expect(moon.phaseName, item.iso).toBe(item.expectedName);
+      expect(moon.illuminationFraction, item.iso).toBeGreaterThanOrEqual(item.minIllum);
+      expect(moon.illuminationFraction, item.iso).toBeLessThanOrEqual(item.maxIllum);
+    }
+  });
+
+  it("shows midsummer too light message for a late-June date in Belfast", () => {
+    const forecast = makeUniformForecast("2026-06-21T00:00:00Z", 48, {
+      total: 0,
+      low: 0,
+      mid: 0,
+      high: 0,
+    });
+
+    for (const dateIso of ["2026-06-21T12:00:00Z", "2026-06-25T12:00:00Z"]) {
+      const result = scoreStargazingNight({
+        lat: BELFAST.lat,
+        lon: BELFAST.lon,
+        lightPollution: "dark_site",
+        forecast,
+        referenceDate: new Date(dateIso),
+      });
+
+      expect(result.isTooLight, dateIso).toBe(true);
+      expect(result.verdict, dateIso).toBe("Too light");
+      expect(result.score, dateIso).toBeNull();
+      expect(result.headline.toLowerCase(), dateIso).toContain("too light this time of year");
+    }
+  });
+});
+
+describe("Verdict thresholds and scoring breakdown", () => {
+  it("returns Maybe for a mid-range score (45-69) without cloud override", () => {
+    // Clear-ish 50% cloud (25 pts) + full moon up (~0-5 pts) + town (10 pts) + darkness (10 pts)
+    // Using 40% low cloud -> 30 cloud pts + city (4) + full moon (2026-01-03) up all night (~0) + darkness (10) = 44 (No)
+    // Using 35% low cloud -> 33 cloud pts + town (10) + full moon (0) + darkness (10) = 53 (Maybe)
+    const forecast = makeUniformForecast("2026-01-03T00:00:00Z", 48, {
+      total: 35,
+      low: 35,
+      mid: 0,
+      high: 0,
+    });
+
+    const result = scoreStargazingNight({
+      lat: BELFAST.lat,
+      lon: BELFAST.lon,
+      lightPollution: "town",
+      forecast,
+      referenceDate: new Date("2026-01-03T12:00:00Z"),
+    });
+
+    expect(result.cloudOverride).toBe(false);
+    expect(result.score).not.toBeNull();
+    expect(result.score as number).toBeGreaterThanOrEqual(45);
+    expect(result.score as number).toBeLessThanOrEqual(69);
+    expect(result.verdict).toBe("Maybe");
+  });
+
+  it("returns No for a score under 45 without cloud override", () => {
+    // 65% low cloud (18 pts) + full moon up (0 pts) + city (4 pts) + darkness (10 pts) = 32 (No)
+    const forecast = makeUniformForecast("2026-01-03T00:00:00Z", 48, {
+      total: 65,
+      low: 65,
+      mid: 0,
+      high: 0,
+    });
+
+    const result = scoreStargazingNight({
+      lat: BELFAST.lat,
+      lon: BELFAST.lon,
+      lightPollution: "city",
+      forecast,
+      referenceDate: new Date("2026-01-03T12:00:00Z"),
+    });
+
+    expect(result.cloudOverride).toBe(false);
+    expect(result.score).not.toBeNull();
+    expect(result.score as number).toBeLessThan(45);
+    expect(result.verdict).toBe("No");
+  });
+
+  it("scores light pollution monotonically across city, town, countryside, dark site", () => {
+    expect(LIGHT_POLLUTION_POINTS.city).toBeLessThan(LIGHT_POLLUTION_POINTS.town);
+    expect(LIGHT_POLLUTION_POINTS.town).toBeLessThan(LIGHT_POLLUTION_POINTS.countryside);
+    expect(LIGHT_POLLUTION_POINTS.countryside).toBeLessThan(LIGHT_POLLUTION_POINTS.dark_site);
+    expect(LIGHT_POLLUTION_POINTS.dark_site).toBe(20);
+  });
+
+  it("penalises low cloud more than thin high cloud of the same percentage", () => {
+    const lowOnly = computeEffectiveCloud(60, 0, 0, 60);
+    const highOnly = computeEffectiveCloud(0, 0, 60, 60);
+    expect(lowOnly).toBeGreaterThan(highOnly);
+    expect(computeEffectiveCloud(0, 0, 0, 0)).toBe(0);
+    expect(computeEffectiveCloud(100, 100, 100, 100)).toBe(100);
+  });
+});
+
+describe("Real Open-Meteo fixtures", () => {
+  it("parses and scores the saved real Belfast Open-Meteo forecast fixture", () => {
+    const parsed = parseForecastResponse(forecastFixture as OpenMeteoForecastResponse);
+    expect(parsed.length).toBe(48);
+    expect(parsed[0].timeIso).toBe("2026-12-04T00:00:00.000Z");
+
+    const result = scoreStargazingNight({
+      lat: BELFAST.lat,
+      lon: BELFAST.lon,
+      lightPollution: "city",
+      forecast: forecastFixture as OpenMeteoForecastResponse,
+      referenceDate: new Date("2026-12-04T16:50:00Z"),
+    });
+
+    // Real Belfast forecast on 2026-12-04 night has 85-100% cloud cover all night
+    expect(result.isTooLight).toBe(false);
+    expect(result.hourly.length).toBeGreaterThanOrEqual(12);
+    expect(result.cloudOverride).toBe(true);
+    expect(result.verdict).toBe("No");
+    expect(result.twilight.darkHours).toBeGreaterThan(12);
+
+    // Real Belfast forecast clears on 2026-12-05 evening (0% cloud 18:00-22:00 UTC)
+    const nextEvening = scoreStargazingNight({
+      lat: BELFAST.lat,
+      lon: BELFAST.lon,
+      lightPollution: "dark_site",
+      forecast: forecastFixture as OpenMeteoForecastResponse,
+      referenceDate: new Date("2026-12-05T12:00:00Z"),
+    });
+    expect(nextEvening.cloudOverride).toBe(false);
+    expect(nextEvening.hourly.length).toBeGreaterThanOrEqual(5);
+    expect(nextEvening.verdict).toBe("Yes");
+  });
+
+  it("does not trigger cloud override when clear breaks appear during the night", () => {
+    const forecast = makeUniformForecast("2026-01-18T00:00:00Z", 48, {
+      total: 100,
+      low: 100,
+      mid: 100,
+      high: 100,
+    });
+    // Clear the sky from 00:00 to 05:00 on 2026-01-19 (hours 24..29)
+    for (let i = 24; i <= 29; i++) {
+      forecast.hourly.cloud_cover[i] = 0;
+      forecast.hourly.cloud_cover_low[i] = 0;
+      forecast.hourly.cloud_cover_mid[i] = 0;
+      forecast.hourly.cloud_cover_high[i] = 0;
+    }
+
+    const result = scoreStargazingNight({
+      lat: OM_DARK_SKY_PARK.lat,
+      lon: OM_DARK_SKY_PARK.lon,
+      lightPollution: "dark_site",
+      forecast,
+      referenceDate: new Date("2026-01-18T12:00:00Z"),
+    });
+
+    expect(result.cloudOverride).toBe(false);
+    expect(result.score).not.toBeNull();
+    expect(result.score as number).toBeGreaterThanOrEqual(65);
+  });
+
+  it("parses the saved real Open-Meteo geocoding fixture for Belfast", () => {
+    const places = parseGeocodingResponse(geocodingFixture);
+    expect(places.length).toBeGreaterThan(0);
+    expect(places[0].name).toBe("Belfast");
+    expect(places[0].region).toContain("Northern Ireland");
+    expect(places[0].lat).toBeCloseTo(54.597, 2);
+    expect(places[0].lon).toBeCloseTo(-5.925, 2);
+    expect(places[0].suggestedLightPollution).toBe("city");
+  });
+
+  it("builds valid Open-Meteo API URLs", () => {
+    const forecastUrl = buildForecastUrl(54.5973, -5.9301);
+    expect(forecastUrl).toContain("https://api.open-meteo.com/v1/forecast");
+    expect(forecastUrl).toContain("cloud_cover_low");
+    expect(forecastUrl).toContain("cloud_cover_mid");
+    expect(forecastUrl).toContain("cloud_cover_high");
+
+    const geoUrl = buildGeocodingUrl("Omagh");
+    expect(geoUrl).toContain("https://geocoding-api.open-meteo.com/v1/search");
+    expect(geoUrl).toContain("name=Omagh");
+  });
+});
+
+describe("Astronomy and dark sites", () => {
+  it("hard-codes OM Dark Sky Park first with exact coordinates and calculates distance", () => {
+    expect(DARK_SITES[0].name).toBe("OM Dark Sky Park");
+    expect(DARK_SITES[0].lat).toBe(54.71022);
+    expect(DARK_SITES[0].lon).toBe(-6.87889);
+
+    const dist = haversineKm(BELFAST.lat, BELFAST.lon, OM_DARK_SKY_PARK.lat, OM_DARK_SKY_PARK.lon);
+    expect(dist).toBeGreaterThan(55);
+    expect(dist).toBeLessThan(70);
+
+    const withDist = getDarkSitesWithDistance(BELFAST.lat, BELFAST.lon);
+    expect(withDist[0].id).toBe("om-dark-sky-park");
+    expect(withDist[0].distanceKm).toBeCloseTo(dist, 1);
+    expect(withDist[0].distanceMiles).toBeCloseTo(dist * 0.621371, 1);
+  });
+
+  it("maps phase values around the lunar cycle to all eight names", () => {
+    expect(getMoonPhaseName(0)).toBe("New Moon");
+    expect(getMoonPhaseName(0.99)).toBe("New Moon");
+    expect(getMoonPhaseName(0.12)).toBe("Waxing Crescent");
+    expect(getMoonPhaseName(0.25)).toBe("First Quarter");
+    expect(getMoonPhaseName(0.38)).toBe("Waxing Gibbous");
+    expect(getMoonPhaseName(0.5)).toBe("Full Moon");
+    expect(getMoonPhaseName(0.62)).toBe("Waning Gibbous");
+    expect(getMoonPhaseName(0.75)).toBe("Last Quarter");
+    expect(getMoonPhaseName(0.88)).toBe("Waning Crescent");
+  });
+
+  it("computes winter twilight window cleanly for Belfast even after midnight", () => {
+    const evening = getTwilightInfo(new Date("2026-12-04T20:00:00Z"), BELFAST.lat, BELFAST.lon);
+    const postMidnight = getTwilightInfo(new Date("2026-12-05T02:00:00Z"), BELFAST.lat, BELFAST.lon);
+
+    expect(evening.isTooLight).toBe(false);
+    expect(postMidnight.isTooLight).toBe(false);
+    // Both timestamps belong to the same Dec 4 -> Dec 5 night
+    expect(evening.darkStart?.toISOString().slice(0, 13)).toBe(
+      postMidnight.darkStart?.toISOString().slice(0, 13),
+    );
+    expect(evening.darkEnd?.toISOString().slice(0, 13)).toBe(
+      postMidnight.darkEnd?.toISOString().slice(0, 13),
+    );
+  });
+});
+
+describe("Device location storage", () => {
+  it("saves and reloads a valid location and ignores corrupt data", () => {
+    const backing = new Map<string, string>();
+    const store = {
+      getItem: (k: string) => backing.get(k) ?? null,
+      setItem: (k: string, v: string) => {
+        backing.set(k, v);
+      },
+    };
+
+    const loc: StarLocation = {
+      name: "Carrickfergus",
+      region: "Northern Ireland",
+      lat: 54.7158,
+      lon: -5.8058,
+      lightPollution: "town",
+    };
+
+    saveLocation(loc, store);
+    expect(loadSavedLocation(store)).toEqual(loc);
+
+    backing.set("rdev-stars-location-v1", "{bad json");
+    expect(loadSavedLocation(store)).toBeNull();
+  });
+});
