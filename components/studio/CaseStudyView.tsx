@@ -97,6 +97,7 @@ function SectionBody({ section }: { section: CaseSection }) {
             >
               {section.link.label}
               <ExternalLinkIcon className="h-3.5 w-3.5 shrink-0" />
+              <span className="sr-only"> (opens in a new tab)</span>
             </a>
           ) : (
             <Link href={section.link.href} className="mb-text-link">
@@ -165,6 +166,7 @@ export function CaseStudyView({ slug }: { slug: string }) {
               >
                 {study.link.label}
                 <ExternalLinkIcon className="h-3.5 w-3.5 shrink-0" />
+                <span className="sr-only"> (opens in a new tab)</span>
               </a>
             ) : (
               <Link href={quote} className="mb-btn-primary w-full sm:w-auto">
@@ -202,6 +204,7 @@ export function CaseStudyView({ slug }: { slug: string }) {
                 >
                   {study.link.href.replace(/^https?:\/\//, "").replace(/\/$/, "")}
                   <ExternalLinkIcon className="h-3.5 w-3.5 shrink-0" />
+                  <span className="sr-only"> (opens in a new tab)</span>
                 </a>
               </dd>
             </div>
