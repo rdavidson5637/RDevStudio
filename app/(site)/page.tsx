@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { CASE_STUDIES } from "@/components/studio/case-studies";
+import { CASE_STUDIES, HOME_CASE_SLUGS } from "@/components/studio/case-studies";
 import { STUDIO_RHYTHM, STUDIO_WHATSAPP_URL } from "@/components/studio/content";
 import { WhatsAppIcon } from "@/components/studio/icons";
 import { FAQStructuredData } from "@/components/FAQStructuredData";
@@ -31,25 +31,14 @@ export const metadata = createPageMetadata({
 const FEATURED = CASE_STUDIES.find((study) => study.slug === "rondo");
 
 /**
- * Selected Work carousel order from RD-CAROUSEL-01 (same order as RD-WORK-01).
- * Name, summary, context, link and visual all come from CASE_STUDIES so the
- * carousel cannot drift from the case study pages. Status labels are the
- * RD-WORK-01 strings: on main the case-studies status fields do not carry
- * those strings yet, so they are set here until RD-WORK-01 lands on main.
- * RV's Cold Brew is the exception: the brief says leave its label as-is
- * until the domain move, so it reads the study status directly.
+ * Selected Work carousel order from RD-CAROUSEL-01 / RD-WORK-01.
+ * Name, summary, context, link, visual and status label all come directly
+ * from CASE_STUDIES via HOME_CASE_SLUGS so the carousel cannot drift from
+ * /work or the individual case study pages.
  */
-const SELECTED_WORK: readonly { slug: string; statusLabel?: string }[] = [
-  { slug: "rvs-cold-brew" },
-  { slug: "rondo", statusLabel: "Live pilot - Grove Utd 3rds" },
-  { slug: "shelterlink", statusLabel: "Built - with Assisi for review" },
-  { slug: "crosskennan", statusLabel: "Preview - in review" },
-  { slug: "assisi" },
-];
-
-const WORK: readonly WorkCarouselItem[] = SELECTED_WORK.flatMap(({ slug, statusLabel }) => {
+const WORK: readonly WorkCarouselItem[] = HOME_CASE_SLUGS.flatMap((slug) => {
   const study = CASE_STUDIES.find((item) => item.slug === slug);
-  return study ? [{ study, statusLabel: statusLabel ?? study.status }] : [];
+  return study ? [{ study, statusLabel: study.status }] : [];
 });
 
 const GAME_NAMES: Record<string, string> = {

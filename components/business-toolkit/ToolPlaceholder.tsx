@@ -23,7 +23,7 @@ export function ToolPlaceholder({ tool }: ToolPlaceholderProps) {
       <div className="container-wide px-6">
         <Link
           href="/toolkit"
-          className="text-sm font-medium text-secondary transition-colors hover:text-accent"
+          className="inline-flex min-h-11 items-center text-sm font-medium text-secondary transition-colors hover:text-accent"
         >
           ← Business Toolkit
         </Link>

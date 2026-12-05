@@ -152,7 +152,6 @@ export function WorkCarousel({ items }: { items: readonly WorkCarouselItem[] }) 
               key={item.study.slug}
               type="button"
               onClick={() => goTo(slideIndex)}
-              aria-label={`Show ${item.study.name}`}
               aria-current={slideIndex === index ? "true" : undefined}
               className={`inline-flex min-h-11 min-w-11 items-center justify-center px-2 text-sm font-bold tabular-nums transition-colors ${
                 slideIndex === index
