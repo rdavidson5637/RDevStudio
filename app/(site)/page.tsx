@@ -47,6 +47,27 @@ const GAME_NAMES: Record<string, string> = {
   "pub-quiz": "Pub Quiz",
 };
 
+const HOME_LAB_PROJECTS = [
+  {
+    id: "stars",
+    title: "Stargazing Tonight",
+    shortLabel: "Stars",
+    href: "/stars",
+    description:
+      "Is it worth going out tonight? Cloud, moon, ISS passes and dark sky sites for Belfast and beyond.",
+    cta: "Open Stargazing Tonight",
+  },
+  {
+    id: "swim",
+    title: "Sea Swim Checker",
+    shortLabel: "Sea Swim",
+    href: "/swim",
+    description:
+      "Red, Amber or Green ratings for 187 designated beaches in Ireland and Northern Ireland.",
+    cta: "Open Sea Swim Checker",
+  },
+] as const;
+
 const HANDOVER = [
   { term: "The domain", detail: "It's yours, not mine." },
   { term: "The content", detail: "Every word and photo on the site." },
@@ -206,6 +227,38 @@ export default function HomePage() {
                 <span className="sr-only"> (opens in a new tab)</span>
               </a>
             </li>
+            {HOME_LAB_PROJECTS.map((project) => (
+              <li
+                key={project.id}
+                className="grid grid-cols-[7rem_minmax(0,1fr)] items-center gap-5 py-5 sm:grid-cols-[10rem_minmax(0,1fr)_auto] sm:gap-6"
+              >
+                <div
+                  aria-hidden="true"
+                  className="flex aspect-[16/9] w-full flex-col overflow-hidden border border-[var(--mb-line)] bg-[var(--mb-surface)]"
+                >
+                  <div className="border-b border-[var(--mb-line)] bg-[var(--mb-raised)] px-2 py-0.5">
+                    <span className="mb-caption block truncate text-[var(--mb-muted)]">
+                      {project.href}
+                    </span>
+                  </div>
+                  <div className="flex flex-1 items-end px-2 py-1.5">
+                    <span className="mb-preview-title truncate text-[var(--mb-ink)]">
+                      {project.shortLabel}
+                    </span>
+                  </div>
+                </div>
+                <div className="min-w-0">
+                  <h3 className="mb-step-title text-[var(--mb-ink)]">{project.title}</h3>
+                  <p className="mb-prose mt-1">{project.description}</p>
+                </div>
+                <Link
+                  href={project.href}
+                  className="mb-text-link col-span-2 sm:col-span-1 sm:justify-self-end"
+                >
+                  {project.cta}
+                </Link>
+              </li>
+            ))}
           </ul>
         </div>
       </section>
