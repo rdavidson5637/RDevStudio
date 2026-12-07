@@ -38,9 +38,12 @@ describe.skipIf(!hasKey || inCi)(
       expect(snap.nextHigh!.type).toBe("HIGH");
       expect(snap.nextLow!.type).toBe("LOW");
 
-      // Printed so Ryan can compare against the official ADMIRALTY EasyTide page.
+      expect(snap.stationId).toBeTruthy();
+
+      // Printed so Ryan can compare against the official ADMIRALTY EasyTide page and, if he
+      // saves a fixture, use the station ID (docs/rd-fix3-04/LIVE-TIDES.md step 4).
       console.info(
-        `Live NI tides for ${beach!.name} at station ${snap.stationName}: ` +
+        `Live NI tides for ${beach!.name} at station ${snap.stationName} (ID ${snap.stationId}): ` +
           `next high ${snap.nextHigh!.timeIso}, next low ${snap.nextLow!.timeIso}`,
       );
     }, 30000);
