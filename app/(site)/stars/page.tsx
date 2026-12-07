@@ -6,7 +6,7 @@ export const dynamic = "force-static";
 export const metadata = createPageMetadata({
   title: "Stargazing Tonight",
   description:
-    "Should you go out stargazing tonight? One-answer score, best 2-hour window, hourly cloud cover from Open-Meteo, moon and twilight, visible ISS passes, and dark sky sites in Northern Ireland.",
+    "Should you go out stargazing tonight? Cloud score, best 2-hour window, moon, visible ISS passes, constellations, planets tonight, upcoming meteor showers, a dark-sky calendar and NI dark sky sites.",
   path: "/stars",
 });
 

@@ -25,8 +25,14 @@ jobs:
       - name: Lint
         run: npm run lint
 
-      - name: Design lint
+      - name: Design check
         run: npm run lint:design
+
+      - name: Verify meteor showers
+        run: npm run verify:meteor-showers
+
+      - name: Verify planets
+        run: npm run verify:planets
 
       - name: Generate Next.js types
         run: npx next typegen
@@ -37,5 +43,8 @@ jobs:
       - name: Test
         run: npm test
 
+      # Full production build, same command Vercel runs. It needs no secrets:
+      # checked on 7 Dec 2026 in a clean worktree with an empty environment
+      # (env -i, no .env files), exit 0. No env vars are set here on purpose.
       - name: Build
         run: npm run build

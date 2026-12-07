@@ -1,0 +1,170 @@
+{
+  "source": "OM Dark Sky Park and Observatory (Mid Ulster District Council) - omdarksky.com/whats-on/",
+  "sourceUrl": "https://omdarksky.com/whats-on/",
+  "verifiedAtIso": "2026-12-07T02:15:00Z",
+  "publishedFrom": "2026-12-11",
+  "publishedThrough": "2027-03-31",
+  "count": 16,
+  "events": [
+    {
+      "id": "om-new-moon-2026-12-11",
+      "title": "New Moon Observing Session",
+      "date": "2026-12-11",
+      "timeLabel": "18:00 to 19:30",
+      "location": "OM Dark Sky Park, Davagh Forest",
+      "category": "observing",
+      "summary": "Guided dark-sky observing around the December new moon, with an indoor programme if cloud blocks the sky.",
+      "sourceUrl": "https://omdarksky.com/guided-tours/new-moon-observing-sessions/"
+    },
+    {
+      "id": "om-astronomy-beyond-2026-12-12",
+      "title": "Astronomy & Beyond: Observing the Universe",
+      "date": "2026-12-12",
+      "timeLabel": "18:00 to 19:00",
+      "location": "OM Dark Sky Park, Davagh Forest",
+      "category": "family",
+      "summary": "Family space and observing session for younger stargazers at OM Dark Sky Park.",
+      "sourceUrl": "https://omdarksky.com/guided-tours/astronomy-beyond/"
+    },
+    {
+      "id": "om-lunar-observing-2026-12-18",
+      "title": "Lunar Observing Session (Winter Solstice Special)",
+      "date": "2026-12-18",
+      "timeLabel": "17:00 to 18:30",
+      "location": "Beaghmore Stone Circles, OM Dark Sky Park",
+      "category": "observing",
+      "summary": "Monthly telescope and binocular session focused on the partially lit Moon, held at Beaghmore Stone Circles for the Winter Solstice.",
+      "sourceUrl": "https://omdarksky.com/guided-tours/lunar-observing-session/"
+    },
+    {
+      "id": "om-stars-and-stones-2027-01-02",
+      "title": "Stars and Stones Explored (Quadrantids weekend)",
+      "date": "2027-01-02",
+      "timeLabel": "16:00 to 19:00",
+      "location": "OM Dark Sky Park to Beaghmore Stone Circles",
+      "category": "guided-walk",
+      "summary": "Guided walk from Davagh Forest to Beaghmore Stone Circles covering local astronomy and archaeology on the Quadrantid meteor shower weekend.",
+      "sourceUrl": "https://omdarksky.com/guided-tours/stars-and-stones-explored/"
+    },
+    {
+      "id": "om-new-moon-2027-01-08",
+      "title": "New Moon Observing Session",
+      "date": "2027-01-08",
+      "timeLabel": "18:00 to 19:30",
+      "location": "OM Dark Sky Park, Davagh Forest",
+      "category": "observing",
+      "summary": "Guided dark-sky observing timed for the January new moon, with an indoor programme if skies are cloudy.",
+      "sourceUrl": "https://omdarksky.com/guided-tours/new-moon-observing-sessions/"
+    },
+    {
+      "id": "om-lunar-observing-2027-01-16",
+      "title": "Lunar Observing Session",
+      "date": "2027-01-16",
+      "timeLabel": "17:00 to 18:30",
+      "location": "OM Dark Sky Park, Davagh Forest",
+      "category": "observing",
+      "summary": "Guided telescope and binocular observing of the partially lit Moon, plus exhibition access.",
+      "sourceUrl": "https://omdarksky.com/guided-tours/lunar-observing-session/"
+    },
+    {
+      "id": "om-astronomy-club-2027-01-29",
+      "title": "AstronOMy Club",
+      "date": "2027-01-29",
+      "timeLabel": "19:00 to 20:00",
+      "location": "OM Dark Sky Park, Davagh Forest",
+      "category": "club",
+      "summary": "Monthly evening astronomy club with the resident astronomer covering what is visible in the winter sky.",
+      "sourceUrl": "https://omdarksky.com/guided-tours/astronomy-club/"
+    },
+    {
+      "id": "om-new-moon-2027-02-06",
+      "title": "New Moon Observing Session",
+      "date": "2027-02-06",
+      "timeLabel": "18:30 to 20:00",
+      "location": "OM Dark Sky Park, Davagh Forest",
+      "category": "observing",
+      "summary": "Guided dark-sky observing timed for the February new moon, with an indoor programme if skies are cloudy.",
+      "sourceUrl": "https://omdarksky.com/guided-tours/new-moon-observing-sessions/"
+    },
+    {
+      "id": "om-lunar-observing-2027-02-13",
+      "title": "Lunar Observing Session",
+      "date": "2027-02-13",
+      "timeLabel": "17:30 to 19:00",
+      "location": "OM Dark Sky Park, Davagh Forest",
+      "category": "observing",
+      "summary": "Guided telescope and binocular observing of the partially lit Moon, plus exhibition access.",
+      "sourceUrl": "https://omdarksky.com/guided-tours/lunar-observing-session/"
+    },
+    {
+      "id": "om-astronomy-beyond-2027-02-14",
+      "title": "Astronomy & Beyond: Lunar Love Special",
+      "date": "2027-02-14",
+      "timeLabel": "15:00 to 16:30",
+      "location": "OM Dark Sky Park, Davagh Forest",
+      "category": "family",
+      "summary": "Family Moon workshop held as part of the NI Science Festival 2027.",
+      "sourceUrl": "https://omdarksky.com/guided-tours/astronomy-beyond/"
+    },
+    {
+      "id": "om-stars-and-stones-2027-02-19",
+      "title": "Stars and Stones Explored",
+      "date": "2027-02-19",
+      "timeLabel": "18:00 to 21:00",
+      "location": "OM Dark Sky Park to Beaghmore Stone Circles",
+      "category": "guided-walk",
+      "summary": "Guided evening walk from Davagh Forest to Beaghmore Stone Circles linking the night sky and local stone circles.",
+      "sourceUrl": "https://omdarksky.com/guided-tours/stars-and-stones-explored/"
+    },
+    {
+      "id": "om-astronomy-club-2027-02-26",
+      "title": "AstronOMy Club",
+      "date": "2027-02-26",
+      "timeLabel": "19:00 to 20:00",
+      "location": "OM Dark Sky Park, Davagh Forest",
+      "category": "club",
+      "summary": "Monthly evening astronomy club with the resident astronomer covering what is visible in the late-winter sky.",
+      "sourceUrl": "https://omdarksky.com/guided-tours/astronomy-club/"
+    },
+    {
+      "id": "om-new-moon-2027-03-06",
+      "title": "New Moon Observing Session",
+      "date": "2027-03-06",
+      "timeLabel": "19:30 to 21:00",
+      "location": "OM Dark Sky Park, Davagh Forest",
+      "category": "observing",
+      "summary": "Guided dark-sky observing timed for the March new moon, with an indoor programme if skies are cloudy.",
+      "sourceUrl": "https://omdarksky.com/guided-tours/new-moon-observing-sessions/"
+    },
+    {
+      "id": "om-lunar-observing-2027-03-14",
+      "title": "Lunar Observing Session",
+      "date": "2027-03-14",
+      "timeLabel": "18:00 to 19:30",
+      "location": "OM Dark Sky Park, Davagh Forest",
+      "category": "observing",
+      "summary": "Guided telescope and binocular observing of the partially lit Moon, plus exhibition access.",
+      "sourceUrl": "https://omdarksky.com/guided-tours/lunar-observing-session/"
+    },
+    {
+      "id": "om-stars-and-stones-2027-03-20",
+      "title": "Stars and Stones Explored (Spring Equinox)",
+      "date": "2027-03-20",
+      "timeLabel": "17:00 to 20:00",
+      "location": "OM Dark Sky Park to Beaghmore Stone Circles",
+      "category": "guided-walk",
+      "summary": "Guided Spring Equinox walk from Davagh Forest to Beaghmore Stone Circles exploring the night sky and stone alignments.",
+      "sourceUrl": "https://omdarksky.com/guided-tours/stars-and-stones-explored/"
+    },
+    {
+      "id": "om-astronomy-club-2027-03-26",
+      "title": "AstronOMy Club",
+      "date": "2027-03-26",
+      "timeLabel": "19:00 to 20:00",
+      "location": "OM Dark Sky Park, Davagh Forest",
+      "category": "club",
+      "summary": "Monthly evening astronomy club with the resident astronomer covering what is visible in the spring sky.",
+      "sourceUrl": "https://omdarksky.com/guided-tours/astronomy-club/"
+    }
+  ]
+}

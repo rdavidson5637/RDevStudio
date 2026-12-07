@@ -1,0 +1,730 @@
+{
+  "source": "U.S. Naval Observatory (USNO) Astronomical Applications API v4.0.1",
+  "sourceUrls": [
+    "https://aa.usno.navy.mil/api/siderealtime",
+    "https://aa.usno.navy.mil/api/celnav"
+  ],
+  "fetchedAtIso": "2026-12-07T01:27:58.124Z",
+  "cases": [
+    {
+      "id": "belfast-winter",
+      "label": "Belfast, Northern Ireland (Winter)",
+      "iso": "2026-01-18T22:00:00Z",
+      "date": "2026-01-18",
+      "time": "22:00:00",
+      "lat": 54.5973,
+      "lon": -5.9301,
+      "siderealTimeUrl": "https://aa.usno.navy.mil/api/siderealtime?date=2026-01-18&time=22:00:00&coords=54.5973,-5.9301&reps=1&intv_mag=1&intv_unit=hours",
+      "celnavUrl": "https://aa.usno.navy.mil/api/celnav?date=2026-01-18&time=22:00:00&coords=54.5973,-5.9301",
+      "siderealtime": {
+        "day": 18,
+        "eqofeq": "0.4137",
+        "gast": "05:53:17.2996",
+        "gmst": "05:53:16.8859",
+        "last": "05:29:34.0756",
+        "lmst": "05:29:33.6619",
+        "month": 1,
+        "ut1time": "22:00:00.0",
+        "year": 2026
+      },
+      "navStars": [
+        {
+          "navStarNumber": 1,
+          "name": "Alpheratz",
+          "decDeg": 29.236558,
+          "ghaDeg": 85.8893,
+          "altitudeDeg": 29.094122,
+          "azimuthDeg": 280.479938
+        },
+        {
+          "navStarNumber": 3,
+          "name": "Schedar",
+          "decDeg": 56.684871,
+          "ghaDeg": 77.825814,
+          "altitudeDeg": 51.262845,
+          "azimuthDeg": 303.458683
+        },
+        {
+          "navStarNumber": 6,
+          "name": "Hamal",
+          "decDeg": 23.587476,
+          "ghaDeg": 56.158387,
+          "altitudeDeg": 41.744149,
+          "azimuthDeg": 250.744031
+        },
+        {
+          "navStarNumber": 8,
+          "name": "Menkar",
+          "decDeg": 4.191831,
+          "ghaDeg": 42.407477,
+          "altitudeDeg": 31.611746,
+          "azimuthDeg": 224.124559
+        },
+        {
+          "navStarNumber": 9,
+          "name": "Mirfak",
+          "decDeg": 49.957125,
+          "ghaDeg": 36.768446,
+          "altitudeDeg": 70.739284,
+          "azimuthDeg": 268.82643
+        },
+        {
+          "navStarNumber": 10,
+          "name": "ALDEBARAN",
+          "decDeg": 16.562047,
+          "ghaDeg": 18.96175,
+          "altitudeDeg": 50.653943,
+          "azimuthDeg": 199.93196
+        },
+        {
+          "navStarNumber": 11,
+          "name": "RIGEL",
+          "decDeg": -8.172639,
+          "ghaDeg": 9.36808,
+          "altitudeDeg": 27.163581,
+          "azimuthDeg": 183.825475
+        },
+        {
+          "navStarNumber": 12,
+          "name": "CAPELLA",
+          "decDeg": 46.025633,
+          "ghaDeg": 8.65898,
+          "altitudeDeg": 81.254729,
+          "azimuthDeg": 192.557693
+        },
+        {
+          "navStarNumber": 13,
+          "name": "Bellatrix",
+          "decDeg": 6.372796,
+          "ghaDeg": 6.683186,
+          "altitudeDeg": 41.771675,
+          "azimuthDeg": 181.003545
+        },
+        {
+          "navStarNumber": 14,
+          "name": "Elnath",
+          "decDeg": 28.629884,
+          "ghaDeg": 6.32958,
+          "altitudeDeg": 64.030967,
+          "azimuthDeg": 180.800769
+        },
+        {
+          "navStarNumber": 15,
+          "name": "Alnilam",
+          "decDeg": -1.186122,
+          "ghaDeg": 3.931409,
+          "altitudeDeg": 34.192167,
+          "azimuthDeg": 177.583955
+        },
+        {
+          "navStarNumber": 16,
+          "name": "BETELGEUSE",
+          "decDeg": 7.411306,
+          "ghaDeg": 359.169433,
+          "altitudeDeg": 42.502784,
+          "azimuthDeg": 170.889167
+        },
+        {
+          "navStarNumber": 18,
+          "name": "SIRIUS",
+          "decDeg": -16.753133,
+          "ghaDeg": 346.740981,
+          "altitudeDeg": 16.79556,
+          "azimuthDeg": 160.80643
+        },
+        {
+          "navStarNumber": 19,
+          "name": "Adhara",
+          "decDeg": -29.00856,
+          "ghaDeg": 343.402182,
+          "altitudeDeg": 4.169478,
+          "azimuthDeg": 160.369222
+        },
+        {
+          "navStarNumber": 20,
+          "name": "PROCYON",
+          "decDeg": 5.156899,
+          "ghaDeg": 333.148539,
+          "altitudeDeg": 33.94178,
+          "azimuthDeg": 139.458161
+        },
+        {
+          "navStarNumber": 21,
+          "name": "POLLUX",
+          "decDeg": 27.961848,
+          "ghaDeg": 331.586469,
+          "altitudeDeg": 53.578743,
+          "azimuthDeg": 122.935776
+        },
+        {
+          "navStarNumber": 25,
+          "name": "Alphard",
+          "decDeg": -8.772615,
+          "ghaDeg": 306.098696,
+          "altitudeDeg": 9.405179,
+          "azimuthDeg": 119.993892
+        },
+        {
+          "navStarNumber": 26,
+          "name": "REGULUS",
+          "decDeg": 11.837534,
+          "ghaDeg": 295.87605,
+          "altitudeDeg": 21.138889,
+          "azimuthDeg": 99.460346
+        },
+        {
+          "navStarNumber": 27,
+          "name": "Dubhe",
+          "decDeg": 61.605481,
+          "ghaDeg": 281.980037,
+          "altitudeDeg": 48.251462,
+          "azimuthDeg": 45.250683
+        },
+        {
+          "navStarNumber": 28,
+          "name": "Denebola",
+          "decDeg": 14.423416,
+          "ghaDeg": 270.720282,
+          "altitudeDeg": 8.747705,
+          "azimuthDeg": 77.377696
+        },
+        {
+          "navStarNumber": 32,
+          "name": "Alioth",
+          "decDeg": 55.81237,
+          "ghaDeg": 254.523112,
+          "altitudeDeg": 33.741035,
+          "azimuthDeg": 38.984419
+        },
+        {
+          "navStarNumber": 34,
+          "name": "Alkaid",
+          "decDeg": 49.177231,
+          "ghaDeg": 241.177319,
+          "altitudeDeg": 23.636625,
+          "azimuthDeg": 35.894633
+        },
+        {
+          "navStarNumber": 40,
+          "name": "Kochab",
+          "decDeg": 74.041312,
+          "ghaDeg": 225.657733,
+          "altitudeDeg": 41.390339,
+          "azimuthDeg": 13.546464
+        },
+        {
+          "navStarNumber": 47,
+          "name": "Eltanin",
+          "decDeg": 51.481738,
+          "ghaDeg": 179.026366,
+          "altitudeDeg": 16.235077,
+          "azimuthDeg": 355.528323
+        },
+        {
+          "navStarNumber": 49,
+          "name": "VEGA",
+          "decDeg": 38.805242,
+          "ghaDeg": 168.872876,
+          "altitudeDeg": 4.543102,
+          "azimuthDeg": 346.743886
+        },
+        {
+          "navStarNumber": 53,
+          "name": "DENEB",
+          "decDeg": 45.37341,
+          "ghaDeg": 137.750122,
+          "altitudeDeg": 17.983763,
+          "azimuthDeg": 326.604734
+        },
+        {
+          "navStarNumber": 57,
+          "name": "Markab",
+          "decDeg": 15.346147,
+          "ghaDeg": 101.809714,
+          "altitudeDeg": 9.119115,
+          "azimuthDeg": 283.699564
+        }
+      ]
+    },
+    {
+      "id": "belfast-autumn",
+      "label": "Belfast, Northern Ireland (Autumn)",
+      "iso": "2026-09-15T22:00:00Z",
+      "date": "2026-09-15",
+      "time": "22:00:00",
+      "lat": 54.5973,
+      "lon": -5.9301,
+      "siderealTimeUrl": "https://aa.usno.navy.mil/api/siderealtime?date=2026-09-15&time=22:00:00&coords=54.5973,-5.9301&reps=1&intv_mag=1&intv_unit=hours",
+      "celnavUrl": "https://aa.usno.navy.mil/api/celnav?date=2026-09-15&time=22:00:00&coords=54.5973,-5.9301",
+      "siderealtime": {
+        "day": 15,
+        "eqofeq": "0.5365",
+        "gast": "21:39:30.7109",
+        "gmst": "21:39:30.1744",
+        "last": "21:15:47.4869",
+        "lmst": "21:15:46.9504",
+        "month": 9,
+        "ut1time": "22:00:00.0",
+        "year": 2026
+      },
+      "navStars": [
+        {
+          "navStarNumber": 1,
+          "name": "Alpheratz",
+          "decDeg": 29.2404,
+          "ghaDeg": 322.427577,
+          "altitudeDeg": 49.890867,
+          "azimuthDeg": 111.193757
+        },
+        {
+          "navStarNumber": 3,
+          "name": "Schedar",
+          "decDeg": 56.684685,
+          "ghaDeg": 314.359763,
+          "altitudeDeg": 61.512221,
+          "azimuthDeg": 64.432198
+        },
+        {
+          "navStarNumber": 4,
+          "name": "Diphda",
+          "decDeg": -17.836443,
+          "ghaDeg": 313.637702,
+          "altitudeDeg": 5.027476,
+          "azimuthDeg": 130.885029
+        },
+        {
+          "navStarNumber": 6,
+          "name": "Hamal",
+          "decDeg": 23.590245,
+          "ghaDeg": 292.700555,
+          "altitudeDeg": 28.645194,
+          "azimuthDeg": 88.935343
+        },
+        {
+          "navStarNumber": 8,
+          "name": "Menkar",
+          "decDeg": 4.197162,
+          "ghaDeg": 278.952929,
+          "altitudeDeg": 5.170744,
+          "azimuthDeg": 90.026947
+        },
+        {
+          "navStarNumber": 9,
+          "name": "Mirfak",
+          "decDeg": 49.954368,
+          "ghaDeg": 273.311236,
+          "altitudeDeg": 37.369644,
+          "azimuthDeg": 53.971843
+        },
+        {
+          "navStarNumber": 10,
+          "name": "ALDEBARAN",
+          "decDeg": 16.563969,
+          "ghaDeg": 255.51029,
+          "altitudeDeg": 2.214391,
+          "azimuthDeg": 64.0194
+        },
+        {
+          "navStarNumber": 12,
+          "name": "CAPELLA",
+          "decDeg": 46.022387,
+          "ghaDeg": 245.207955,
+          "altitudeDeg": 22.398583,
+          "azimuthDeg": 40.213256
+        },
+        {
+          "navStarNumber": 14,
+          "name": "Elnath",
+          "decDeg": 28.629299,
+          "ghaDeg": 242.879594,
+          "altitudeDeg": 6.501435,
+          "azimuthDeg": 47.771756
+        },
+        {
+          "navStarNumber": 27,
+          "name": "Dubhe",
+          "decDeg": 61.606537,
+          "ghaDeg": 158.543902,
+          "altitudeDeg": 28.192803,
+          "azimuthDeg": 345.630318
+        },
+        {
+          "navStarNumber": 32,
+          "name": "Alioth",
+          "decDeg": 55.816547,
+          "ghaDeg": 131.082309,
+          "altitudeDeg": 29.136143,
+          "azimuthDeg": 328.269379
+        },
+        {
+          "navStarNumber": 34,
+          "name": "Alkaid",
+          "decDeg": 49.182435,
+          "ghaDeg": 117.732891,
+          "altitudeDeg": 28.438772,
+          "azimuthDeg": 316.355478
+        },
+        {
+          "navStarNumber": 37,
+          "name": "ARCTURUS",
+          "decDeg": 19.045545,
+          "ghaDeg": 110.659388,
+          "altitudeDeg": 7.281993,
+          "azimuthDeg": 292.834471
+        },
+        {
+          "navStarNumber": 40,
+          "name": "Kochab",
+          "decDeg": 74.048405,
+          "ghaDeg": 102.220545,
+          "altitudeDeg": 50.020094,
+          "azimuthDeg": 334.839488
+        },
+        {
+          "navStarNumber": 41,
+          "name": "Alphecca",
+          "decDeg": 26.627849,
+          "ghaDeg": 90.923452,
+          "altitudeDeg": 24.23741,
+          "azimuthDeg": 282.416108
+        },
+        {
+          "navStarNumber": 44,
+          "name": "Sabik",
+          "decDeg": -15.757347,
+          "ghaDeg": 66.898141,
+          "altitudeDeg": 2.821539,
+          "azimuthDeg": 237.40643
+        },
+        {
+          "navStarNumber": 46,
+          "name": "Rasalhague",
+          "decDeg": 12.543477,
+          "ghaDeg": 60.832115,
+          "altitudeDeg": 30.14357,
+          "azimuthDeg": 247.447826
+        },
+        {
+          "navStarNumber": 47,
+          "name": "Eltanin",
+          "decDeg": 51.489847,
+          "ghaDeg": 55.569244,
+          "altitudeDeg": 60.623301,
+          "azimuthDeg": 284.719632
+        },
+        {
+          "navStarNumber": 49,
+          "name": "VEGA",
+          "decDeg": 38.812742,
+          "ghaDeg": 45.414108,
+          "altitudeDeg": 59.236024,
+          "azimuthDeg": 255.613747
+        },
+        {
+          "navStarNumber": 50,
+          "name": "Nunki",
+          "decDeg": -26.263232,
+          "ghaDeg": 40.643057,
+          "altitudeDeg": 3.805642,
+          "azimuthDeg": 210.784362
+        },
+        {
+          "navStarNumber": 51,
+          "name": "ALTAIR",
+          "decDeg": 8.94196,
+          "ghaDeg": 26.851644,
+          "altitudeDeg": 41.394721,
+          "azimuthDeg": 208.048874
+        },
+        {
+          "navStarNumber": 53,
+          "name": "DENEB",
+          "decDeg": 45.379812,
+          "ghaDeg": 14.28679,
+          "altitudeDeg": 79.347684,
+          "azimuthDeg": 213.521982
+        },
+        {
+          "navStarNumber": 54,
+          "name": "Enif",
+          "decDeg": 10.000721,
+          "ghaDeg": 358.497044,
+          "altitudeDeg": 45.013529,
+          "azimuthDeg": 169.617645
+        },
+        {
+          "navStarNumber": 56,
+          "name": "FOMALHAUT",
+          "decDeg": -29.478251,
+          "ghaDeg": 340.088353,
+          "altitudeDeg": 3.025791,
+          "azimuthDeg": 157.667066
+        },
+        {
+          "navStarNumber": 57,
+          "name": "Markab",
+          "decDeg": 15.352151,
+          "ghaDeg": 338.347756,
+          "altitudeDeg": 45.312576,
+          "azimuthDeg": 140.585895
+        }
+      ]
+    },
+    {
+      "id": "sydney-winter",
+      "label": "Sydney, Australia (Southern Winter)",
+      "iso": "2026-07-15T12:00:00Z",
+      "date": "2026-07-15",
+      "time": "12:00:00",
+      "lat": -33.8688,
+      "lon": 151.2093,
+      "siderealTimeUrl": "https://aa.usno.navy.mil/api/siderealtime?date=2026-07-15&time=12:00:00&coords=-33.8688,151.2093&reps=1&intv_mag=1&intv_unit=hours",
+      "celnavUrl": "https://aa.usno.navy.mil/api/celnav?date=2026-07-15&time=12:00:00&coords=-33.8688,151.2093",
+      "siderealtime": {
+        "day": 15,
+        "eqofeq": "0.5620",
+        "gast": "07:33:25.7388",
+        "gmst": "07:33:25.1768",
+        "last": "17:38:15.9708",
+        "lmst": "17:38:15.4088",
+        "month": 7,
+        "ut1time": "12:00:00.0",
+        "year": 2026
+      },
+      "navStars": [
+        {
+          "navStarNumber": 2,
+          "name": "Ankaa",
+          "decDeg": -42.156383,
+          "ghaDeg": 106.45359,
+          "altitudeDeg": 14.035057,
+          "azimuthDeg": 131.713525
+        },
+        {
+          "navStarNumber": 5,
+          "name": "ACHERNAR",
+          "decDeg": -57.095769,
+          "ghaDeg": 88.678556,
+          "altitudeDeg": 13.980928,
+          "azimuthDeg": 151.035347
+        },
+        {
+          "navStarNumber": 22,
+          "name": "Avior",
+          "decDeg": -59.595111,
+          "ghaDeg": 347.604996,
+          "altitudeDeg": 9.461986,
+          "azimuthDeg": 199.747114
+        },
+        {
+          "navStarNumber": 23,
+          "name": "Suhail",
+          "decDeg": -43.541055,
+          "ghaDeg": 336.120504,
+          "altitudeDeg": 1.084295,
+          "azimuthDeg": 215.204621
+        },
+        {
+          "navStarNumber": 24,
+          "name": "Miaplacidus",
+          "decDeg": -69.828142,
+          "ghaDeg": 335.005332,
+          "altitudeDeg": 20.7289,
+          "azimuthDeg": 197.305995
+        },
+        {
+          "navStarNumber": 29,
+          "name": "Gienah",
+          "decDeg": -17.691036,
+          "ghaDeg": 289.063603,
+          "altitudeDeg": 17.638158,
+          "azimuthDeg": 260.175167
+        },
+        {
+          "navStarNumber": 30,
+          "name": "ACRUX",
+          "decDeg": -63.251521,
+          "ghaDeg": 286.338157,
+          "altitudeDeg": 35.326833,
+          "azimuthDeg": 212.593454
+        },
+        {
+          "navStarNumber": 31,
+          "name": "Gacrux",
+          "decDeg": -57.266802,
+          "ghaDeg": 285.196652,
+          "altitudeDeg": 35.052106,
+          "azimuthDeg": 219.942854
+        },
+        {
+          "navStarNumber": 33,
+          "name": "SPICA",
+          "decDeg": -11.300965,
+          "ghaDeg": 271.706553,
+          "altitudeDeg": 28.680214,
+          "azimuthDeg": 275.632392
+        },
+        {
+          "navStarNumber": 35,
+          "name": "HADAR",
+          "decDeg": -60.505867,
+          "ghaDeg": 261.925016,
+          "altitudeDeg": 46.913486,
+          "azimuthDeg": 215.213064
+        },
+        {
+          "navStarNumber": 36,
+          "name": "Menkent",
+          "decDeg": -36.503738,
+          "ghaDeg": 261.291161,
+          "altitudeDeg": 47.545778,
+          "azimuthDeg": 250.867416
+        },
+        {
+          "navStarNumber": 37,
+          "name": "ARCTURUS",
+          "decDeg": 19.045875,
+          "ghaDeg": 259.135127,
+          "altitudeDeg": 18.603532,
+          "azimuthDeg": 309.836913
+        },
+        {
+          "navStarNumber": 38,
+          "name": "RIGIL KENTAURUS",
+          "decDeg": -60.949696,
+          "ghaDeg": 252.996058,
+          "altitudeDeg": 50.914106,
+          "azimuthDeg": 212.478551
+        },
+        {
+          "navStarNumber": 39,
+          "name": "Zubenelgenubi",
+          "decDeg": -16.153262,
+          "ghaDeg": 250.265203,
+          "altitudeDeg": 48.815869,
+          "azimuthDeg": 284.96756
+        },
+        {
+          "navStarNumber": 41,
+          "name": "Alphecca",
+          "decDeg": 26.627392,
+          "ghaDeg": 239.398324,
+          "altitudeDeg": 22.896428,
+          "azimuthDeg": 330.390637
+        },
+        {
+          "navStarNumber": 42,
+          "name": "ANTARES",
+          "decDeg": -26.491835,
+          "ghaDeg": 225.590587,
+          "altitudeDeg": 73.74104,
+          "azimuthDeg": 292.492421
+        },
+        {
+          "navStarNumber": 43,
+          "name": "Atria",
+          "decDeg": -69.077563,
+          "ghaDeg": 220.467298,
+          "altitudeDeg": 54.185979,
+          "azimuthDeg": 187.094782
+        },
+        {
+          "navStarNumber": 44,
+          "name": "Sabik",
+          "decDeg": -15.757711,
+          "ghaDeg": 215.374433,
+          "altitudeDeg": 70.941511,
+          "azimuthDeg": 340.249031
+        },
+        {
+          "navStarNumber": 45,
+          "name": "Shaula",
+          "decDeg": -37.123502,
+          "ghaDeg": 209.495012,
+          "altitudeDeg": 86.695206,
+          "azimuthDeg": 189.7888
+        },
+        {
+          "navStarNumber": 46,
+          "name": "Rasalhague",
+          "decDeg": 12.541874,
+          "ghaDeg": 209.308304,
+          "altitudeDeg": 43.58671,
+          "azimuthDeg": 359.302449
+        },
+        {
+          "navStarNumber": 47,
+          "name": "Eltanin",
+          "decDeg": 51.486789,
+          "ghaDeg": 204.042091,
+          "altitudeDeg": 4.5424,
+          "azimuthDeg": 2.96418
+        },
+        {
+          "navStarNumber": 48,
+          "name": "Kaus Australis",
+          "decDeg": -34.371492,
+          "ghaDeg": 196.864491,
+          "altitudeDeg": 80.119634,
+          "azimuthDeg": 96.257358
+        },
+        {
+          "navStarNumber": 49,
+          "name": "VEGA",
+          "decDeg": 38.809316,
+          "ghaDeg": 193.889605,
+          "altitudeDeg": 16.0205,
+          "azimuthDeg": 12.033186
+        },
+        {
+          "navStarNumber": 50,
+          "name": "Nunki",
+          "decDeg": -26.262647,
+          "ghaDeg": 189.120812,
+          "altitudeDeg": 71.397005,
+          "azimuthDeg": 71.12511
+        },
+        {
+          "navStarNumber": 51,
+          "name": "ALTAIR",
+          "decDeg": 8.939594,
+          "ghaDeg": 175.330271,
+          "altitudeDeg": 36.704707,
+          "azimuthDeg": 42.793891
+        },
+        {
+          "navStarNumber": 52,
+          "name": "Peacock",
+          "decDeg": -56.646876,
+          "ghaDeg": 166.409724,
+          "altitudeDeg": 53.39034,
+          "azimuthDeg": 141.579506
+        },
+        {
+          "navStarNumber": 54,
+          "name": "Enif",
+          "decDeg": 9.99777,
+          "ghaDeg": 146.978389,
+          "altitudeDeg": 16.828127,
+          "azimuthDeg": 65.074178
+        },
+        {
+          "navStarNumber": 55,
+          "name": "Alnair",
+          "decDeg": -46.828153,
+          "ghaDeg": 140.873197,
+          "altitudeDeg": 38.316577,
+          "azimuthDeg": 126.093468
+        },
+        {
+          "navStarNumber": 56,
+          "name": "FOMALHAUT",
+          "decDeg": -29.477666,
+          "ghaDeg": 128.572048,
+          "altitudeDeg": 23.392995,
+          "azimuthDeg": 110.816399
+        }
+      ]
+    }
+  ]
+}
