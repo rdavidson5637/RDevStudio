@@ -25,6 +25,7 @@ export const METEOR_SHOWER_CATALOG_META = {
   source: rawCatalog.source,
   sourceUrls: rawCatalog.sourceUrls,
   license: rawCatalog.license,
+  sourceSha256: rawCatalog.sourceSha256,
   verifiedYears: rawCatalog.verifiedYears,
   verifiedAtIso: rawCatalog.verifiedAtIso,
   count: rawCatalog.count,
@@ -143,6 +144,25 @@ function shiftIsoDate(isoDate: string, deltaDays: number): string {
   const [y, m, d] = parseIsoDateParts(isoDate);
   const shifted = Date.UTC(y, m - 1, d + deltaDays, 12, 0, 0);
   return toIsoDateUtc(shifted);
+}
+
+function endOfUtcDayMs(isoDate: string): number {
+  const [y, m, d] = parseIsoDateParts(isoDate);
+  return Date.UTC(y, m - 1, d, 23, 59, 59, 999);
+}
+
+/**
+ * Returns the exact UTC millisecond cutoff after which a meteor shower peak is
+ * considered past. Uses the published UTC peak timestamp when available (or
+ * the end of the UTC peak date for broad date-only peaks), capped at the end
+ * of the selected peak viewing night so a stale viewing night is never shown.
+ */
+export function getShowerPeakCutoffMs(
+  peak: MeteorShowerYearPeak,
+  bestNightEndMs: number,
+): number {
+  const peakEndMs = peak.peakUtcIso ? Date.parse(peak.peakUtcIso) : endOfUtcDayMs(peak.peakDate);
+  return Math.min(peakEndMs, bestNightEndMs);
 }
 
 const SHORT_MONTHS = [
@@ -548,21 +568,32 @@ export function getUpcomingMeteorShowers(params: {
       if (!peak) continue;
 
       const bestNight = chooseBestNight(shower, peak, lat, lon);
+      const peakEndMs = peak.peakUtcIso
+        ? Date.parse(peak.peakUtcIso)
+        : endOfUtcDayMs(peak.peakDate);
+      const peakCutoffMs = getShowerPeakCutoffMs(peak, bestNight.windowEndMs);
 
-      // A shower is past once the morning / solar noon after its best peak night has passed.
-      if (refMs > bestNight.windowEndMs) {
+      // Exclude any shower whose recorded peak (or selected peak viewing night) has passed.
+      if (refMs > peakCutoffMs) {
         continue;
       }
 
-      const isPeakTonight = refMs >= bestNight.windowStartMs && refMs <= bestNight.windowEndMs;
+      const isPeakTonight =
+        (refMs >= bestNight.windowStartMs && refMs <= peakCutoffMs) ||
+        (peak.peakUtcIso !== null &&
+          toIsoDateUtc(refMs) === peak.peakDate &&
+          refMs <= peakCutoffMs);
       const peakSortMs = peak.peakUtcIso
         ? Date.parse(peak.peakUtcIso)
         : bestNight.darkStartMs;
 
-      const msUntilBestNight = Math.max(0, bestNight.darkStartMs - refMs);
+      const msUntilTarget = Math.max(
+        0,
+        (peak.peakUtcIso ? peakEndMs : bestNight.darkStartMs) - refMs,
+      );
       const daysUntilPeak = isPeakTonight
         ? 0
-        : Math.max(1, Math.round(msUntilBestNight / MS_PER_DAY));
+        : Math.max(1, Math.round(msUntilTarget / MS_PER_DAY));
 
       const isActiveTonight =
         isPeakTonight ||
@@ -598,6 +629,7 @@ export function getUpcomingMeteorShowers(params: {
         bestNightStartMs: bestNight.darkStartMs,
         bestNightDarkEndMs: bestNight.darkEndMs,
         bestNightEndMs: bestNight.windowEndMs,
+        peakCutoffMs,
         bestNightCall: buildBestNightCall(bestNight, shower),
         daysUntilPeak,
         isPeakTonight,
