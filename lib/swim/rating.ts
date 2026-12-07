@@ -1,4 +1,5 @@
 import { classifyWindRelativeToBeach } from "./coordinates";
+import { daeraIndicatorSeverity, isDaeraNoBathing } from "./daera";
 import type {
   DaeraBeachSnapshot,
   EpaBeachSnapshot,
@@ -531,35 +532,37 @@ export function waterQualityInputFromDaera(
   daera: DaeraBeachSnapshot | null,
 ): SwimWaterQualityInput | null {
   if (!daera) return null;
+  const snapshotIndicator = daera.indicator?.trim() || null;
   const sampleIndicator = daera.latestSample?.indicator?.trim() || null;
-  const siteIndicator = daera.indicator?.trim() || null;
-  const overrideNoBathing =
-    Boolean(daera.overrideActive) && siteIndicator?.toLowerCase() === "nobathing";
-  const sampleNoBathing = sampleIndicator?.toLowerCase() === "nobathing";
-  const siteNoBathing = !daera.overrideActive && siteIndicator?.toLowerCase() === "nobathing";
-  const noBathing = overrideNoBathing || sampleNoBathing || siteNoBathing;
 
-  // Rating uses the latest sample's indicator. An override can add a NoBathing
-  // restriction but must never improve a Poor (or worse) sample to Good.
-  let latestResult = sampleIndicator;
-  if (!latestResult && !noBathing) {
-    latestResult = siteIndicator;
+  // Use the paired (indicator, dataAsOf.sample) from buildDaeraBeachSnapshot so the
+  // rating and the detail page always agree: a Poor/NoBathing override worsens a
+  // Good/Excellent sample, and a newer site record replaces an older sample row
+  // together with its own date. If an active override snapshot was constructed
+  // directly and would mask a worse latestSample, keep the worse sample and its date.
+  let effectiveIndicator = snapshotIndicator;
+  let effectiveSampleAt = daera.dataAsOf.sample ?? null;
+
+  if (
+    daera.overrideActive &&
+    sampleIndicator &&
+    daeraIndicatorSeverity(sampleIndicator) > daeraIndicatorSeverity(snapshotIndicator)
+  ) {
+    effectiveIndicator = sampleIndicator;
+    effectiveSampleAt = daera.latestSample?.sampledAtIso ?? null;
+  } else if (!effectiveIndicator && sampleIndicator) {
+    effectiveIndicator = sampleIndicator;
+    effectiveSampleAt = daera.latestSample?.sampledAtIso ?? null;
   }
-  if (latestResult?.toLowerCase() === "nobathing") {
-    latestResult = null;
-  }
-  if (isPoor(sampleIndicator) && latestResult && !isPoor(latestResult)) {
-    latestResult = sampleIndicator;
-  }
+
+  const noBathing = isDaeraNoBathing(effectiveIndicator);
 
   return {
     activeAlerts: [],
     restriction: noBathing ? "DAERA advises no bathing" : null,
-    latestResult: noBathing && !isPoor(latestResult) ? null : latestResult,
+    latestResult: noBathing ? null : effectiveIndicator,
     annualClassification: null,
-    // Prefer the paired sample timestamp from buildDaeraBeachSnapshot so the
-    // rating never uses a site-level indicator with an unrelated sample date.
-    latestResultAt: daera.dataAsOf.sample ?? daera.latestSample?.sampledAtIso ?? null,
+    latestResultAt: effectiveSampleAt,
   };
 }
 

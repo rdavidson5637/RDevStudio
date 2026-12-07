@@ -53,10 +53,32 @@ export function isInNiBathingSeason(date: Date): boolean {
   return true;
 }
 
+export function isDaeraNoBathing(indicator: string | null | undefined): boolean {
+  const cleaned = indicator?.trim().toLowerCase();
+  if (!cleaned) return false;
+  return cleaned === "nobathing" || cleaned === "no bathing" || cleaned === "no bathing advised";
+}
+
+/**
+ * Severity rank for DAERA water quality indicators (higher = worse).
+ * Used so an override can worsen a beach's status (for example Poor or
+ * NoBathing over a Good/Excellent sample) without masking a worse sample.
+ */
+export function daeraIndicatorSeverity(indicator: string | null | undefined): number {
+  const cleaned = indicator?.trim().toLowerCase();
+  if (!cleaned) return -1;
+  if (isDaeraNoBathing(cleaned)) return 4;
+  if (/\bpoor\b/.test(cleaned)) return 3;
+  if (/\b(satisfactory|sufficient)\b/.test(cleaned)) return 2;
+  if (/\bgood\b/.test(cleaned)) return 1;
+  if (/\bexcellent\b/.test(cleaned)) return 0;
+  return 0;
+}
+
 export function formatDaeraIndicatorLabel(indicator: string | null | undefined): string {
   const cleaned = indicator?.trim();
   if (!cleaned) return "Unknown";
-  if (cleaned.toLowerCase() === "nobathing") return "No bathing advised";
+  if (isDaeraNoBathing(cleaned)) return "No bathing advised";
   return cleaned;
 }
 
@@ -152,43 +174,56 @@ export function buildDaeraBeachSnapshot(params: {
   // Pair indicator and timestamp strictly from the same record so a site-level
   // indicator is never stamped with an unrelated sample's date (or vice versa).
   let indicator: string | null = null;
+  let indicatorSource: "override" | "sample" | "site" | null = null;
   let effectiveSampleIso: string | null = null;
 
-  // An override can replace the displayed indicator, but never improves a Poor (or
-  // worse) latest sample to Good/Excellent. Its edit time is when someone changed the
-  // site record, not when water was sampled, so it is never used as the sample time or
-  // for the stale check. The sample time stays the newest real sample date we have.
+  // An override can worsen the displayed status (for example Poor or NoBathing over a
+  // Good/Excellent sample), but never improves a worse latest sample. Its edit time is
+  // when someone changed the site record, not when water was sampled, so it is never
+  // used as the sample time or for the stale check. When a worse latest sample is kept
+  // over an override, its own sampling timestamp stays paired with it rather than a
+  // newer site sample date.
   const overrideApplied = Boolean(site.overrideActive && site.indicator);
 
   if (overrideApplied) {
     const sampleInd = latestSample?.indicator ?? null;
     const overrideInd = site.indicator;
-    const overrideIsNoBathing = overrideInd?.trim().toLowerCase() === "nobathing";
-    const sampleIsPoor = Boolean(sampleInd && /\bpoor\b/i.test(sampleInd));
-    const overrideIsPoorOrWorse =
-      overrideIsNoBathing || Boolean(overrideInd && /\bpoor\b/i.test(overrideInd));
-    // Keep a Poor latest sample when the override would otherwise mask it as Good.
-    indicator = sampleIsPoor && !overrideIsPoorOrWorse ? sampleInd : overrideInd;
-    effectiveSampleIso = latestIso([latestSample?.sampledAtIso ?? null, site.sampledAtIso]);
+    const keepSample =
+      Boolean(sampleInd) &&
+      daeraIndicatorSeverity(sampleInd) > daeraIndicatorSeverity(overrideInd);
+    if (keepSample && latestSample) {
+      indicator = sampleInd;
+      indicatorSource = "sample";
+      effectiveSampleIso = latestSample.sampledAtIso;
+    } else {
+      indicator = overrideInd;
+      indicatorSource = "override";
+      effectiveSampleIso = latestIso([latestSample?.sampledAtIso ?? null, site.sampledAtIso]);
+    }
   } else if (latestSample?.indicator && site.indicator) {
     const latestSampleMs = Date.parse(latestSample.sampledAtIso);
     const siteSampleMs = site.sampledAtIso ? Date.parse(site.sampledAtIso) : NaN;
 
     if (!Number.isNaN(siteSampleMs) && (Number.isNaN(latestSampleMs) || siteSampleMs > latestSampleMs)) {
       indicator = site.indicator;
+      indicatorSource = "site";
       effectiveSampleIso = site.sampledAtIso;
     } else {
       indicator = latestSample.indicator;
+      indicatorSource = "sample";
       effectiveSampleIso = latestSample.sampledAtIso;
     }
   } else if (latestSample?.indicator) {
     indicator = latestSample.indicator;
+    indicatorSource = "sample";
     effectiveSampleIso = latestSample.sampledAtIso;
   } else if (site.indicator) {
     indicator = site.indicator;
+    indicatorSource = "site";
     effectiveSampleIso = site.sampledAtIso;
   } else {
     indicator = null;
+    indicatorSource = null;
     effectiveSampleIso = latestSample?.sampledAtIso ?? site.sampledAtIso;
   }
 
@@ -208,6 +243,7 @@ export function buildDaeraBeachSnapshot(params: {
     profileUrl: site.profileUrl,
     indicator,
     indicatorLabel: formatDaeraIndicatorLabel(indicator),
+    indicatorSource,
     overrideActive: overrideApplied,
     blueGreenAlgaePresent: latestSample?.blueGreenAlgaePresent ?? false,
     latestSample,

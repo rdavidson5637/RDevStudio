@@ -518,7 +518,9 @@ export interface DaeraBeachSnapshot {
   profileUrl: string | null;
   indicator: string | null;
   indicatorLabel: string;
-  /** True when DAERA's WQI_Override set the indicator instead of a sample result. */
+  /** Which record supplied `indicator`: the active DAERA override, the latest Table 1 sample, or the Layer 0 site record. */
+  indicatorSource?: "override" | "sample" | "site" | null;
+  /** True when DAERA's WQI_Override flag is active on the site record. */
   overrideActive: boolean;
   blueGreenAlgaePresent: boolean;
   latestSample: DaeraSampleResult | null;

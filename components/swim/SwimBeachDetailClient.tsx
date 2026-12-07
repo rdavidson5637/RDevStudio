@@ -532,21 +532,40 @@ export function SwimBeachDetailClient({ beach }: SwimBeachDetailClientProps) {
                 ) : daera ? (
                   <div>
                     <span>
-                      {daera.indicatorLabel} (sample {formatDateOnly(daera.dataAsOf.sample)}
-                      {!daera.overrideActive &&
-                      daera.latestSample &&
-                      daera.latestSample.sampledAtIso === daera.dataAsOf.sample &&
-                      daera.latestSample.eColiCfuPer100ml !== null &&
-                      daera.latestSample.eColiCfuPer100ml !== undefined
-                        ? `; E. coli ${daera.latestSample.eColiCfuPer100ml}, intestinal enterococci ${daera.latestSample.intestinalEnterococciCfuPer100ml ?? "?"}`
-                        : ""}
-                      )
+                      {daera.overrideActive && daera.indicatorSource !== "sample" ? (
+                        <>
+                          {daera.indicatorLabel} (DAERA override; latest sample{" "}
+                          {formatDateOnly(daera.dataAsOf.sample)})
+                        </>
+                      ) : (
+                        <>
+                          {daera.indicatorLabel} (sample {formatDateOnly(daera.dataAsOf.sample)}
+                          {daera.indicatorSource !== "site" &&
+                          daera.latestSample &&
+                          daera.latestSample.sampledAtIso === daera.dataAsOf.sample &&
+                          daera.latestSample.eColiCfuPer100ml !== null &&
+                          daera.latestSample.eColiCfuPer100ml !== undefined
+                            ? `; E. coli ${daera.latestSample.eColiCfuPer100ml}, intestinal enterococci ${daera.latestSample.intestinalEnterococciCfuPer100ml ?? "?"}`
+                            : ""}
+                          )
+                        </>
+                      )}
                     </span>
                     {daera.overrideActive && (
                       <span className="mb-caption mt-1 block">
-                        Status set by a DAERA override, last edited{" "}
-                        {formatDateOnly(daera.dataAsOf.overrideEditedAt)}. The edit date is not a
-                        sample date.
+                        {daera.indicatorSource === "sample" ? (
+                          <>
+                            DAERA site record has an override last edited{" "}
+                            {formatDateOnly(daera.dataAsOf.overrideEditedAt)}. The worse latest
+                            sample result is shown instead, and the edit date is not a sample date.
+                          </>
+                        ) : (
+                          <>
+                            Status set by a DAERA override, last edited{" "}
+                            {formatDateOnly(daera.dataAsOf.overrideEditedAt)}. The edit date is not
+                            a sample date.
+                          </>
+                        )}
                       </span>
                     )}
                     {daera.blueGreenAlgaePresent && (

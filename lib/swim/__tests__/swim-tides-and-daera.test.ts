@@ -820,9 +820,51 @@ describe("DAERA Northern Ireland water quality feed and stale/fallback handling"
       now: new Date("2026-08-12T10:00:00.000Z"),
     });
     expect(poorSampleMasked.indicator).toBe("Poor");
+    expect(poorSampleMasked.indicatorSource).toBe("sample");
     expect(poorSampleMasked.overrideActive).toBe(true);
     expect(poorSampleMasked.dataAsOf.sample).toBe("2026-08-10T10:00:00.000Z");
     expect(poorSampleMasked.dataAsOf.overrideEditedAt).toBe("2026-08-11T16:00:00.000Z");
+
+    // 6. Poor override worsens a Good latest sample (RD-FIX3-09B).
+    const poorOverrideOverGood = buildDaeraBeachSnapshot({
+      beachId: "NI-30052",
+      site: {
+        ...baseSite,
+        indicator: "Poor",
+        sampledAtIso: "2026-08-01T10:00:00.000Z",
+        lastEditedAtIso: "2026-08-11T16:00:00.000Z",
+        overrideActive: true,
+      },
+      samples: [{ ...newerSample, indicator: "Good", sampledAtIso: "2026-08-10T10:00:00.000Z" }],
+      fetchedAtIso: "2026-08-12T10:00:00.000Z",
+      now: new Date("2026-08-12T10:00:00.000Z"),
+    });
+    expect(poorOverrideOverGood.indicator).toBe("Poor");
+    expect(poorOverrideOverGood.indicatorSource).toBe("override");
+    expect(poorOverrideOverGood.overrideActive).toBe(true);
+    expect(poorOverrideOverGood.dataAsOf.sample).toBe("2026-08-10T10:00:00.000Z");
+    expect(poorOverrideOverGood.dataAsOf.overrideEditedAt).toBe("2026-08-11T16:00:00.000Z");
+
+    // 7. Old Poor sample + newer site sample date with Good override must keep the
+    // Poor sample's OWN old date rather than stamping it with the newer site date (RD-FIX3-09B).
+    const oldPoorWithNewerSiteDate = buildDaeraBeachSnapshot({
+      beachId: "NI-30052",
+      site: {
+        ...baseSite,
+        indicator: "Good",
+        sampledAtIso: "2026-08-10T10:00:00.000Z",
+        lastEditedAtIso: "2026-08-11T16:00:00.000Z",
+        overrideActive: true,
+      },
+      samples: [{ ...newerSample, indicator: "Poor", sampledAtIso: "2026-06-25T10:00:00.000Z" }],
+      fetchedAtIso: "2026-08-12T10:00:00.000Z",
+      now: new Date("2026-08-12T10:00:00.000Z"),
+    });
+    expect(oldPoorWithNewerSiteDate.indicator).toBe("Poor");
+    expect(oldPoorWithNewerSiteDate.indicatorSource).toBe("sample");
+    expect(oldPoorWithNewerSiteDate.dataAsOf.sample).toBe("2026-06-25T10:00:00.000Z");
+    expect(oldPoorWithNewerSiteDate.isStale).toBe(true);
+    expect(oldPoorWithNewerSiteDate.sampleAgeDays).toBe(48);
   });
 });
 
