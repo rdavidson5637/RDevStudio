@@ -26,10 +26,18 @@ export interface SwimBeach {
   restrictionReason: string | null;
   isBlueFlag: boolean;
   sourceUrl: string;
-  /** ISO UTC timestamp for when this beach record was last updated in the official source. */
+  /**
+   * ISO UTC "data as of" time for this record: EPA last_updated for Ireland, the time the
+   * DAERA Bathing Water Areas layer was downloaded for Northern Ireland.
+   */
   seedAsOf: string;
   /** Which source field seedAsOf comes from. */
-  seedAsOfField: "EPA last_updated" | "OpenDataNI BEGIN_LIFE";
+  seedAsOfField: "EPA last_updated" | "DAERA layer retrieved";
+  /**
+   * NI only: DAERA BEGIN_LIFE, the date the site record was created. Not when its
+   * coordinates or facing were last updated. Null for EPA beaches.
+   */
+  siteRecordCreated: string | null;
 }
 
 export interface SwimGeometrySourceCredit {
@@ -55,7 +63,9 @@ export interface SwimSeedMetadata {
       name: string;
       url: string;
       licence: string;
+      /** Same as retrievedAt: the time the DAERA layer was downloaded. */
       asOf: string;
+      retrievedAt: string;
       count: number;
     };
     openMeteoMarineVerification: {

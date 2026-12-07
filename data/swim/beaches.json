@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T10:33:37.984Z",
+  "generatedAt": "2026-12-07T14:39:34.000Z",
   "sources": {
     "epaLocations": {
       "name": "EPA Ireland Bathing Water API (Locations)",
@@ -13,7 +13,8 @@
       "name": "OpenDataNI DAERA Bathing Water Areas GeoJSON",
       "url": "https://find.opendatani.gov.uk/dataset/bathing-water-areas",
       "licence": "UK Open Government Licence v3.0",
-      "asOf": "2025-05-31T00:00:00.000Z",
+      "asOf": "2026-12-07T14:39:34.000Z",
+      "retrievedAt": "2026-12-07T14:39:34.000Z",
       "count": 33
     },
     "openMeteoMarineVerification": {
@@ -91,6 +92,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC010_0000_0040",
       "seedAsOf": "2026-11-16T15:04:26.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "aillebrack-silverhill-beach"
     },
     {
@@ -114,6 +116,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC010_0000_0300",
       "seedAsOf": "2026-11-16T15:04:28.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "an-tra-mor-coill-rua-indreabhan"
     },
     {
@@ -137,6 +140,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESEBWC050_0000_0100",
       "seedAsOf": "2026-11-16T15:04:27.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "ardmore-beach"
     },
     {
@@ -160,6 +164,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESEBWC050_0000_0235",
       "seedAsOf": "2026-11-16T15:04:26.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "baginbun"
     },
     {
@@ -183,6 +188,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESWBWC200_0000_0100",
       "seedAsOf": "2026-11-16T15:04:28.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "baile-an-sceilg-ballinskelligs"
     },
     {
@@ -206,6 +212,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWC020_0000_0600",
       "seedAsOf": "2026-11-16T15:04:26.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "balbriggan-front-strand-beach"
     },
     {
@@ -229,6 +236,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESEBWC010_0000_0250",
       "seedAsOf": "2026-11-16T15:04:29.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "ballinesker"
     },
     {
@@ -252,6 +260,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESHBWL27_72_0100",
       "seedAsOf": "2026-11-16T15:04:28.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "ballyallia-lake-ennis"
     },
     {
@@ -275,6 +284,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESHBWC060_0000_0200",
       "seedAsOf": "2026-11-16T15:04:28.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "ballybunnion-north"
     },
     {
@@ -298,6 +308,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESHBWC060_0000_0300",
       "seedAsOf": "2026-11-16T15:04:28.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "ballybunnion-south"
     },
     {
@@ -319,8 +330,9 @@
       "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
-      "seedAsOf": "1988-06-01T00:00:00.000Z",
-      "seedAsOfField": "OpenDataNI BEGIN_LIFE",
+      "seedAsOf": "2026-12-07T14:39:34.000Z",
+      "seedAsOfField": "DAERA layer retrieved",
+      "siteRecordCreated": "1988-06-01T00:00:00.000Z",
       "slug": "ballycastle"
     },
     {
@@ -344,6 +356,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESHBWL25_191a_0300",
       "seedAsOf": "2026-11-16T15:04:28.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "ballycuggeran"
     },
     {
@@ -365,8 +378,9 @@
       "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
-      "seedAsOf": "2006-06-01T00:00:00.000Z",
-      "seedAsOfField": "OpenDataNI BEGIN_LIFE",
+      "seedAsOf": "2026-12-07T14:39:34.000Z",
+      "seedAsOfField": "DAERA layer retrieved",
+      "siteRecordCreated": "2006-06-01T00:00:00.000Z",
       "slug": "ballygalley"
     },
     {
@@ -390,6 +404,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESHBWC040_0000_0100",
       "seedAsOf": "2026-11-16T15:04:27.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "ballyheigue"
     },
     {
@@ -413,6 +428,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IENWBWC100_0000_0100",
       "seedAsOf": "2026-11-16T15:04:27.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "ballyhiernan-fanad"
     },
     {
@@ -434,8 +450,9 @@
       "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
-      "seedAsOf": "1988-06-01T00:00:00.000Z",
-      "seedAsOfField": "OpenDataNI BEGIN_LIFE",
+      "seedAsOf": "2026-12-07T14:39:34.000Z",
+      "seedAsOfField": "DAERA layer retrieved",
+      "siteRecordCreated": "1988-06-01T00:00:00.000Z",
       "slug": "ballyholme"
     },
     {
@@ -457,8 +474,9 @@
       "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
-      "seedAsOf": "2017-06-01T00:00:00.000Z",
-      "seedAsOfField": "OpenDataNI BEGIN_LIFE",
+      "seedAsOf": "2026-12-07T14:39:34.000Z",
+      "seedAsOfField": "DAERA layer retrieved",
+      "siteRecordCreated": "2017-06-01T00:00:00.000Z",
       "slug": "ballyhornan"
     },
     {
@@ -482,6 +500,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWT170_0700_0200",
       "seedAsOf": "2026-11-16T15:04:29.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "ballyloughane-beach"
     },
     {
@@ -505,6 +524,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESEBWC010_0000_0500",
       "seedAsOf": "2026-11-16T15:04:27.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "ballymoney-north-beach"
     },
     {
@@ -526,8 +546,9 @@
       "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
-      "seedAsOf": "2006-06-01T00:00:00.000Z",
-      "seedAsOfField": "OpenDataNI BEGIN_LIFE",
+      "seedAsOf": "2026-12-07T14:39:34.000Z",
+      "seedAsOfField": "DAERA layer retrieved",
+      "siteRecordCreated": "2006-06-01T00:00:00.000Z",
       "slug": "ballywalter"
     },
     {
@@ -551,6 +572,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESHBWC040_0000_0200",
       "seedAsOf": "2026-11-16T15:04:27.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "banna-strand"
     },
     {
@@ -574,6 +596,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESWBWC150_0000_0200",
       "seedAsOf": "2026-11-16T15:04:28.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "barley-cove"
     },
     {
@@ -597,6 +620,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESHBWL25_191a_0100",
       "seedAsOf": "2026-11-16T15:04:28.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "bathing-place-at-portumna"
     },
     {
@@ -620,6 +644,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC360_0000_0500",
       "seedAsOf": "2026-11-16T15:04:26.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "belmullet-tidal-pool-shore-road-bathing-area"
     },
     {
@@ -643,6 +668,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC350_0000_0100",
       "seedAsOf": "2026-11-16T15:04:29.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "bertra-beach-murrisk"
     },
     {
@@ -666,6 +692,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC110_0000_0100",
       "seedAsOf": "2026-11-16T15:04:29.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "bishopsquarter"
     },
     {
@@ -689,6 +716,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWC100_0000_0300",
       "seedAsOf": "2026-11-16T15:04:27.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "bray-south-promenade"
     },
     {
@@ -712,6 +740,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWC140_0000_0300",
       "seedAsOf": "2026-11-16T15:04:27.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "brittas-bay-north"
     },
     {
@@ -735,6 +764,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWC140_0000_0200",
       "seedAsOf": "2026-11-16T15:04:27.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "brittas-bay-south"
     },
     {
@@ -756,8 +786,9 @@
       "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
-      "seedAsOf": "2025-05-31T00:00:00.000Z",
-      "seedAsOfField": "OpenDataNI BEGIN_LIFE",
+      "seedAsOf": "2026-12-07T14:39:34.000Z",
+      "seedAsOfField": "DAERA layer retrieved",
+      "siteRecordCreated": "2025-05-31T00:00:00.000Z",
       "slug": "brompton-bay"
     },
     {
@@ -779,8 +810,9 @@
       "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
-      "seedAsOf": "1988-06-01T00:00:00.000Z",
-      "seedAsOfField": "OpenDataNI BEGIN_LIFE",
+      "seedAsOf": "2026-12-07T14:39:34.000Z",
+      "seedAsOfField": "DAERA layer retrieved",
+      "siteRecordCreated": "1988-06-01T00:00:00.000Z",
       "slug": "browns-bay"
     },
     {
@@ -804,6 +836,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IENWBWC020_0000_0100",
       "seedAsOf": "2026-11-16T15:04:27.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "bundoran"
     },
     {
@@ -827,6 +860,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESEBWC050_0000_0200",
       "seedAsOf": "2026-11-16T15:04:27.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "bunmahon-beach"
     },
     {
@@ -850,6 +884,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESHBWC060_0000_0100",
       "seedAsOf": "2026-11-16T15:04:28.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "cappagh-pier-kilrush"
     },
     {
@@ -873,6 +908,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESEBWC050_0000_0300",
       "seedAsOf": "2026-11-16T15:04:29.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "carne"
     },
     {
@@ -894,8 +930,9 @@
       "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
-      "seedAsOf": "2006-06-01T00:00:00.000Z",
-      "seedAsOfField": "OpenDataNI BEGIN_LIFE",
+      "seedAsOf": "2026-12-07T14:39:34.000Z",
+      "seedAsOfField": "DAERA layer retrieved",
+      "siteRecordCreated": "2006-06-01T00:00:00.000Z",
       "slug": "carnlough"
     },
     {
@@ -919,6 +956,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IENWBWC160_0000_0200",
       "seedAsOf": "2026-11-16T15:04:27.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "carrickfinn"
     },
     {
@@ -942,6 +980,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESHBWC060_0000_0050",
       "seedAsOf": "2026-11-16T15:04:26.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "carrigaholt"
     },
     {
@@ -965,6 +1004,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC340_0000_0400",
       "seedAsOf": "2026-11-16T15:04:29.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "carrowmore-beach-louisburgh"
     },
     {
@@ -988,6 +1028,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC250_0000_0350",
       "seedAsOf": "2026-11-16T15:04:29.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "carrowniskey-louisburgh"
     },
     {
@@ -1011,6 +1052,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESHBWC040_0000_0300",
       "seedAsOf": "2026-11-16T15:04:28.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "castlegregory"
     },
     {
@@ -1032,8 +1074,9 @@
       "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
-      "seedAsOf": "1988-06-01T00:00:00.000Z",
-      "seedAsOfField": "OpenDataNI BEGIN_LIFE",
+      "seedAsOf": "2026-12-07T14:39:34.000Z",
+      "seedAsOfField": "DAERA layer retrieved",
+      "siteRecordCreated": "1988-06-01T00:00:00.000Z",
       "slug": "castlerock"
     },
     {
@@ -1057,6 +1100,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWT180_0100_0100",
       "seedAsOf": "2026-11-16T15:04:29.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "ceibh-an-spideil"
     },
     {
@@ -1080,6 +1124,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC010_0000_0200",
       "seedAsOf": "2026-11-16T15:04:28.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "cill-mhuirbhigh-inis-mor"
     },
     {
@@ -1103,6 +1148,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC340_0000_0100",
       "seedAsOf": "2026-11-16T15:04:29.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "clare-island-louisburgh"
     },
     {
@@ -1126,6 +1172,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWC070_0000_0500",
       "seedAsOf": "2026-11-16T15:04:29.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "claremont-beach"
     },
     {
@@ -1149,6 +1196,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWC140_0000_0100",
       "seedAsOf": "2026-11-16T15:04:27.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "clogga"
     },
     {
@@ -1172,6 +1220,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IENBBWC025_0000_0200",
       "seedAsOf": "2026-11-16T15:04:27.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "clogherhead"
     },
     {
@@ -1195,6 +1244,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESEBWC140_0000_0100",
       "seedAsOf": "2026-11-16T15:04:27.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "clonea-beach"
     },
     {
@@ -1216,8 +1266,9 @@
       "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
-      "seedAsOf": "2017-06-01T00:00:00.000Z",
-      "seedAsOfField": "OpenDataNI BEGIN_LIFE",
+      "seedAsOf": "2026-12-07T14:39:34.000Z",
+      "seedAsOfField": "DAERA layer retrieved",
+      "siteRecordCreated": "2017-06-01T00:00:00.000Z",
       "slug": "cloughey"
     },
     {
@@ -1241,6 +1292,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESEBWC100_0000_0100",
       "seedAsOf": "2026-11-16T15:04:27.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "counsellors-strand-dunmore-east"
     },
     {
@@ -1264,6 +1316,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESEBWC010_0000_0400",
       "seedAsOf": "2026-11-16T15:04:27.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "courtown-north-beach"
     },
     {
@@ -1285,8 +1338,9 @@
       "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
-      "seedAsOf": "1988-06-01T00:00:00.000Z",
-      "seedAsOfField": "OpenDataNI BEGIN_LIFE",
+      "seedAsOf": "2026-12-07T14:39:34.000Z",
+      "seedAsOfField": "DAERA layer retrieved",
+      "siteRecordCreated": "1988-06-01T00:00:00.000Z",
       "slug": "cranfield"
     },
     {
@@ -1308,8 +1362,9 @@
       "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
-      "seedAsOf": "1988-06-01T00:00:00.000Z",
-      "seedAsOfField": "OpenDataNI BEGIN_LIFE",
+      "seedAsOf": "2026-12-07T14:39:34.000Z",
+      "seedAsOfField": "DAERA layer retrieved",
+      "siteRecordCreated": "1988-06-01T00:00:00.000Z",
       "slug": "crawfordsburn"
     },
     {
@@ -1333,6 +1388,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESWBWC230_0000_0500",
       "seedAsOf": "2026-11-16T15:04:26.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "cuas-crom"
     },
     {
@@ -1356,6 +1412,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IENWBWC230_0000_0200",
       "seedAsOf": "2026-11-16T15:04:27.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "culdaff"
     },
     {
@@ -1379,6 +1436,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESEBWC010_0000_0200",
       "seedAsOf": "2026-11-16T15:04:27.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "curracloe"
     },
     {
@@ -1400,8 +1458,9 @@
       "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
-      "seedAsOf": "2025-05-31T00:00:00.000Z",
-      "seedAsOfField": "OpenDataNI BEGIN_LIFE",
+      "seedAsOf": "2026-12-07T14:39:34.000Z",
+      "seedAsOfField": "DAERA layer retrieved",
+      "siteRecordCreated": "2025-05-31T00:00:00.000Z",
       "slug": "cushendall"
     },
     {
@@ -1425,6 +1484,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESWBWC150_0000_0100",
       "seedAsOf": "2026-11-16T15:04:28.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "doire-fhionain-derrynane"
     },
     {
@@ -1448,6 +1508,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWC090_0000_0400",
       "seedAsOf": "2026-11-16T15:04:26.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "dollymount-strand"
     },
     {
@@ -1471,6 +1532,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWC020_0000_0100",
       "seedAsOf": "2026-11-16T15:04:26.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "donabate-balcarrick-beach"
     },
     {
@@ -1492,8 +1554,9 @@
       "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
-      "seedAsOf": "2025-05-31T00:00:00.000Z",
-      "seedAsOfField": "OpenDataNI BEGIN_LIFE",
+      "seedAsOf": "2026-12-07T14:39:34.000Z",
+      "seedAsOfField": "DAERA layer retrieved",
+      "siteRecordCreated": "2025-05-31T00:00:00.000Z",
       "slug": "donaghadee"
     },
     {
@@ -1517,6 +1580,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC250_0000_0300",
       "seedAsOf": "2026-11-16T15:04:29.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "dooega-beach-achill-island"
     },
     {
@@ -1540,6 +1604,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IENWBWC120_0000_0200",
       "seedAsOf": "2026-11-16T15:04:26.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "dooey"
     },
     {
@@ -1561,8 +1626,9 @@
       "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
-      "seedAsOf": "2006-06-01T00:00:00.000Z",
-      "seedAsOfField": "OpenDataNI BEGIN_LIFE",
+      "seedAsOf": "2026-12-07T14:39:34.000Z",
+      "seedAsOfField": "DAERA layer retrieved",
+      "siteRecordCreated": "2006-06-01T00:00:00.000Z",
       "slug": "downhill"
     },
     {
@@ -1586,6 +1652,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IENWBWC190_0000_0100",
       "seedAsOf": "2026-11-16T15:04:27.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "downings"
     },
     {
@@ -1607,8 +1674,9 @@
       "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
-      "seedAsOf": "2025-05-31T00:00:00.000Z",
-      "seedAsOfField": "OpenDataNI BEGIN_LIFE",
+      "seedAsOf": "2026-12-07T14:39:34.000Z",
+      "seedAsOfField": "DAERA layer retrieved",
+      "siteRecordCreated": "2025-05-31T00:00:00.000Z",
       "slug": "drains-bay"
     },
     {
@@ -1632,6 +1700,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESHBWL25_191a_0190",
       "seedAsOf": "2026-11-16T15:04:29.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "dromineer-beach"
     },
     {
@@ -1655,6 +1724,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IENWBWC100_0000_0200",
       "seedAsOf": "2026-11-16T15:04:27.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "drumnatinny"
     },
     {
@@ -1678,6 +1748,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC360_0000_0400",
       "seedAsOf": "2026-11-16T15:04:29.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "dugort-beach-achill-island"
     },
     {
@@ -1701,6 +1772,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWC090_0000_0060",
       "seedAsOf": "2026-11-16T15:04:26.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "dun-laoghaire-baths"
     },
     {
@@ -1724,6 +1796,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESEBWT100_0100_0100",
       "seedAsOf": "2026-11-16T15:04:27.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "duncannon"
     },
     {
@@ -1747,6 +1820,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC450_0000_0200",
       "seedAsOf": "2026-11-16T15:04:29.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "dunmoran-beach"
     },
     {
@@ -1770,6 +1844,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESEBWC100_0000_0200",
       "seedAsOf": "2026-11-16T15:04:27.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "dunmore-strand-dunmore-east"
     },
     {
@@ -1793,6 +1868,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC360_0000_0200",
       "seedAsOf": "2026-11-16T15:04:29.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "elly-bay-belmullet"
     },
     {
@@ -1816,6 +1892,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC420_0000_0100",
       "seedAsOf": "2026-11-16T15:04:29.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "enniscrone-beach"
     },
     {
@@ -1839,6 +1916,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESHBWC070_0000_0100",
       "seedAsOf": "2026-11-16T15:04:28.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "fanore"
     },
     {
@@ -1862,6 +1940,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESHBWC040_0000_0250",
       "seedAsOf": "2026-11-16T15:04:28.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "fenit"
     },
     {
@@ -1885,6 +1964,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IENWBWC070_0000_0100",
       "seedAsOf": "2026-11-16T15:04:27.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "fintra"
     },
     {
@@ -1908,6 +1988,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESWBWC230_0000_0100",
       "seedAsOf": "2026-11-16T15:04:28.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "fionntra-ventry"
     },
     {
@@ -1931,6 +2012,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWC090_0000_0040",
       "seedAsOf": "2026-11-23T06:19:53.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "forty-foot-bathing-place"
     },
     {
@@ -1954,6 +2036,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESWBWC050_0000_0100",
       "seedAsOf": "2026-11-16T15:04:28.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "fountainstown"
     },
     {
@@ -1977,6 +2060,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESWBWC090_0000_0200",
       "seedAsOf": "2026-11-16T15:04:28.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "garretstown"
     },
     {
@@ -2000,6 +2084,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESWBWC090_0000_0300",
       "seedAsOf": "2026-11-16T15:04:28.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "garrylucas-white-strand"
     },
     {
@@ -2023,6 +2108,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESWBWC040_0000_0100",
       "seedAsOf": "2026-11-16T15:04:28.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "garryvoe"
     },
     {
@@ -2046,6 +2132,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC230_0000_0100",
       "seedAsOf": "2026-11-16T15:04:29.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "goirtin-cloch-na-ron"
     },
     {
@@ -2069,6 +2156,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC360_0000_0300",
       "seedAsOf": "2026-11-16T15:04:29.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "golden-strand-achill-island"
     },
     {
@@ -2092,6 +2180,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWT170_0700_0100",
       "seedAsOf": "2026-11-16T15:04:29.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "grattan-road-beach"
     },
     {
@@ -2115,6 +2204,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWC100_0000_0200",
       "seedAsOf": "2026-11-16T15:04:26.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "greystones-south"
     },
     {
@@ -2136,8 +2226,9 @@
       "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
-      "seedAsOf": "1988-06-01T00:00:00.000Z",
-      "seedAsOfField": "OpenDataNI BEGIN_LIFE",
+      "seedAsOf": "2026-12-07T14:39:34.000Z",
+      "seedAsOfField": "DAERA layer retrieved",
+      "siteRecordCreated": "1988-06-01T00:00:00.000Z",
       "slug": "groomsport"
     },
     {
@@ -2161,6 +2252,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWC090_0000_0350",
       "seedAsOf": "2026-11-16T15:04:26.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "half-moon"
     },
     {
@@ -2182,8 +2274,9 @@
       "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
-      "seedAsOf": "1988-06-01T00:00:00.000Z",
-      "seedAsOfField": "OpenDataNI BEGIN_LIFE",
+      "seedAsOf": "2026-12-07T14:39:34.000Z",
+      "seedAsOfField": "DAERA layer retrieved",
+      "siteRecordCreated": "1988-06-01T00:00:00.000Z",
       "slug": "helens-bay"
     },
     {
@@ -2207,6 +2300,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESWBWC230_0000_0200",
       "seedAsOf": "2026-11-16T15:04:28.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "inch"
     },
     {
@@ -2230,6 +2324,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESWBWC100_0000_0150",
       "seedAsOf": "2026-11-16T15:04:26.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "inchydoney-east-beach"
     },
     {
@@ -2253,6 +2348,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESWBWC100_0000_0100",
       "seedAsOf": "2026-11-16T15:04:28.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "inchydoney-west-beach"
     },
     {
@@ -2276,6 +2372,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC250_0000_0200",
       "seedAsOf": "2026-11-16T15:04:29.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "keel-beach-achill-island"
     },
     {
@@ -2299,6 +2396,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESHBWL26_624_0100",
       "seedAsOf": "2026-11-16T15:04:28.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "keeldra-lough"
     },
     {
@@ -2322,6 +2420,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC250_0000_0100",
       "seedAsOf": "2026-11-16T15:04:29.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "keem-beach-achill-island"
     },
     {
@@ -2345,6 +2444,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESWBWC230_0000_0400",
       "seedAsOf": "2026-11-16T15:04:28.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "kells"
     },
     {
@@ -2366,8 +2466,9 @@
       "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
-      "seedAsOf": "2017-06-01T00:00:00.000Z",
-      "seedAsOfField": "OpenDataNI BEGIN_LIFE",
+      "seedAsOf": "2026-12-07T14:39:34.000Z",
+      "seedAsOfField": "DAERA layer retrieved",
+      "siteRecordCreated": "2017-06-01T00:00:00.000Z",
       "slug": "kilclief"
     },
     {
@@ -2391,6 +2492,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESHBWC070_0000_0400",
       "seedAsOf": "2026-11-16T15:04:28.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "kilkee"
     },
     {
@@ -2414,6 +2516,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IENWBWC190_0000_0400",
       "seedAsOf": "2026-11-16T15:04:27.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "killahoey"
     },
     {
@@ -2437,6 +2540,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWC100_0000_0400",
       "seedAsOf": "2026-11-16T15:04:27.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "killiney"
     },
     {
@@ -2460,6 +2564,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IENWBWT220_0400_0100",
       "seedAsOf": "2026-11-16T15:04:27.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "ladys-bay-buncrana"
     },
     {
@@ -2483,6 +2588,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESHBWC100_0000_0100",
       "seedAsOf": "2026-11-16T15:04:28.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "lahinch"
     },
     {
@@ -2506,6 +2612,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWC020_0000_0700",
       "seedAsOf": "2026-11-16T15:04:26.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "laytown-bettystown"
     },
     {
@@ -2529,6 +2636,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESHBWL25_188_0100",
       "seedAsOf": "2026-11-16T15:04:28.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "lilliput-lough-ennell"
     },
     {
@@ -2552,6 +2660,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IENWBWC220_0000_0100",
       "seedAsOf": "2026-11-16T15:04:27.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "lisfannon"
     },
     {
@@ -2575,6 +2684,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWL29_194_0100",
       "seedAsOf": "2026-11-16T15:04:29.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "loughrea-lake"
     },
     {
@@ -2598,6 +2708,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWC020_0000_0400",
       "seedAsOf": "2026-11-16T15:04:26.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "loughshinny-beach"
     },
     {
@@ -2621,6 +2732,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IENWBWC100_0000_0300",
       "seedAsOf": "2026-11-16T15:04:26.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "magheraroarty"
     },
     {
@@ -2642,8 +2754,9 @@
       "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
-      "seedAsOf": "1988-06-01T00:00:00.000Z",
-      "seedAsOfField": "OpenDataNI BEGIN_LIFE",
+      "seedAsOf": "2026-12-07T14:39:34.000Z",
+      "seedAsOfField": "DAERA layer retrieved",
+      "siteRecordCreated": "1988-06-01T00:00:00.000Z",
       "slug": "magilligan"
     },
     {
@@ -2667,6 +2780,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESHBWC040_0000_0400",
       "seedAsOf": "2026-11-16T15:04:28.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "maharabeg"
     },
     {
@@ -2690,6 +2804,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IENWBWC190_0000_0200",
       "seedAsOf": "2026-11-16T15:04:27.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "marble-hill"
     },
     {
@@ -2711,8 +2826,9 @@
       "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
-      "seedAsOf": "1988-06-01T00:00:00.000Z",
-      "seedAsOfField": "OpenDataNI BEGIN_LIFE",
+      "seedAsOf": "2026-12-07T14:39:34.000Z",
+      "seedAsOfField": "DAERA layer retrieved",
+      "siteRecordCreated": "1988-06-01T00:00:00.000Z",
       "slug": "millisle"
     },
     {
@@ -2736,6 +2852,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESEBWC010_0000_0300",
       "seedAsOf": "2026-11-16T15:04:27.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "morriscastle"
     },
     {
@@ -2759,6 +2876,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESHBWL25_191a_0200",
       "seedAsOf": "2026-11-16T15:04:28.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "mountshannon-lough-derg"
     },
     {
@@ -2782,6 +2900,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IENWBWC010_0000_0300",
       "seedAsOf": "2026-11-16T15:04:27.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "mullaghmore-beach"
     },
     {
@@ -2805,6 +2924,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC360_0000_0100",
       "seedAsOf": "2026-11-16T15:04:29.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "mullaghroe-beach-belmullet"
     },
     {
@@ -2828,6 +2948,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC340_0000_0200",
       "seedAsOf": "2026-11-16T15:04:29.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "mulranny-beach"
     },
     {
@@ -2849,8 +2970,9 @@
       "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
-      "seedAsOf": "2006-06-01T00:00:00.000Z",
-      "seedAsOfField": "OpenDataNI BEGIN_LIFE",
+      "seedAsOf": "2026-12-07T14:39:34.000Z",
+      "seedAsOfField": "DAERA layer retrieved",
+      "siteRecordCreated": "2006-06-01T00:00:00.000Z",
       "slug": "murlough"
     },
     {
@@ -2874,6 +2996,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IENWBWC010_0000_0100",
       "seedAsOf": "2026-11-16T15:04:27.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "murvagh"
     },
     {
@@ -2897,6 +3020,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IENWBWC120_0000_0100",
       "seedAsOf": "2026-11-16T15:04:27.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "naran"
     },
     {
@@ -2918,8 +3042,9 @@
       "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
-      "seedAsOf": "1988-06-01T00:00:00.000Z",
-      "seedAsOfField": "OpenDataNI BEGIN_LIFE",
+      "seedAsOf": "2026-12-07T14:39:34.000Z",
+      "seedAsOfField": "DAERA layer retrieved",
+      "siteRecordCreated": "1988-06-01T00:00:00.000Z",
       "slug": "newcastle"
     },
     {
@@ -2943,6 +3068,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC340_0000_0300",
       "seedAsOf": "2026-11-16T15:04:29.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "old-head-beach-louisburgh"
     },
     {
@@ -2966,6 +3092,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESWBWC110_0000_0200",
       "seedAsOf": "2026-11-16T15:04:28.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "owenahincha-little-island-strand"
     },
     {
@@ -2989,6 +3116,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IENBBWC025_0000_0300",
       "seedAsOf": "2026-11-16T15:04:27.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "port-lurganboy"
     },
     {
@@ -3012,6 +3140,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IENWBWC160_0000_0100",
       "seedAsOf": "2026-11-16T15:04:27.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "portarthur-derrybeg"
     },
     {
@@ -3033,8 +3162,9 @@
       "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
-      "seedAsOf": "2008-06-30T00:00:00.000Z",
-      "seedAsOfField": "OpenDataNI BEGIN_LIFE",
+      "seedAsOf": "2026-12-07T14:39:34.000Z",
+      "seedAsOfField": "DAERA layer retrieved",
+      "siteRecordCreated": "2008-06-30T00:00:00.000Z",
       "slug": "portballintrae-salmon-rock"
     },
     {
@@ -3058,6 +3188,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWC070_0000_0200",
       "seedAsOf": "2026-11-16T15:04:26.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "portmarnock-velvet-strand-beach"
     },
     {
@@ -3079,8 +3210,9 @@
       "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
-      "seedAsOf": "2025-05-31T00:00:00.000Z",
-      "seedAsOfField": "OpenDataNI BEGIN_LIFE",
+      "seedAsOf": "2026-12-07T14:39:34.000Z",
+      "seedAsOfField": "DAERA layer retrieved",
+      "siteRecordCreated": "2025-05-31T00:00:00.000Z",
       "slug": "portmuck"
     },
     {
@@ -3104,6 +3236,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IENWBWC190_0000_0300",
       "seedAsOf": "2026-11-16T15:04:27.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "portnablagh"
     },
     {
@@ -3127,6 +3260,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESHBWL26_703_0100",
       "seedAsOf": "2026-11-16T15:04:28.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "portnashangan-lough-owel"
     },
     {
@@ -3150,6 +3284,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWC020_0000_0200",
       "seedAsOf": "2026-11-16T15:04:26.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "portrane-the-brook-beach"
     },
     {
@@ -3171,8 +3306,9 @@
       "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
-      "seedAsOf": "1988-06-01T00:00:00.000Z",
-      "seedAsOfField": "OpenDataNI BEGIN_LIFE",
+      "seedAsOf": "2026-12-07T14:39:34.000Z",
+      "seedAsOfField": "DAERA layer retrieved",
+      "siteRecordCreated": "1988-06-01T00:00:00.000Z",
       "slug": "portrush-curran-strand"
     },
     {
@@ -3194,8 +3330,9 @@
       "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
-      "seedAsOf": "1988-06-01T00:00:00.000Z",
-      "seedAsOfField": "OpenDataNI BEGIN_LIFE",
+      "seedAsOf": "2026-12-07T14:39:34.000Z",
+      "seedAsOfField": "DAERA layer retrieved",
+      "siteRecordCreated": "1988-06-01T00:00:00.000Z",
       "slug": "portrush-mill"
     },
     {
@@ -3217,8 +3354,9 @@
       "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
-      "seedAsOf": "2006-06-01T00:00:00.000Z",
-      "seedAsOfField": "OpenDataNI BEGIN_LIFE",
+      "seedAsOf": "2026-12-07T14:39:34.000Z",
+      "seedAsOfField": "DAERA layer retrieved",
+      "siteRecordCreated": "2006-06-01T00:00:00.000Z",
       "slug": "portrush-whiterocks"
     },
     {
@@ -3242,6 +3380,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IENWBWC220_0000_0300",
       "seedAsOf": "2026-11-16T15:04:27.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "portsalon"
     },
     {
@@ -3263,8 +3402,9 @@
       "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
-      "seedAsOf": "1988-06-01T00:00:00.000Z",
-      "seedAsOfField": "OpenDataNI BEGIN_LIFE",
+      "seedAsOf": "2026-12-07T14:39:34.000Z",
+      "seedAsOfField": "DAERA layer retrieved",
+      "siteRecordCreated": "1988-06-01T00:00:00.000Z",
       "slug": "portstewart"
     },
     {
@@ -3288,6 +3428,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESHBWC070_0000_0330",
       "seedAsOf": "2026-11-16T15:04:26.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "quilty"
     },
     {
@@ -3311,6 +3452,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IENWBWC220_0000_0200",
       "seedAsOf": "2026-11-16T15:04:27.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "rathmullan"
     },
     {
@@ -3332,8 +3474,9 @@
       "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
-      "seedAsOf": "2025-05-31T00:00:00.000Z",
-      "seedAsOfField": "OpenDataNI BEGIN_LIFE",
+      "seedAsOf": "2026-12-07T14:39:34.000Z",
+      "seedAsOfField": "DAERA layer retrieved",
+      "siteRecordCreated": "2025-05-31T00:00:00.000Z",
       "slug": "reas-wood"
     },
     {
@@ -3357,6 +3500,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESWBWC020_0000_0100",
       "seedAsOf": "2026-11-16T15:04:28.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "redbarn"
     },
     {
@@ -3380,6 +3524,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC400_0000_0100",
       "seedAsOf": "2026-11-16T15:04:29.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "rinroe-beach-carrowtigue"
     },
     {
@@ -3403,6 +3548,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC420_0000_0200",
       "seedAsOf": "2026-11-16T15:04:29.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "ross-beach-killala"
     },
     {
@@ -3426,6 +3572,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESWBWC230_0000_0300",
       "seedAsOf": "2026-11-16T15:04:28.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "rossbeigh-white-strand"
     },
     {
@@ -3449,6 +3596,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC450_0000_0100",
       "seedAsOf": "2026-11-16T15:04:29.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "rosses-point-beach"
     },
     {
@@ -3472,6 +3620,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESEBWC010_0000_0100",
       "seedAsOf": "2026-11-16T15:04:27.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "rosslare-strand"
     },
     {
@@ -3495,6 +3644,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IENWBWC010_0000_0200",
       "seedAsOf": "2026-11-16T15:04:27.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "rossnowlagh"
     },
     {
@@ -3518,6 +3668,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWC020_0000_0350",
       "seedAsOf": "2026-11-16T15:04:26.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "rush-north-beach"
     },
     {
@@ -3541,6 +3692,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWC020_0000_0300",
       "seedAsOf": "2026-11-16T15:04:26.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "rush-south-beach"
     },
     {
@@ -3564,6 +3716,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC170_0000_0200",
       "seedAsOf": "2026-11-16T15:04:29.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "salthill-beach"
     },
     {
@@ -3587,6 +3740,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWC090_0000_0050",
       "seedAsOf": "2026-11-16T15:04:26.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "sandycove-beach"
     },
     {
@@ -3610,6 +3764,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWC090_0000_0300",
       "seedAsOf": "2026-11-16T15:04:26.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "sandymount-strand"
     },
     {
@@ -3633,6 +3788,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESHBWC070_0000_0350",
       "seedAsOf": "2026-11-16T15:04:29.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "seafield-quilty"
     },
     {
@@ -3656,6 +3812,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWC090_0000_0100",
       "seedAsOf": "2026-11-16T15:04:26.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "seapoint-dublin"
     },
     {
@@ -3679,6 +3836,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IENBBWC025_0000_0100",
       "seedAsOf": "2026-11-16T15:04:27.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "seapoint-louth"
     },
     {
@@ -3702,6 +3860,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IENBBWC040_0000_0100",
       "seedAsOf": "2026-11-16T15:04:27.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "shelling-hill-templetown"
     },
     {
@@ -3725,6 +3884,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWC100_0000_0100",
       "seedAsOf": "2026-11-16T15:04:26.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "silver-strand"
     },
     {
@@ -3748,6 +3908,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC170_0000_0100",
       "seedAsOf": "2026-11-16T15:04:29.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "silverstrand-beach"
     },
     {
@@ -3771,6 +3932,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWC020_0000_0500",
       "seedAsOf": "2026-11-16T15:04:26.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "skerries-south-beach"
     },
     {
@@ -3794,6 +3956,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESHBWC070_0000_0300",
       "seedAsOf": "2026-11-16T15:04:28.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "spanish-point"
     },
     {
@@ -3817,6 +3980,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC430_0000_0100",
       "seedAsOf": "2026-11-16T15:04:29.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "streedagh-beach"
     },
     {
@@ -3840,6 +4004,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IENWBWC230_0000_0100",
       "seedAsOf": "2026-11-16T15:04:27.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "stroove"
     },
     {
@@ -3863,6 +4028,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWC070_0000_0100",
       "seedAsOf": "2026-11-16T15:04:26.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "sutton-burrow-beach"
     },
     {
@@ -3886,6 +4052,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWC100_0000_0220",
       "seedAsOf": "2026-11-16T15:04:26.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "the-cove-greystones"
     },
     {
@@ -3909,6 +4076,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWL07_274_0100",
       "seedAsOf": "2026-11-16T15:04:27.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "the-cut-lough-lene"
     },
     {
@@ -3932,6 +4100,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC200_0000_0100",
       "seedAsOf": "2026-11-16T15:04:29.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "tra-an-doilin-an-ceathru-rua"
     },
     {
@@ -3955,6 +4124,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC010_0000_0100",
       "seedAsOf": "2026-11-16T15:04:28.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "tra-chaladh-finis-carna"
     },
     {
@@ -3978,6 +4148,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC010_0000_0250",
       "seedAsOf": "2026-11-16T15:04:29.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "tra-inis-oirr-main-beach"
     },
     {
@@ -4001,6 +4172,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC100_0000_0100",
       "seedAsOf": "2026-11-16T15:04:28.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "tra-na-bhforbacha-na-forbacha"
     },
     {
@@ -4024,6 +4196,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESWBWC200_0000_0200",
       "seedAsOf": "2026-11-16T15:04:28.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "tra-na-huine-inny-strand-waterville"
     },
     {
@@ -4047,6 +4220,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC010_0000_0400",
       "seedAsOf": "2026-11-16T15:04:28.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "tra-na-mban-an-spideal"
     },
     {
@@ -4070,6 +4244,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC170_0000_0010",
       "seedAsOf": "2026-02-24T16:49:12.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "tra-saorphort-boithrin-mags-bearna"
     },
     {
@@ -4093,6 +4268,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESWBWC010_0000_0100",
       "seedAsOf": "2026-11-16T15:04:28.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "tragumna"
     },
     {
@@ -4116,6 +4292,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESEBWC110_0000_0100",
       "seedAsOf": "2026-11-16T15:04:27.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "tramore-beach"
     },
     {
@@ -4139,6 +4316,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC160_0000_0100",
       "seedAsOf": "2026-11-16T15:04:29.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "traught-kinvara"
     },
     {
@@ -4160,8 +4338,9 @@
       "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
-      "seedAsOf": "1988-06-01T00:00:00.000Z",
-      "seedAsOfField": "OpenDataNI BEGIN_LIFE",
+      "seedAsOf": "2026-12-07T14:39:34.000Z",
+      "seedAsOfField": "DAERA layer retrieved",
+      "siteRecordCreated": "1988-06-01T00:00:00.000Z",
       "slug": "tyrella"
     },
     {
@@ -4185,6 +4364,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESWBWC110_0000_0100",
       "seedAsOf": "2026-11-16T15:04:28.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "warren-cregane-strand"
     },
     {
@@ -4206,8 +4386,9 @@
       "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
-      "seedAsOf": "2025-05-31T00:00:00.000Z",
-      "seedAsOfField": "OpenDataNI BEGIN_LIFE",
+      "seedAsOf": "2026-12-07T14:39:34.000Z",
+      "seedAsOfField": "DAERA layer retrieved",
+      "siteRecordCreated": "2025-05-31T00:00:00.000Z",
       "slug": "warrenpoint"
     },
     {
@@ -4229,8 +4410,9 @@
       "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
-      "seedAsOf": "2006-06-01T00:00:00.000Z",
-      "seedAsOfField": "OpenDataNI BEGIN_LIFE",
+      "seedAsOf": "2026-12-07T14:39:34.000Z",
+      "seedAsOfField": "DAERA layer retrieved",
+      "siteRecordCreated": "2006-06-01T00:00:00.000Z",
       "slug": "waterfoot"
     },
     {
@@ -4254,6 +4436,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWC100_0000_0450",
       "seedAsOf": "2026-11-16T15:04:26.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "white-rock-beach"
     },
     {
@@ -4277,6 +4460,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESWBWC220_0000_0100",
       "seedAsOf": "2026-11-16T15:04:28.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "white-strand-caherciveen"
     },
     {
@@ -4300,6 +4484,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESHBWC080_0000_0100",
       "seedAsOf": "2026-11-16T15:04:28.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "white-strand-doonbeg"
     },
     {
@@ -4323,6 +4508,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESHBWC070_0000_0200",
       "seedAsOf": "2026-11-16T15:04:28.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "white-strand-miltown-malbay"
     },
     {
@@ -4346,6 +4532,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESWBWC020_0000_0200",
       "seedAsOf": "2026-11-16T15:04:28.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "youghal-claycastle"
     },
     {
@@ -4369,6 +4556,7 @@
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESWBWC020_0000_0300",
       "seedAsOf": "2026-11-16T15:04:28.000Z",
       "seedAsOfField": "EPA last_updated",
+      "siteRecordCreated": null,
       "slug": "youghal-front-strand-beach"
     }
   ]

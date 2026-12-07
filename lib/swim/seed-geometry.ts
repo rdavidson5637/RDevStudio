@@ -206,33 +206,90 @@ export function computeLakeFacing(
 }
 
 /**
- * True when a point along the bearing reaches water within the probe distances: not land
- * (see isLandPoint) for coastal sites, inside a lake or water polygon for lake sites.
+ * Limits for checkBearingFacesWater. Each ray is sampled every STEP_M metres from
+ * STEP_M out to RANGE_M.
  */
-export function bearingReachesWater(params: {
+export const FACING_CHECK = {
+  STEP_M: 10,
+  RANGE_M: 1000,
+  /** Water must be reached this close along the recorded bearing. */
+  MAX_FIRST_WATER_M: 100,
+  /** Land must be reached this close along the opposite bearing. */
+  MAX_LAND_BEHIND_M: 500,
+} as const;
+
+export interface RayProfile {
+  /** First sample that is water, in metres, or null if none within RANGE_M. */
+  firstWaterM: number | null;
+  /** First sample that is land, in metres, or null if none within RANGE_M. */
+  firstLandM: number | null;
+  /** First land sample after the ray has reached water (the far shore), or null. */
+  shoreAheadM: number | null;
+  /** Share of samples that are water. */
+  waterFraction: number;
+}
+
+export interface FacingCheckParams {
   lat: number;
   lon: number;
-  bearing: number;
   kind: "coastal" | "lake";
   landPolys: readonly PolygonRecord[];
   lakePolys: readonly PolygonRecord[];
   waterPolys: readonly PolygonRecord[];
-  distancesM?: readonly number[];
-}): { ok: boolean; firstWaterM: number | null } {
-  const { lat, lon, bearing, kind, landPolys, lakePolys, waterPolys } = params;
-  const distances = params.distancesM ?? [50, 100, 150, 250, 350, 500];
-  for (const d of distances) {
-    const pt = movePoint(lat, lon, bearing, d);
-    const water =
-      kind === "coastal"
-        ? !isLandPoint(pt.lat, pt.lon, landPolys, waterPolys)
-        : pointInPolys(pt.lat, pt.lon, lakePolys) !== null ||
-          pointInPolys(pt.lat, pt.lon, waterPolys) !== null;
-    if (water) {
-      return { ok: true, firstWaterM: d };
+}
+
+function isWaterPoint(p: FacingCheckParams, lat: number, lon: number): boolean {
+  return p.kind === "coastal"
+    ? !isLandPoint(lat, lon, p.landPolys, p.waterPolys)
+    : pointInPolys(lat, lon, p.lakePolys) !== null || pointInPolys(lat, lon, p.waterPolys) !== null;
+}
+
+export function profileRay(p: FacingCheckParams, bearing: number): RayProfile {
+  let firstWaterM: number | null = null;
+  let firstLandM: number | null = null;
+  let shoreAheadM: number | null = null;
+  let water = 0;
+  let samples = 0;
+  for (let d = FACING_CHECK.STEP_M; d <= FACING_CHECK.RANGE_M; d += FACING_CHECK.STEP_M) {
+    const pt = movePoint(p.lat, p.lon, bearing, d);
+    samples++;
+    if (isWaterPoint(p, pt.lat, pt.lon)) {
+      water++;
+      if (firstWaterM === null) firstWaterM = d;
+    } else {
+      if (firstLandM === null) firstLandM = d;
+      if (firstWaterM !== null && shoreAheadM === null) shoreAheadM = d;
     }
   }
-  return { ok: false, firstWaterM: null };
+  return { firstWaterM, firstLandM, shoreAheadM, waterFraction: water / samples };
+}
+
+/**
+ * Shows that a bearing faces the water rather than the land. All four must hold:
+ * 1. water is reached within MAX_FIRST_WATER_M along the bearing;
+ * 2. land is reached within MAX_LAND_BEHIND_M along the opposite bearing;
+ * 3. the far shore ahead (first land after water) is further away than the land behind,
+ *    or there is no land ahead within RANGE_M;
+ * 4. the bearing has a larger share of water samples than the opposite bearing.
+ * Rules 2 to 4 compare the two directions, so a bearing and its opposite can never
+ * both pass.
+ */
+export function checkBearingFacesWater(
+  params: FacingCheckParams & { bearing: number },
+): { ok: boolean; reason: string | null; ahead: RayProfile; behind: RayProfile } {
+  const ahead = profileRay(params, params.bearing);
+  const behind = profileRay(params, (params.bearing + 180) % 360);
+  let reason: string | null = null;
+  if (ahead.firstWaterM === null || ahead.firstWaterM > FACING_CHECK.MAX_FIRST_WATER_M) {
+    reason = `no water within ${FACING_CHECK.MAX_FIRST_WATER_M} m ahead`;
+  } else if (behind.firstLandM === null || behind.firstLandM > FACING_CHECK.MAX_LAND_BEHIND_M) {
+    reason = `no land within ${FACING_CHECK.MAX_LAND_BEHIND_M} m behind`;
+  } else if (ahead.shoreAheadM !== null && ahead.shoreAheadM <= behind.firstLandM) {
+    reason = "land ahead is no further than land behind";
+  } else if (ahead.waterFraction <= behind.waterFraction) {
+    reason = "no more water ahead than behind";
+  }
+  return { ok: reason === null, reason, ahead, behind };
 }
 
 export interface ClipWindow {

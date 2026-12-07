@@ -1,5 +1,7 @@
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
+import zlib from "node:zlib";
 import { describe, expect, it } from "vitest";
 import epaAlertsFixture from "../__fixtures__/epa-alerts.json";
 import epaLocationsFixture from "../__fixtures__/epa-locations.json";
@@ -34,11 +36,23 @@ import {
 import { buildSwimForecastUrl, parseSwimForecastResponse } from "../open-meteo-forecast";
 import { buildMarineUrl, parseMarineResponse } from "../open-meteo-marine";
 import { buildSeedPolygons, buildSwimSeed, type SwimSeedInputs } from "../seed-build";
-import { bearingReachesWater } from "../seed-geometry";
+import {
+  FACING_CHECK,
+  checkBearingFacesWater,
+  type GeoJsonFeatureCollection,
+} from "../seed-geometry";
+import {
+  SINGLE_REQUEST_LAYERS,
+  beachWindows,
+  deriveLayer,
+  deriveWaterLayer,
+  loadSiteRefs,
+} from "../seed-sources";
 import {
   SWIM_DATA_SOURCES,
   SWIM_SAFETY_FOOTER_TEXT,
   buildSourceFreshnessList,
+  niSeedNote,
 } from "../sources";
 import type {
   EpaAlertsResponse,
@@ -52,6 +66,26 @@ import type {
 
 function readRepoJson<T>(relPath: string): T {
   return JSON.parse(fs.readFileSync(path.join(process.cwd(), relPath), "utf8")) as T;
+}
+
+interface RawFileEntry {
+  file: string;
+  encoding: "gzip" | "none";
+  sha256: string;
+  bytes: number;
+}
+
+/** Reads a saved raw response and checks its bytes against the manifest before use. */
+function readRawResponse(entry: RawFileEntry): Buffer {
+  const stored = fs.readFileSync(path.join(process.cwd(), entry.file));
+  const bytes = entry.encoding === "gzip" ? zlib.gunzipSync(stored) : stored;
+  expect(bytes.length, entry.file).toBe(entry.bytes);
+  expect(crypto.createHash("sha256").update(bytes).digest("hex"), entry.file).toBe(entry.sha256);
+  return bytes;
+}
+
+function sha256Hex(buf: Buffer): string {
+  return crypto.createHash("sha256").update(buf).digest("hex");
 }
 
 describe("Sea Swim beach seed file (EPA + DAERA official lists)", () => {
@@ -396,7 +430,7 @@ describe("Committed source inputs, reproducible seed, every-beach water-facing c
   const inputs: SwimSeedInputs = {
     manifest: readRepoJson("data/swim/sources/manifest.json"),
     epaLocations: readRepoJson("data/swim/sources/epa-locations.json"),
-    openDataNi: readRepoJson("lib/swim/__fixtures__/opendatani-bathing-water-areas.json"),
+    daeraBathingWaterAreas: readRepoJson("data/swim/sources/raw/daera-bathing-water-areas.geojson"),
     geometry: {
       ieCounties: readRepoJson("data/swim/sources/geometry/ie-counties-20m.json"),
       niOutline: readRepoJson("data/swim/sources/geometry/ni-outline.json"),
@@ -451,36 +485,175 @@ describe("Committed source inputs, reproducible seed, every-beach water-facing c
     }
   });
 
+  interface RawManifest {
+    epaLocations: { url: string; sha256: string; file: string; raw: RawFileEntry };
+    daeraBathingWaterAreas: { url: string; retrievedAt: string; raw: RawFileEntry };
+    layers: Record<
+      string,
+      {
+        url: string;
+        retrievedAt: string;
+        sha256: string;
+        file: string;
+        raw?: RawFileEntry;
+        rawPages?: Array<RawFileEntry & { window: string; offset: number; url: string; retrievedAt: string }>;
+      }
+    >;
+  }
+  const rawManifest = readRepoJson<RawManifest>("data/swim/sources/manifest.json");
+
+  it("commits the real raw response for every source, with URL, capture time and matching sha256", () => {
+    const epaBytes = readRawResponse(rawManifest.epaLocations.raw);
+    expect(rawManifest.epaLocations.raw.sha256).toBe(rawManifest.epaLocations.sha256);
+    // The re-serialised copy the seed reads holds exactly the raw response.
+    expect(readRepoJson(rawManifest.epaLocations.file)).toEqual(JSON.parse(epaBytes.toString("utf8")));
+
+    for (const spec of SINGLE_REQUEST_LAYERS) {
+      const layer = rawManifest.layers[spec.key];
+      expect(layer.raw, spec.key).toBeDefined();
+      expect(layer.raw!.sha256, spec.key).toBe(layer.sha256);
+      expect(layer.retrievedAt, spec.key).toMatch(/^2026-12-07T/);
+      readRawResponse(layer.raw!);
+    }
+
+    const water = rawManifest.layers["ie-water-hvd"];
+    expect(water.rawPages!.length).toBeGreaterThan(0);
+    const combined = crypto.createHash("sha256");
+    for (const page of water.rawPages!) {
+      expect(page.url).toContain("/Water/FeatureServer/6/query?");
+      combined.update(readRawResponse(page));
+    }
+    // The manifest sha256 for this layer was taken over every page when it was captured.
+    expect(combined.digest("hex")).toBe(water.sha256);
+
+    const daera = readRawResponse(rawManifest.daeraBathingWaterAreas.raw);
+    expect(rawManifest.daeraBathingWaterAreas.url).toMatch(/^https:\/\//);
+    expect(rawManifest.daeraBathingWaterAreas.retrievedAt).toBe("2026-12-07T14:39:34.000Z");
+    expect(sha256Hex(daera)).toBe(rawManifest.daeraBathingWaterAreas.raw.sha256);
+  });
+
+  it("rebuilds every committed geometry layer exactly from the saved raw responses", () => {
+    const epaRaw = JSON.parse(readRawResponse(rawManifest.epaLocations.raw).toString("utf8")) as {
+      list: Array<Record<string, unknown>>;
+    };
+    const windows = beachWindows(loadSiteRefs(epaRaw.list, openDataNiFixture.features));
+
+    for (const spec of SINGLE_REQUEST_LAYERS) {
+      const layer = rawManifest.layers[spec.key];
+      const raw = JSON.parse(readRawResponse(layer.raw!).toString("utf8")) as GeoJsonFeatureCollection;
+      const derived = JSON.parse(JSON.stringify(deriveLayer(raw, windows, spec)));
+      expect(derived, spec.key).toEqual(readRepoJson(layer.file));
+    }
+
+    const water = rawManifest.layers["ie-water-hvd"];
+    expect(water.rawPages!.map((p) => p.window)).toEqual(windows.map((w) => w.id));
+    const pages = water.rawPages!.map(
+      (p) => JSON.parse(readRawResponse(p).toString("utf8")) as GeoJsonFeatureCollection,
+    );
+    const { clipped } = deriveWaterLayer(pages, windows);
+    expect(JSON.parse(JSON.stringify(clipped))).toEqual(readRepoJson(water.file));
+  }, 60_000);
+
+  it("takes NI sites from the raw DAERA layer, which matches the older OpenDataNI fixture site for site", () => {
+    const daera = inputs.daeraBathingWaterAreas.features.map((f) => f.properties);
+    const fixture = (openDataNiFixture as OpenDataNiGeoJson).features.map((f) => f.properties);
+    expect(daera).toHaveLength(33);
+    const byId = new Map(daera.map((p) => [p.GlobalID, p]));
+    for (const old of fixture) {
+      const now = byId.get(old.GlobalID)!;
+      expect(now, old.Name).toBeDefined();
+      expect(now.Name).toBe(old.Name);
+      expect(now.PA_CD).toBe(old.PA_CD);
+      expect(now.centroidX).toBe(old.centroidX);
+      expect(now.centroidY).toBe(old.centroidY);
+      // Same date, different encoding: epoch ms in the layer, HTTP date in the export.
+      expect(new Date(now.BEGIN_LIFE as number).toISOString()).toBe(
+        new Date(old.BEGIN_LIFE as string).toISOString(),
+      );
+    }
+  });
+
   it("reproduces data/swim/beaches.json exactly from committed repo inputs alone", () => {
     const rebuilt = buildSwimSeed(inputs, irishGridToWgs84);
     expect(rebuilt).toEqual(committedSeed);
   });
 
-  it("proves every single one of the 187 beach facing bearings reaches water", () => {
+  /**
+   * Sites where the committed polygons cannot show which side is water. Each is a pier,
+   * quay or breakwater swim spot: the land behind is a thin structure, or missing at this
+   * map scale. Listed for Ryan in docs/rd-fix3-3/BLOCKED.md. The test fails if any other
+   * beach fails, or if one of these starts passing (so the list cannot go stale).
+   */
+  const UNDECIDED_BY_POLYGONS: Record<string, string> = {
+    IEWEBWT180_0100_0100: "Céibh an Spidéil",
+    IEEABWC090_0000_0350: "Half Moon",
+    IENWBWC190_0000_0300: "Portnablagh",
+    IEEABWC090_0000_0050: "Sandycove Beach",
+  };
+
+  it("proves every decided facing bearing points at water and its opposite does not", () => {
     const polys = buildSeedPolygons(inputs.geometry);
-    const failures: Array<{ id: string; name: string; bearing: number; waterType: string }> = [];
+    const failures: Record<string, string> = {};
+    const reverseAtUndecided: Record<string, boolean> = {};
+    let decided = 0;
 
     for (const beach of committedSeed.beaches) {
-      const check = bearingReachesWater({
+      const params = {
         lat: beach.lat,
         lon: beach.lon,
-        bearing: beach.facingBearing,
-        kind: beach.waterType === "lake" ? "lake" : "coastal",
+        kind: beach.waterType === "lake" ? ("lake" as const) : ("coastal" as const),
         landPolys: polys.land,
         lakePolys: polys.lakes,
         waterPolys: polys.water,
+      };
+      const forward = checkBearingFacesWater({ ...params, bearing: beach.facingBearing });
+      const reverse = checkBearingFacesWater({
+        ...params,
+        bearing: (beach.facingBearing + 180) % 360,
       });
-      if (!check.ok) {
-        failures.push({
-          id: beach.id,
-          name: beach.name,
-          bearing: beach.facingBearing,
-          waterType: beach.waterType,
-        });
+
+      if (!forward.ok) {
+        failures[beach.id] = beach.name;
+        reverseAtUndecided[beach.name] = reverse.ok;
+        continue;
       }
+      decided++;
+      // The check compares both directions, so the opposite bearing must fail.
+      expect(reverse.ok, `${beach.name}: opposite bearing passes`).toBe(false);
+      expect(forward.ahead.firstWaterM!).toBeLessThanOrEqual(FACING_CHECK.MAX_FIRST_WATER_M);
+      expect(forward.behind.firstLandM!).toBeLessThanOrEqual(FACING_CHECK.MAX_LAND_BEHIND_M);
+      expect(forward.ahead.waterFraction).toBeGreaterThan(forward.behind.waterFraction);
     }
 
-    expect(failures).toEqual([]);
+    expect(failures).toEqual(UNDECIDED_BY_POLYGONS);
+    // Half Moon: the polygons favour the opposite bearing. Not flipped without Ryan.
+    expect(reverseAtUndecided).toEqual({
+      "Céibh an Spidéil": false,
+      "Half Moon": true,
+      Portnablagh: false,
+      "Sandycove Beach": false,
+    });
+    expect(decided).toBe(committedSeed.beaches.length - Object.keys(UNDECIDED_BY_POLYGONS).length);
+  });
+
+  it("fails the facing check when a bearing is turned to face land", () => {
+    const polys = buildSeedPolygons(inputs.geometry);
+    const portrush = committedSeed.beaches.find((b) => b.slug === "portrush-curran-strand")!;
+    const params = {
+      lat: portrush.lat,
+      lon: portrush.lon,
+      kind: "coastal" as const,
+      landPolys: polys.land,
+      lakePolys: polys.lakes,
+      waterPolys: polys.water,
+    };
+    expect(checkBearingFacesWater({ ...params, bearing: portrush.facingBearing }).ok).toBe(true);
+    const turned = checkBearingFacesWater({
+      ...params,
+      bearing: (portrush.facingBearing + 180) % 360,
+    });
+    expect(turned.ok).toBe(false);
+    expect(turned.reason).not.toBeNull();
   });
 
   it("preserves the complete 187-site Open-Meteo Marine audit with unique beach IDs", () => {
@@ -621,19 +794,45 @@ describe("Honest Data-as-of timestamps and independent EPA safety restrictions",
     expect(forecast.dataAsOf).toBe("2026-12-04T15:00:00.000Z");
   });
 
-  it("uses OpenDataNI BEGIN_LIFE for NI beach seed timestamps instead of marine audit time", () => {
+  it("uses the DAERA layer download time as NI data-as-of and shows BEGIN_LIFE only as site record created", () => {
     const metadata = getSeedMetadata();
     const daeraBeaches = getAllBeaches().filter((b) => b.authority === "DAERA");
     const epaBeaches = getAllBeaches().filter((b) => b.authority === "EPA");
+    const daeraRetrievedAt = readRepoJson<{ daeraBathingWaterAreas: { retrievedAt: string } }>(
+      "data/swim/sources/manifest.json",
+    ).daeraBathingWaterAreas.retrievedAt;
 
-    expect(daeraBeaches.every((b) => b.seedAsOfField === "OpenDataNI BEGIN_LIFE")).toBe(true);
     expect(epaBeaches.every((b) => b.seedAsOfField === "EPA last_updated")).toBe(true);
-    for (const beach of daeraBeaches) {
-      expect(beach.seedAsOf).not.toBe(metadata.sources.openMeteoMarineVerification.verifiedAt);
-    }
-    expect(metadata.sources.openDataNi.asOf).not.toBe(
-      metadata.sources.openMeteoMarineVerification.verifiedAt,
+    expect(epaBeaches.every((b) => b.siteRecordCreated === null)).toBe(true);
+    expect(metadata.sources.openDataNi.asOf).toBe(daeraRetrievedAt);
+    expect(metadata.sources.openDataNi.retrievedAt).toBe(daeraRetrievedAt);
+
+    const beginLifeDates = new Set(
+      (openDataNiFixture as OpenDataNiGeoJson).features.map((f) =>
+        new Date(f.properties.BEGIN_LIFE as string).toISOString(),
+      ),
     );
+    for (const beach of daeraBeaches) {
+      expect(beach.seedAsOfField).toBe("DAERA layer retrieved");
+      expect(beach.seedAsOf).toBe(daeraRetrievedAt);
+      expect(beginLifeDates.has(beach.seedAsOf)).toBe(false);
+      expect(beginLifeDates.has(beach.siteRecordCreated!)).toBe(true);
+    }
+
+    const portrush = getBeachBySlug("portrush-curran-strand")!;
+    expect(portrush.siteRecordCreated).toBe("1988-06-01T00:00:00.000Z");
+    const seedEntry = buildSourceFreshnessList({
+      beach: portrush,
+      marine: null,
+      forecast: null,
+      epa: null,
+    }).find((e) => e.key === "seed")!;
+    expect(seedEntry.asOf).toBe(daeraRetrievedAt);
+    expect(seedEntry.note).toBe(
+      "Time the DAERA bathing water layer was downloaded for this site list. Site record created 1 June 1988.",
+    );
+    expect(seedEntry.note).not.toMatch(/date of this site record/i);
+    expect(niSeedNote(null)).not.toContain("Site record created");
   });
 
   it("surfaces Dun Laoghaire Baths all-season EPA restriction independently of samples and alerts", () => {
