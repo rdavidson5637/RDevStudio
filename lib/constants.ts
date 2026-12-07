@@ -100,6 +100,8 @@ export const HEADER_NAV_LINKS = [
 export const LAB_NAV_LINKS = [
   { href: "/lab", label: "The Lab" },
   { href: "https://stoutfinder.com", label: "Stout Finder", external: true },
+  { href: "/stars", label: "Stars" },
+  { href: "/swim", label: "Swim" },
   { href: "/champions-draft", label: "Champions Draft" },
   { href: "/rugby-draft", label: "Rugby Draft" },
   { href: "/pub-quiz", label: "Pub Quiz" },
