@@ -425,6 +425,7 @@ export interface PlanetOrbitalElements {
 export interface PlanetElementsCatalogFile {
   source: string;
   sourceUrl: string;
+  sourceSha256?: string;
   validRange: string;
   frame: string;
   verifiedAtIso: string;

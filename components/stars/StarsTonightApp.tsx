@@ -126,9 +126,9 @@ export function StarsTonightApp() {
   const [issError, setIssError] = useState<string | null>(null);
 
   // Wall clock for a page left open: passes, the 24-hour ISS window, the
-  // best dark window, and tonight's constellations all move forward with it.
-  // Initialized on mount so static prerendered HTML never mismatches a later
-  // visit date or browser ICU formatting.
+  // best dark window, tonight's constellations, planets tonight, and upcoming
+  // meteor showers all move forward with it. Initialized on mount so static
+  // prerendered HTML never mismatches a later visit date or browser ICU formatting.
   const [nowMs, setNowMs] = useState<number | null>(null);
 
   const [geoLoading, setGeoLoading] = useState(false);
@@ -1138,6 +1138,7 @@ export function StarsTonightApp() {
         aria-labelledby="planets-tonight-heading"
         className="border-t border-[var(--mb-line)] bg-[var(--mb-surface)]"
         data-testid="stars-planets-section"
+        data-night-start={planetsTonight?.windowStartIso ?? ""}
       >
         <div className="mb-shell mb-section-pad max-w-6xl sm:px-6">
           <h2 id="planets-tonight-heading" className="mb-h2 text-[var(--mb-ink)]">
@@ -1149,184 +1150,195 @@ export function StarsTonightApp() {
             </p>
           ) : (
             <>
-          {planetsTonight.noDarkness ? (
-            <p className="mb-prose mt-2">
-              The sun stays above the horizon all night at {location.name}, so planets are lost in
-              daylight tonight.
-            </p>
-          ) : planetsTonight.isTwilightFallback ? (
-            <p className="mb-prose mt-2">
-              Midsummer twilight at {location.name}. Bright naked-eye planets can still stand out
-              while fainter outer planets are washed out by the bright sky. Calculated locally on
-              your device.
-            </p>
-          ) : (
-            <p className="mb-prose mt-2">
-              Which solar system planets are visible from {location.name} tonight, with rise and
-              set times, compass direction and apparent brightness calculated locally on your
-              device. Lower magnitudes are brighter.
-            </p>
-          )}
+              {planetsTonight.noDarkness ? (
+                <p className="mb-prose mt-2" data-testid="stars-planets-window">
+                  The sun stays above the horizon all night at {location.name}, so planets are lost
+                  in daylight tonight. Times in {timeZoneLabel}.
+                </p>
+              ) : planetsTonight.isTwilightFallback ? (
+                <p className="mb-prose mt-2" data-testid="stars-planets-window">
+                  Midsummer twilight at {location.name}. Bright naked-eye planets can still stand
+                  out while fainter outer planets are washed out by the bright sky. Calculated
+                  locally on your device. Times in {timeZoneLabel}.
+                </p>
+              ) : (
+                <p className="mb-prose mt-2" data-testid="stars-planets-window">
+                  Which solar system planets are visible from {location.name} tonight, with rise and
+                  set times, compass direction and apparent brightness calculated locally on your
+                  device. Lower magnitudes are brighter. Times in {timeZoneLabel}.
+                </p>
+              )}
 
-          {planetsTonight.bestPlanet ? (
-            <div
-              className="mt-6 border border-[var(--mb-line-strong)] bg-[var(--mb-base)] p-5 sm:p-6"
-              data-testid="stars-best-planet"
-            >
-              <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-                <div className="min-w-0">
-                  <p className="mb-kicker-muted">Best planet tonight</p>
-                  <h3 className="mb-h3 mt-1 text-[var(--mb-ink)]">
-                    {planetsTonight.bestPlanet.planetName}
-                  </h3>
-                  <p className="mb-prose mt-2">
-                    {planetsTonight.bestPlanet.brightnessLabel} (mag{" "}
-                    {formatMagnitude(planetsTonight.bestPlanet.magnitude)}).{" "}
-                    {planetsTonight.bestPlanet.visibilityLabel} from {location.name}, reaching{" "}
-                    {planetsTonight.bestPlanet.directionLabel === "Overhead"
-                      ? `${planetsTonight.bestPlanet.maxAltitudeDeg} deg near overhead`
-                      : `${planetsTonight.bestPlanet.maxAltitudeDeg} deg ${planetsTonight.bestPlanet.direction}`}{" "}
-                    around {formatClock(new Date(planetsTonight.bestPlanet.bestTimeMs))}.
-                  </p>
-                </div>
-                <div className="shrink-0 sm:text-right">
-                  <p className="mb-num mb-num-lg">
-                    mag {formatMagnitude(planetsTonight.bestPlanet.magnitude)}
-                  </p>
-                  <p className="mb-caption">
-                    {planetsTonight.bestPlanet.riseTimeMs !== null
-                      ? `Rises ${formatClock(new Date(planetsTonight.bestPlanet.riseTimeMs))}${planetsTonight.bestPlanet.riseDirection ? ` ${planetsTonight.bestPlanet.riseDirection}` : ""}`
-                      : "Up all night"}
-                    {planetsTonight.bestPlanet.setTimeMs !== null
-                      ? ` - sets ${formatClock(new Date(planetsTonight.bestPlanet.setTimeMs))}`
-                      : ""}
-                  </p>
-                </div>
-              </div>
-            </div>
-          ) : null}
-
-          {planetsTonight.visible.length === 0 ? (
-            <div className="mt-6 border-y border-[var(--mb-line)] py-5">
-              <p className="mb-step-title">No planets visible tonight</p>
-              <p className="mb-prose mt-1">
-                {planetsTonight.noDarkness
-                  ? `The sun does not set at ${location.name} tonight.`
-                  : "Every planet is either below the horizon or too close to the sun during dark hours."}
-              </p>
-            </div>
-          ) : (
-            <div className="mt-6 divide-y divide-[var(--mb-line)] border-y border-[var(--mb-line)]">
-              <div className="hidden grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,0.85fr)] gap-4 py-3 md:grid">
-                <span className="mb-kicker-muted">Planet</span>
-                <span className="mb-kicker-muted">Rise and set</span>
-                <span className="mb-kicker-muted">Direction and height</span>
-                <span className="mb-kicker-muted md:text-right">Brightness</span>
-              </div>
-              {planetsTonight.visible.map((planet) => (
+              {planetsTonight.bestPlanet ? (
                 <div
-                  key={planet.id}
-                  className="grid gap-3 py-4 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,0.85fr)] md:items-baseline md:gap-4"
-                  data-testid="stars-planet-row"
+                  className="mt-6 border border-[var(--mb-line-strong)] bg-[var(--mb-base)] p-5 sm:p-6"
+                  data-testid="stars-best-planet"
                 >
-                  <div>
-                    <p className="mb-fact-value">
-                      {planet.name}
-                      {planetsTonight.bestPlanet?.planetId === planet.id ? " (best tonight)" : ""}
-                    </p>
-                    <p className="mb-caption">
-                      {planet.visibilityLabel}
-                      {planet.viewingEquipment === "binoculars" ? " - Binoculars or telescope" : ""}
-                    </p>
-                  </div>
-                  <div className="grid grid-cols-2 gap-4 md:contents">
-                    <div>
-                      <p className="mb-caption md:hidden">Rise and set</p>
-                      {planet.alwaysUp ? (
-                        <p className="mb-fact-value">Up all night</p>
-                      ) : (
-                        <>
-                          <p className="mb-fact-value">
-                            Rise{" "}
-                            {planet.riseTimeMs !== null
-                              ? `${formatClock(new Date(planet.riseTimeMs))}${planet.riseDirection ? ` ${planet.riseDirection}` : ""}`
-                              : "-"}
-                          </p>
-                          <p className="mb-caption">
-                            Set{" "}
-                            {planet.setTimeMs !== null
-                              ? `${formatClock(new Date(planet.setTimeMs))}${planet.setDirection ? ` ${planet.setDirection}` : ""}`
-                              : "-"}
-                          </p>
-                        </>
-                      )}
+                  <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+                    <div className="min-w-0">
+                      <p className="mb-kicker-muted">Best planet tonight</p>
+                      <h3 className="mb-h3 mt-1 text-[var(--mb-ink)]">
+                        {planetsTonight.bestPlanet.planetName}
+                      </h3>
+                      <p className="mb-prose mt-2">
+                        {planetsTonight.bestPlanet.brightnessLabel} (mag{" "}
+                        {formatMagnitude(planetsTonight.bestPlanet.magnitude)}).{" "}
+                        {planetsTonight.bestPlanet.visibilityLabel} from {location.name}, reaching{" "}
+                        {planetsTonight.bestPlanet.directionLabel === "Overhead"
+                          ? `${planetsTonight.bestPlanet.maxAltitudeDeg} deg near overhead`
+                          : `${planetsTonight.bestPlanet.maxAltitudeDeg} deg ${planetsTonight.bestPlanet.direction}`}{" "}
+                        around{" "}
+                        {formatClock(
+                          new Date(planetsTonight.bestPlanet.bestTimeMs),
+                          displayTimeZone,
+                        )}
+                        {timeZoneShort ? ` ${timeZoneShort}` : ""}.
+                      </p>
                     </div>
-                    <div>
-                      <p className="mb-caption md:hidden">Direction and height</p>
-                      <p className="mb-fact-value">
-                        {planet.directionLabel} - {planet.maxAltitudeDeg} deg
+                    <div className="shrink-0 sm:text-right">
+                      <p className="mb-num mb-num-lg">
+                        mag {formatMagnitude(planetsTonight.bestPlanet.magnitude)}
                       </p>
                       <p className="mb-caption">
-                        {planet.bestTimeMs !== null
-                          ? `Best at ${formatClock(new Date(planet.bestTimeMs))}`
-                          : "Low on horizon"}
-                      </p>
-                    </div>
-                  </div>
-                  <div className="md:text-right">
-                    <p className="mb-caption md:hidden">Brightness</p>
-                    <p className="mb-fact-value">mag {formatMagnitude(planet.magnitude)}</p>
-                    <p className="mb-caption">{planet.brightnessLabel}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-
-          {planetsTonight.notVisible.length > 0 ? (
-            <div className="mt-5">
-              <div className="flex flex-wrap items-center justify-between gap-4">
-                <button
-                  type="button"
-                  onClick={() => setShowHiddenPlanets((prev) => !prev)}
-                  aria-expanded={showHiddenPlanets}
-                  className="mb-btn-secondary w-full sm:w-auto"
-                  data-testid="stars-planets-not-visible-toggle"
-                >
-                  {showHiddenPlanets
-                    ? "Hide planets not visible tonight"
-                    : `Show ${planetsTonight.notVisible.length} ${planetsTonight.notVisible.length === 1 ? "planet" : "planets"} not visible tonight`}
-                </button>
-                <p className="mb-caption">
-                  Not visible tonight:{" "}
-                  {planetsTonight.notVisible.map((planet) => planet.name).join(", ")}.
-                </p>
-              </div>
-
-              {showHiddenPlanets ? (
-                <div className="mt-4 divide-y divide-[var(--mb-line)] border-y border-[var(--mb-line)]">
-                  {planetsTonight.notVisible.map((planet) => (
-                    <div
-                      key={planet.id}
-                      className="grid gap-2 py-3.5 sm:grid-cols-[10rem_minmax(0,1fr)_auto] sm:items-baseline sm:gap-4"
-                      data-testid="stars-planet-hidden-row"
-                    >
-                      <p className="mb-step-title">{planet.name}</p>
-                      <p className="mb-caption">{planet.notVisibleReason ?? "Not visible tonight"}</p>
-                      <p className="mb-caption sm:text-right">
-                        {planet.riseTimeMs !== null
-                          ? `Rises ${formatClock(new Date(planet.riseTimeMs))}`
-                          : "Does not rise"}
-                        {planet.setTimeMs !== null
-                          ? ` - sets ${formatClock(new Date(planet.setTimeMs))}`
+                        {planetsTonight.bestPlanet.riseTimeMs !== null
+                          ? `Rises ${formatClock(new Date(planetsTonight.bestPlanet.riseTimeMs), displayTimeZone)}${planetsTonight.bestPlanet.riseDirection ? ` ${planetsTonight.bestPlanet.riseDirection}` : ""}`
+                          : "Up all night"}
+                        {planetsTonight.bestPlanet.setTimeMs !== null
+                          ? ` - sets ${formatClock(new Date(planetsTonight.bestPlanet.setTimeMs), displayTimeZone)}`
                           : ""}
                       </p>
                     </div>
-                  ))}
+                  </div>
                 </div>
               ) : null}
-            </div>
-          ) : null}
+
+              {planetsTonight.visible.length === 0 ? (
+                <div className="mt-6 border-y border-[var(--mb-line)] py-5">
+                  <p className="mb-step-title">No planets visible tonight</p>
+                  <p className="mb-prose mt-1">
+                    {planetsTonight.noDarkness
+                      ? `The sun does not set at ${location.name} tonight.`
+                      : "Every planet is either below the horizon or too close to the sun during dark hours."}
+                  </p>
+                </div>
+              ) : (
+                <div className="mt-6 divide-y divide-[var(--mb-line)] border-y border-[var(--mb-line)]">
+                  <div className="hidden grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,0.85fr)] gap-4 py-3 md:grid">
+                    <span className="mb-kicker-muted">Planet</span>
+                    <span className="mb-kicker-muted">Rise and set</span>
+                    <span className="mb-kicker-muted">Direction and height</span>
+                    <span className="mb-kicker-muted md:text-right">Brightness</span>
+                  </div>
+                  {planetsTonight.visible.map((planet) => (
+                    <div
+                      key={planet.id}
+                      className="grid gap-3 py-4 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,0.85fr)] md:items-baseline md:gap-4"
+                      data-testid="stars-planet-row"
+                    >
+                      <div>
+                        <p className="mb-fact-value">
+                          {planet.name}
+                          {planetsTonight.bestPlanet?.planetId === planet.id
+                            ? " (best tonight)"
+                            : ""}
+                        </p>
+                        <p className="mb-caption">
+                          {planet.visibilityLabel}
+                          {planet.viewingEquipment === "binoculars"
+                            ? " - Binoculars or telescope"
+                            : ""}
+                        </p>
+                      </div>
+                      <div className="grid grid-cols-2 gap-4 md:contents">
+                        <div>
+                          <p className="mb-caption md:hidden">Rise and set</p>
+                          {planet.alwaysUp ? (
+                            <p className="mb-fact-value">Up all night</p>
+                          ) : (
+                            <>
+                              <p className="mb-fact-value">
+                                Rise{" "}
+                                {planet.riseTimeMs !== null
+                                  ? `${formatClock(new Date(planet.riseTimeMs), displayTimeZone)}${planet.riseDirection ? ` ${planet.riseDirection}` : ""}`
+                                  : "-"}
+                              </p>
+                              <p className="mb-caption">
+                                Set{" "}
+                                {planet.setTimeMs !== null
+                                  ? `${formatClock(new Date(planet.setTimeMs), displayTimeZone)}${planet.setDirection ? ` ${planet.setDirection}` : ""}`
+                                  : "-"}
+                              </p>
+                            </>
+                          )}
+                        </div>
+                        <div>
+                          <p className="mb-caption md:hidden">Direction and height</p>
+                          <p className="mb-fact-value">
+                            {planet.directionLabel} - {planet.maxAltitudeDeg} deg
+                          </p>
+                          <p className="mb-caption">
+                            {planet.bestTimeMs !== null
+                              ? `Best at ${formatClock(new Date(planet.bestTimeMs), displayTimeZone)}`
+                              : "Low on horizon"}
+                          </p>
+                        </div>
+                      </div>
+                      <div className="md:text-right">
+                        <p className="mb-caption md:hidden">Brightness</p>
+                        <p className="mb-fact-value">mag {formatMagnitude(planet.magnitude)}</p>
+                        <p className="mb-caption">{planet.brightnessLabel}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {planetsTonight.notVisible.length > 0 ? (
+                <div className="mt-5">
+                  <div className="flex flex-wrap items-center justify-between gap-4">
+                    <button
+                      type="button"
+                      onClick={() => setShowHiddenPlanets((prev) => !prev)}
+                      aria-expanded={showHiddenPlanets}
+                      className="mb-btn-secondary w-full sm:w-auto"
+                      data-testid="stars-planets-not-visible-toggle"
+                    >
+                      {showHiddenPlanets
+                        ? "Hide planets not visible tonight"
+                        : `Show ${planetsTonight.notVisible.length} ${planetsTonight.notVisible.length === 1 ? "planet" : "planets"} not visible tonight`}
+                    </button>
+                    <p className="mb-caption">
+                      Not visible tonight:{" "}
+                      {planetsTonight.notVisible.map((planet) => planet.name).join(", ")}.
+                    </p>
+                  </div>
+
+                  {showHiddenPlanets ? (
+                    <div className="mt-4 divide-y divide-[var(--mb-line)] border-y border-[var(--mb-line)]">
+                      {planetsTonight.notVisible.map((planet) => (
+                        <div
+                          key={planet.id}
+                          className="grid gap-2 py-3.5 sm:grid-cols-[10rem_minmax(0,1fr)_auto] sm:items-baseline sm:gap-4"
+                          data-testid="stars-planet-hidden-row"
+                        >
+                          <p className="mb-step-title">{planet.name}</p>
+                          <p className="mb-caption">
+                            {planet.notVisibleReason ?? "Not visible tonight"}
+                          </p>
+                          <p className="mb-caption sm:text-right">
+                            {planet.riseTimeMs !== null
+                              ? `Rises ${formatClock(new Date(planet.riseTimeMs), displayTimeZone)}`
+                              : "Does not rise"}
+                            {planet.setTimeMs !== null
+                              ? ` - sets ${formatClock(new Date(planet.setTimeMs), displayTimeZone)}`
+                              : ""}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  ) : null}
+                </div>
+              ) : null}
             </>
           )}
         </div>
@@ -1446,9 +1458,9 @@ export function StarsTonightApp() {
                             {shower.moonInterference.phaseName} (
                             {shower.moonInterference.illuminationPercent}% lit)
                             {moonSetInDark && moonSetMs !== null
-                              ? ` - sets ${formatClock(new Date(moonSetMs))}`
+                              ? ` - sets ${formatClock(new Date(moonSetMs), displayTimeZone)}`
                               : moonRiseInDark && moonRiseMs !== null
-                                ? ` - rises ${formatClock(new Date(moonRiseMs))}`
+                                ? ` - rises ${formatClock(new Date(moonRiseMs), displayTimeZone)}`
                                 : ""}
                           </p>
                         </div>
@@ -1787,9 +1799,25 @@ export function StarsTonightApp() {
                 </a>
               </dt>
               <dd className="mb-prose">
-                Standish and Williams Table 1 Keplerian orbital elements (1800 to 2050 AD) paired
-                with Mallama and Hilton (2018) visual magnitude formulas to calculate planet
-                rise/set times, directions and brightness locally on your device.
+                Standish and Williams Table 1 Keplerian orbital elements (1800 to 2050 AD) used to
+                calculate planet positions, rise/set times and directions locally on your device.
+              </dd>
+            </div>
+            <div className="grid gap-1 py-4 sm:grid-cols-[15rem_minmax(0,1fr)] sm:items-baseline sm:gap-6">
+              <dt className="mb-step-title">
+                <a
+                  href="https://arxiv.org/abs/1808.01973"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mb-text-link"
+                >
+                  Mallama and Hilton (2018)
+                </a>
+              </dt>
+              <dd className="mb-prose">
+                Computing Apparent Planetary Magnitudes for The Astronomical Almanac
+                (arXiv:1808.01973), used for planet visual brightness and Saturn ring tilt
+                calculations locally on your device.
               </dd>
             </div>
             <div className="grid gap-1 py-4 sm:grid-cols-[15rem_minmax(0,1fr)] sm:items-baseline sm:gap-6">

@@ -1,6 +1,7 @@
 {
   "source": "NASA/JPL Solar System Dynamics - Approximate Positions of the Planets, Table 1 (E.M. Standish & J.G. Williams, 1992)",
   "sourceUrl": "https://ssd.jpl.nasa.gov/planets/approx_pos.html",
+  "sourceSha256": "9f7b30ca81cc548a879565bb3f70e6899a38ff5877cb1ff16bb04892f9c4d742",
   "validRange": "1800 AD to 2050 AD",
   "frame": "Mean ecliptic and equinox of J2000.0",
   "verifiedAtIso": "2026-12-07T02:00:00Z",

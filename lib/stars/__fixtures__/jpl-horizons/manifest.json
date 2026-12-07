@@ -1,0 +1,200 @@
+{
+  "source": "NASA/JPL Horizons API v1.2 (raw unmodified JSON responses)",
+  "endpoint": "https://ssd.jpl.nasa.gov/api/horizons.api",
+  "observer": {
+    "name": "Belfast",
+    "lat": 54.5973,
+    "lon": -5.9301,
+    "elevationKm": 0
+  },
+  "queryOptions": {
+    "format": "json",
+    "OBJ_DATA": "NO",
+    "MAKE_EPHEM": "YES",
+    "EPHEM_TYPE": "OBSERVER",
+    "CENTER": "coord@399",
+    "COORD_TYPE": "GEODETIC",
+    "SITE_COORD": "-5.9301,54.5973,0",
+    "STEP_SIZE": "1m",
+    "R_T_S_ONLY": "TVH",
+    "QUANTITIES": "4,9,23",
+    "APPARENT": "REFRACTED"
+  },
+  "fetchedAtIso": "2026-12-07T11:51:26.357Z",
+  "cases": [
+    {
+      "id": "belfast-winter-2026-01-18",
+      "label": "Belfast Winter (18 Jan 2026)",
+      "referenceIso": "2026-01-18T12:00:00Z",
+      "start": "2026-01-18 12:00",
+      "stop": "2026-01-19 13:00",
+      "planets": {
+        "mercury": {
+          "command": "199",
+          "filename": "2026-01-18-mercury.json",
+          "requestUrl": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27199%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27OBSERVER%27&CENTER=%27coord%40399%27&COORD_TYPE=%27GEODETIC%27&SITE_COORD=%27-5.9301%2C54.5973%2C0%27&START_TIME=%272026-01-18+12%3A00%27&STOP_TIME=%272026-01-19+13%3A00%27&STEP_SIZE=%271m%27&R_T_S_ONLY=%27TVH%27&QUANTITIES=%274%2C9%2C23%27&APPARENT=%27REFRACTED%27",
+          "bytes": 9380,
+          "sha256": "2d0888635e697e6677d62f66288075b8ef4981262e029c60ade173caa27e75c0"
+        },
+        "venus": {
+          "command": "299",
+          "filename": "2026-01-18-venus.json",
+          "requestUrl": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27299%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27OBSERVER%27&CENTER=%27coord%40399%27&COORD_TYPE=%27GEODETIC%27&SITE_COORD=%27-5.9301%2C54.5973%2C0%27&START_TIME=%272026-01-18+12%3A00%27&STOP_TIME=%272026-01-19+13%3A00%27&STEP_SIZE=%271m%27&R_T_S_ONLY=%27TVH%27&QUANTITIES=%274%2C9%2C23%27&APPARENT=%27REFRACTED%27",
+          "bytes": 9380,
+          "sha256": "023ce539eb5a7cbcb30892a322c0d1e8d21c0550b18d09f4ee66ea3c0cb1c69e"
+        },
+        "mars": {
+          "command": "499",
+          "filename": "2026-01-18-mars.json",
+          "requestUrl": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27499%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27OBSERVER%27&CENTER=%27coord%40399%27&COORD_TYPE=%27GEODETIC%27&SITE_COORD=%27-5.9301%2C54.5973%2C0%27&START_TIME=%272026-01-18+12%3A00%27&STOP_TIME=%272026-01-19+13%3A00%27&STEP_SIZE=%271m%27&R_T_S_ONLY=%27TVH%27&QUANTITIES=%274%2C9%2C23%27&APPARENT=%27REFRACTED%27",
+          "bytes": 9381,
+          "sha256": "ce9f3a699a988a837bcb39ced1c762f875fa793345866477686746e35cc8024b"
+        },
+        "jupiter": {
+          "command": "599",
+          "filename": "2026-01-18-jupiter.json",
+          "requestUrl": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27599%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27OBSERVER%27&CENTER=%27coord%40399%27&COORD_TYPE=%27GEODETIC%27&SITE_COORD=%27-5.9301%2C54.5973%2C0%27&START_TIME=%272026-01-18+12%3A00%27&STOP_TIME=%272026-01-19+13%3A00%27&STEP_SIZE=%271m%27&R_T_S_ONLY=%27TVH%27&QUANTITIES=%274%2C9%2C23%27&APPARENT=%27REFRACTED%27",
+          "bytes": 9328,
+          "sha256": "70adb390de8c9a599bb8e9c5f8bea8af0005531a19bc5496dc56dff799fa3e0f"
+        },
+        "saturn": {
+          "command": "699",
+          "filename": "2026-01-18-saturn.json",
+          "requestUrl": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27699%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27OBSERVER%27&CENTER=%27coord%40399%27&COORD_TYPE=%27GEODETIC%27&SITE_COORD=%27-5.9301%2C54.5973%2C0%27&START_TIME=%272026-01-18+12%3A00%27&STOP_TIME=%272026-01-19+13%3A00%27&STEP_SIZE=%271m%27&R_T_S_ONLY=%27TVH%27&QUANTITIES=%274%2C9%2C23%27&APPARENT=%27REFRACTED%27",
+          "bytes": 9360,
+          "sha256": "df9b462e54f7f77f3382adba2661b2b1f51b59d93a79cb5e09f96313a928fed6"
+        },
+        "uranus": {
+          "command": "799",
+          "filename": "2026-01-18-uranus.json",
+          "requestUrl": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27799%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27OBSERVER%27&CENTER=%27coord%40399%27&COORD_TYPE=%27GEODETIC%27&SITE_COORD=%27-5.9301%2C54.5973%2C0%27&START_TIME=%272026-01-18+12%3A00%27&STOP_TIME=%272026-01-19+13%3A00%27&STEP_SIZE=%271m%27&R_T_S_ONLY=%27TVH%27&QUANTITIES=%274%2C9%2C23%27&APPARENT=%27REFRACTED%27",
+          "bytes": 9404,
+          "sha256": "8080592b00658fdb248a989fe4b96a9a1211a005261fbc21b71ca5c373473c61"
+        },
+        "neptune": {
+          "command": "899",
+          "filename": "2026-01-18-neptune.json",
+          "requestUrl": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27899%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27OBSERVER%27&CENTER=%27coord%40399%27&COORD_TYPE=%27GEODETIC%27&SITE_COORD=%27-5.9301%2C54.5973%2C0%27&START_TIME=%272026-01-18+12%3A00%27&STOP_TIME=%272026-01-19+13%3A00%27&STEP_SIZE=%271m%27&R_T_S_ONLY=%27TVH%27&QUANTITIES=%274%2C9%2C23%27&APPARENT=%27REFRACTED%27",
+          "bytes": 9328,
+          "sha256": "5090e3558a1b095baa5da5b2f622a24b4001d9b3d7c7951152b49647d83308be"
+        }
+      }
+    },
+    {
+      "id": "belfast-autumn-2026-09-15",
+      "label": "Belfast Autumn (15 Sep 2026)",
+      "referenceIso": "2026-09-15T12:00:00Z",
+      "start": "2026-09-15 12:00",
+      "stop": "2026-09-16 13:00",
+      "planets": {
+        "mercury": {
+          "command": "199",
+          "filename": "2026-09-15-mercury.json",
+          "requestUrl": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27199%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27OBSERVER%27&CENTER=%27coord%40399%27&COORD_TYPE=%27GEODETIC%27&SITE_COORD=%27-5.9301%2C54.5973%2C0%27&START_TIME=%272026-09-15+12%3A00%27&STOP_TIME=%272026-09-16+13%3A00%27&STEP_SIZE=%271m%27&R_T_S_ONLY=%27TVH%27&QUANTITIES=%274%2C9%2C23%27&APPARENT=%27REFRACTED%27",
+          "bytes": 9304,
+          "sha256": "49e95a7572e8a718113ac1e0f2a5c5e6234b48091e1e234fa9cbc7226b44a2a1"
+        },
+        "venus": {
+          "command": "299",
+          "filename": "2026-09-15-venus.json",
+          "requestUrl": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27299%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27OBSERVER%27&CENTER=%27coord%40399%27&COORD_TYPE=%27GEODETIC%27&SITE_COORD=%27-5.9301%2C54.5973%2C0%27&START_TIME=%272026-09-15+12%3A00%27&STOP_TIME=%272026-09-16+13%3A00%27&STEP_SIZE=%271m%27&R_T_S_ONLY=%27TVH%27&QUANTITIES=%274%2C9%2C23%27&APPARENT=%27REFRACTED%27",
+          "bytes": 9304,
+          "sha256": "efc6e71e4751dd08764c577c2466e86c695dda33dd0bb6b520ee9bb72b5143de"
+        },
+        "mars": {
+          "command": "499",
+          "filename": "2026-09-15-mars.json",
+          "requestUrl": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27499%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27OBSERVER%27&CENTER=%27coord%40399%27&COORD_TYPE=%27GEODETIC%27&SITE_COORD=%27-5.9301%2C54.5973%2C0%27&START_TIME=%272026-09-15+12%3A00%27&STOP_TIME=%272026-09-16+13%3A00%27&STEP_SIZE=%271m%27&R_T_S_ONLY=%27TVH%27&QUANTITIES=%274%2C9%2C23%27&APPARENT=%27REFRACTED%27",
+          "bytes": 9305,
+          "sha256": "de859fc88e8e4e1bbd7bf32360751cfda6099c1622d7ebc5c582560d667475f6"
+        },
+        "jupiter": {
+          "command": "599",
+          "filename": "2026-09-15-jupiter.json",
+          "requestUrl": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27599%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27OBSERVER%27&CENTER=%27coord%40399%27&COORD_TYPE=%27GEODETIC%27&SITE_COORD=%27-5.9301%2C54.5973%2C0%27&START_TIME=%272026-09-15+12%3A00%27&STOP_TIME=%272026-09-16+13%3A00%27&STEP_SIZE=%271m%27&R_T_S_ONLY=%27TVH%27&QUANTITIES=%274%2C9%2C23%27&APPARENT=%27REFRACTED%27",
+          "bytes": 9328,
+          "sha256": "c199b924eb3ae40d474bcbafc2e028824da390be26786bb1f0108d6a71a7f7f3"
+        },
+        "saturn": {
+          "command": "699",
+          "filename": "2026-09-15-saturn.json",
+          "requestUrl": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27699%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27OBSERVER%27&CENTER=%27coord%40399%27&COORD_TYPE=%27GEODETIC%27&SITE_COORD=%27-5.9301%2C54.5973%2C0%27&START_TIME=%272026-09-15+12%3A00%27&STOP_TIME=%272026-09-16+13%3A00%27&STEP_SIZE=%271m%27&R_T_S_ONLY=%27TVH%27&QUANTITIES=%274%2C9%2C23%27&APPARENT=%27REFRACTED%27",
+          "bytes": 9360,
+          "sha256": "0408028e83137f088339e7c6b1b887f01feb9ed7f7d12bfac75ee1a4bccb2795"
+        },
+        "uranus": {
+          "command": "799",
+          "filename": "2026-09-15-uranus.json",
+          "requestUrl": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27799%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27OBSERVER%27&CENTER=%27coord%40399%27&COORD_TYPE=%27GEODETIC%27&SITE_COORD=%27-5.9301%2C54.5973%2C0%27&START_TIME=%272026-09-15+12%3A00%27&STOP_TIME=%272026-09-16+13%3A00%27&STEP_SIZE=%271m%27&R_T_S_ONLY=%27TVH%27&QUANTITIES=%274%2C9%2C23%27&APPARENT=%27REFRACTED%27",
+          "bytes": 9328,
+          "sha256": "600ed0f47b5246b7b4a51719c9ad1ef163b0696ee85c50a4ef4b8bfa5fa2394d"
+        },
+        "neptune": {
+          "command": "899",
+          "filename": "2026-09-15-neptune.json",
+          "requestUrl": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27899%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27OBSERVER%27&CENTER=%27coord%40399%27&COORD_TYPE=%27GEODETIC%27&SITE_COORD=%27-5.9301%2C54.5973%2C0%27&START_TIME=%272026-09-15+12%3A00%27&STOP_TIME=%272026-09-16+13%3A00%27&STEP_SIZE=%271m%27&R_T_S_ONLY=%27TVH%27&QUANTITIES=%274%2C9%2C23%27&APPARENT=%27REFRACTED%27",
+          "bytes": 9328,
+          "sha256": "80e147b6f19c3b619115e320f801d42009af8e40c6d29faf05c233d20aa90741"
+        }
+      }
+    },
+    {
+      "id": "belfast-december-2026-12-07",
+      "label": "Belfast December (7 Dec 2026)",
+      "referenceIso": "2026-12-07T12:00:00Z",
+      "start": "2026-12-07 12:00",
+      "stop": "2026-12-08 13:00",
+      "planets": {
+        "mercury": {
+          "command": "199",
+          "filename": "2026-12-07-mercury.json",
+          "requestUrl": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27199%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27OBSERVER%27&CENTER=%27coord%40399%27&COORD_TYPE=%27GEODETIC%27&SITE_COORD=%27-5.9301%2C54.5973%2C0%27&START_TIME=%272026-12-07+12%3A00%27&STOP_TIME=%272026-12-08+13%3A00%27&STEP_SIZE=%271m%27&R_T_S_ONLY=%27TVH%27&QUANTITIES=%274%2C9%2C23%27&APPARENT=%27REFRACTED%27",
+          "bytes": 9304,
+          "sha256": "d5c9f5ec80aee4eae7b5a5571a72f53bae69f8b78a808b132c553273c2bf779a"
+        },
+        "venus": {
+          "command": "299",
+          "filename": "2026-12-07-venus.json",
+          "requestUrl": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27299%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27OBSERVER%27&CENTER=%27coord%40399%27&COORD_TYPE=%27GEODETIC%27&SITE_COORD=%27-5.9301%2C54.5973%2C0%27&START_TIME=%272026-12-07+12%3A00%27&STOP_TIME=%272026-12-08+13%3A00%27&STEP_SIZE=%271m%27&R_T_S_ONLY=%27TVH%27&QUANTITIES=%274%2C9%2C23%27&APPARENT=%27REFRACTED%27",
+          "bytes": 9304,
+          "sha256": "7d6019e27596629d88a428c656ae6622a26a02c407d84c45eb5e4a709cb0b743"
+        },
+        "mars": {
+          "command": "499",
+          "filename": "2026-12-07-mars.json",
+          "requestUrl": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27499%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27OBSERVER%27&CENTER=%27coord%40399%27&COORD_TYPE=%27GEODETIC%27&SITE_COORD=%27-5.9301%2C54.5973%2C0%27&START_TIME=%272026-12-07+12%3A00%27&STOP_TIME=%272026-12-08+13%3A00%27&STEP_SIZE=%271m%27&R_T_S_ONLY=%27TVH%27&QUANTITIES=%274%2C9%2C23%27&APPARENT=%27REFRACTED%27",
+          "bytes": 9381,
+          "sha256": "417c3b99477c93a8554472b28b671bb509546eb82ff8f27e5de2258ddf38a7d2"
+        },
+        "jupiter": {
+          "command": "599",
+          "filename": "2026-12-07-jupiter.json",
+          "requestUrl": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27599%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27OBSERVER%27&CENTER=%27coord%40399%27&COORD_TYPE=%27GEODETIC%27&SITE_COORD=%27-5.9301%2C54.5973%2C0%27&START_TIME=%272026-12-07+12%3A00%27&STOP_TIME=%272026-12-08+13%3A00%27&STEP_SIZE=%271m%27&R_T_S_ONLY=%27TVH%27&QUANTITIES=%274%2C9%2C23%27&APPARENT=%27REFRACTED%27",
+          "bytes": 9404,
+          "sha256": "9c345f44823ce36a3a126da4e58b605f252aee4b0c267f3a9ed80ca36335cc25"
+        },
+        "saturn": {
+          "command": "699",
+          "filename": "2026-12-07-saturn.json",
+          "requestUrl": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27699%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27OBSERVER%27&CENTER=%27coord%40399%27&COORD_TYPE=%27GEODETIC%27&SITE_COORD=%27-5.9301%2C54.5973%2C0%27&START_TIME=%272026-12-07+12%3A00%27&STOP_TIME=%272026-12-08+13%3A00%27&STEP_SIZE=%271m%27&R_T_S_ONLY=%27TVH%27&QUANTITIES=%274%2C9%2C23%27&APPARENT=%27REFRACTED%27",
+          "bytes": 9360,
+          "sha256": "af4489993b930dda470d01da9b9c601023ead169c480facbdcc2f4855cbd6fc4"
+        },
+        "uranus": {
+          "command": "799",
+          "filename": "2026-12-07-uranus.json",
+          "requestUrl": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27799%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27OBSERVER%27&CENTER=%27coord%40399%27&COORD_TYPE=%27GEODETIC%27&SITE_COORD=%27-5.9301%2C54.5973%2C0%27&START_TIME=%272026-12-07+12%3A00%27&STOP_TIME=%272026-12-08+13%3A00%27&STEP_SIZE=%271m%27&R_T_S_ONLY=%27TVH%27&QUANTITIES=%274%2C9%2C23%27&APPARENT=%27REFRACTED%27",
+          "bytes": 9328,
+          "sha256": "d78e23347aa6de6a8883f050ce31409b5d8a24c4e857f2d1943c65a42710f8de"
+        },
+        "neptune": {
+          "command": "899",
+          "filename": "2026-12-07-neptune.json",
+          "requestUrl": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27899%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27OBSERVER%27&CENTER=%27coord%40399%27&COORD_TYPE=%27GEODETIC%27&SITE_COORD=%27-5.9301%2C54.5973%2C0%27&START_TIME=%272026-12-07+12%3A00%27&STOP_TIME=%272026-12-08+13%3A00%27&STEP_SIZE=%271m%27&R_T_S_ONLY=%27TVH%27&QUANTITIES=%274%2C9%2C23%27&APPARENT=%27REFRACTED%27",
+          "bytes": 9328,
+          "sha256": "5157562c6020ba7cd341d226f82fc12843283281b481b241bd4aa4bd1b98146f"
+        }
+      }
+    }
+  ]
+}
