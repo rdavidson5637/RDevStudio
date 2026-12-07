@@ -1,0 +1,634 @@
+{
+  "source": "NASA/JPL Horizons API v1.2 (R_T_S_ONLY=TVH, geodetic observer, standard atmospheric refraction)",
+  "sourceUrl": "https://ssd.jpl.nasa.gov/api/horizons.api",
+  "observer": {
+    "name": "Belfast",
+    "lat": 54.5973,
+    "lon": -5.9301,
+    "elevationKm": 0
+  },
+  "fetchedAtIso": "2026-12-07T02:00:19.819Z",
+  "cases": [
+    {
+      "id": "belfast-winter-2026-01-18",
+      "label": "Belfast Winter (18 Jan 2026)",
+      "referenceIso": "2026-01-18T12:00:00Z",
+      "start": "2026-01-18 12:00",
+      "stop": "2026-01-19 13:00",
+      "planets": {
+        "mercury": [
+          {
+            "type": "transit",
+            "utcIso": "2026-01-18T12:28:00Z",
+            "azimuthDeg": 180.187302,
+            "elevationDeg": 12.605292,
+            "apMag": -1.253,
+            "elongationDeg": 2.8201
+          },
+          {
+            "type": "set",
+            "utcIso": "2026-01-18T16:09:00Z",
+            "azimuthDeg": 229.330251,
+            "elevationDeg": -0.651072,
+            "apMag": -1.262,
+            "elongationDeg": 2.7551
+          },
+          {
+            "type": "rise",
+            "utcIso": "2026-01-19T08:48:00Z",
+            "azimuthDeg": 130.465502,
+            "elevationDeg": -0.533171,
+            "apMag": -1.303,
+            "elongationDeg": 2.486
+          },
+          {
+            "type": "transit",
+            "utcIso": "2026-01-19T12:31:00Z",
+            "azimuthDeg": 180.158106,
+            "elevationDeg": 12.895689,
+            "apMag": -1.312,
+            "elongationDeg": 2.4319
+          }
+        ],
+        "venus": [
+          {
+            "type": "transit",
+            "utcIso": "2026-01-18T12:47:00Z",
+            "azimuthDeg": 180.01873,
+            "elevationDeg": 14.471817,
+            "apMag": -3.907,
+            "elongationDeg": 3.0273
+          },
+          {
+            "type": "set",
+            "utcIso": "2026-01-18T16:43:00Z",
+            "azimuthDeg": 233.18661,
+            "elevationDeg": -0.664539,
+            "apMag": -3.907,
+            "elongationDeg": 3.0659
+          },
+          {
+            "type": "rise",
+            "utcIso": "2026-01-19T08:52:00Z",
+            "azimuthDeg": 126.692719,
+            "elevationDeg": -0.534465,
+            "apMag": -3.907,
+            "elongationDeg": 3.2218
+          },
+          {
+            "type": "transit",
+            "utcIso": "2026-01-19T12:49:00Z",
+            "azimuthDeg": 180.181866,
+            "elevationDeg": 14.72878,
+            "apMag": -3.907,
+            "elongationDeg": 3.2608
+          }
+        ],
+        "mars": [
+          {
+            "type": "transit",
+            "utcIso": "2026-01-18T12:26:00Z",
+            "azimuthDeg": 180.078826,
+            "elevationDeg": 13.524186,
+            "apMag": 1.07,
+            "elongationDeg": 2.4159
+          },
+          {
+            "type": "set",
+            "utcIso": "2026-01-18T16:14:00Z",
+            "azimuthDeg": 231.205726,
+            "elevationDeg": -0.656327,
+            "apMag": 1.123,
+            "elongationDeg": 2.4506
+          },
+          {
+            "type": "rise",
+            "utcIso": "2026-01-19T08:37:00Z",
+            "azimuthDeg": 128.809624,
+            "elevationDeg": -0.534867,
+            "apMag": 1.034,
+            "elongationDeg": 2.6044
+          },
+          {
+            "type": "transit",
+            "utcIso": "2026-01-19T12:26:00Z",
+            "azimuthDeg": 180.234872,
+            "elevationDeg": 13.668422,
+            "apMag": 1.043,
+            "elongationDeg": 2.6395
+          }
+        ],
+        "jupiter": [
+          {
+            "type": "rise",
+            "utcIso": "2026-01-18T15:28:00Z",
+            "azimuthDeg": 48.03092,
+            "elevationDeg": -0.481082,
+            "apMag": -2.666,
+            "elongationDeg": 170.4522
+          },
+          {
+            "type": "transit",
+            "utcIso": "2026-01-18T23:53:00Z",
+            "azimuthDeg": 180.270477,
+            "elevationDeg": 57.777665,
+            "apMag": -2.666,
+            "elongationDeg": 170.0482
+          },
+          {
+            "type": "set",
+            "utcIso": "2026-01-19T08:18:00Z",
+            "azimuthDeg": 312.231194,
+            "elevationDeg": -0.602489,
+            "apMag": -2.665,
+            "elongationDeg": 169.6435
+          }
+        ],
+        "saturn": [
+          {
+            "type": "transit",
+            "utcIso": "2026-01-18T16:26:00Z",
+            "azimuthDeg": 180.174434,
+            "elevationDeg": 32.355256,
+            "apMag": 1.028,
+            "elongationDeg": 58.8672
+          },
+          {
+            "type": "set",
+            "utcIso": "2026-01-18T22:12:00Z",
+            "azimuthDeg": 265.686752,
+            "elevationDeg": -0.663849,
+            "apMag": 1.028,
+            "elongationDeg": 58.6422
+          },
+          {
+            "type": "rise",
+            "utcIso": "2026-01-19T10:36:00Z",
+            "azimuthDeg": 94.467554,
+            "elevationDeg": -0.531726,
+            "apMag": 1.028,
+            "elongationDeg": 58.1587
+          }
+        ],
+        "uranus": [
+          {
+            "type": "rise",
+            "utcIso": "2026-01-18T12:10:00Z",
+            "azimuthDeg": 54.04901,
+            "elevationDeg": -0.521858,
+            "apMag": 5.672,
+            "elongationDeg": 119.174
+          },
+          {
+            "type": "transit",
+            "utcIso": "2026-01-18T20:13:00Z",
+            "azimuthDeg": 180.361036,
+            "elevationDeg": 54.832686,
+            "apMag": 5.673,
+            "elongationDeg": 118.8291
+          },
+          {
+            "type": "set",
+            "utcIso": "2026-01-19T04:15:00Z",
+            "azimuthDeg": 306.105874,
+            "elevationDeg": -0.612688,
+            "apMag": 5.673,
+            "elongationDeg": 118.481
+          },
+          {
+            "type": "rise",
+            "utcIso": "2026-01-19T12:06:00Z",
+            "azimuthDeg": 54.048207,
+            "elevationDeg": -0.525566,
+            "apMag": 5.674,
+            "elongationDeg": 118.1446
+          }
+        ],
+        "neptune": [
+          {
+            "type": "transit",
+            "utcIso": "2026-01-18T16:33:00Z",
+            "azimuthDeg": 180.080476,
+            "elevationDeg": 34.114385,
+            "apMag": 7.788,
+            "elongationDeg": 61.229
+          },
+          {
+            "type": "set",
+            "utcIso": "2026-01-18T22:29:00Z",
+            "azimuthDeg": 268.688946,
+            "elevationDeg": -0.645959,
+            "apMag": 7.788,
+            "elongationDeg": 60.982
+          },
+          {
+            "type": "rise",
+            "utcIso": "2026-01-19T10:34:00Z",
+            "azimuthDeg": 91.59132,
+            "elevationDeg": -0.44109,
+            "apMag": 7.789,
+            "elongationDeg": 60.4792
+          }
+        ]
+      }
+    },
+    {
+      "id": "belfast-autumn-2026-09-15",
+      "label": "Belfast Autumn (15 Sep 2026)",
+      "referenceIso": "2026-09-15T12:00:00Z",
+      "start": "2026-09-15 12:00",
+      "stop": "2026-09-16 13:00",
+      "planets": {
+        "mercury": [
+          {
+            "type": "transit",
+            "utcIso": "2026-09-15T13:15:00Z",
+            "azimuthDeg": 179.885496,
+            "elevationDeg": 32.381294,
+            "apMag": -0.48,
+            "elongationDeg": 15.2973
+          },
+          {
+            "type": "set",
+            "utcIso": "2026-09-15T19:02:00Z",
+            "azimuthDeg": 265.334378,
+            "elevationDeg": -0.611759,
+            "apMag": -0.47,
+            "elongationDeg": 15.4476
+          },
+          {
+            "type": "rise",
+            "utcIso": "2026-09-16T07:34:00Z",
+            "azimuthDeg": 95.59588,
+            "elevationDeg": -0.425725,
+            "apMag": -0.45,
+            "elongationDeg": 15.7695
+          }
+        ],
+        "venus": [
+          {
+            "type": "transit",
+            "utcIso": "2026-09-15T14:42:00Z",
+            "azimuthDeg": 180.068211,
+            "elevationDeg": 17.855892,
+            "apMag": -4.767,
+            "elongationDeg": 40.6942
+          },
+          {
+            "type": "set",
+            "utcIso": "2026-09-15T19:00:00Z",
+            "azimuthDeg": 239.48707,
+            "elevationDeg": -0.582048,
+            "apMag": -4.768,
+            "elongationDeg": 40.6186
+          },
+          {
+            "type": "rise",
+            "utcIso": "2026-09-16T10:23:00Z",
+            "azimuthDeg": 120.931616,
+            "elevationDeg": -0.556694,
+            "apMag": -4.773,
+            "elongationDeg": 40.354
+          }
+        ],
+        "mars": [
+          {
+            "type": "set",
+            "utcIso": "2026-09-15T16:50:00Z",
+            "azimuthDeg": 312.150623,
+            "elevationDeg": -0.650595,
+            "apMag": 1.141,
+            "elongationDeg": 60.3198
+          },
+          {
+            "type": "rise",
+            "utcIso": "2026-09-15T23:57:00Z",
+            "azimuthDeg": 48.142212,
+            "elevationDeg": -0.5253,
+            "apMag": 1.15,
+            "elongationDeg": 60.4276
+          },
+          {
+            "type": "transit",
+            "utcIso": "2026-09-16T08:23:00Z",
+            "azimuthDeg": 180.36782,
+            "elevationDeg": 57.649385,
+            "apMag": 1.204,
+            "elongationDeg": 60.5578
+          }
+        ],
+        "jupiter": [
+          {
+            "type": "set",
+            "utcIso": "2026-09-15T17:45:00Z",
+            "azimuthDeg": 300.144663,
+            "elevationDeg": -0.64821,
+            "apMag": -1.83,
+            "elongationDeg": 36.1995
+          },
+          {
+            "type": "rise",
+            "utcIso": "2026-09-16T02:20:00Z",
+            "azimuthDeg": 60.193171,
+            "elevationDeg": -0.465067,
+            "apMag": -1.831,
+            "elongationDeg": 36.4791
+          },
+          {
+            "type": "transit",
+            "utcIso": "2026-09-16T10:01:00Z",
+            "azimuthDeg": 180.338656,
+            "elevationDeg": 51.724322,
+            "apMag": -1.832,
+            "elongationDeg": 36.7284
+          }
+        ],
+        "saturn": [
+          {
+            "type": "rise",
+            "utcIso": "2026-09-15T19:18:00Z",
+            "azimuthDeg": 84.922621,
+            "elevationDeg": -0.479303,
+            "apMag": 0.412,
+            "elongationDeg": 160.0663
+          },
+          {
+            "type": "transit",
+            "utcIso": "2026-09-16T01:35:00Z",
+            "azimuthDeg": 180.133968,
+            "elevationDeg": 37.942521,
+            "apMag": 0.411,
+            "elongationDeg": 160.3394
+          },
+          {
+            "type": "set",
+            "utcIso": "2026-09-16T07:52:00Z",
+            "azimuthDeg": 275.241052,
+            "elevationDeg": -0.614102,
+            "apMag": 0.41,
+            "elongationDeg": 160.6117
+          }
+        ],
+        "uranus": [
+          {
+            "type": "set",
+            "utcIso": "2026-09-15T13:18:00Z",
+            "azimuthDeg": 309.560445,
+            "elevationDeg": -0.627526,
+            "apMag": 5.679,
+            "elongationDeg": 107.0393
+          },
+          {
+            "type": "rise",
+            "utcIso": "2026-09-15T20:44:00Z",
+            "azimuthDeg": 50.73653,
+            "elevationDeg": -0.465441,
+            "apMag": 5.678,
+            "elongationDeg": 107.3417
+          },
+          {
+            "type": "transit",
+            "utcIso": "2026-09-16T04:59:00Z",
+            "azimuthDeg": 180.295797,
+            "elevationDeg": 56.503076,
+            "apMag": 5.678,
+            "elongationDeg": 107.6806
+          }
+        ],
+        "neptune": [
+          {
+            "type": "rise",
+            "utcIso": "2026-09-15T18:56:00Z",
+            "azimuthDeg": 89.3844,
+            "elevationDeg": -0.433282,
+            "apMag": 7.68,
+            "elongationDeg": 169.5763
+          },
+          {
+            "type": "transit",
+            "utcIso": "2026-09-16T00:58:00Z",
+            "azimuthDeg": 180.001523,
+            "elevationDeg": 35.403373,
+            "apMag": 7.68,
+            "elongationDeg": 169.8273
+          },
+          {
+            "type": "set",
+            "utcIso": "2026-09-16T07:01:00Z",
+            "azimuthDeg": 270.818859,
+            "elevationDeg": -0.584539,
+            "apMag": 7.68,
+            "elongationDeg": 170.0786
+          }
+        ]
+      }
+    },
+    {
+      "id": "belfast-december-2026-12-07",
+      "label": "Belfast December (7 Dec 2026)",
+      "referenceIso": "2026-12-07T12:00:00Z",
+      "start": "2026-12-07 12:00",
+      "stop": "2026-12-08 13:00",
+      "planets": {
+        "mercury": [
+          {
+            "type": "set",
+            "utcIso": "2026-12-07T15:22:00Z",
+            "azimuthDeg": 235.359371,
+            "elevationDeg": -0.672691,
+            "apMag": -0.684,
+            "elongationDeg": 13.6045
+          },
+          {
+            "type": "rise",
+            "utcIso": "2026-12-08T07:19:00Z",
+            "azimuthDeg": 125.442014,
+            "elevationDeg": -0.525086,
+            "apMag": -0.685,
+            "elongationDeg": 13.2659
+          },
+          {
+            "type": "transit",
+            "utcIso": "2026-12-08T11:20:00Z",
+            "azimuthDeg": 179.994429,
+            "elevationDeg": 15.250085,
+            "apMag": -0.685,
+            "elongationDeg": 13.1801
+          }
+        ],
+        "venus": [
+          {
+            "type": "set",
+            "utcIso": "2026-12-07T14:28:00Z",
+            "azimuthDeg": 253.313877,
+            "elevationDeg": -0.703124,
+            "apMag": -4.823,
+            "elongationDeg": 43.3523
+          },
+          {
+            "type": "rise",
+            "utcIso": "2026-12-08T04:16:00Z",
+            "azimuthDeg": 107.139181,
+            "elevationDeg": -0.49853,
+            "apMag": -4.818,
+            "elongationDeg": 43.5281
+          },
+          {
+            "type": "transit",
+            "utcIso": "2026-12-08T09:21:00Z",
+            "azimuthDeg": 180.147274,
+            "elevationDeg": 25.12765,
+            "apMag": -4.816,
+            "elongationDeg": 43.595
+          }
+        ],
+        "mars": [
+          {
+            "type": "set",
+            "utcIso": "2026-12-07T13:03:00Z",
+            "azimuthDeg": 292.573151,
+            "elevationDeg": -0.681579,
+            "apMag": 0.372,
+            "elongationDeg": 101.1896
+          },
+          {
+            "type": "rise",
+            "utcIso": "2026-12-07T22:31:00Z",
+            "azimuthDeg": 67.824499,
+            "elevationDeg": -0.46508,
+            "apMag": 0.298,
+            "elongationDeg": 101.4576
+          },
+          {
+            "type": "transit",
+            "utcIso": "2026-12-08T05:45:00Z",
+            "azimuthDeg": 180.089747,
+            "elevationDeg": 47.616902,
+            "apMag": 0.314,
+            "elongationDeg": 101.6686
+          },
+          {
+            "type": "set",
+            "utcIso": "2026-12-08T12:59:00Z",
+            "azimuthDeg": 292.246747,
+            "elevationDeg": -0.578373,
+            "apMag": 0.378,
+            "elongationDeg": 101.8764
+          }
+        ],
+        "jupiter": [
+          {
+            "type": "set",
+            "utcIso": "2026-12-07T12:39:00Z",
+            "azimuthDeg": 294.389964,
+            "elevationDeg": -0.645604,
+            "apMag": -2.237,
+            "elongationDeg": 108.4372
+          },
+          {
+            "type": "rise",
+            "utcIso": "2026-12-07T21:53:00Z",
+            "azimuthDeg": 65.740149,
+            "elevationDeg": -0.56258,
+            "apMag": -2.24,
+            "elongationDeg": 108.8198
+          },
+          {
+            "type": "transit",
+            "utcIso": "2026-12-08T05:14:00Z",
+            "azimuthDeg": 180.09131,
+            "elevationDeg": 48.700121,
+            "apMag": -2.242,
+            "elongationDeg": 109.1284
+          },
+          {
+            "type": "set",
+            "utcIso": "2026-12-08T12:35:00Z",
+            "azimuthDeg": 294.360967,
+            "elevationDeg": -0.628967,
+            "apMag": -2.244,
+            "elongationDeg": 109.4337
+          }
+        ],
+        "saturn": [
+          {
+            "type": "rise",
+            "utcIso": "2026-12-07T13:44:00Z",
+            "azimuthDeg": 87.999959,
+            "elevationDeg": -0.442593,
+            "apMag": 0.638,
+            "elongationDeg": 112.4587
+          },
+          {
+            "type": "transit",
+            "utcIso": "2026-12-07T19:51:00Z",
+            "azimuthDeg": 180.144184,
+            "elevationDeg": 36.200655,
+            "apMag": 0.64,
+            "elongationDeg": 112.1995
+          },
+          {
+            "type": "set",
+            "utcIso": "2026-12-08T01:58:00Z",
+            "azimuthDeg": 272.190234,
+            "elevationDeg": -0.576674,
+            "apMag": 0.641,
+            "elongationDeg": 111.9374
+          }
+        ],
+        "uranus": [
+          {
+            "type": "rise",
+            "utcIso": "2026-12-07T15:10:00Z",
+            "azimuthDeg": 51.533779,
+            "elevationDeg": -0.541219,
+            "apMag": 5.602,
+            "elongationDeg": 167.6688
+          },
+          {
+            "type": "transit",
+            "utcIso": "2026-12-07T23:22:00Z",
+            "azimuthDeg": 180.241281,
+            "elevationDeg": 56.049589,
+            "apMag": 5.602,
+            "elongationDeg": 167.3075
+          },
+          {
+            "type": "set",
+            "utcIso": "2026-12-08T07:34:00Z",
+            "azimuthDeg": 308.699681,
+            "elevationDeg": -0.676241,
+            "apMag": 5.602,
+            "elongationDeg": 166.9445
+          }
+        ],
+        "neptune": [
+          {
+            "type": "rise",
+            "utcIso": "2026-12-07T13:27:00Z",
+            "azimuthDeg": 90.46001,
+            "elevationDeg": -0.451653,
+            "apMag": 7.732,
+            "elongationDeg": 106.1689
+          },
+          {
+            "type": "transit",
+            "utcIso": "2026-12-07T19:26:00Z",
+            "azimuthDeg": 180.133636,
+            "elevationDeg": 34.767845,
+            "apMag": 7.732,
+            "elongationDeg": 105.9161
+          },
+          {
+            "type": "set",
+            "utcIso": "2026-12-08T01:25:00Z",
+            "azimuthDeg": 269.718849,
+            "elevationDeg": -0.57912,
+            "apMag": 7.733,
+            "elongationDeg": 105.6604
+          }
+        ]
+      }
+    }
+  ]
+}

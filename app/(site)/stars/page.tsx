@@ -6,7 +6,7 @@ export const dynamic = "force-static";
 export const metadata = createPageMetadata({
   title: "Stargazing Tonight",
   description:
-    "Should you go out stargazing tonight? Cloud score, best 2-hour window, moon, visible ISS passes, constellations up tonight, upcoming meteor showers, and NI dark sky sites.",
+    "Should you go out stargazing tonight? Cloud score, best 2-hour window, moon, visible ISS passes, constellations, planets tonight, upcoming meteor showers, and NI dark sky sites.",
   path: "/stars",
 });
 
