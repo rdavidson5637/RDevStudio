@@ -93,7 +93,8 @@ export function SwimBeachDirectory({ beaches, metadata }: SwimBeachDirectoryProp
             {formatIsoDate(metadata.generatedAt)}
           </dd>
           <p className="mb-caption mt-1">
-            EPA locations updated {formatIsoDate(metadata.sources.epaLocations.asOf)}
+            EPA records updated {formatIsoDate(metadata.sources.epaLocations.asOf)}; OpenDataNI
+            records dated {formatIsoDate(metadata.sources.openDataNi.asOf)}
           </p>
         </div>
       </dl>

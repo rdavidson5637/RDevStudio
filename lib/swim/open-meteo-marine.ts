@@ -73,51 +73,70 @@ export function parseMarineResponse(
     }
   }
 
-  let currentAsOf: string | null = null;
+  let currentAsOfMs: number | null = null;
   if (data.current?.time) {
     const ms = parseOpenMeteoTimeMs(data.current.time, offset);
-    if (!Number.isNaN(ms)) {
-      currentAsOf = new Date(ms).toISOString();
+    if (!Number.isNaN(ms)) currentAsOfMs = ms;
+  }
+
+  const fromCurrent: Omit<HourlyMarinePoint, "timeIso" | "timestampMs"> = {
+    waveHeightM: finiteOrNull(data.current?.wave_height),
+    waveDirectionDeg: finiteOrNull(data.current?.wave_direction),
+    wavePeriodS: finiteOrNull(data.current?.wave_period),
+    swellWaveHeightM: finiteOrNull(data.current?.swell_wave_height),
+    swellWaveDirectionDeg: finiteOrNull(data.current?.swell_wave_direction),
+    swellWavePeriodS: finiteOrNull(data.current?.swell_wave_period),
+    seaSurfaceTemperatureC: finiteOrNull(data.current?.sea_surface_temperature),
+  };
+  const isPopulated = (pt: Omit<HourlyMarinePoint, "timeIso" | "timestampMs">) =>
+    pt.waveHeightM !== null ||
+    pt.swellWaveHeightM !== null ||
+    pt.seaSurfaceTemperatureC !== null;
+
+  // Every value shown comes from one reading, and dataAsOf is that reading's own time.
+  // Use the current block when it has values and a time. Otherwise use the populated
+  // hourly point closest to the reference time (current time, else fetch time), and
+  // label it with that hour, never with the current timestamp.
+  let reading: Omit<HourlyMarinePoint, "timeIso" | "timestampMs"> | null = null;
+  let readingAsOf: string | null = null;
+  if (currentAsOfMs !== null && isPopulated(fromCurrent)) {
+    reading = fromCurrent;
+    readingAsOf = new Date(currentAsOfMs).toISOString();
+  } else {
+    const fetchedMs = fetchedAtIso ? Date.parse(fetchedAtIso) : NaN;
+    const referenceMs = currentAsOfMs ?? (Number.isNaN(fetchedMs) ? null : fetchedMs);
+    const populated = hourly.filter((pt) => isPopulated(pt));
+    const chosen =
+      referenceMs === null
+        ? (populated[0] ?? null)
+        : populated.reduce<HourlyMarinePoint | null>(
+            (best, pt) =>
+              best === null ||
+              Math.abs(pt.timestampMs - referenceMs) < Math.abs(best.timestampMs - referenceMs)
+                ? pt
+                : best,
+            null,
+          );
+    if (chosen) {
+      reading = chosen;
+      readingAsOf = chosen.timeIso;
     }
   }
 
-  const firstPopulatedHour = hourly.find(
-    (pt) => pt.waveHeightM !== null || pt.seaSurfaceTemperatureC !== null,
-  );
-
-  const waveHeightM =
-    finiteOrNull(data.current?.wave_height) ?? firstPopulatedHour?.waveHeightM ?? null;
-  const waveDirectionDeg =
-    finiteOrNull(data.current?.wave_direction) ?? firstPopulatedHour?.waveDirectionDeg ?? null;
-  const wavePeriodS =
-    finiteOrNull(data.current?.wave_period) ?? firstPopulatedHour?.wavePeriodS ?? null;
-  const swellWaveHeightM =
-    finiteOrNull(data.current?.swell_wave_height) ?? firstPopulatedHour?.swellWaveHeightM ?? null;
-  const swellWaveDirectionDeg =
-    finiteOrNull(data.current?.swell_wave_direction) ??
-    firstPopulatedHour?.swellWaveDirectionDeg ??
-    null;
-  const swellWavePeriodS =
-    finiteOrNull(data.current?.swell_wave_period) ?? firstPopulatedHour?.swellWavePeriodS ?? null;
-  const seaSurfaceTemperatureC =
-    finiteOrNull(data.current?.sea_surface_temperature) ??
-    firstPopulatedHour?.seaSurfaceTemperatureC ??
-    null;
-
-  const available = waveHeightM !== null || seaSurfaceTemperatureC !== null;
+  const available = reading !== null;
 
   return {
     available,
-    dataAsOf: available ? (currentAsOf ?? firstPopulatedHour?.timeIso ?? fetchedAtIso ?? null) : null,
+    dataAsOf: readingAsOf,
     gridLat: data.latitude,
     gridLon: data.longitude,
-    waveHeightM,
-    waveDirectionDeg,
-    wavePeriodS,
-    swellWaveHeightM,
-    swellWaveDirectionDeg,
-    swellWavePeriodS,
-    seaSurfaceTemperatureC,
+    waveHeightM: reading?.waveHeightM ?? null,
+    waveDirectionDeg: reading?.waveDirectionDeg ?? null,
+    wavePeriodS: reading?.wavePeriodS ?? null,
+    swellWaveHeightM: reading?.swellWaveHeightM ?? null,
+    swellWaveDirectionDeg: reading?.swellWaveDirectionDeg ?? null,
+    swellWavePeriodS: reading?.swellWavePeriodS ?? null,
+    seaSurfaceTemperatureC: reading?.seaSurfaceTemperatureC ?? null,
     hourly,
   };
 }

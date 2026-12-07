@@ -1,4 +1,5 @@
 import { getIndexedTools } from "@/lib/business-toolkit/catalog";
+import { getAllBeaches } from "@/lib/swim/beaches";
 
 export type SiteRoute = {
   /** Path from the site root, e.g. "/work/rondo". */
@@ -61,13 +62,20 @@ const STATIC_ROUTES: SiteRoute[] = [
   { path: "/interactive/bingo-card-generator", lastModified: "2026-12-04" },
   { path: "/toolkit", lastModified: "2026-12-04" },
   { path: "/stars", lastModified: "2026-12-04" },
+  { path: "/swim", lastModified: "2026-12-07" },
 ];
 
-/** Every indexable route: the static list plus the indexed toolkit tools. */
+const SWIM_BEACH_LAST_MODIFIED = "2026-12-07";
+
+/** Every indexable route: static pages, indexed toolkit tools and Sea Swim beach pages. */
 export const SITE_ROUTES: SiteRoute[] = [
   ...STATIC_ROUTES,
   ...getIndexedTools().map((tool) => ({
     path: tool.href,
     lastModified: tool.lastModified,
+  })),
+  ...getAllBeaches().map((beach) => ({
+    path: `/swim/${beach.slug}`,
+    lastModified: SWIM_BEACH_LAST_MODIFIED,
   })),
 ];

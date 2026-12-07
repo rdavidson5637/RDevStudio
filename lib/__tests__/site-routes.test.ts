@@ -7,6 +7,7 @@ import { BUSINESS_TOOLS } from "@/lib/business-toolkit/catalog";
 import { createPageMetadata } from "@/lib/metadata";
 import { SITE_URL } from "@/lib/site";
 import { SITE_ROUTES } from "@/lib/site-routes";
+import { getAllBeaches, getBeachBySlug } from "@/lib/swim/beaches";
 
 const KEPT_TOOLS = [
   "website-grader",
@@ -22,6 +23,13 @@ function pageFileFor(routePath: string): string | undefined {
   for (const group of ROUTE_GROUPS) {
     const file = path.join(process.cwd(), "app", group, routePath, "page.tsx");
     if (existsSync(file)) return file;
+  }
+  if (routePath.startsWith("/swim/")) {
+    const slug = routePath.slice("/swim/".length);
+    if (slug && !slug.includes("/") && getBeachBySlug(slug)) {
+      const dynamicFile = path.join(process.cwd(), "app", "(site)", "swim", "[slug]", "page.tsx");
+      if (existsSync(dynamicFile)) return dynamicFile;
+    }
   }
   return undefined;
 }
@@ -46,6 +54,20 @@ describe("site routes and sitemap", () => {
 
   it("leaves /hire out while it is noindex", () => {
     expect(SITE_ROUTES.some((route) => route.path === "/hire")).toBe(false);
+  });
+
+  it("includes /swim and all 187 /swim/[slug] pages in the sitemap as indexable showcase routes", () => {
+    const paths = new Set(SITE_ROUTES.map((route) => route.path));
+    expect(paths.has("/swim")).toBe(true);
+    const beaches = getAllBeaches();
+    expect(beaches).toHaveLength(187);
+    for (const beach of beaches) {
+      expect(paths.has(`/swim/${beach.slug}`), beach.slug).toBe(true);
+    }
+    const sitemapUrls = new Set(sitemap().map((entry) => entry.url));
+    expect(sitemapUrls.has(`${SITE_URL}/swim`)).toBe(true);
+    expect(sitemapUrls.has(`${SITE_URL}/swim/portrush-whiterocks`)).toBe(true);
+    expect(sitemapUrls.has(`${SITE_URL}/swim/dun-laoghaire-baths`)).toBe(true);
   });
 
   it("builds every URL on www", () => {
