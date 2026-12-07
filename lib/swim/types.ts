@@ -518,6 +518,8 @@ export interface DaeraBeachSnapshot {
   profileUrl: string | null;
   indicator: string | null;
   indicatorLabel: string;
+  /** True when DAERA's WQI_Override set the indicator instead of a sample result. */
+  overrideActive: boolean;
   blueGreenAlgaePresent: boolean;
   latestSample: DaeraSampleResult | null;
   siteSampledAtIso: string | null;
@@ -526,7 +528,10 @@ export interface DaeraBeachSnapshot {
   inBathingSeason: boolean;
   dataAsOf: {
     site: string | null;
+    /** Newest real sample date. Never a record edit time. Drives the 14-day stale check. */
     sample: string | null;
+    /** When an active override was last edited on the DAERA site record, else null. */
+    overrideEditedAt: string | null;
     fetchedAt: string;
   };
   fallbackPolicy: string;
