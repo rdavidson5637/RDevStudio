@@ -72,25 +72,56 @@ export function parseSwimForecastResponse(
     }
   }
 
-  let referenceMs: number | null = null;
-  let dataAsOf: string | null = null;
+  let currentAsOfMs: number | null = null;
   if (data.current?.time) {
     const ms = parseOpenMeteoTimeMs(data.current.time, offset);
     if (!Number.isNaN(ms)) {
-      referenceMs = ms;
-      dataAsOf = new Date(ms).toISOString();
+      currentAsOfMs = ms;
     }
   }
 
-  if (referenceMs === null && hourly.length > 0) {
-    const fallbackMs = fetchedAtIso ? Date.parse(fetchedAtIso) : NaN;
-    if (!Number.isNaN(fallbackMs)) {
-      referenceMs = fallbackMs;
-      dataAsOf = new Date(fallbackMs).toISOString();
-    } else {
-      const last = hourly[hourly.length - 1];
-      referenceMs = last.timestampMs;
-      dataAsOf = last.timeIso;
+  const fromCurrent = {
+    airTempC: finiteOrNull(data.current?.temperature_2m),
+    windSpeedKmh: finiteOrNull(data.current?.wind_speed_10m),
+    windGustsKmh: finiteOrNull(data.current?.wind_gusts_10m),
+    windDirectionDeg: finiteOrNull(data.current?.wind_direction_10m),
+    weatherCode: finiteOrNull(data.current?.weather_code),
+  };
+  const isPopulated = (pt: typeof fromCurrent) =>
+    pt.windSpeedKmh !== null ||
+    pt.windGustsKmh !== null ||
+    pt.airTempC !== null ||
+    pt.weatherCode !== null;
+
+  // Every value shown comes from one reading, and dataAsOf is that reading's own time.
+  // Never label an hourly fallback point with current.time or fetchedAtIso.
+  let reading: typeof fromCurrent | null = null;
+  let referenceMs: number | null = null;
+  let dataAsOf: string | null = null;
+
+  if (currentAsOfMs !== null && isPopulated(fromCurrent)) {
+    reading = fromCurrent;
+    referenceMs = currentAsOfMs;
+    dataAsOf = new Date(currentAsOfMs).toISOString();
+  } else {
+    const fetchedMs = fetchedAtIso ? Date.parse(fetchedAtIso) : NaN;
+    const targetMs = currentAsOfMs ?? (Number.isNaN(fetchedMs) ? null : fetchedMs);
+    const populated = hourly.filter((pt) => isPopulated(pt));
+    const chosen =
+      targetMs === null
+        ? (populated[populated.length - 1] ?? null)
+        : populated.reduce<HourlySwimForecastPoint | null>(
+            (best, pt) =>
+              best === null ||
+              Math.abs(pt.timestampMs - targetMs) < Math.abs(best.timestampMs - targetMs)
+                ? pt
+                : best,
+            null,
+          );
+    if (chosen) {
+      reading = chosen;
+      referenceMs = chosen.timestampMs;
+      dataAsOf = chosen.timeIso;
     }
   }
 
@@ -113,9 +144,8 @@ export function parseSwimForecastResponse(
   // Collect WMO weather codes for the next 3 hours for thunder checks (95, 96, 99)
   const next3HoursWeatherCodes: number[] = [];
   if (referenceMs !== null) {
-    const currentCode = finiteOrNull(data.current?.weather_code);
-    if (currentCode !== null) {
-      next3HoursWeatherCodes.push(currentCode);
+    if (reading?.weatherCode !== null && reading?.weatherCode !== undefined) {
+      next3HoursWeatherCodes.push(reading.weatherCode);
     }
     const windowEnd = referenceMs + THREE_HOURS_MS;
     for (const pt of hourly) {
@@ -127,30 +157,17 @@ export function parseSwimForecastResponse(
     }
   }
 
-  const nearestHour =
-    referenceMs !== null && hourly.length > 0
-      ? hourly.reduce((best, pt) =>
-          Math.abs(pt.timestampMs - referenceMs) < Math.abs(best.timestampMs - referenceMs)
-            ? pt
-            : best,
-        )
-      : null;
+  const airTempC = reading?.airTempC ?? null;
+  const windSpeedKmh = reading?.windSpeedKmh ?? null;
+  const windGustsKmh = reading?.windGustsKmh ?? null;
+  const windDirectionDeg = reading?.windDirectionDeg ?? null;
+  const weatherCode = reading?.weatherCode ?? null;
 
-  const airTempC = finiteOrNull(data.current?.temperature_2m) ?? nearestHour?.airTempC ?? null;
-  const windSpeedKmh =
-    finiteOrNull(data.current?.wind_speed_10m) ?? nearestHour?.windSpeedKmh ?? null;
-  const windGustsKmh =
-    finiteOrNull(data.current?.wind_gusts_10m) ?? nearestHour?.windGustsKmh ?? null;
-  const windDirectionDeg =
-    finiteOrNull(data.current?.wind_direction_10m) ?? nearestHour?.windDirectionDeg ?? null;
-  const weatherCode = finiteOrNull(data.current?.weather_code) ?? nearestHour?.weatherCode ?? null;
-
-  const available =
-    windSpeedKmh !== null || windGustsKmh !== null || airTempC !== null || rainLast48hMm !== null;
+  const available = reading !== null;
 
   return {
     available,
-    dataAsOf: available ? (dataAsOf ?? fetchedAtIso ?? null) : null,
+    dataAsOf,
     airTempC,
     windSpeedKmh,
     windGustsKmh,

@@ -22,16 +22,28 @@ export interface SwimBeach {
   epaAnnualClassification: string | null;
   epaClassificationYear: number | null;
   hasAllSeasonRestriction: boolean;
+  /** EPA reason_for_all_season_bathing_restriction, when a restriction is in place. */
+  restrictionReason: string | null;
   isBlueFlag: boolean;
   sourceUrl: string;
   /** ISO UTC timestamp for when this beach record was last updated in the official source. */
   seedAsOf: string;
+  /** Which source field seedAsOf comes from. */
+  seedAsOfField: "EPA last_updated" | "OpenDataNI BEGIN_LIFE";
   /** Verified Marine Institute ERDDAP imiTidePredictionEpa station ID (coastal/transitional EPA beaches only). */
   erddapTideStationId: string | null;
   /** Nearest Marine Institute ERDDAP IMI_TidePrediction_HighLow station ID (coastal/transitional EPA beaches only). */
   erddapHighLowStationId: string | null;
   /** Verified DAERA ArcGIS Monitoring Points Unique_Site_ID_Code (NI DAERA beaches only). */
   daeraSiteId: number | null;
+}
+
+export interface SwimGeometrySourceCredit {
+  name: string;
+  publisher: string;
+  url: string;
+  licence: string;
+  retrievedAt: string;
 }
 
 export interface SwimSeedMetadata {
@@ -42,6 +54,7 @@ export interface SwimSeedMetadata {
       url: string;
       licence: string;
       asOf: string;
+      retrievedAt: string;
       count: number;
     };
     openDataNi: {
@@ -59,11 +72,7 @@ export interface SwimSeedMetadata {
       coveredCount: number;
       inlandLakeExcludedCount: number;
     };
-    coastline: {
-      name: string;
-      url: string;
-      licence: string;
-    };
+    geometry: SwimGeometrySourceCredit[];
     marineInstituteErddapTides: {
       name: string;
       url: string;
@@ -302,7 +311,8 @@ export interface EpaBeachSnapshot {
   dataAsOf: {
     location: string | null;
     measurement: string | null;
-    alerts: string;
+    /** EPA alerts response time (HTTP Date header), not our fetch time. */
+    alerts: string | null;
   };
 }
 
