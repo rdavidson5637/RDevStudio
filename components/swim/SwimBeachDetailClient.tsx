@@ -8,6 +8,7 @@ import {
   classifyWindRelativeToBeach,
   normalizeBearing,
 } from "@/lib/swim/coordinates";
+import { resolveEpaAllSeasonRestriction } from "@/lib/swim/epa";
 import { buildSwimForecastUrl, parseSwimForecastResponse } from "@/lib/swim/open-meteo-forecast";
 import { buildMarineUrl, parseMarineResponse } from "@/lib/swim/open-meteo-marine";
 import { buildSourceFreshnessList } from "@/lib/swim/sources";
@@ -145,6 +146,10 @@ export function SwimBeachDetailClient({ beach }: SwimBeachDetailClientProps) {
   const offshoreMin = normalizeBearing(landwardBearing - OFFSHORE_HALF_CONE_DEG);
   const offshoreMax = normalizeBearing(landwardBearing + OFFSHORE_HALF_CONE_DEG);
 
+  // The seed record carries the EPA all-season restriction, so it shows even before
+  // live EPA loads or if the live call fails. Once the live snapshot loads, it is used.
+  const restriction = resolveEpaAllSeasonRestriction(beach, epa);
+
   const freshnessEntries = useMemo(
     () => buildSourceFreshnessList({ beach, marine, forecast, epa }),
     [beach, marine, forecast, epa],
@@ -175,6 +180,25 @@ export function SwimBeachDetailClient({ beach }: SwimBeachDetailClientProps) {
           {loading ? "Loading sources..." : "Refresh data"}
         </button>
       </div>
+
+      {restriction && (
+        <div
+          role="region"
+          aria-label="EPA all-season bathing restriction"
+          className="mt-6 border-l-2 border-[var(--mb-ochre)] bg-[var(--mb-surface)] p-5"
+        >
+          <p className="font-bold text-[var(--mb-ink)]">
+            EPA all-season bathing restriction in place
+          </p>
+          <p className="mt-2 text-[var(--mb-muted)]">
+            {restriction.reason ?? "No reason listed on the EPA beach record."}
+          </p>
+          <p className="mb-caption mt-2">
+            Shown from the EPA beach record regardless of recent sample results or short-term
+            alerts.
+          </p>
+        </div>
+      )}
 
       {errors.length > 0 && (
         <div
@@ -304,6 +328,23 @@ export function SwimBeachDetailClient({ beach }: SwimBeachDetailClientProps) {
                   : "Unknown"}
             </dd>
           </div>
+          {beach.authority === "EPA" && (
+            <div className="grid gap-1 py-3 sm:grid-cols-[16rem_minmax(0,1fr)] sm:gap-6">
+              <dt className="text-[var(--mb-tertiary)]">EPA bathing restriction</dt>
+              <dd className="text-[var(--mb-ink)]">
+                {restriction ? (
+                  <>
+                    <span className="font-bold">All-season bathing restriction in place</span>
+                    <span className="mt-1 block text-[var(--mb-muted)]">
+                      Reason given by EPA: {restriction.reason ?? "No reason listed."}
+                    </span>
+                  </>
+                ) : (
+                  "None listed on the EPA beach record"
+                )}
+              </dd>
+            </div>
+          )}
           <div className="grid gap-1 py-3 sm:grid-cols-[16rem_minmax(0,1fr)] sm:gap-6">
             <dt className="text-[var(--mb-tertiary)]">Water quality</dt>
             <dd className="text-[var(--mb-ink)]">
@@ -327,7 +368,9 @@ export function SwimBeachDetailClient({ beach }: SwimBeachDetailClientProps) {
                   : !epa
                     ? "Unknown"
                     : epa.activeAlerts.length === 0
-                      ? "No active EPA alerts"
+                      ? restriction
+                        ? "No active short-term alerts. The all-season restriction above still applies."
+                        : "No active EPA alerts"
                       : epa.activeAlerts.map((a) => `${a.type}: ${a.title}`).join("; ")}
               </dd>
             </div>

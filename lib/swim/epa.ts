@@ -5,6 +5,7 @@ import type {
   EpaLocationRaw,
   EpaMeasurement,
   EpaMeasurementsResponse,
+  SwimBeach,
 } from "./types";
 
 export const EPA_BW_API_BASE = "https://data.epa.ie/bw/api/v1";
@@ -90,9 +91,13 @@ export function buildEpaBeachSnapshot(params: {
   location: EpaLocationRaw;
   measurements: readonly EpaMeasurement[];
   alerts: readonly EpaAlert[];
-  fetchedAtIso: string;
+  /**
+   * When EPA produced the alerts response (its HTTP Date header). This survives the
+   * Next.js fetch cache, so a cached response keeps its original time. Null if unknown.
+   */
+  alertsAsOfIso: string | null;
 }): EpaBeachSnapshot {
-  const { location, measurements, alerts, fetchedAtIso } = params;
+  const { location, measurements, alerts, alertsAsOfIso } = params;
   const latestMeasurement = extractLatestMeasurementForBeach(measurements, location.beach_id);
   const activeAlerts = extractActiveAlertsForBeach(alerts, location.beach_id);
 
@@ -107,12 +112,38 @@ export function buildEpaBeachSnapshot(params: {
     dataAsOf: {
       location: normalizeEpaTimestamp(location.last_updated),
       measurement: latestMeasurement ? normalizeEpaTimestamp(latestMeasurement.resultDate) : null,
-      alerts: fetchedAtIso,
+      alerts: alertsAsOfIso,
     },
   };
 }
 
-async function fetchJson<T>(url: string, timeoutMs = 8000): Promise<T> {
+/**
+ * Resolves any EPA all-season bathing restriction for a beach, independent of recent
+ * sample results or short-term alerts. Uses the live EPA snapshot once loaded and
+ * falls back to the committed seed record before live data arrives or if EPA fails.
+ */
+export function resolveEpaAllSeasonRestriction(
+  beach: Pick<SwimBeach, "authority" | "hasAllSeasonRestriction" | "restrictionReason">,
+  epa: Pick<EpaBeachSnapshot, "hasAllSeasonRestriction" | "restrictionReason"> | null,
+): { reason: string | null } | null {
+  if (beach.authority !== "EPA") return null;
+  const active = epa !== null ? epa.hasAllSeasonRestriction : beach.hasAllSeasonRestriction;
+  if (!active) return null;
+  const reason = epa?.restrictionReason?.trim() || beach.restrictionReason?.trim() || null;
+  return { reason };
+}
+
+/** Parses an HTTP Date header into ISO UTC, or null when missing or invalid. */
+export function httpDateToIso(raw: string | null | undefined): string | null {
+  if (!raw) return null;
+  const ms = Date.parse(raw);
+  return Number.isNaN(ms) ? null : new Date(ms).toISOString();
+}
+
+async function fetchJsonWithDate<T>(
+  url: string,
+  timeoutMs = 8000,
+): Promise<{ data: T; sourceDateIso: string | null }> {
   const res = await fetch(url, {
     signal: AbortSignal.timeout(timeoutMs),
     headers: { Accept: "application/json" },
@@ -121,7 +152,11 @@ async function fetchJson<T>(url: string, timeoutMs = 8000): Promise<T> {
   if (!res.ok) {
     throw new Error(`EPA API returned HTTP ${res.status} for ${url}`);
   }
-  return (await res.json()) as T;
+  return { data: (await res.json()) as T, sourceDateIso: httpDateToIso(res.headers.get("date")) };
+}
+
+async function fetchJson<T>(url: string, timeoutMs = 8000): Promise<T> {
+  return (await fetchJsonWithDate<T>(url, timeoutMs)).data;
 }
 
 /**
@@ -166,18 +201,17 @@ async function fetchRecentEpaMeasurements(): Promise<EpaMeasurement[]> {
  * CORS headers for browser fetches).
  */
 export async function fetchEpaBeachSnapshot(beachId: string): Promise<EpaBeachSnapshot> {
-  const fetchedAtIso = new Date().toISOString();
   const [location, alertsRes, measurements] = await Promise.all([
     fetchJson<EpaLocationRaw>(`${EPA_BW_API_BASE}/Locations/${encodeURIComponent(beachId)}`),
-    fetchJson<EpaAlertsResponse>(`${EPA_BW_API_BASE}/Alerts?page=1&per_page=100`),
+    fetchJsonWithDate<EpaAlertsResponse>(`${EPA_BW_API_BASE}/Alerts?page=1&per_page=100`),
     fetchRecentEpaMeasurements(),
   ]);
 
-  const alerts = parseEpaAlertsResponse(alertsRes, new Date(fetchedAtIso));
+  const alerts = parseEpaAlertsResponse(alertsRes.data, new Date());
   return buildEpaBeachSnapshot({
     location,
     measurements,
     alerts,
-    fetchedAtIso,
+    alertsAsOfIso: alertsRes.sourceDateIso,
   });
 }

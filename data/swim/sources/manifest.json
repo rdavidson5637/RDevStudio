@@ -1,0 +1,95 @@
+{
+  "note": "Inputs for scripts/generate-swim-seed.ts. EPA and OpenDataNI responses are committed in full. GIS layers are committed clipped to a window of +/-0.035 deg latitude and +/-0.06 deg longitude around each beach (overlapping windows merged), after Douglas-Peucker simplification at 0.00003 deg (about 3 m); sha256 is of the full raw response as downloaded.",
+  "epaLocations": {
+    "name": "EPA Ireland Bathing Water API (Locations)",
+    "publisher": "Environmental Protection Agency (Ireland)",
+    "licence": "CC BY 4.0",
+    "url": "https://data.epa.ie/bw/api/v1/Locations?per_page=1000",
+    "retrievedAt": "2026-12-07T10:28:29.433Z",
+    "sha256": "3e85da8605649e560815f5bf7c24e27338648535b66933718db252771299f045",
+    "file": "data/swim/sources/epa-locations.json",
+    "recordCount": 243
+  },
+  "openDataNi": {
+    "name": "OpenDataNI DAERA Bathing Water Areas GeoJSON",
+    "publisher": "DAERA via OpenDataNI",
+    "licence": "UK Open Government Licence v3.0",
+    "url": "https://find.opendatani.gov.uk/dataset/bathing-water-areas",
+    "sha256": "fcee17bd61c231ef77ad895659e7af8732e67831ec89f49fc3f8c23f075c38a9",
+    "file": "lib/swim/__fixtures__/opendatani-bathing-water-areas.json",
+    "recordCount": 33,
+    "retrievedAt": null,
+    "retrievedAtNote": "Saved in SWIM-DATA-01 (PR #62) without a recorded retrieval time. Per-site record dates come from BEGIN_LIFE."
+  },
+  "layers": {
+    "ie-counties-20m": {
+      "name": "Counties - National Statutory Boundaries - 2019 - Generalised 20m",
+      "publisher": "Tailte Eireann",
+      "licence": "CC BY 4.0",
+      "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Counties___OSi_National_Statutory_Boundaries___Generalised_20m/FeatureServer/0/query?where=1%3D1&outFields=*&outSR=4326&geometryPrecision=6&f=geojson",
+      "retrievedAt": "2026-12-07T10:28:31.699Z",
+      "sha256": "bf19332e7f94f23225053d83f5447c7933668f9ff1062b64d20131b4d6426b23",
+      "rawFeatureCount": 26,
+      "file": "data/swim/sources/geometry/ie-counties-20m.json",
+      "clippedPieceCount": 2924
+    },
+    "ni-outline": {
+      "name": "OSNI Administrative Boundaries - NI Outline",
+      "publisher": "Ordnance Survey of Northern Ireland (OSNI)",
+      "licence": "UK Open Government Licence v3.0",
+      "url": "https://utility.arcgis.com/usrsvcs/servers/07a85d2e8e1c472580e8817efcf4ddce/rest/services/Boundaries/OSNIAdministrativeBoundaries/MapServer/1/query?where=1%3D1&outFields=*&outSR=4326&geometryPrecision=6&f=geojson",
+      "retrievedAt": "2026-12-07T10:28:37.679Z",
+      "sha256": "aad2b93d4e8c5399f19b606c94e87d43c9df5f7ead186afbc13d9f40acfdfe0b",
+      "rawFeatureCount": 1,
+      "file": "data/swim/sources/geometry/ni-outline.json",
+      "clippedPieceCount": 45
+    },
+    "ni-counties": {
+      "name": "OSNI Administrative Boundaries - County Boundaries",
+      "publisher": "Ordnance Survey of Northern Ireland (OSNI)",
+      "licence": "UK Open Government Licence v3.0",
+      "url": "https://utility.arcgis.com/usrsvcs/servers/07a85d2e8e1c472580e8817efcf4ddce/rest/services/Boundaries/OSNIAdministrativeBoundaries/MapServer/2/query?where=1%3D1&outFields=*&outSR=4326&geometryPrecision=6&f=geojson",
+      "retrievedAt": "2026-12-07T10:28:43.287Z",
+      "sha256": "5764060dad8bcc3f11874d947fe1d5612e79a0c63d643de10adab4351b7accc0",
+      "rawFeatureCount": 6,
+      "file": "data/swim/sources/geometry/ni-counties.json",
+      "clippedPieceCount": 14
+    },
+    "ie-lakes-250k": {
+      "name": "Lakes & Reservoirs - National 250k Map Of Ireland",
+      "publisher": "Tailte Eireann",
+      "licence": "CC BY 4.0",
+      "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Lakes___Reservoirs___OSi_National_250k_Map_Of_Ireland/FeatureServer/0/query?where=1%3D1&outFields=*&outSR=4326&geometryPrecision=6&f=geojson",
+      "retrievedAt": "2026-12-07T10:28:44.580Z",
+      "sha256": "d7a969bd5bbe4ded7104581b6ad865603e48ae5262ad3ac6814e37772becbfb8",
+      "rawFeatureCount": 188,
+      "file": "data/swim/sources/geometry/ie-lakes-250k.json",
+      "clippedPieceCount": 27
+    },
+    "ni-lakes": {
+      "name": "Lakes of Northern Ireland",
+      "publisher": "DAERA",
+      "licence": "UK Open Government Licence v3.0",
+      "url": "https://services-eu1.arcgis.com/kswen6BYexuc1SUk/arcgis/rest/services/Lakes_of_Northern_Ireland/FeatureServer/0/query?where=1%3D1&outFields=*&outSR=4326&geometryPrecision=6&f=geojson",
+      "retrievedAt": "2026-12-07T10:28:51.861Z",
+      "sha256": "3d0f5f55faef282fbd110c05bf4c5fc0ea8b9744863a3df2c9b122f07bd5f6ba",
+      "rawFeatureCount": 345,
+      "file": "data/swim/sources/geometry/ni-lakes.json",
+      "clippedPieceCount": 22
+    },
+    "ie-water-hvd": {
+      "name": "High Value Dataset - Water (polygons of 10 ha or more)",
+      "publisher": "Tailte Eireann",
+      "licence": "CC BY 4.0",
+      "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area>100000&geometryType=esriGeometryEnvelope (one query per merged beach window)",
+      "retrievedAt": "2026-12-07T10:33:37.984Z",
+      "sha256": "826ba0b83beb0d187a83710504df424f0f46bfd0496e375f5e168f4bfb78739a",
+      "sha256Note": "SHA-256 over every raw page response, in window then page order.",
+      "simplifyToleranceDeg": 0.0001,
+      "requestCount": 79,
+      "rawFeatureCount": 523,
+      "file": "data/swim/sources/geometry/ie-water-hvd.json",
+      "clippedPieceCount": 547
+    }
+  }
+}

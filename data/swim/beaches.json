@@ -1,33 +1,73 @@
 {
-  "generatedAt": "2026-12-04T17:32:14.903Z",
+  "generatedAt": "2026-12-07T10:33:37.984Z",
   "sources": {
     "epaLocations": {
       "name": "EPA Ireland Bathing Water API (Locations)",
       "url": "https://data.epa.ie/bw/api/v1/Locations",
       "licence": "CC BY 4.0",
-      "asOf": "2026-11-23T06:19:53Z",
+      "asOf": "2026-11-23T06:19:53.000Z",
+      "retrievedAt": "2026-12-07T10:28:29.433Z",
       "count": 154
     },
     "openDataNi": {
       "name": "OpenDataNI DAERA Bathing Water Areas GeoJSON",
       "url": "https://find.opendatani.gov.uk/dataset/bathing-water-areas",
       "licence": "UK Open Government Licence v3.0",
-      "asOf": "2026-12-04T17:32:14.903Z",
+      "asOf": "2025-05-31T00:00:00.000Z",
       "count": 33
     },
     "openMeteoMarineVerification": {
       "name": "Open-Meteo Marine API (cell_selection=sea)",
       "url": "https://marine-api.open-meteo.com/v1/marine",
       "licence": "CC BY 4.0",
-      "verifiedAt": "2026-12-04T17:32:14.903Z",
+      "verifiedAt": "2026-12-07T10:30:07.257Z",
       "coveredCount": 176,
       "inlandLakeExcludedCount": 11
     },
-    "coastline": {
-      "name": "Tailte Eireann 20m Counties / 250k Coast & Lakes + OSNI Largescale NI Outline & Lakes",
-      "url": "https://data-osi.opendata.arcgis.com/",
-      "licence": "CC BY 4.0 / UK Open Government Licence v3.0"
-    }
+    "geometry": [
+      {
+        "name": "Counties - National Statutory Boundaries - 2019 - Generalised 20m",
+        "publisher": "Tailte Eireann",
+        "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Counties___OSi_National_Statutory_Boundaries___Generalised_20m/FeatureServer/0/query?where=1%3D1&outFields=*&outSR=4326&geometryPrecision=6&f=geojson",
+        "licence": "CC BY 4.0",
+        "retrievedAt": "2026-12-07T10:28:31.699Z"
+      },
+      {
+        "name": "OSNI Administrative Boundaries - NI Outline",
+        "publisher": "Ordnance Survey of Northern Ireland (OSNI)",
+        "url": "https://utility.arcgis.com/usrsvcs/servers/07a85d2e8e1c472580e8817efcf4ddce/rest/services/Boundaries/OSNIAdministrativeBoundaries/MapServer/1/query?where=1%3D1&outFields=*&outSR=4326&geometryPrecision=6&f=geojson",
+        "licence": "UK Open Government Licence v3.0",
+        "retrievedAt": "2026-12-07T10:28:37.679Z"
+      },
+      {
+        "name": "OSNI Administrative Boundaries - County Boundaries",
+        "publisher": "Ordnance Survey of Northern Ireland (OSNI)",
+        "url": "https://utility.arcgis.com/usrsvcs/servers/07a85d2e8e1c472580e8817efcf4ddce/rest/services/Boundaries/OSNIAdministrativeBoundaries/MapServer/2/query?where=1%3D1&outFields=*&outSR=4326&geometryPrecision=6&f=geojson",
+        "licence": "UK Open Government Licence v3.0",
+        "retrievedAt": "2026-12-07T10:28:43.287Z"
+      },
+      {
+        "name": "Lakes & Reservoirs - National 250k Map Of Ireland",
+        "publisher": "Tailte Eireann",
+        "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Lakes___Reservoirs___OSi_National_250k_Map_Of_Ireland/FeatureServer/0/query?where=1%3D1&outFields=*&outSR=4326&geometryPrecision=6&f=geojson",
+        "licence": "CC BY 4.0",
+        "retrievedAt": "2026-12-07T10:28:44.580Z"
+      },
+      {
+        "name": "Lakes of Northern Ireland",
+        "publisher": "DAERA",
+        "url": "https://services-eu1.arcgis.com/kswen6BYexuc1SUk/arcgis/rest/services/Lakes_of_Northern_Ireland/FeatureServer/0/query?where=1%3D1&outFields=*&outSR=4326&geometryPrecision=6&f=geojson",
+        "licence": "UK Open Government Licence v3.0",
+        "retrievedAt": "2026-12-07T10:28:51.861Z"
+      },
+      {
+        "name": "High Value Dataset - Water (polygons of 10 ha or more)",
+        "publisher": "Tailte Eireann",
+        "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area>100000&geometryType=esriGeometryEnvelope (one query per merged beach window)",
+        "licence": "CC BY 4.0",
+        "retrievedAt": "2026-12-07T10:33:37.984Z"
+      }
+    ]
   },
   "beaches": [
     {
@@ -46,9 +86,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC010_0000_0040",
-      "seedAsOf": "2026-11-16T15:04:26Z",
+      "seedAsOf": "2026-11-16T15:04:26.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "aillebrack-silverhill-beach"
     },
     {
@@ -67,9 +109,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC010_0000_0300",
-      "seedAsOf": "2026-11-16T15:04:28Z",
+      "seedAsOf": "2026-11-16T15:04:28.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "an-tra-mor-coill-rua-indreabhan"
     },
     {
@@ -88,9 +132,11 @@
       "epaAnnualClassification": "Good Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESEBWC050_0000_0100",
-      "seedAsOf": "2026-11-16T15:04:27Z",
+      "seedAsOf": "2026-11-16T15:04:27.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "ardmore-beach"
     },
     {
@@ -109,9 +155,11 @@
       "epaAnnualClassification": null,
       "epaClassificationYear": null,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESEBWC050_0000_0235",
-      "seedAsOf": "2026-11-16T15:04:26Z",
+      "seedAsOf": "2026-11-16T15:04:26.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "baginbun"
     },
     {
@@ -130,9 +178,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESWBWC200_0000_0100",
-      "seedAsOf": "2026-11-16T15:04:28Z",
+      "seedAsOf": "2026-11-16T15:04:28.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "baile-an-sceilg-ballinskelligs"
     },
     {
@@ -151,9 +201,11 @@
       "epaAnnualClassification": "Sufficient Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWC020_0000_0600",
-      "seedAsOf": "2026-11-16T15:04:26Z",
+      "seedAsOf": "2026-11-16T15:04:26.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "balbriggan-front-strand-beach"
     },
     {
@@ -172,9 +224,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESEBWC010_0000_0250",
-      "seedAsOf": "2026-11-16T15:04:29Z",
+      "seedAsOf": "2026-11-16T15:04:29.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "ballinesker"
     },
     {
@@ -187,15 +241,17 @@
       "sourceId": "IESHBWL27_72_0100",
       "lat": 52.875094,
       "lon": -8.971233,
-      "facingBearing": 277,
+      "facingBearing": 271,
       "waterType": "lake",
       "marineCoverage": false,
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESHBWL27_72_0100",
-      "seedAsOf": "2026-11-16T15:04:28Z",
+      "seedAsOf": "2026-11-16T15:04:28.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "ballyallia-lake-ennis"
     },
     {
@@ -214,9 +270,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESHBWC060_0000_0200",
-      "seedAsOf": "2026-11-16T15:04:28Z",
+      "seedAsOf": "2026-11-16T15:04:28.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "ballybunnion-north"
     },
     {
@@ -235,9 +293,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESHBWC060_0000_0300",
-      "seedAsOf": "2026-11-16T15:04:28Z",
+      "seedAsOf": "2026-11-16T15:04:28.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "ballybunnion-south"
     },
     {
@@ -250,15 +310,17 @@
       "sourceId": "UKGBNIPA3_20001",
       "lat": 55.20628,
       "lon": -6.229273,
-      "facingBearing": 0,
+      "facingBearing": 8,
       "waterType": "coastal",
       "marineCoverage": true,
       "epaAnnualClassification": null,
       "epaClassificationYear": null,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
-      "seedAsOf": "2026-12-04T17:32:14.903Z",
+      "seedAsOf": "1988-06-01T00:00:00.000Z",
+      "seedAsOfField": "OpenDataNI BEGIN_LIFE",
       "slug": "ballycastle"
     },
     {
@@ -271,15 +333,17 @@
       "sourceId": "IESHBWL25_191a_0300",
       "lat": 52.837792,
       "lon": -8.464402,
-      "facingBearing": 42,
+      "facingBearing": 43,
       "waterType": "lake",
       "marineCoverage": false,
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESHBWL25_191a_0300",
-      "seedAsOf": "2026-11-16T15:04:28Z",
+      "seedAsOf": "2026-11-16T15:04:28.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "ballycuggeran"
     },
     {
@@ -292,15 +356,17 @@
       "sourceId": "UKGBNIPA3_20004",
       "lat": 54.899936,
       "lon": -5.857012,
-      "facingBearing": 5,
+      "facingBearing": 17,
       "waterType": "coastal",
       "marineCoverage": true,
       "epaAnnualClassification": null,
       "epaClassificationYear": null,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
-      "seedAsOf": "2026-12-04T17:32:14.903Z",
+      "seedAsOf": "2006-06-01T00:00:00.000Z",
+      "seedAsOfField": "OpenDataNI BEGIN_LIFE",
       "slug": "ballygalley"
     },
     {
@@ -319,9 +385,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESHBWC040_0000_0100",
-      "seedAsOf": "2026-11-16T15:04:27Z",
+      "seedAsOf": "2026-11-16T15:04:27.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "ballyheigue"
     },
     {
@@ -340,9 +408,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IENWBWC100_0000_0100",
-      "seedAsOf": "2026-11-16T15:04:27Z",
+      "seedAsOf": "2026-11-16T15:04:27.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "ballyhiernan-fanad"
     },
     {
@@ -355,15 +425,17 @@
       "sourceId": "UKGBNIPA3_20016",
       "lat": 54.667461,
       "lon": -5.643894,
-      "facingBearing": 345,
+      "facingBearing": 352,
       "waterType": "coastal",
       "marineCoverage": true,
       "epaAnnualClassification": null,
       "epaClassificationYear": null,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
-      "seedAsOf": "2026-12-04T17:32:14.903Z",
+      "seedAsOf": "1988-06-01T00:00:00.000Z",
+      "seedAsOfField": "OpenDataNI BEGIN_LIFE",
       "slug": "ballyholme"
     },
     {
@@ -382,9 +454,11 @@
       "epaAnnualClassification": null,
       "epaClassificationYear": null,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
-      "seedAsOf": "2026-12-04T17:32:14.903Z",
+      "seedAsOf": "2017-06-01T00:00:00.000Z",
+      "seedAsOfField": "OpenDataNI BEGIN_LIFE",
       "slug": "ballyhornan"
     },
     {
@@ -403,9 +477,11 @@
       "epaAnnualClassification": "Good Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWT170_0700_0200",
-      "seedAsOf": "2026-11-16T15:04:29Z",
+      "seedAsOf": "2026-11-16T15:04:29.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "ballyloughane-beach"
     },
     {
@@ -424,9 +500,11 @@
       "epaAnnualClassification": "Good Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESEBWC010_0000_0500",
-      "seedAsOf": "2026-11-16T15:04:27Z",
+      "seedAsOf": "2026-11-16T15:04:27.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "ballymoney-north-beach"
     },
     {
@@ -445,9 +523,11 @@
       "epaAnnualClassification": null,
       "epaClassificationYear": null,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
-      "seedAsOf": "2026-12-04T17:32:14.903Z",
+      "seedAsOf": "2006-06-01T00:00:00.000Z",
+      "seedAsOfField": "OpenDataNI BEGIN_LIFE",
       "slug": "ballywalter"
     },
     {
@@ -466,9 +546,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESHBWC040_0000_0200",
-      "seedAsOf": "2026-11-16T15:04:27Z",
+      "seedAsOf": "2026-11-16T15:04:27.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "banna-strand"
     },
     {
@@ -487,9 +569,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESWBWC150_0000_0200",
-      "seedAsOf": "2026-11-16T15:04:28Z",
+      "seedAsOf": "2026-11-16T15:04:28.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "barley-cove"
     },
     {
@@ -502,15 +586,17 @@
       "sourceId": "IESHBWL25_191a_0100",
       "lat": 53.082157,
       "lon": -8.210414,
-      "facingBearing": 221,
+      "facingBearing": 219,
       "waterType": "lake",
       "marineCoverage": false,
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESHBWL25_191a_0100",
-      "seedAsOf": "2026-11-16T15:04:28Z",
+      "seedAsOf": "2026-11-16T15:04:28.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "bathing-place-at-portumna"
     },
     {
@@ -529,9 +615,11 @@
       "epaAnnualClassification": "Not classified",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC360_0000_0500",
-      "seedAsOf": "2026-11-16T15:04:26Z",
+      "seedAsOf": "2026-11-16T15:04:26.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "belmullet-tidal-pool-shore-road-bathing-area"
     },
     {
@@ -550,9 +638,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC350_0000_0100",
-      "seedAsOf": "2026-11-16T15:04:29Z",
+      "seedAsOf": "2026-11-16T15:04:29.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "bertra-beach-murrisk"
     },
     {
@@ -571,9 +661,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC110_0000_0100",
-      "seedAsOf": "2026-11-16T15:04:29Z",
+      "seedAsOf": "2026-11-16T15:04:29.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "bishopsquarter"
     },
     {
@@ -592,9 +684,11 @@
       "epaAnnualClassification": "Good Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWC100_0000_0300",
-      "seedAsOf": "2026-11-16T15:04:27Z",
+      "seedAsOf": "2026-11-16T15:04:27.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "bray-south-promenade"
     },
     {
@@ -613,9 +707,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWC140_0000_0300",
-      "seedAsOf": "2026-11-16T15:04:27Z",
+      "seedAsOf": "2026-11-16T15:04:27.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "brittas-bay-north"
     },
     {
@@ -634,9 +730,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWC140_0000_0200",
-      "seedAsOf": "2026-11-16T15:04:27Z",
+      "seedAsOf": "2026-11-16T15:04:27.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "brittas-bay-south"
     },
     {
@@ -649,15 +747,17 @@
       "sourceId": "79f231f5-e9b0-48f5-aaa4-86cfca106470",
       "lat": 54.668158,
       "lon": -5.683921,
-      "facingBearing": 344,
+      "facingBearing": 353,
       "waterType": "coastal",
       "marineCoverage": true,
       "epaAnnualClassification": null,
       "epaClassificationYear": null,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
-      "seedAsOf": "2026-12-04T17:32:14.903Z",
+      "seedAsOf": "2025-05-31T00:00:00.000Z",
+      "seedAsOfField": "OpenDataNI BEGIN_LIFE",
       "slug": "brompton-bay"
     },
     {
@@ -670,15 +770,17 @@
       "sourceId": "UKGBNIPA3_20002",
       "lat": 54.853726,
       "lon": -5.766593,
-      "facingBearing": 340,
+      "facingBearing": 5,
       "waterType": "coastal",
       "marineCoverage": true,
       "epaAnnualClassification": null,
       "epaClassificationYear": null,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
-      "seedAsOf": "2026-12-04T17:32:14.903Z",
+      "seedAsOf": "1988-06-01T00:00:00.000Z",
+      "seedAsOfField": "OpenDataNI BEGIN_LIFE",
       "slug": "browns-bay"
     },
     {
@@ -697,9 +799,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IENWBWC020_0000_0100",
-      "seedAsOf": "2026-11-16T15:04:27Z",
+      "seedAsOf": "2026-11-16T15:04:27.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "bundoran"
     },
     {
@@ -718,9 +822,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESEBWC050_0000_0200",
-      "seedAsOf": "2026-11-16T15:04:27Z",
+      "seedAsOf": "2026-11-16T15:04:27.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "bunmahon-beach"
     },
     {
@@ -733,15 +839,17 @@
       "sourceId": "IESHBWC060_0000_0100",
       "lat": 52.628352,
       "lon": -9.499461,
-      "facingBearing": 215,
+      "facingBearing": 219,
       "waterType": "coastal",
       "marineCoverage": true,
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESHBWC060_0000_0100",
-      "seedAsOf": "2026-11-16T15:04:28Z",
+      "seedAsOf": "2026-11-16T15:04:28.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "cappagh-pier-kilrush"
     },
     {
@@ -760,9 +868,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESEBWC050_0000_0300",
-      "seedAsOf": "2026-11-16T15:04:29Z",
+      "seedAsOf": "2026-11-16T15:04:29.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "carne"
     },
     {
@@ -775,15 +885,17 @@
       "sourceId": "UKGBNIPA3_20003",
       "lat": 54.984679,
       "lon": -5.987056,
-      "facingBearing": 59,
+      "facingBearing": 60,
       "waterType": "coastal",
       "marineCoverage": true,
       "epaAnnualClassification": null,
       "epaClassificationYear": null,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
-      "seedAsOf": "2026-12-04T17:32:14.903Z",
+      "seedAsOf": "2006-06-01T00:00:00.000Z",
+      "seedAsOfField": "OpenDataNI BEGIN_LIFE",
       "slug": "carnlough"
     },
     {
@@ -802,9 +914,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IENWBWC160_0000_0200",
-      "seedAsOf": "2026-11-16T15:04:27Z",
+      "seedAsOf": "2026-11-16T15:04:27.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "carrickfinn"
     },
     {
@@ -817,15 +931,17 @@
       "sourceId": "IESHBWC060_0000_0050",
       "lat": 52.608409,
       "lon": -9.706136,
-      "facingBearing": 126,
+      "facingBearing": 117,
       "waterType": "coastal",
       "marineCoverage": true,
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESHBWC060_0000_0050",
-      "seedAsOf": "2026-11-16T15:04:26Z",
+      "seedAsOf": "2026-11-16T15:04:26.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "carrigaholt"
     },
     {
@@ -844,9 +960,11 @@
       "epaAnnualClassification": "Sufficient Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC340_0000_0400",
-      "seedAsOf": "2026-11-16T15:04:29Z",
+      "seedAsOf": "2026-11-16T15:04:29.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "carrowmore-beach-louisburgh"
     },
     {
@@ -865,9 +983,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC250_0000_0350",
-      "seedAsOf": "2026-11-16T15:04:29Z",
+      "seedAsOf": "2026-11-16T15:04:29.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "carrowniskey-louisburgh"
     },
     {
@@ -886,9 +1006,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESHBWC040_0000_0300",
-      "seedAsOf": "2026-11-16T15:04:28Z",
+      "seedAsOf": "2026-11-16T15:04:28.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "castlegregory"
     },
     {
@@ -901,15 +1023,17 @@
       "sourceId": "UKGBNIPA3_20009",
       "lat": 55.169385,
       "lon": -6.782202,
-      "facingBearing": 354,
+      "facingBearing": 4,
       "waterType": "coastal",
       "marineCoverage": true,
       "epaAnnualClassification": null,
       "epaClassificationYear": null,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
-      "seedAsOf": "2026-12-04T17:32:14.903Z",
+      "seedAsOf": "1988-06-01T00:00:00.000Z",
+      "seedAsOfField": "OpenDataNI BEGIN_LIFE",
       "slug": "castlerock"
     },
     {
@@ -928,9 +1052,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWT180_0100_0100",
-      "seedAsOf": "2026-11-16T15:04:29Z",
+      "seedAsOf": "2026-11-16T15:04:29.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "ceibh-an-spideil"
     },
     {
@@ -949,9 +1075,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC010_0000_0200",
-      "seedAsOf": "2026-11-16T15:04:28Z",
+      "seedAsOf": "2026-11-16T15:04:28.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "cill-mhuirbhigh-inis-mor"
     },
     {
@@ -970,9 +1098,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC340_0000_0100",
-      "seedAsOf": "2026-11-16T15:04:29Z",
+      "seedAsOf": "2026-11-16T15:04:29.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "clare-island-louisburgh"
     },
     {
@@ -991,9 +1121,11 @@
       "epaAnnualClassification": "Sufficient Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWC070_0000_0500",
-      "seedAsOf": "2026-11-16T15:04:29Z",
+      "seedAsOf": "2026-11-16T15:04:29.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "claremont-beach"
     },
     {
@@ -1006,15 +1138,17 @@
       "sourceId": "IEEABWC140_0000_0100",
       "lat": 52.762025,
       "lon": -6.145567,
-      "facingBearing": 73,
+      "facingBearing": 69,
       "waterType": "coastal",
       "marineCoverage": true,
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWC140_0000_0100",
-      "seedAsOf": "2026-11-16T15:04:27Z",
+      "seedAsOf": "2026-11-16T15:04:27.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "clogga"
     },
     {
@@ -1033,9 +1167,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IENBBWC025_0000_0200",
-      "seedAsOf": "2026-11-16T15:04:27Z",
+      "seedAsOf": "2026-11-16T15:04:27.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "clogherhead"
     },
     {
@@ -1054,9 +1190,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESEBWC140_0000_0100",
-      "seedAsOf": "2026-11-16T15:04:27Z",
+      "seedAsOf": "2026-11-16T15:04:27.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "clonea-beach"
     },
     {
@@ -1075,9 +1213,11 @@
       "epaAnnualClassification": null,
       "epaClassificationYear": null,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
-      "seedAsOf": "2026-12-04T17:32:14.903Z",
+      "seedAsOf": "2017-06-01T00:00:00.000Z",
+      "seedAsOfField": "OpenDataNI BEGIN_LIFE",
       "slug": "cloughey"
     },
     {
@@ -1096,9 +1236,11 @@
       "epaAnnualClassification": "Good Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESEBWC100_0000_0100",
-      "seedAsOf": "2026-11-16T15:04:27Z",
+      "seedAsOf": "2026-11-16T15:04:27.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "counsellors-strand-dunmore-east"
     },
     {
@@ -1117,9 +1259,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESEBWC010_0000_0400",
-      "seedAsOf": "2026-11-16T15:04:27Z",
+      "seedAsOf": "2026-11-16T15:04:27.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "courtown-north-beach"
     },
     {
@@ -1132,15 +1276,17 @@
       "sourceId": "UKGBNIPA3_20008",
       "lat": 54.028437,
       "lon": -6.072754,
-      "facingBearing": 202,
+      "facingBearing": 200,
       "waterType": "coastal",
       "marineCoverage": true,
       "epaAnnualClassification": null,
       "epaClassificationYear": null,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
-      "seedAsOf": "2026-12-04T17:32:14.903Z",
+      "seedAsOf": "1988-06-01T00:00:00.000Z",
+      "seedAsOfField": "OpenDataNI BEGIN_LIFE",
       "slug": "cranfield"
     },
     {
@@ -1153,15 +1299,17 @@
       "sourceId": "UKGBNIPA3_20013",
       "lat": 54.669594,
       "lon": -5.724275,
-      "facingBearing": 28,
+      "facingBearing": 23,
       "waterType": "coastal",
       "marineCoverage": true,
       "epaAnnualClassification": null,
       "epaClassificationYear": null,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
-      "seedAsOf": "2026-12-04T17:32:14.903Z",
+      "seedAsOf": "1988-06-01T00:00:00.000Z",
+      "seedAsOfField": "OpenDataNI BEGIN_LIFE",
       "slug": "crawfordsburn"
     },
     {
@@ -1180,9 +1328,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESWBWC230_0000_0500",
-      "seedAsOf": "2026-11-16T15:04:26Z",
+      "seedAsOf": "2026-11-16T15:04:26.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "cuas-crom"
     },
     {
@@ -1201,9 +1351,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IENWBWC230_0000_0200",
-      "seedAsOf": "2026-11-16T15:04:27Z",
+      "seedAsOf": "2026-11-16T15:04:27.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "culdaff"
     },
     {
@@ -1222,9 +1374,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESEBWC010_0000_0200",
-      "seedAsOf": "2026-11-16T15:04:27Z",
+      "seedAsOf": "2026-11-16T15:04:27.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "curracloe"
     },
     {
@@ -1243,9 +1397,11 @@
       "epaAnnualClassification": null,
       "epaClassificationYear": null,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
-      "seedAsOf": "2026-12-04T17:32:14.903Z",
+      "seedAsOf": "2025-05-31T00:00:00.000Z",
+      "seedAsOfField": "OpenDataNI BEGIN_LIFE",
       "slug": "cushendall"
     },
     {
@@ -1264,9 +1420,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESWBWC150_0000_0100",
-      "seedAsOf": "2026-11-16T15:04:28Z",
+      "seedAsOf": "2026-11-16T15:04:28.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "doire-fhionain-derrynane"
     },
     {
@@ -1285,9 +1443,11 @@
       "epaAnnualClassification": "Good Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWC090_0000_0400",
-      "seedAsOf": "2026-11-16T15:04:26Z",
+      "seedAsOf": "2026-11-16T15:04:26.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "dollymount-strand"
     },
     {
@@ -1306,9 +1466,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWC020_0000_0100",
-      "seedAsOf": "2026-11-16T15:04:26Z",
+      "seedAsOf": "2026-11-16T15:04:26.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "donabate-balcarrick-beach"
     },
     {
@@ -1321,15 +1483,17 @@
       "sourceId": "b1409d00-ba73-45d8-a9fe-05ee97c4730d",
       "lat": 54.643732,
       "lon": -5.53594,
-      "facingBearing": 34,
+      "facingBearing": 37,
       "waterType": "coastal",
       "marineCoverage": true,
       "epaAnnualClassification": null,
       "epaClassificationYear": null,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
-      "seedAsOf": "2026-12-04T17:32:14.903Z",
+      "seedAsOf": "2025-05-31T00:00:00.000Z",
+      "seedAsOfField": "OpenDataNI BEGIN_LIFE",
       "slug": "donaghadee"
     },
     {
@@ -1348,9 +1512,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC250_0000_0300",
-      "seedAsOf": "2026-11-16T15:04:29Z",
+      "seedAsOf": "2026-11-16T15:04:29.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "dooega-beach-achill-island"
     },
     {
@@ -1369,9 +1535,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IENWBWC120_0000_0200",
-      "seedAsOf": "2026-11-16T15:04:26Z",
+      "seedAsOf": "2026-11-16T15:04:26.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "dooey"
     },
     {
@@ -1384,15 +1552,17 @@
       "sourceId": "UKGBNIPA3_20022",
       "lat": 55.168068,
       "lon": -6.83223,
-      "facingBearing": 357,
+      "facingBearing": 355,
       "waterType": "coastal",
       "marineCoverage": true,
       "epaAnnualClassification": null,
       "epaClassificationYear": null,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
-      "seedAsOf": "2026-12-04T17:32:14.903Z",
+      "seedAsOf": "2006-06-01T00:00:00.000Z",
+      "seedAsOfField": "OpenDataNI BEGIN_LIFE",
       "slug": "downhill"
     },
     {
@@ -1411,9 +1581,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IENWBWC190_0000_0100",
-      "seedAsOf": "2026-11-16T15:04:27Z",
+      "seedAsOf": "2026-11-16T15:04:27.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "downings"
     },
     {
@@ -1432,9 +1604,11 @@
       "epaAnnualClassification": null,
       "epaClassificationYear": null,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
-      "seedAsOf": "2026-12-04T17:32:14.903Z",
+      "seedAsOf": "2025-05-31T00:00:00.000Z",
+      "seedAsOfField": "OpenDataNI BEGIN_LIFE",
       "slug": "drains-bay"
     },
     {
@@ -1447,15 +1621,17 @@
       "sourceId": "IESHBWL25_191a_0190",
       "lat": 52.92475,
       "lon": -8.279712,
-      "facingBearing": 329,
+      "facingBearing": 330,
       "waterType": "lake",
       "marineCoverage": false,
       "epaAnnualClassification": "Good Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESHBWL25_191a_0190",
-      "seedAsOf": "2026-11-16T15:04:29Z",
+      "seedAsOf": "2026-11-16T15:04:29.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "dromineer-beach"
     },
     {
@@ -1474,9 +1650,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IENWBWC100_0000_0200",
-      "seedAsOf": "2026-11-16T15:04:27Z",
+      "seedAsOf": "2026-11-16T15:04:27.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "drumnatinny"
     },
     {
@@ -1495,9 +1673,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC360_0000_0400",
-      "seedAsOf": "2026-11-16T15:04:29Z",
+      "seedAsOf": "2026-11-16T15:04:29.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "dugort-beach-achill-island"
     },
     {
@@ -1510,15 +1690,17 @@
       "sourceId": "IEEABWC090_0000_0060",
       "lat": 53.29139,
       "lon": -6.12772,
-      "facingBearing": 51,
+      "facingBearing": 50,
       "waterType": "coastal",
       "marineCoverage": true,
       "epaAnnualClassification": "Poor Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": true,
+      "restrictionReason": "Water quality classification Poor. DLR are committed to maintaining the classification of the Dun Laoghaire Baths at a compliant level and are implementing a plan to rectify the situation that has resulted in the Poor classification for DLB.",
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWC090_0000_0060",
-      "seedAsOf": "2026-11-16T15:04:26Z",
+      "seedAsOf": "2026-11-16T15:04:26.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "dun-laoghaire-baths"
     },
     {
@@ -1537,9 +1719,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESEBWT100_0100_0100",
-      "seedAsOf": "2026-11-16T15:04:27Z",
+      "seedAsOf": "2026-11-16T15:04:27.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "duncannon"
     },
     {
@@ -1558,9 +1742,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC450_0000_0200",
-      "seedAsOf": "2026-11-16T15:04:29Z",
+      "seedAsOf": "2026-11-16T15:04:29.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "dunmoran-beach"
     },
     {
@@ -1573,15 +1759,17 @@
       "sourceId": "IESEBWC100_0000_0200",
       "lat": 52.154342,
       "lon": -6.994053,
-      "facingBearing": 117,
+      "facingBearing": 118,
       "waterType": "coastal",
       "marineCoverage": true,
       "epaAnnualClassification": "Good Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESEBWC100_0000_0200",
-      "seedAsOf": "2026-11-16T15:04:27Z",
+      "seedAsOf": "2026-11-16T15:04:27.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "dunmore-strand-dunmore-east"
     },
     {
@@ -1600,9 +1788,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC360_0000_0200",
-      "seedAsOf": "2026-11-16T15:04:29Z",
+      "seedAsOf": "2026-11-16T15:04:29.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "elly-bay-belmullet"
     },
     {
@@ -1621,9 +1811,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC420_0000_0100",
-      "seedAsOf": "2026-11-16T15:04:29Z",
+      "seedAsOf": "2026-11-16T15:04:29.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "enniscrone-beach"
     },
     {
@@ -1642,9 +1834,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESHBWC070_0000_0100",
-      "seedAsOf": "2026-11-16T15:04:28Z",
+      "seedAsOf": "2026-11-16T15:04:28.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "fanore"
     },
     {
@@ -1657,15 +1851,17 @@
       "sourceId": "IESHBWC040_0000_0250",
       "lat": 52.275547,
       "lon": -9.866865,
-      "facingBearing": 188,
+      "facingBearing": 187,
       "waterType": "coastal",
       "marineCoverage": true,
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESHBWC040_0000_0250",
-      "seedAsOf": "2026-11-16T15:04:28Z",
+      "seedAsOf": "2026-11-16T15:04:28.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "fenit"
     },
     {
@@ -1684,9 +1880,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IENWBWC070_0000_0100",
-      "seedAsOf": "2026-11-16T15:04:27Z",
+      "seedAsOf": "2026-11-16T15:04:27.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "fintra"
     },
     {
@@ -1705,9 +1903,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESWBWC230_0000_0100",
-      "seedAsOf": "2026-11-16T15:04:28Z",
+      "seedAsOf": "2026-11-16T15:04:28.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "fionntra-ventry"
     },
     {
@@ -1726,9 +1926,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWC090_0000_0040",
-      "seedAsOf": "2026-11-23T06:19:53Z",
+      "seedAsOf": "2026-11-23T06:19:53.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "forty-foot-bathing-place"
     },
     {
@@ -1747,9 +1949,11 @@
       "epaAnnualClassification": "Good Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESWBWC050_0000_0100",
-      "seedAsOf": "2026-11-16T15:04:28Z",
+      "seedAsOf": "2026-11-16T15:04:28.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "fountainstown"
     },
     {
@@ -1768,9 +1972,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESWBWC090_0000_0200",
-      "seedAsOf": "2026-11-16T15:04:28Z",
+      "seedAsOf": "2026-11-16T15:04:28.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "garretstown"
     },
     {
@@ -1789,9 +1995,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESWBWC090_0000_0300",
-      "seedAsOf": "2026-11-16T15:04:28Z",
+      "seedAsOf": "2026-11-16T15:04:28.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "garrylucas-white-strand"
     },
     {
@@ -1810,9 +2018,11 @@
       "epaAnnualClassification": "Good Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESWBWC040_0000_0100",
-      "seedAsOf": "2026-11-16T15:04:28Z",
+      "seedAsOf": "2026-11-16T15:04:28.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "garryvoe"
     },
     {
@@ -1825,15 +2035,17 @@
       "sourceId": "IEWEBWC230_0000_0100",
       "lat": 53.376313,
       "lon": -9.959696,
-      "facingBearing": 113,
+      "facingBearing": 111,
       "waterType": "coastal",
       "marineCoverage": true,
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC230_0000_0100",
-      "seedAsOf": "2026-11-16T15:04:29Z",
+      "seedAsOf": "2026-11-16T15:04:29.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "goirtin-cloch-na-ron"
     },
     {
@@ -1852,9 +2064,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC360_0000_0300",
-      "seedAsOf": "2026-11-16T15:04:29Z",
+      "seedAsOf": "2026-11-16T15:04:29.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "golden-strand-achill-island"
     },
     {
@@ -1873,9 +2087,11 @@
       "epaAnnualClassification": "Sufficient Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWT170_0700_0100",
-      "seedAsOf": "2026-11-16T15:04:29Z",
+      "seedAsOf": "2026-11-16T15:04:29.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "grattan-road-beach"
     },
     {
@@ -1888,15 +2104,17 @@
       "sourceId": "IEEABWC100_0000_0200",
       "lat": 53.142758,
       "lon": -6.057954,
-      "facingBearing": 70,
+      "facingBearing": 68,
       "waterType": "coastal",
       "marineCoverage": true,
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWC100_0000_0200",
-      "seedAsOf": "2026-11-16T15:04:26Z",
+      "seedAsOf": "2026-11-16T15:04:26.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "greystones-south"
     },
     {
@@ -1909,15 +2127,17 @@
       "sourceId": "UKGBNIPA3_20015",
       "lat": 54.676235,
       "lon": -5.609112,
-      "facingBearing": 353,
+      "facingBearing": 11,
       "waterType": "coastal",
       "marineCoverage": true,
       "epaAnnualClassification": null,
       "epaClassificationYear": null,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
-      "seedAsOf": "2026-12-04T17:32:14.903Z",
+      "seedAsOf": "1988-06-01T00:00:00.000Z",
+      "seedAsOfField": "OpenDataNI BEGIN_LIFE",
       "slug": "groomsport"
     },
     {
@@ -1936,9 +2156,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWC090_0000_0350",
-      "seedAsOf": "2026-11-16T15:04:26Z",
+      "seedAsOf": "2026-11-16T15:04:26.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "half-moon"
     },
     {
@@ -1951,15 +2173,17 @@
       "sourceId": "UKGBNIPA3_20014",
       "lat": 54.673821,
       "lon": -5.735448,
-      "facingBearing": 39,
+      "facingBearing": 37,
       "waterType": "coastal",
       "marineCoverage": true,
       "epaAnnualClassification": null,
       "epaClassificationYear": null,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
-      "seedAsOf": "2026-12-04T17:32:14.903Z",
+      "seedAsOf": "1988-06-01T00:00:00.000Z",
+      "seedAsOfField": "OpenDataNI BEGIN_LIFE",
       "slug": "helens-bay"
     },
     {
@@ -1978,9 +2202,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESWBWC230_0000_0200",
-      "seedAsOf": "2026-11-16T15:04:28Z",
+      "seedAsOf": "2026-11-16T15:04:28.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "inch"
     },
     {
@@ -1999,9 +2225,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESWBWC100_0000_0150",
-      "seedAsOf": "2026-11-16T15:04:26Z",
+      "seedAsOf": "2026-11-16T15:04:26.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "inchydoney-east-beach"
     },
     {
@@ -2014,15 +2242,17 @@
       "sourceId": "IESWBWC100_0000_0100",
       "lat": 51.594926,
       "lon": -8.863808,
-      "facingBearing": 154,
+      "facingBearing": 153,
       "waterType": "coastal",
       "marineCoverage": true,
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESWBWC100_0000_0100",
-      "seedAsOf": "2026-11-16T15:04:28Z",
+      "seedAsOf": "2026-11-16T15:04:28.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "inchydoney-west-beach"
     },
     {
@@ -2041,9 +2271,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC250_0000_0200",
-      "seedAsOf": "2026-11-16T15:04:29Z",
+      "seedAsOf": "2026-11-16T15:04:29.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "keel-beach-achill-island"
     },
     {
@@ -2062,9 +2294,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESHBWL26_624_0100",
-      "seedAsOf": "2026-11-16T15:04:28Z",
+      "seedAsOf": "2026-11-16T15:04:28.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "keeldra-lough"
     },
     {
@@ -2083,9 +2317,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC250_0000_0100",
-      "seedAsOf": "2026-11-16T15:04:29Z",
+      "seedAsOf": "2026-11-16T15:04:29.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "keem-beach-achill-island"
     },
     {
@@ -2104,9 +2340,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESWBWC230_0000_0400",
-      "seedAsOf": "2026-11-16T15:04:28Z",
+      "seedAsOf": "2026-11-16T15:04:28.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "kells"
     },
     {
@@ -2125,9 +2363,11 @@
       "epaAnnualClassification": null,
       "epaClassificationYear": null,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
-      "seedAsOf": "2026-12-04T17:32:14.903Z",
+      "seedAsOf": "2017-06-01T00:00:00.000Z",
+      "seedAsOfField": "OpenDataNI BEGIN_LIFE",
       "slug": "kilclief"
     },
     {
@@ -2146,9 +2386,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESHBWC070_0000_0400",
-      "seedAsOf": "2026-11-16T15:04:28Z",
+      "seedAsOf": "2026-11-16T15:04:28.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "kilkee"
     },
     {
@@ -2167,9 +2409,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IENWBWC190_0000_0400",
-      "seedAsOf": "2026-11-16T15:04:27Z",
+      "seedAsOf": "2026-11-16T15:04:27.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "killahoey"
     },
     {
@@ -2188,9 +2432,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWC100_0000_0400",
-      "seedAsOf": "2026-11-16T15:04:27Z",
+      "seedAsOf": "2026-11-16T15:04:27.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "killiney"
     },
     {
@@ -2209,9 +2455,11 @@
       "epaAnnualClassification": "Sufficient Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IENWBWT220_0400_0100",
-      "seedAsOf": "2026-11-16T15:04:27Z",
+      "seedAsOf": "2026-11-16T15:04:27.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "ladys-bay-buncrana"
     },
     {
@@ -2230,9 +2478,11 @@
       "epaAnnualClassification": "Good Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESHBWC100_0000_0100",
-      "seedAsOf": "2026-11-16T15:04:28Z",
+      "seedAsOf": "2026-11-16T15:04:28.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "lahinch"
     },
     {
@@ -2251,9 +2501,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWC020_0000_0700",
-      "seedAsOf": "2026-11-16T15:04:26Z",
+      "seedAsOf": "2026-11-16T15:04:26.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "laytown-bettystown"
     },
     {
@@ -2266,15 +2518,17 @@
       "sourceId": "IESHBWL25_188_0100",
       "lat": 53.448689,
       "lon": -7.434026,
-      "facingBearing": 67,
+      "facingBearing": 66,
       "waterType": "lake",
       "marineCoverage": false,
       "epaAnnualClassification": "Good Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESHBWL25_188_0100",
-      "seedAsOf": "2026-11-16T15:04:28Z",
+      "seedAsOf": "2026-11-16T15:04:28.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "lilliput-lough-ennell"
     },
     {
@@ -2293,9 +2547,11 @@
       "epaAnnualClassification": "Good Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IENWBWC220_0000_0100",
-      "seedAsOf": "2026-11-16T15:04:27Z",
+      "seedAsOf": "2026-11-16T15:04:27.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "lisfannon"
     },
     {
@@ -2308,15 +2564,17 @@
       "sourceId": "IEWEBWL29_194_0100",
       "lat": 53.185907,
       "lon": -8.563229,
-      "facingBearing": 272,
+      "facingBearing": 269,
       "waterType": "lake",
       "marineCoverage": false,
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWL29_194_0100",
-      "seedAsOf": "2026-11-16T15:04:29Z",
+      "seedAsOf": "2026-11-16T15:04:29.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "loughrea-lake"
     },
     {
@@ -2335,9 +2593,11 @@
       "epaAnnualClassification": "Good Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWC020_0000_0400",
-      "seedAsOf": "2026-11-16T15:04:26Z",
+      "seedAsOf": "2026-11-16T15:04:26.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "loughshinny-beach"
     },
     {
@@ -2356,9 +2616,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IENWBWC100_0000_0300",
-      "seedAsOf": "2026-11-16T15:04:26Z",
+      "seedAsOf": "2026-11-16T15:04:26.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "magheraroarty"
     },
     {
@@ -2377,9 +2639,11 @@
       "epaAnnualClassification": null,
       "epaClassificationYear": null,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
-      "seedAsOf": "2026-12-04T17:32:14.903Z",
+      "seedAsOf": "1988-06-01T00:00:00.000Z",
+      "seedAsOfField": "OpenDataNI BEGIN_LIFE",
       "slug": "magilligan"
     },
     {
@@ -2398,9 +2662,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESHBWC040_0000_0400",
-      "seedAsOf": "2026-11-16T15:04:28Z",
+      "seedAsOf": "2026-11-16T15:04:28.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "maharabeg"
     },
     {
@@ -2419,9 +2685,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IENWBWC190_0000_0200",
-      "seedAsOf": "2026-11-16T15:04:27Z",
+      "seedAsOf": "2026-11-16T15:04:27.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "marble-hill"
     },
     {
@@ -2440,9 +2708,11 @@
       "epaAnnualClassification": null,
       "epaClassificationYear": null,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
-      "seedAsOf": "2026-12-04T17:32:14.903Z",
+      "seedAsOf": "1988-06-01T00:00:00.000Z",
+      "seedAsOfField": "OpenDataNI BEGIN_LIFE",
       "slug": "millisle"
     },
     {
@@ -2461,9 +2731,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESEBWC010_0000_0300",
-      "seedAsOf": "2026-11-16T15:04:27Z",
+      "seedAsOf": "2026-11-16T15:04:27.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "morriscastle"
     },
     {
@@ -2476,15 +2748,17 @@
       "sourceId": "IESHBWL25_191a_0200",
       "lat": 52.929304,
       "lon": -8.42816,
-      "facingBearing": 180,
+      "facingBearing": 181,
       "waterType": "lake",
       "marineCoverage": false,
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESHBWL25_191a_0200",
-      "seedAsOf": "2026-11-16T15:04:28Z",
+      "seedAsOf": "2026-11-16T15:04:28.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "mountshannon-lough-derg"
     },
     {
@@ -2503,9 +2777,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IENWBWC010_0000_0300",
-      "seedAsOf": "2026-11-16T15:04:27Z",
+      "seedAsOf": "2026-11-16T15:04:27.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "mullaghmore-beach"
     },
     {
@@ -2524,9 +2800,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC360_0000_0100",
-      "seedAsOf": "2026-11-16T15:04:29Z",
+      "seedAsOf": "2026-11-16T15:04:29.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "mullaghroe-beach-belmullet"
     },
     {
@@ -2545,9 +2823,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC340_0000_0200",
-      "seedAsOf": "2026-11-16T15:04:29Z",
+      "seedAsOf": "2026-11-16T15:04:29.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "mulranny-beach"
     },
     {
@@ -2566,9 +2846,11 @@
       "epaAnnualClassification": null,
       "epaClassificationYear": null,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
-      "seedAsOf": "2026-12-04T17:32:14.903Z",
+      "seedAsOf": "2006-06-01T00:00:00.000Z",
+      "seedAsOfField": "OpenDataNI BEGIN_LIFE",
       "slug": "murlough"
     },
     {
@@ -2587,9 +2869,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IENWBWC010_0000_0100",
-      "seedAsOf": "2026-11-16T15:04:27Z",
+      "seedAsOf": "2026-11-16T15:04:27.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "murvagh"
     },
     {
@@ -2608,9 +2892,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IENWBWC120_0000_0100",
-      "seedAsOf": "2026-11-16T15:04:27Z",
+      "seedAsOf": "2026-11-16T15:04:27.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "naran"
     },
     {
@@ -2629,9 +2915,11 @@
       "epaAnnualClassification": null,
       "epaClassificationYear": null,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
-      "seedAsOf": "2026-12-04T17:32:14.903Z",
+      "seedAsOf": "1988-06-01T00:00:00.000Z",
+      "seedAsOfField": "OpenDataNI BEGIN_LIFE",
       "slug": "newcastle"
     },
     {
@@ -2650,9 +2938,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC340_0000_0300",
-      "seedAsOf": "2026-11-16T15:04:29Z",
+      "seedAsOf": "2026-11-16T15:04:29.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "old-head-beach-louisburgh"
     },
     {
@@ -2671,9 +2961,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESWBWC110_0000_0200",
-      "seedAsOf": "2026-11-16T15:04:28Z",
+      "seedAsOf": "2026-11-16T15:04:28.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "owenahincha-little-island-strand"
     },
     {
@@ -2692,9 +2984,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IENBBWC025_0000_0300",
-      "seedAsOf": "2026-11-16T15:04:27Z",
+      "seedAsOf": "2026-11-16T15:04:27.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "port-lurganboy"
     },
     {
@@ -2713,9 +3007,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IENWBWC160_0000_0100",
-      "seedAsOf": "2026-11-16T15:04:27Z",
+      "seedAsOf": "2026-11-16T15:04:27.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "portarthur-derrybeg"
     },
     {
@@ -2728,15 +3024,17 @@
       "sourceId": "UKGBNIPA3_20021",
       "lat": 55.220361,
       "lon": -6.543778,
-      "facingBearing": 335,
+      "facingBearing": 338,
       "waterType": "coastal",
       "marineCoverage": true,
       "epaAnnualClassification": null,
       "epaClassificationYear": null,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
-      "seedAsOf": "2026-12-04T17:32:14.903Z",
+      "seedAsOf": "2008-06-30T00:00:00.000Z",
+      "seedAsOfField": "OpenDataNI BEGIN_LIFE",
       "slug": "portballintrae-salmon-rock"
     },
     {
@@ -2755,9 +3053,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWC070_0000_0200",
-      "seedAsOf": "2026-11-16T15:04:26Z",
+      "seedAsOf": "2026-11-16T15:04:26.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "portmarnock-velvet-strand-beach"
     },
     {
@@ -2770,15 +3070,17 @@
       "sourceId": "e435268c-d079-45fd-acb2-823ce80b919c",
       "lat": 54.848161,
       "lon": -5.729239,
-      "facingBearing": 17,
+      "facingBearing": 30,
       "waterType": "coastal",
       "marineCoverage": true,
       "epaAnnualClassification": null,
       "epaClassificationYear": null,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
-      "seedAsOf": "2026-12-04T17:32:14.903Z",
+      "seedAsOf": "2025-05-31T00:00:00.000Z",
+      "seedAsOfField": "OpenDataNI BEGIN_LIFE",
       "slug": "portmuck"
     },
     {
@@ -2797,9 +3099,11 @@
       "epaAnnualClassification": "Good Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IENWBWC190_0000_0300",
-      "seedAsOf": "2026-11-16T15:04:27Z",
+      "seedAsOf": "2026-11-16T15:04:27.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "portnablagh"
     },
     {
@@ -2818,9 +3122,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESHBWL26_703_0100",
-      "seedAsOf": "2026-11-16T15:04:28Z",
+      "seedAsOf": "2026-11-16T15:04:28.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "portnashangan-lough-owel"
     },
     {
@@ -2839,9 +3145,11 @@
       "epaAnnualClassification": "Good Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWC020_0000_0200",
-      "seedAsOf": "2026-11-16T15:04:26Z",
+      "seedAsOf": "2026-11-16T15:04:26.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "portrane-the-brook-beach"
     },
     {
@@ -2854,15 +3162,17 @@
       "sourceId": "UKGBNIPA3_20026",
       "lat": 55.20739,
       "lon": -6.638027,
-      "facingBearing": 346,
+      "facingBearing": 349,
       "waterType": "coastal",
       "marineCoverage": true,
       "epaAnnualClassification": null,
       "epaClassificationYear": null,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
-      "seedAsOf": "2026-12-04T17:32:14.903Z",
+      "seedAsOf": "1988-06-01T00:00:00.000Z",
+      "seedAsOfField": "OpenDataNI BEGIN_LIFE",
       "slug": "portrush-curran-strand"
     },
     {
@@ -2875,15 +3185,17 @@
       "sourceId": "UKGBNIPA3_20019",
       "lat": 55.201847,
       "lon": -6.660269,
-      "facingBearing": 306,
+      "facingBearing": 303,
       "waterType": "coastal",
       "marineCoverage": true,
       "epaAnnualClassification": null,
       "epaClassificationYear": null,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
-      "seedAsOf": "2026-12-04T17:32:14.903Z",
+      "seedAsOf": "1988-06-01T00:00:00.000Z",
+      "seedAsOfField": "OpenDataNI BEGIN_LIFE",
       "slug": "portrush-mill"
     },
     {
@@ -2896,15 +3208,17 @@
       "sourceId": "UKGBNIPA3_20023",
       "lat": 55.208049,
       "lon": -6.614868,
-      "facingBearing": 9,
+      "facingBearing": 4,
       "waterType": "coastal",
       "marineCoverage": true,
       "epaAnnualClassification": null,
       "epaClassificationYear": null,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
-      "seedAsOf": "2026-12-04T17:32:14.903Z",
+      "seedAsOf": "2006-06-01T00:00:00.000Z",
+      "seedAsOfField": "OpenDataNI BEGIN_LIFE",
       "slug": "portrush-whiterocks"
     },
     {
@@ -2923,9 +3237,11 @@
       "epaAnnualClassification": "Good Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IENWBWC220_0000_0300",
-      "seedAsOf": "2026-11-16T15:04:27Z",
+      "seedAsOf": "2026-11-16T15:04:27.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "portsalon"
     },
     {
@@ -2938,15 +3254,17 @@
       "sourceId": "UKGBNIPA3_20025",
       "lat": 55.170108,
       "lon": -6.747745,
-      "facingBearing": 347,
+      "facingBearing": 341,
       "waterType": "coastal",
       "marineCoverage": true,
       "epaAnnualClassification": null,
       "epaClassificationYear": null,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
-      "seedAsOf": "2026-12-04T17:32:14.903Z",
+      "seedAsOf": "1988-06-01T00:00:00.000Z",
+      "seedAsOfField": "OpenDataNI BEGIN_LIFE",
       "slug": "portstewart"
     },
     {
@@ -2965,9 +3283,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESHBWC070_0000_0330",
-      "seedAsOf": "2026-11-16T15:04:26Z",
+      "seedAsOf": "2026-11-16T15:04:26.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "quilty"
     },
     {
@@ -2986,9 +3306,11 @@
       "epaAnnualClassification": "Good Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IENWBWC220_0000_0200",
-      "seedAsOf": "2026-11-16T15:04:27Z",
+      "seedAsOf": "2026-11-16T15:04:27.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "rathmullan"
     },
     {
@@ -3007,9 +3329,11 @@
       "epaAnnualClassification": null,
       "epaClassificationYear": null,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
-      "seedAsOf": "2026-12-04T17:32:14.903Z",
+      "seedAsOf": "2025-05-31T00:00:00.000Z",
+      "seedAsOfField": "OpenDataNI BEGIN_LIFE",
       "slug": "reas-wood"
     },
     {
@@ -3028,9 +3352,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESWBWC020_0000_0100",
-      "seedAsOf": "2026-11-16T15:04:28Z",
+      "seedAsOf": "2026-11-16T15:04:28.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "redbarn"
     },
     {
@@ -3049,9 +3375,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC400_0000_0100",
-      "seedAsOf": "2026-11-16T15:04:29Z",
+      "seedAsOf": "2026-11-16T15:04:29.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "rinroe-beach-carrowtigue"
     },
     {
@@ -3070,9 +3398,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC420_0000_0200",
-      "seedAsOf": "2026-11-16T15:04:29Z",
+      "seedAsOf": "2026-11-16T15:04:29.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "ross-beach-killala"
     },
     {
@@ -3091,9 +3421,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESWBWC230_0000_0300",
-      "seedAsOf": "2026-11-16T15:04:28Z",
+      "seedAsOf": "2026-11-16T15:04:28.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "rossbeigh-white-strand"
     },
     {
@@ -3112,9 +3444,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC450_0000_0100",
-      "seedAsOf": "2026-11-16T15:04:29Z",
+      "seedAsOf": "2026-11-16T15:04:29.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "rosses-point-beach"
     },
     {
@@ -3133,9 +3467,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESEBWC010_0000_0100",
-      "seedAsOf": "2026-11-16T15:04:27Z",
+      "seedAsOf": "2026-11-16T15:04:27.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "rosslare-strand"
     },
     {
@@ -3154,9 +3490,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IENWBWC010_0000_0200",
-      "seedAsOf": "2026-11-16T15:04:27Z",
+      "seedAsOf": "2026-11-16T15:04:27.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "rossnowlagh"
     },
     {
@@ -3175,9 +3513,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWC020_0000_0350",
-      "seedAsOf": "2026-11-16T15:04:26Z",
+      "seedAsOf": "2026-11-16T15:04:26.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "rush-north-beach"
     },
     {
@@ -3196,9 +3536,11 @@
       "epaAnnualClassification": "Good Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWC020_0000_0300",
-      "seedAsOf": "2026-11-16T15:04:26Z",
+      "seedAsOf": "2026-11-16T15:04:26.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "rush-south-beach"
     },
     {
@@ -3217,9 +3559,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC170_0000_0200",
-      "seedAsOf": "2026-11-16T15:04:29Z",
+      "seedAsOf": "2026-11-16T15:04:29.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "salthill-beach"
     },
     {
@@ -3238,9 +3582,11 @@
       "epaAnnualClassification": "Good Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWC090_0000_0050",
-      "seedAsOf": "2026-11-16T15:04:26Z",
+      "seedAsOf": "2026-11-16T15:04:26.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "sandycove-beach"
     },
     {
@@ -3259,9 +3605,11 @@
       "epaAnnualClassification": "Sufficient Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWC090_0000_0300",
-      "seedAsOf": "2026-11-16T15:04:26Z",
+      "seedAsOf": "2026-11-16T15:04:26.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "sandymount-strand"
     },
     {
@@ -3280,9 +3628,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESHBWC070_0000_0350",
-      "seedAsOf": "2026-11-16T15:04:29Z",
+      "seedAsOf": "2026-11-16T15:04:29.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "seafield-quilty"
     },
     {
@@ -3301,9 +3651,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWC090_0000_0100",
-      "seedAsOf": "2026-11-16T15:04:26Z",
+      "seedAsOf": "2026-11-16T15:04:26.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "seapoint-dublin"
     },
     {
@@ -3322,9 +3674,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IENBBWC025_0000_0100",
-      "seedAsOf": "2026-11-16T15:04:27Z",
+      "seedAsOf": "2026-11-16T15:04:27.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "seapoint-louth"
     },
     {
@@ -3343,9 +3697,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IENBBWC040_0000_0100",
-      "seedAsOf": "2026-11-16T15:04:27Z",
+      "seedAsOf": "2026-11-16T15:04:27.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "shelling-hill-templetown"
     },
     {
@@ -3364,9 +3720,11 @@
       "epaAnnualClassification": "Sufficient Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWC100_0000_0100",
-      "seedAsOf": "2026-11-16T15:04:26Z",
+      "seedAsOf": "2026-11-16T15:04:26.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "silver-strand"
     },
     {
@@ -3385,9 +3743,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC170_0000_0100",
-      "seedAsOf": "2026-11-16T15:04:29Z",
+      "seedAsOf": "2026-11-16T15:04:29.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "silverstrand-beach"
     },
     {
@@ -3406,9 +3766,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWC020_0000_0500",
-      "seedAsOf": "2026-11-16T15:04:26Z",
+      "seedAsOf": "2026-11-16T15:04:26.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "skerries-south-beach"
     },
     {
@@ -3427,9 +3789,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESHBWC070_0000_0300",
-      "seedAsOf": "2026-11-16T15:04:28Z",
+      "seedAsOf": "2026-11-16T15:04:28.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "spanish-point"
     },
     {
@@ -3448,9 +3812,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC430_0000_0100",
-      "seedAsOf": "2026-11-16T15:04:29Z",
+      "seedAsOf": "2026-11-16T15:04:29.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "streedagh-beach"
     },
     {
@@ -3469,9 +3835,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IENWBWC230_0000_0100",
-      "seedAsOf": "2026-11-16T15:04:27Z",
+      "seedAsOf": "2026-11-16T15:04:27.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "stroove"
     },
     {
@@ -3490,9 +3858,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWC070_0000_0100",
-      "seedAsOf": "2026-11-16T15:04:26Z",
+      "seedAsOf": "2026-11-16T15:04:26.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "sutton-burrow-beach"
     },
     {
@@ -3511,9 +3881,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWC100_0000_0220",
-      "seedAsOf": "2026-11-16T15:04:26Z",
+      "seedAsOf": "2026-11-16T15:04:26.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "the-cove-greystones"
     },
     {
@@ -3526,15 +3898,17 @@
       "sourceId": "IEEABWL07_274_0100",
       "lat": 53.659429,
       "lon": -7.195812,
-      "facingBearing": 303,
+      "facingBearing": 300,
       "waterType": "lake",
       "marineCoverage": false,
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWL07_274_0100",
-      "seedAsOf": "2026-11-16T15:04:27Z",
+      "seedAsOf": "2026-11-16T15:04:27.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "the-cut-lough-lene"
     },
     {
@@ -3553,9 +3927,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC200_0000_0100",
-      "seedAsOf": "2026-11-16T15:04:29Z",
+      "seedAsOf": "2026-11-16T15:04:29.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "tra-an-doilin-an-ceathru-rua"
     },
     {
@@ -3568,15 +3944,17 @@
       "sourceId": "IEWEBWC010_0000_0100",
       "lat": 53.301027,
       "lon": -9.782519,
-      "facingBearing": 201,
+      "facingBearing": 203,
       "waterType": "coastal",
       "marineCoverage": true,
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC010_0000_0100",
-      "seedAsOf": "2026-11-16T15:04:28Z",
+      "seedAsOf": "2026-11-16T15:04:28.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "tra-chaladh-finis-carna"
     },
     {
@@ -3595,9 +3973,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC010_0000_0250",
-      "seedAsOf": "2026-11-16T15:04:29Z",
+      "seedAsOf": "2026-11-16T15:04:29.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "tra-inis-oirr-main-beach"
     },
     {
@@ -3616,9 +3996,11 @@
       "epaAnnualClassification": "Good Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC100_0000_0100",
-      "seedAsOf": "2026-11-16T15:04:28Z",
+      "seedAsOf": "2026-11-16T15:04:28.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "tra-na-bhforbacha-na-forbacha"
     },
     {
@@ -3637,9 +4019,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESWBWC200_0000_0200",
-      "seedAsOf": "2026-11-16T15:04:28Z",
+      "seedAsOf": "2026-11-16T15:04:28.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "tra-na-huine-inny-strand-waterville"
     },
     {
@@ -3658,9 +4042,11 @@
       "epaAnnualClassification": "Good Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC010_0000_0400",
-      "seedAsOf": "2026-11-16T15:04:28Z",
+      "seedAsOf": "2026-11-16T15:04:28.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "tra-na-mban-an-spideal"
     },
     {
@@ -3679,9 +4065,11 @@
       "epaAnnualClassification": null,
       "epaClassificationYear": null,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC170_0000_0010",
-      "seedAsOf": "2026-02-24T16:49:12Z",
+      "seedAsOf": "2026-02-24T16:49:12.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "tra-saorphort-boithrin-mags-bearna"
     },
     {
@@ -3700,9 +4088,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESWBWC010_0000_0100",
-      "seedAsOf": "2026-11-16T15:04:28Z",
+      "seedAsOf": "2026-11-16T15:04:28.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "tragumna"
     },
     {
@@ -3721,9 +4111,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESEBWC110_0000_0100",
-      "seedAsOf": "2026-11-16T15:04:27Z",
+      "seedAsOf": "2026-11-16T15:04:27.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "tramore-beach"
     },
     {
@@ -3742,9 +4134,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC160_0000_0100",
-      "seedAsOf": "2026-11-16T15:04:29Z",
+      "seedAsOf": "2026-11-16T15:04:29.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "traught-kinvara"
     },
     {
@@ -3757,15 +4151,17 @@
       "sourceId": "UKGBNIPA3_20020",
       "lat": 54.250781,
       "lon": -5.740138,
-      "facingBearing": 175,
+      "facingBearing": 174,
       "waterType": "coastal",
       "marineCoverage": true,
       "epaAnnualClassification": null,
       "epaClassificationYear": null,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
-      "seedAsOf": "2026-12-04T17:32:14.903Z",
+      "seedAsOf": "1988-06-01T00:00:00.000Z",
+      "seedAsOfField": "OpenDataNI BEGIN_LIFE",
       "slug": "tyrella"
     },
     {
@@ -3778,15 +4174,17 @@
       "sourceId": "IESWBWC110_0000_0100",
       "lat": 51.564853,
       "lon": -9.013247,
-      "facingBearing": 143,
+      "facingBearing": 142,
       "waterType": "coastal",
       "marineCoverage": true,
       "epaAnnualClassification": "Good Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESWBWC110_0000_0100",
-      "seedAsOf": "2026-11-16T15:04:28Z",
+      "seedAsOf": "2026-11-16T15:04:28.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "warren-cregane-strand"
     },
     {
@@ -3799,15 +4197,17 @@
       "sourceId": "d254b66c-3d26-4f30-8c66-ab25c3aad92e",
       "lat": 54.097945,
       "lon": -6.247434,
-      "facingBearing": 151,
+      "facingBearing": 150,
       "waterType": "coastal",
       "marineCoverage": true,
       "epaAnnualClassification": null,
       "epaClassificationYear": null,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
-      "seedAsOf": "2026-12-04T17:32:14.903Z",
+      "seedAsOf": "2025-05-31T00:00:00.000Z",
+      "seedAsOfField": "OpenDataNI BEGIN_LIFE",
       "slug": "warrenpoint"
     },
     {
@@ -3820,15 +4220,17 @@
       "sourceId": "UKGBNIPA3_20005",
       "lat": 55.060553,
       "lon": -6.052456,
-      "facingBearing": 62,
+      "facingBearing": 63,
       "waterType": "coastal",
       "marineCoverage": true,
       "epaAnnualClassification": null,
       "epaClassificationYear": null,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
-      "seedAsOf": "2026-12-04T17:32:14.903Z",
+      "seedAsOf": "2006-06-01T00:00:00.000Z",
+      "seedAsOfField": "OpenDataNI BEGIN_LIFE",
       "slug": "waterfoot"
     },
     {
@@ -3847,9 +4249,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWC100_0000_0450",
-      "seedAsOf": "2026-11-16T15:04:26Z",
+      "seedAsOf": "2026-11-16T15:04:26.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "white-rock-beach"
     },
     {
@@ -3868,9 +4272,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESWBWC220_0000_0100",
-      "seedAsOf": "2026-11-16T15:04:28Z",
+      "seedAsOf": "2026-11-16T15:04:28.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "white-strand-caherciveen"
     },
     {
@@ -3889,9 +4295,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESHBWC080_0000_0100",
-      "seedAsOf": "2026-11-16T15:04:28Z",
+      "seedAsOf": "2026-11-16T15:04:28.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "white-strand-doonbeg"
     },
     {
@@ -3910,9 +4318,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESHBWC070_0000_0200",
-      "seedAsOf": "2026-11-16T15:04:28Z",
+      "seedAsOf": "2026-11-16T15:04:28.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "white-strand-miltown-malbay"
     },
     {
@@ -3931,9 +4341,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESWBWC020_0000_0200",
-      "seedAsOf": "2026-11-16T15:04:28Z",
+      "seedAsOf": "2026-11-16T15:04:28.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "youghal-claycastle"
     },
     {
@@ -3952,9 +4364,11 @@
       "epaAnnualClassification": "Excellent Quality",
       "epaClassificationYear": 2025,
       "hasAllSeasonRestriction": false,
+      "restrictionReason": null,
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESWBWC020_0000_0300",
-      "seedAsOf": "2026-11-16T15:04:28Z",
+      "seedAsOf": "2026-11-16T15:04:28.000Z",
+      "seedAsOfField": "EPA last_updated",
       "slug": "youghal-front-strand-beach"
     }
   ]
