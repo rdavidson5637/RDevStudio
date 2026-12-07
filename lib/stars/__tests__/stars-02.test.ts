@@ -1,17 +1,22 @@
 import { GET as getIssRoute } from "@/app/api/stars/iss/route";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import forecastFixture from "../__fixtures__/open-meteo-forecast-belfast.json";
-import haPassesFixture from "../__fixtures__/heavens-above-belfast-passes.json";
+import arissTleFixture from "../__fixtures__/ariss-iss-tle-25544.json";
+import haPassesFixture from "../__fixtures__/heavens-above-belfast-passes-2026-12-07.json";
 import issTleFixture from "../__fixtures__/iss-tle-25544.json";
+import issTleDec7Fixture from "../__fixtures__/iss-tle-25544-2026-12-07.json";
 import { OM_DARK_SKY_PARK } from "../dark-sites";
 import {
   ARISS_ISS_TLE_URL,
   CELESTRAK_ISS_TLE_URL,
   ISS_CACHE_TTL_MS,
+  ISS_PREDICTION_WINDOW_HOURS,
   azimuthToCompass,
   isIssTleCacheFresh,
+  issPredictionAnchorMs,
   parseIssTleText,
   predictVisibleIssPasses,
+  selectUpcomingIssPasses,
 } from "../iss";
 import {
   clearIssServerCacheForTests,
@@ -20,9 +25,19 @@ import {
 } from "../iss-fetch";
 import { findBestTwoHourWindow, scoreStargazingNight } from "../scoring";
 import { loadCachedIssTle, saveCachedIssTle } from "../storage";
-import type { IssTlePayload, OpenMeteoForecastResponse } from "../types";
+import type { HourlyNightScore, IssTlePayload, OpenMeteoForecastResponse } from "../types";
 
 const BELFAST = { lat: 54.5973, lon: -5.9301 };
+
+const COMPASS_16 = [
+  "N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE",
+  "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW",
+];
+
+function compassSteps(a: string, b: string): number {
+  const diff = Math.abs(COMPASS_16.indexOf(a) - COMPASS_16.indexOf(b));
+  return Math.min(diff, 16 - diff);
+}
 
 function makeHourlyForecast(
   startDateIso: string,
@@ -183,6 +198,85 @@ describe("STARS-02: Best 2-hour window", () => {
   it("returns null when hourly list is empty", () => {
     expect(findBestTwoHourWindow([], null, null)).toBeNull();
   });
+
+  it("never suggests a window that has already started when the page is opened mid-night", () => {
+    // Same clear-at-01:00 night as above, opened at 01:30 UTC: the 01:00-03:00 window
+    // has started, so it must not be offered.
+    const forecast = makeHourlyForecast("2026-01-18T00:00:00Z", 48, (i) =>
+      i === 25 || i === 26
+        ? { total: 0, low: 0, mid: 0, high: 0 }
+        : { total: 95, low: 95, mid: 80, high: 60 },
+    );
+    const base = {
+      lat: OM_DARK_SKY_PARK.lat,
+      lon: OM_DARK_SKY_PARK.lon,
+      lightPollution: "dark_site" as const,
+      forecast,
+      referenceDate: new Date("2026-01-18T12:00:00Z"),
+    };
+
+    const now = new Date("2026-01-19T01:30:00Z");
+    const result = scoreStargazingNight({ ...base, now });
+    expect(result.bestWindow).not.toBeNull();
+    expect(result.bestWindow!.startMs).toBeGreaterThanOrEqual(now.getTime());
+    expect(result.bestWindow!.startIso).toBe("2026-01-19T02:00:00.000Z");
+    for (const hour of result.bestWindow!.hours) {
+      expect(hour.timestampMs).toBeGreaterThanOrEqual(now.getTime());
+    }
+
+    // Once every dark hour has started there is no window left.
+    const afterDark = scoreStargazingNight({ ...base, now: new Date("2026-01-19T08:00:00Z") });
+    expect(afterDark.hourly.length).toBeGreaterThan(0);
+    expect(afterDark.bestWindow).toBeNull();
+  });
+
+  it("never lets a full 2-hour window end after darkness ends", () => {
+    // Two clear hours at 05:00 and 06:00 with darkness ending at 06:10. 05:00-07:00
+    // would end 50 minutes after darkness, so it is cut to the end of darkness.
+    const hour = (iso: string, cloud: number): HourlyNightScore => ({
+      timeIso: iso,
+      timestampMs: Date.parse(iso),
+      cloudTotal: cloud,
+      cloudLow: cloud,
+      cloudMid: cloud,
+      cloudHigh: cloud,
+      cloudEffective: cloud,
+      sunAltitudeDeg: -0.4,
+      moonAltitudeDeg: -0.1,
+      moonAboveHorizon: false,
+      cloudPoints: 50 * (1 - cloud / 100),
+      moonPoints: 20,
+      hourScore: Math.round(50 * (1 - cloud / 100) + 40),
+    });
+    const darkStart = new Date("2026-01-19T02:50:00Z");
+    const darkEnd = new Date("2026-01-19T06:10:00Z");
+    const hourly = [
+      hour("2026-01-19T03:00:00.000Z", 90),
+      hour("2026-01-19T04:00:00.000Z", 90),
+      hour("2026-01-19T05:00:00.000Z", 0),
+      hour("2026-01-19T06:00:00.000Z", 0),
+    ];
+
+    const best = findBestTwoHourWindow(hourly, darkStart, darkEnd);
+    expect(best).not.toBeNull();
+    // 04:00-06:00 is the only full pair inside darkness, and full pairs come first.
+    expect(best!.endMs).toBeLessThanOrEqual(darkEnd.getTime());
+    expect(best!.startIso).toBe("2026-01-19T04:00:00.000Z");
+
+    // With darkness ending at 06:50, the old 15-minute tolerance let 05:00-07:00 count
+    // as a full window. It ends 10 minutes after darkness, so it must not.
+    const darkEndLate = new Date("2026-01-19T06:50:00Z");
+    const late = findBestTwoHourWindow(hourly, darkStart, darkEndLate);
+    expect(late!.endMs).toBeLessThanOrEqual(darkEndLate.getTime());
+    expect(late!.startIso).toBe("2026-01-19T04:00:00.000Z");
+
+    // Opened at 04:30, the only hours left are 05:00 and 06:00. No full pair fits,
+    // so the window is cut short at the end of darkness and labelled as shorter.
+    const opened = findBestTwoHourWindow(hourly, darkStart, darkEnd, Date.parse("2026-01-19T04:30:00Z"));
+    expect(opened!.startIso).toBe("2026-01-19T05:00:00.000Z");
+    expect(opened!.endMs).toBe(darkEnd.getTime());
+    expect(opened!.durationMinutes).toBeLessThan(120);
+  });
 });
 
 describe("STARS-02: ISS TLE parsing, caching, and Heavens-Above verification", () => {
@@ -207,9 +301,16 @@ describe("STARS-02: ISS TLE parsing, caching, and Heavens-Above verification", (
     expect(azimuthToCompass(359)).toBe("N");
   });
 
-  it("matches Heavens-Above within 2 minutes for 3+ real visible ISS passes over Belfast", () => {
-    const tle = { line1: issTleFixture.line1, line2: issTleFixture.line2 };
+  it("matches every Heavens-Above predicted pass over Belfast within 2 minutes (7 Dec capture, same TLE epoch)", () => {
+    // Both fixtures were captured together on 7 Dec 2026. Heavens-Above rows are
+    // predictions from an independent propagator, not observed passes.
+    const tle = { line1: issTleDec7Fixture.line1, line2: issTleDec7Fixture.line2 };
+    expect(haPassesFixture.kind).toBe("prediction");
     expect(haPassesFixture.passes.length).toBeGreaterThanOrEqual(3);
+    for (const expected of haPassesFixture.passes) {
+      expect(Date.parse(expected.startIso)).toBeGreaterThan(Date.parse(haPassesFixture.capturedAtIso));
+    }
+    let matched = 0;
 
     for (const expected of haPassesFixture.passes) {
       // Search a 24-hour window starting 6 hours before the expected pass.
@@ -241,20 +342,26 @@ describe("STARS-02: ISS TLE parsing, caching, and Heavens-Above verification", (
         Math.abs(match.maxElevationDeg - expected.maxElevationDeg),
         `${expected.dateLabel} max elevation`,
       ).toBeLessThanOrEqual(3);
-      expect(match.startDirection, `${expected.dateLabel} start direction`).toBe(
-        expected.startDirection,
-      );
-      expect(match.endDirection, `${expected.dateLabel} end direction`).toBe(
-        expected.endDirection,
-      );
+      // A pass that starts as the station leaves Earth's shadow can sit on the
+      // line between two 16-point directions, so allow one point either way.
+      expect(
+        compassSteps(match.startDirection, expected.startDirection),
+        `${expected.dateLabel} start direction ${match.startDirection} vs ${expected.startDirection}`,
+      ).toBeLessThanOrEqual(1);
+      expect(
+        compassSteps(match.endDirection, expected.endDirection),
+        `${expected.dateLabel} end direction ${match.endDirection} vs ${expected.endDirection}`,
+      ).toBeLessThanOrEqual(1);
+      matched += 1;
     }
+    expect(matched).toBe(haPassesFixture.passes.length);
   });
 
   it("excludes passes when the observer is in daylight or the ISS is in Earth shadow", () => {
     const tle = { line1: issTleFixture.line1, line2: issTleFixture.line2 };
 
-    // On 4 Dec 2026 over Belfast, ISS passes overhead during daylight and inside Earth's
-    // shadow at night; Heavens-Above lists zero visible passes between 4 Dec and 11 Dec.
+    // On 4 Dec 2026 over Belfast the ISS crosses in daylight or inside Earth's shadow.
+    // The 7 Dec Heavens-Above capture also lists no visible passes before 12 Dec.
     const dec4To5 = predictVisibleIssPasses({
       tle,
       lat: BELFAST.lat,
@@ -286,7 +393,7 @@ describe("STARS-02: ISS TLE parsing, caching, and Heavens-Above verification", (
       windowHours: 24,
     });
 
-    // 16 Dec 2026 has two real morning visible passes (05:39 and 07:13 UTC).
+    // Heavens-Above (7 Dec capture) predicts two morning passes on 16 Dec (05:39 and 07:13 UTC).
     expect(passes.length).toBe(2);
     const windowEndMs = startDate.getTime() + 24 * 3_600_000;
     for (const pass of passes) {
@@ -295,6 +402,68 @@ describe("STARS-02: ISS TLE parsing, caching, and Heavens-Above verification", (
       expect(pass.maxElevationDeg).toBeGreaterThanOrEqual(10);
       expect(pass.directionSummary).toContain(" to ");
     }
+  });
+});
+
+describe("STARS-02: ISS passes on a page left open", () => {
+  const tle = { line1: issTleDec7Fixture.line1, line2: issTleDec7Fixture.line2 };
+
+  it("rounds the prediction start down to 15 minutes and covers the next 24 hours", () => {
+    expect(issPredictionAnchorMs(Date.parse("2026-12-16T05:44:59Z"))).toBe(
+      Date.parse("2026-12-16T05:30:00Z"),
+    );
+    expect(ISS_PREDICTION_WINDOW_HOURS).toBeGreaterThan(24);
+  });
+
+  it("drops passes that have ended and keeps the 24-hour window moving with the clock", () => {
+    // Heavens-Above (7 Dec capture) predicts 05:39-05:42 and 07:13-07:19 UTC on 16 Dec.
+    const opened = Date.parse("2026-12-15T20:00:00Z");
+    const predicted = predictVisibleIssPasses({
+      tle,
+      ...BELFAST,
+      startDate: new Date(issPredictionAnchorMs(opened)),
+      windowHours: ISS_PREDICTION_WINDOW_HOURS,
+    });
+
+    expect(selectUpcomingIssPasses(predicted, opened)).toHaveLength(2);
+
+    // Left open until 06:00: the 05:39 pass has ended, the 07:13 pass is still to come.
+    const later = Date.parse("2026-12-16T06:00:00Z");
+    const fromLaterAnchor = predictVisibleIssPasses({
+      tle,
+      ...BELFAST,
+      startDate: new Date(issPredictionAnchorMs(later)),
+      windowHours: ISS_PREDICTION_WINDOW_HOURS,
+    });
+    for (const passes of [selectUpcomingIssPasses(predicted, later), selectUpcomingIssPasses(fromLaterAnchor, later)]) {
+      expect(passes.length).toBeGreaterThanOrEqual(1);
+      expect(passes[0].startTimeIso.slice(0, 16)).toBe("2026-12-16T07:13");
+      for (const pass of passes) {
+        expect(pass.endTimeMs).toBeGreaterThan(later);
+        expect(pass.startTimeMs).toBeLessThanOrEqual(later + 24 * 3_600_000);
+      }
+    }
+  });
+
+  it("keeps a pass that is in progress until it ends", () => {
+    const predicted = predictVisibleIssPasses({
+      tle,
+      ...BELFAST,
+      startDate: new Date("2026-12-16T05:00:00Z"),
+      windowHours: 4,
+    });
+    const first = predicted[0];
+    const midPass = Math.round((first.startTimeMs + first.endTimeMs) / 2);
+    expect(selectUpcomingIssPasses(predicted, midPass)[0].startTimeIso).toBe(first.startTimeIso);
+    expect(selectUpcomingIssPasses(predicted, first.endTimeMs)[0]?.startTimeIso).not.toBe(
+      first.startTimeIso,
+    );
+  });
+
+  it("treats a TLE loaded more than a day ago as stale so an open page fetches a new one", () => {
+    const loaded = { fetchedAtIso: "2026-12-07T10:16:12Z" };
+    expect(isIssTleCacheFresh(loaded, new Date("2026-12-08T10:00:00Z"))).toBe(true);
+    expect(isIssTleCacheFresh(loaded, new Date("2026-12-08T10:20:00Z"))).toBe(false);
   });
 });
 
@@ -373,13 +542,30 @@ describe("STARS-02: Once-a-day ISS TLE caching and upstream fetcher", () => {
     const mockFetch = vi
       .fn<typeof fetch>()
       .mockResolvedValueOnce(new Response("Service Unavailable", { status: 503 }))
-      .mockResolvedValueOnce(new Response(issTleFixture.rawTle, { status: 200 }));
+      .mockResolvedValueOnce(new Response(arissTleFixture.rawTle, { status: 200 }));
 
-    const result = await fetchIssTleFromSources(mockFetch, new Date("2026-12-04T17:10:00Z"));
+    const result = await fetchIssTleFromSources(mockFetch, new Date("2026-12-07T10:16:12Z"));
     expect(result.source).toBe("ariss-fallback");
     expect(result.sourceUrl).toBe(ARISS_ISS_TLE_URL);
-    expect(result.line1).toBe(issTleFixture.line1);
+    expect(result.name).toBe("ISS (ZARYA)");
+    expect(result.line1).toBe(arissTleFixture.line1);
+    expect(result.line2).toBe(arissTleFixture.line2);
+    expect(result.epochIso.slice(0, 16)).toBe("2026-12-06T22:32");
     expect(mockFetch).toHaveBeenCalledTimes(2);
+    expect(mockFetch.mock.calls[1][0]).toBe(ARISS_ISS_TLE_URL);
+  });
+
+  it("parses the real ARISS response to the same orbit as CelesTrak at the same epoch", () => {
+    const ariss = parseIssTleText(arissTleFixture.rawTle);
+    const celestrak = parseIssTleText(issTleDec7Fixture.rawTle);
+    expect(ariss.epochIso).toBe(celestrak.epochIso);
+    expect(ariss.line2).toBe(celestrak.line2);
+
+    const start = new Date("2026-12-16T00:00:00Z");
+    const fromAriss = predictVisibleIssPasses({ tle: ariss, ...BELFAST, startDate: start });
+    const fromCelestrak = predictVisibleIssPasses({ tle: celestrak, ...BELFAST, startDate: start });
+    expect(fromAriss.length).toBeGreaterThan(0);
+    expect(fromAriss.map((p) => p.startTimeIso)).toEqual(fromCelestrak.map((p) => p.startTimeIso));
   });
 
   it("GET /api/stars/iss returns daily Cache-Control headers and handles upstream failure", async () => {

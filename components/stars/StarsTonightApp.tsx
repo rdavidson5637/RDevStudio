@@ -6,7 +6,13 @@ import {
   QUICK_LOCATIONS,
   getDarkSitesWithDistance,
 } from "@/lib/stars/dark-sites";
-import { isIssTleCacheFresh, predictVisibleIssPasses } from "@/lib/stars/iss";
+import {
+  ISS_PREDICTION_WINDOW_HOURS,
+  isIssTleCacheFresh,
+  issPredictionAnchorMs,
+  predictVisibleIssPasses,
+  selectUpcomingIssPasses,
+} from "@/lib/stars/iss";
 import {
   buildForecastUrl,
   buildGeocodingUrl,
@@ -101,6 +107,10 @@ export function StarsTonightApp() {
   const [issTle, setIssTle] = useState<IssTlePayload | null>(null);
   const [loadingIss, setLoadingIss] = useState(true);
   const [issError, setIssError] = useState<string | null>(null);
+
+  // Wall clock for a page left open: passes, the 24-hour ISS window and the
+  // best dark window all move forward with it.
+  const [nowMs, setNowMs] = useState(() => Date.now());
 
   const [geoLoading, setGeoLoading] = useState(false);
   const [geoError, setGeoError] = useState<string | null>(null);
@@ -202,6 +212,31 @@ export function StarsTonightApp() {
     return () => controller.abort();
   }, [hydrated, fetchIssTle]);
 
+  // Tick once a minute, and straight away when the tab comes back into view
+  // (background tabs throttle timers).
+  useEffect(() => {
+    const tick = () => setNowMs(Date.now());
+    const timer = window.setInterval(tick, 60_000);
+    const onVisible = () => {
+      if (document.visibilityState === "visible") tick();
+    };
+    document.addEventListener("visibilitychange", onVisible);
+    return () => {
+      window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", onVisible);
+    };
+  }, []);
+
+  // Orbital elements are refreshed once a day. On a page left open, fetch new
+  // ones once the loaded copy is more than a day old.
+  const issTleStale = Boolean(issTle && !isIssTleCacheFresh(issTle, new Date(nowMs)));
+  useEffect(() => {
+    if (!hydrated || !issTleStale) return;
+    const controller = new AbortController();
+    void fetchIssTle(false, controller.signal);
+    return () => controller.abort();
+  }, [hydrated, issTleStale, fetchIssTle]);
+
   // Only use a forecast fetched for the location on screen.
   const currentForecast = forecastForLocation(loadedForecast, location.lat, location.lon);
   const forecast = currentForecast?.data ?? null;
@@ -217,20 +252,28 @@ export function StarsTonightApp() {
       lightPollution: location.lightPollution,
       forecast,
       referenceDate,
+      now: new Date(nowMs),
     });
-  }, [forecast, location.lat, location.lon, location.lightPollution, referenceDate]);
+  }, [forecast, location.lat, location.lon, location.lightPollution, referenceDate, nowMs]);
   const isScored = Boolean(result && !result.isTooLight && result.forecastComplete);
 
-  const issPasses = useMemo(() => {
+  // Propagate from the current 15-minute step, not from the forecast fetch
+  // time, then keep only passes that have not ended yet.
+  const issAnchorMs = issPredictionAnchorMs(nowMs);
+  const issPredicted = useMemo(() => {
     if (!issTle) return [];
     return predictVisibleIssPasses({
       tle: issTle,
       lat: location.lat,
       lon: location.lon,
-      startDate: referenceDate,
-      windowHours: 24,
+      startDate: new Date(issAnchorMs),
+      windowHours: ISS_PREDICTION_WINDOW_HOURS,
     });
-  }, [issTle, location.lat, location.lon, referenceDate]);
+  }, [issTle, location.lat, location.lon, issAnchorMs]);
+  const issPasses = useMemo(
+    () => selectUpcomingIssPasses(issPredicted, nowMs),
+    [issPredicted, nowMs],
+  );
 
   const bestWindowHourSet = useMemo(() => {
     const set = new Set<string>();
@@ -439,6 +482,14 @@ export function StarsTonightApp() {
                         </p>
                       </div>
                     </div>
+                  ) : result.hourly.length > 0 ? (
+                    <>
+                      <p className="mb-kicker-muted">Best 2-hour window</p>
+                      <p className="mb-step-title mt-1">No window left tonight</p>
+                      <p className="mb-caption mt-1">
+                        Every dark hour in tonight&apos;s forecast has already started.
+                      </p>
+                    </>
                   ) : (
                     <>
                       <p className="mb-kicker-muted">Best 2-hour window</p>
@@ -803,7 +854,7 @@ export function StarsTonightApp() {
                 >
                   <div>
                     <p className="mb-fact-value">
-                      {formatPassDayAndClock(new Date(pass.startTimeMs), referenceDate)}
+                      {formatPassDayAndClock(new Date(pass.startTimeMs), new Date(nowMs))}
                     </p>
                     <p className="mb-caption">
                       Visible for {formatPassDuration(pass.durationSeconds)} (ends{" "}

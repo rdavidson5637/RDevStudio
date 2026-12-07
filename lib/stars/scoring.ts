@@ -53,16 +53,24 @@ const ALL_NIGHT_CLOUD_OVERRIDE_PERCENT = 80;
 const FULL_DARKNESS_HOURS = 6;
 const HOUR_MS = 3_600_000;
 const TWO_HOURS_MS = 2 * HOUR_MS;
-const WINDOW_END_TOLERANCE_MS = 15 * 60_000;
 
+/**
+ * Picks the best window from the hourly scores. Only hours that start at or
+ * after `nowMs` count, so a page opened (or left open) during the night never
+ * suggests a window that has already started. A full 2-hour window must end
+ * by `darkEnd`; there is no tolerance past the end of darkness.
+ */
 export function findBestTwoHourWindow(
   hourly: HourlyNightScore[],
   darkStart: Date | null,
   darkEnd: Date | null,
+  nowMs: number | null = null,
 ): BestWindow | null {
-  if (hourly.length === 0) return null;
+  const sorted = [...hourly]
+    .filter((h) => nowMs === null || h.timestampMs >= nowMs)
+    .sort((a, b) => a.timestampMs - b.timestampMs);
+  if (sorted.length === 0) return null;
 
-  const sorted = [...hourly].sort((a, b) => a.timestampMs - b.timestampMs);
   const darkEndMs = darkEnd?.getTime() ?? null;
 
   type Candidate = {
@@ -93,7 +101,7 @@ export function findBestTwoHourWindow(
     // Prefer pairs that stay inside the dark window; keep exact sub-point precision in exactScore tie-break.
     const candidate: Candidate = {
       startMs,
-      endMs: darkEndMs !== null && rawEndMs > darkEndMs + WINDOW_END_TOLERANCE_MS ? darkEndMs : rawEndMs,
+      endMs: darkEndMs !== null && rawEndMs > darkEndMs ? darkEndMs : rawEndMs,
       exactScore: exactScore + exactSubPoints * 0.001,
       avgEffectiveCloud,
       avgTotalCloud,
@@ -101,7 +109,7 @@ export function findBestTwoHourWindow(
     };
 
     allPairs.push(candidate);
-    if (darkEndMs === null || rawEndMs <= darkEndMs + WINDOW_END_TOLERANCE_MS) {
+    if (darkEndMs === null || rawEndMs <= darkEndMs) {
       fullPairs.push({ ...candidate, endMs: rawEndMs });
     }
   }
@@ -167,6 +175,8 @@ export interface ScoreNightInput {
   lightPollution: LightPollutionLevel;
   forecast: OpenMeteoForecastResponse;
   referenceDate?: Date;
+  /** Current time. Hours before this are left out of the best window. Defaults to referenceDate. */
+  now?: Date;
 }
 
 function average(values: number[]): number {
@@ -223,6 +233,7 @@ export function scoreStargazingNight({
   lightPollution,
   forecast,
   referenceDate = new Date(),
+  now = referenceDate,
 }: ScoreNightInput): StargazingResult {
   const twilight = getTwilightInfo(referenceDate, lat, lon);
   const nightMidMs =
@@ -396,7 +407,12 @@ export function scoreStargazingNight({
     verdict = "No";
   }
 
-  const bestWindow = findBestTwoHourWindow(hourly, twilight.darkStart, twilight.darkEnd);
+  const bestWindow = findBestTwoHourWindow(
+    hourly,
+    twilight.darkStart,
+    twilight.darkEnd,
+    now.getTime(),
+  );
 
   return {
     verdict,
