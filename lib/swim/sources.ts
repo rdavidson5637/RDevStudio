@@ -1,3 +1,4 @@
+import { formatDaeraStaleAgeText } from "./daera";
 import type {
   DaeraBeachSnapshot,
   EpaBeachSnapshot,
@@ -214,7 +215,7 @@ export function buildSourceFreshnessList(params: {
     const staleNote =
       daera && daera.isStale
         ? daera.sampleAgeDays !== null
-          ? `Latest sample is ${daera.sampleAgeDays} days ago (outside active weekly monitoring). Do not treat as a current reading.`
+          ? `Latest sample is ${formatDaeraStaleAgeText(daera.sampleAgeDays)} (outside active weekly monitoring). Do not treat as a current reading.`
           : "Sample date missing; do not treat as a current reading."
         : daera?.blueGreenAlgaePresent
           ? "Blue-green algae reported on latest DAERA sample."

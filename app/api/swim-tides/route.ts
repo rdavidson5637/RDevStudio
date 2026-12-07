@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getBeachById, getBeachBySlug } from "@/lib/swim/beaches";
 import { fetchAdmiraltyTidesForBeach } from "@/lib/swim/tides-admiralty";
-import { fetchErddapTidesForBeach } from "@/lib/swim/tides-erddap";
+import { buildEpaTideCacheHeaders, fetchErddapTidesForBeach } from "@/lib/swim/tides-erddap";
 import type { TideSnapshot } from "@/lib/swim/types";
 
 export const dynamic = "force-dynamic";
@@ -16,10 +16,6 @@ const NI_NO_STORE_HEADERS = {
   Pragma: "no-cache",
   "CDN-Cache-Control": "no-store",
   "Vercel-CDN-Cache-Control": "no-store",
-} as const;
-
-const IE_TIDE_CACHE_HEADERS = {
-  "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=7200",
 } as const;
 
 function parseReferenceTime(rawAt: string | null): Date {
@@ -91,9 +87,10 @@ export async function GET(request: NextRequest) {
 
   try {
     const snapshot = await fetchErddapTidesForBeach(beach, now);
+    const cacheHeaders = buildEpaTideCacheHeaders(snapshot, now);
     return NextResponse.json(snapshot, {
       status: 200,
-      headers: snapshot.available ? IE_TIDE_CACHE_HEADERS : NI_NO_STORE_HEADERS,
+      headers: cacheHeaders,
     });
   } catch {
     return NextResponse.json(

@@ -8,6 +8,7 @@ import {
   classifyWindRelativeToBeach,
   normalizeBearing,
 } from "@/lib/swim/coordinates";
+import { formatDaeraStaleAgeText } from "@/lib/swim/daera";
 import { resolveEpaAllSeasonRestriction } from "@/lib/swim/epa";
 import { buildSwimForecastUrl, parseSwimForecastResponse } from "@/lib/swim/open-meteo-forecast";
 import { buildMarineUrl, parseMarineResponse } from "@/lib/swim/open-meteo-marine";
@@ -532,8 +533,10 @@ export function SwimBeachDetailClient({ beach }: SwimBeachDetailClientProps) {
                   <div>
                     <span>
                       {daera.indicatorLabel} (sample {formatDateOnly(daera.dataAsOf.sample)}
-                      {daera.latestSample?.eColiCfuPer100ml !== null &&
-                      daera.latestSample?.eColiCfuPer100ml !== undefined
+                      {daera.latestSample &&
+                      daera.latestSample.sampledAtIso === daera.dataAsOf.sample &&
+                      daera.latestSample.eColiCfuPer100ml !== null &&
+                      daera.latestSample.eColiCfuPer100ml !== undefined
                         ? `; E. coli ${daera.latestSample.eColiCfuPer100ml}, intestinal enterococci ${daera.latestSample.intestinalEnterococciCfuPer100ml ?? "?"}`
                         : ""}
                       )
@@ -545,11 +548,8 @@ export function SwimBeachDetailClient({ beach }: SwimBeachDetailClientProps) {
                     )}
                     {daera.isStale && (
                       <span className="mb-caption mt-1 block">
-                        Latest sample is{" "}
-                        {daera.sampleAgeDays !== null
-                          ? `${daera.sampleAgeDays} days ago`
-                          : "not recent"}{" "}
-                        (outside active weekly monitoring). Do not treat as a current reading.
+                        Latest sample is {formatDaeraStaleAgeText(daera.sampleAgeDays)} (outside
+                        active weekly monitoring). Do not treat as a current reading.
                       </span>
                     )}
                     {daera.profileUrl && (

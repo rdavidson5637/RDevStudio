@@ -23,6 +23,13 @@ function pageFileFor(routePath: string): string | undefined {
     const file = path.join(process.cwd(), "app", group, routePath, "page.tsx");
     if (existsSync(file)) return file;
   }
+  if (routePath.startsWith("/swim/")) {
+    const slug = routePath.slice("/swim/".length);
+    if (slug && !slug.includes("/") && getBeachBySlug(slug)) {
+      const dynamicFile = path.join(process.cwd(), "app", "(site)", "swim", "[slug]", "page.tsx");
+      if (existsSync(dynamicFile)) return dynamicFile;
+    }
+  }
   return undefined;
 }
 
@@ -48,7 +55,7 @@ describe("site routes and sitemap", () => {
     expect(SITE_ROUTES.some((route) => route.path === "/hire")).toBe(false);
   });
 
-    it("keeps /swim out of the sitemap until Ryan clears the SWIM-UI-01 thresholds gate", () => {
+  it("keeps /swim out of the sitemap until Ryan clears the SWIM-UI-01 thresholds gate", () => {
     const paths = SITE_ROUTES.map((route) => route.path);
     expect(paths.some((path) => path === "/swim" || path.startsWith("/swim/"))).toBe(false);
   });
