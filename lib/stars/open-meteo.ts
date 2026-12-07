@@ -43,6 +43,9 @@ export function buildForecastUrl(lat: number, lon: number): string {
     longitude: lon.toFixed(5),
     hourly: "cloud_cover,cloud_cover_low,cloud_cover_mid,cloud_cover_high",
     timezone: "UTC",
+    // After midnight the night in progress began yesterday evening (UTC), so
+    // ask for the previous day too. Without it the evening hours are missing.
+    past_days: "1",
     forecast_days: "3",
   });
   return `${OPEN_METEO_FORECAST_URL}?${params.toString()}`;
@@ -66,6 +69,17 @@ function parseOpenMeteoTimeMs(raw: string, utcOffsetSeconds: number): number {
   return asUtcMs - utcOffsetSeconds * 1000;
 }
 
+function readPercent(values: ReadonlyArray<number | null> | undefined, index: number): number | null {
+  const value = values?.[index];
+  if (typeof value !== "number" || !Number.isFinite(value)) return null;
+  return clampPercent(value);
+}
+
+/**
+ * Parses hourly cloud data. An hour is only kept when all four cloud values are
+ * present numbers: missing or null values mean the forecast has no data for that
+ * hour, which must not be read as clear sky. Scoring treats dropped hours as gaps.
+ */
 export function parseForecastResponse(data: OpenMeteoForecastResponse): HourlyCloudPoint[] {
   const hourly = data.hourly;
   if (!hourly || !Array.isArray(hourly.time)) {
@@ -80,10 +94,11 @@ export function parseForecastResponse(data: OpenMeteoForecastResponse): HourlyCl
     const timestampMs = parseOpenMeteoTimeMs(rawTime, offset);
     if (Number.isNaN(timestampMs)) continue;
 
-    const total = clampPercent(hourly.cloud_cover?.[i] ?? 0);
-    const low = clampPercent(hourly.cloud_cover_low?.[i] ?? 0);
-    const mid = clampPercent(hourly.cloud_cover_mid?.[i] ?? 0);
-    const high = clampPercent(hourly.cloud_cover_high?.[i] ?? 0);
+    const total = readPercent(hourly.cloud_cover, i);
+    const low = readPercent(hourly.cloud_cover_low, i);
+    const mid = readPercent(hourly.cloud_cover_mid, i);
+    const high = readPercent(hourly.cloud_cover_high, i);
+    if (total === null || low === null || mid === null || high === null) continue;
 
     points.push({
       timeIso: new Date(timestampMs).toISOString(),
@@ -97,6 +112,26 @@ export function parseForecastResponse(data: OpenMeteoForecastResponse): HourlyCl
   }
 
   return points;
+}
+
+export interface LoadedForecast {
+  data: OpenMeteoForecastResponse;
+  lat: number;
+  lon: number;
+  fetchedAt: Date;
+}
+
+/**
+ * Returns the loaded forecast only if it was fetched for these coordinates.
+ * While a new place is loading, the previous place's forecast is not shown.
+ */
+export function forecastForLocation(
+  loaded: LoadedForecast | null,
+  lat: number,
+  lon: number,
+): LoadedForecast | null {
+  if (!loaded) return null;
+  return loaded.lat === lat && loaded.lon === lon ? loaded : null;
 }
 
 function suggestLightPollution(population?: number): LightPollutionLevel {
