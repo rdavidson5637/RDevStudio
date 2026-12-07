@@ -537,9 +537,10 @@ export function waterQualityInputFromDaera(
 
   // Use the paired (indicator, dataAsOf.sample) from buildDaeraBeachSnapshot so the
   // rating and the detail page always agree: a Poor/NoBathing override worsens a
-  // Good/Excellent sample, and a newer site record replaces an older sample row
-  // together with its own date. If an active override snapshot was constructed
-  // directly and would mask a worse latestSample, keep the worse sample and its date.
+  // Good/Excellent sample and keeps the site record's own sample date, and a newer
+  // site record replaces an older sample row together with its own date. If an
+  // active override snapshot was constructed directly and would mask a worse
+  // latestSample or pair an override with another record's date, enforce pairing.
   let effectiveIndicator = snapshotIndicator;
   let effectiveSampleAt = daera.dataAsOf.sample ?? null;
 
@@ -550,6 +551,8 @@ export function waterQualityInputFromDaera(
   ) {
     effectiveIndicator = sampleIndicator;
     effectiveSampleAt = daera.latestSample?.sampledAtIso ?? null;
+  } else if (daera.overrideActive && daera.indicatorSource === "override") {
+    effectiveSampleAt = daera.siteSampledAtIso ?? null;
   } else if (!effectiveIndicator && sampleIndicator) {
     effectiveIndicator = sampleIndicator;
     effectiveSampleAt = daera.latestSample?.sampledAtIso ?? null;

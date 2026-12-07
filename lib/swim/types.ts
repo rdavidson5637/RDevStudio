@@ -530,7 +530,7 @@ export interface DaeraBeachSnapshot {
   inBathingSeason: boolean;
   dataAsOf: {
     site: string | null;
-    /** Newest real sample date. Never a record edit time. Drives the 14-day stale check. */
+    /** Sample date paired with the active indicator. Never a record edit time. Drives the 14-day stale check. */
     sample: string | null;
     /** When an active override was last edited on the DAERA site record, else null. */
     overrideEditedAt: string | null;
