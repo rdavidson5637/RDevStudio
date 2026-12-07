@@ -67,8 +67,8 @@ export function SwimBeachDirectory({ beaches, metadata }: SwimBeachDirectoryProp
       <h1 className="mb-h1 mt-2 text-[var(--mb-ink)]">Sea swim beach directory</h1>
       <p className="mb-lede mt-4">
         Official designated bathing waters across Ireland and Northern Ireland, each with
-        verified coordinates, coastline facing bearing and live data sources. Swim ratings and
-        tides are still to follow in later stages.
+        verified coordinates, coastline facing bearing, tide predictions and water quality
+        sources. Swim ratings follow in the next stage.
       </p>
 
       <dl className="mt-8 grid gap-6 border-y border-[var(--mb-line)] py-6 sm:grid-cols-3">
@@ -161,7 +161,7 @@ export function SwimBeachDirectory({ beaches, metadata }: SwimBeachDirectoryProp
 
       <p className="mb-caption mt-6">
         Showing {filtered.length} of {beaches.length} designated sites. Pick a beach to inspect
-        live marine, wind, rainfall and source timestamps.
+        live marine, wind, tides, water quality and source timestamps.
       </p>
 
       {filtered.length === 0 ? (

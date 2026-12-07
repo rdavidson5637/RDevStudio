@@ -312,11 +312,33 @@ describe("Per-source data-as-of timestamps and visible source credits", () => {
       fetchedAtIso: "2026-12-04T17:35:00.000Z",
     });
 
-    const list = buildSourceFreshnessList({ beach: dollymount, marine, forecast, epa });
+    const list = buildSourceFreshnessList({
+      beach: dollymount,
+      marine,
+      forecast,
+      epa,
+      tides: {
+        beachId: dollymount.id,
+        available: true,
+        status: "ok",
+        provider: "marine-institute-erddap",
+        dataset: "imiTidePredictionEpa",
+        stationId: dollymount.erddapTideStationId,
+        stationName: "Dollymount Strand (MI EPA beach model)",
+        stationDistanceKm: 0.4,
+        datum: "Model sea surface height (m)",
+        nextHigh: { type: "HIGH", timeIso: "2026-12-07T10:10:00.000Z", heightM: 1.48 },
+        nextLow: { type: "LOW", timeIso: "2026-12-07T16:00:00.000Z", heightM: -1.48 },
+        upcomingEvents: [],
+        dataAsOf: "2026-12-04T17:35:00.000Z",
+        cacheable: true,
+      },
+    });
     expect(list.map((e) => e.key)).toEqual([
       "seed",
       "marine",
       "forecast",
+      "tides",
       "waterQuality",
       "alerts",
     ]);
@@ -326,7 +348,7 @@ describe("Per-source data-as-of timestamps and visible source credits", () => {
     }
   });
 
-  it("marks marine as not_applicable for inland lakes and DAERA water quality as pending", () => {
+  it("marks marine and tides as not_applicable for inland lakes and DAERA water quality unavailable when feed is missing", () => {
     const reasWood = getBeachBySlug("reas-wood")!;
     const forecast = parseSwimForecastResponse(
       openMeteoForecastFixture as OpenMeteoSwimForecastResponse,
@@ -339,8 +361,9 @@ describe("Per-source data-as-of timestamps and visible source credits", () => {
     });
 
     expect(list.find((e) => e.key === "marine")?.status).toBe("not_applicable");
+    expect(list.find((e) => e.key === "tides")?.status).toBe("not_applicable");
     expect(list.find((e) => e.key === "forecast")?.status).toBe("ok");
-    expect(list.find((e) => e.key === "waterQuality")?.status).toBe("pending");
+    expect(list.find((e) => e.key === "waterQuality")?.status).toBe("unavailable");
   });
 
   it("lists every data source with a link and keeps the safety footer text verbatim", () => {

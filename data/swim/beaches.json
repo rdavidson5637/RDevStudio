@@ -27,6 +27,22 @@
       "name": "Tailte Eireann 20m Counties / 250k Coast & Lakes + OSNI Largescale NI Outline & Lakes",
       "url": "https://data-osi.opendata.arcgis.com/",
       "licence": "CC BY 4.0 / UK Open Government Licence v3.0"
+    },
+    "marineInstituteErddapTides": {
+      "name": "Marine Institute Ireland Tide Predictions (ERDDAP: imiTidePredictionEpa + IMI_TidePrediction_HighLow)",
+      "url": "https://erddap.marine.ie/erddap/tabledap/imiTidePredictionEpa.html",
+      "licence": "CC BY 4.0",
+      "mappedCoastalEpaCount": 144,
+      "inlandLakesExcludedCount": 11
+    },
+    "daeraWaterQuality": {
+      "name": "DAERA NI Bathing Water Quality Feed (ArcGIS Public View FeatureServer)",
+      "url": "https://services-eu1.arcgis.com/kswen6BYexuc1SUk/arcgis/rest/services/Bathing_Water_Monitoring_Points_Public_View_PRD/FeatureServer",
+      "dashboardUrl": "https://daerani.maps.arcgis.com/apps/dashboards/d676449ba9794912aa21ac8904e14cb8",
+      "licence": "UK Open Government Licence v3.0",
+      "matchedNiSitesCount": 33,
+      "bathingSeason": "1 June to 15 September",
+      "fallbackPolicy": "Primary source is the official public DAERA ArcGIS FeatureServer backing the Bathing Water Quality Dashboard. Samples older than 14 days are flagged as out of season or stale and never shown as current. If the feed becomes unavailable, update weekly by hand during the 1 June to 15 September bathing season or show Unknown."
     }
   },
   "beaches": [
@@ -49,7 +65,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC010_0000_0040",
       "seedAsOf": "2026-11-16T15:04:26Z",
-      "slug": "aillebrack-silverhill-beach"
+      "slug": "aillebrack-silverhill-beach",
+      "erddapTideStationId": "IEWEBWC010_0000_0040_MODELLED",
+      "erddapHighLowStationId": "Letterfrack",
+      "daeraSiteId": null
     },
     {
       "id": "IEWEBWC010_0000_0300",
@@ -70,7 +89,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC010_0000_0300",
       "seedAsOf": "2026-11-16T15:04:28Z",
-      "slug": "an-tra-mor-coill-rua-indreabhan"
+      "slug": "an-tra-mor-coill-rua-indreabhan",
+      "erddapTideStationId": "IEWEBWC010_0000_0300_MODELLED",
+      "erddapHighLowStationId": "Rossaveel",
+      "daeraSiteId": null
     },
     {
       "id": "IESEBWC050_0000_0100",
@@ -91,7 +113,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESEBWC050_0000_0100",
       "seedAsOf": "2026-11-16T15:04:27Z",
-      "slug": "ardmore-beach"
+      "slug": "ardmore-beach",
+      "erddapTideStationId": "IESEBWC050_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Dungarvan",
+      "daeraSiteId": null
     },
     {
       "id": "IESEBWC050_0000_0235",
@@ -112,7 +137,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESEBWC050_0000_0235",
       "seedAsOf": "2026-11-16T15:04:26Z",
-      "slug": "baginbun"
+      "slug": "baginbun",
+      "erddapTideStationId": "IESEBWC050_0000_0235_MODELLED",
+      "erddapHighLowStationId": "Dunmore",
+      "daeraSiteId": null
     },
     {
       "id": "IESWBWC200_0000_0100",
@@ -133,7 +161,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESWBWC200_0000_0100",
       "seedAsOf": "2026-11-16T15:04:28Z",
-      "slug": "baile-an-sceilg-ballinskelligs"
+      "slug": "baile-an-sceilg-ballinskelligs",
+      "erddapTideStationId": "IESWBWC200_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Castletownbere",
+      "daeraSiteId": null
     },
     {
       "id": "IEEABWC020_0000_0600",
@@ -154,7 +185,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWC020_0000_0600",
       "seedAsOf": "2026-11-16T15:04:26Z",
-      "slug": "balbriggan-front-strand-beach"
+      "slug": "balbriggan-front-strand-beach",
+      "erddapTideStationId": "IEEABWC020_0000_0600_MODELLED",
+      "erddapHighLowStationId": "Skerries",
+      "daeraSiteId": null
     },
     {
       "id": "IESEBWC010_0000_0250",
@@ -175,7 +209,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESEBWC010_0000_0250",
       "seedAsOf": "2026-11-16T15:04:29Z",
-      "slug": "ballinesker"
+      "slug": "ballinesker",
+      "erddapTideStationId": "IESEBWC010_0000_0250_MODELLED",
+      "erddapHighLowStationId": "Wexford",
+      "daeraSiteId": null
     },
     {
       "id": "IESHBWL27_72_0100",
@@ -196,7 +233,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESHBWL27_72_0100",
       "seedAsOf": "2026-11-16T15:04:28Z",
-      "slug": "ballyallia-lake-ennis"
+      "slug": "ballyallia-lake-ennis",
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": null
     },
     {
       "id": "IESHBWC060_0000_0200",
@@ -217,7 +257,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESHBWC060_0000_0200",
       "seedAsOf": "2026-11-16T15:04:28Z",
-      "slug": "ballybunnion-north"
+      "slug": "ballybunnion-north",
+      "erddapTideStationId": "IESHBWC060_0000_0200_MODELLED",
+      "erddapHighLowStationId": "Carrigaholt",
+      "daeraSiteId": null
     },
     {
       "id": "IESHBWC060_0000_0300",
@@ -238,7 +281,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESHBWC060_0000_0300",
       "seedAsOf": "2026-11-16T15:04:28Z",
-      "slug": "ballybunnion-south"
+      "slug": "ballybunnion-south",
+      "erddapTideStationId": "IESHBWC060_0000_0300_MODELLED",
+      "erddapHighLowStationId": "Carrigaholt",
+      "daeraSiteId": null
     },
     {
       "id": "daera-ballycastle",
@@ -259,7 +305,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
       "seedAsOf": "2026-12-04T17:32:14.903Z",
-      "slug": "ballycastle"
+      "slug": "ballycastle",
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": 30061
     },
     {
       "id": "IESHBWL25_191a_0300",
@@ -280,7 +329,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESHBWL25_191a_0300",
       "seedAsOf": "2026-11-16T15:04:28Z",
-      "slug": "ballycuggeran"
+      "slug": "ballycuggeran",
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": null
     },
     {
       "id": "daera-ballygalley",
@@ -301,7 +353,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
       "seedAsOf": "2026-12-04T17:32:14.903Z",
-      "slug": "ballygalley"
+      "slug": "ballygalley",
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": 30182
     },
     {
       "id": "IESHBWC040_0000_0100",
@@ -322,7 +377,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESHBWC040_0000_0100",
       "seedAsOf": "2026-11-16T15:04:27Z",
-      "slug": "ballyheigue"
+      "slug": "ballyheigue",
+      "erddapTideStationId": "IESHBWC040_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Fenit",
+      "daeraSiteId": null
     },
     {
       "id": "IENWBWC100_0000_0100",
@@ -343,7 +401,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IENWBWC100_0000_0100",
       "seedAsOf": "2026-11-16T15:04:27Z",
-      "slug": "ballyhiernan-fanad"
+      "slug": "ballyhiernan-fanad",
+      "erddapTideStationId": "IENWBWC100_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Buncranna",
+      "daeraSiteId": null
     },
     {
       "id": "daera-ballyholme",
@@ -364,7 +425,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
       "seedAsOf": "2026-12-04T17:32:14.903Z",
-      "slug": "ballyholme"
+      "slug": "ballyholme",
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": 30109
     },
     {
       "id": "daera-ballyhornan",
@@ -385,7 +449,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
       "seedAsOf": "2026-12-04T17:32:14.903Z",
-      "slug": "ballyhornan"
+      "slug": "ballyhornan",
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": 30185
     },
     {
       "id": "IEWEBWT170_0700_0200",
@@ -406,7 +473,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWT170_0700_0200",
       "seedAsOf": "2026-11-16T15:04:29Z",
-      "slug": "ballyloughane-beach"
+      "slug": "ballyloughane-beach",
+      "erddapTideStationId": "IEWEBWT170_0700_0200_MODELLED",
+      "erddapHighLowStationId": "Galway",
+      "daeraSiteId": null
     },
     {
       "id": "IESEBWC010_0000_0500",
@@ -427,7 +497,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESEBWC010_0000_0500",
       "seedAsOf": "2026-11-16T15:04:27Z",
-      "slug": "ballymoney-north-beach"
+      "slug": "ballymoney-north-beach",
+      "erddapTideStationId": "IESEBWC010_0000_0500_MODELLED",
+      "erddapHighLowStationId": "Arklow",
+      "daeraSiteId": null
     },
     {
       "id": "daera-ballywalter",
@@ -448,7 +521,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
       "seedAsOf": "2026-12-04T17:32:14.903Z",
-      "slug": "ballywalter"
+      "slug": "ballywalter",
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": 30127
     },
     {
       "id": "IESHBWC040_0000_0200",
@@ -469,7 +545,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESHBWC040_0000_0200",
       "seedAsOf": "2026-11-16T15:04:27Z",
-      "slug": "banna-strand"
+      "slug": "banna-strand",
+      "erddapTideStationId": "IESHBWC040_0000_0200_MODELLED",
+      "erddapHighLowStationId": "Fenit",
+      "daeraSiteId": null
     },
     {
       "id": "IESWBWC150_0000_0200",
@@ -490,7 +569,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESWBWC150_0000_0200",
       "seedAsOf": "2026-11-16T15:04:28Z",
-      "slug": "barley-cove"
+      "slug": "barley-cove",
+      "erddapTideStationId": "IESWBWC150_0000_0200_MODELLED",
+      "erddapHighLowStationId": "Castletownbere",
+      "daeraSiteId": null
     },
     {
       "id": "IESHBWL25_191a_0100",
@@ -511,7 +593,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESHBWL25_191a_0100",
       "seedAsOf": "2026-11-16T15:04:28Z",
-      "slug": "bathing-place-at-portumna"
+      "slug": "bathing-place-at-portumna",
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": null
     },
     {
       "id": "IEWEBWC360_0000_0500",
@@ -532,7 +617,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC360_0000_0500",
       "seedAsOf": "2026-11-16T15:04:26Z",
-      "slug": "belmullet-tidal-pool-shore-road-bathing-area"
+      "slug": "belmullet-tidal-pool-shore-road-bathing-area",
+      "erddapTideStationId": "IEWEBWC360_0000_0500_MODELLED",
+      "erddapHighLowStationId": "Ballyglass",
+      "daeraSiteId": null
     },
     {
       "id": "IEWEBWC350_0000_0100",
@@ -553,7 +641,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC350_0000_0100",
       "seedAsOf": "2026-11-16T15:04:29Z",
-      "slug": "bertra-beach-murrisk"
+      "slug": "bertra-beach-murrisk",
+      "erddapTideStationId": "IEWEBWC350_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Roonagh",
+      "daeraSiteId": null
     },
     {
       "id": "IEWEBWC110_0000_0100",
@@ -574,7 +665,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC110_0000_0100",
       "seedAsOf": "2026-11-16T15:04:29Z",
-      "slug": "bishopsquarter"
+      "slug": "bishopsquarter",
+      "erddapTideStationId": "IEWEBWC110_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Galway",
+      "daeraSiteId": null
     },
     {
       "id": "IEEABWC100_0000_0300",
@@ -595,7 +689,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWC100_0000_0300",
       "seedAsOf": "2026-11-16T15:04:27Z",
-      "slug": "bray-south-promenade"
+      "slug": "bray-south-promenade",
+      "erddapTideStationId": "IEEABWC100_0000_0300_MODELLED",
+      "erddapHighLowStationId": "Bray_Harbour",
+      "daeraSiteId": null
     },
     {
       "id": "IEEABWC140_0000_0300",
@@ -616,7 +713,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWC140_0000_0300",
       "seedAsOf": "2026-11-16T15:04:27Z",
-      "slug": "brittas-bay-north"
+      "slug": "brittas-bay-north",
+      "erddapTideStationId": "IEEABWC140_0000_0300_MODELLED",
+      "erddapHighLowStationId": "Arklow",
+      "daeraSiteId": null
     },
     {
       "id": "IEEABWC140_0000_0200",
@@ -637,7 +737,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWC140_0000_0200",
       "seedAsOf": "2026-11-16T15:04:27Z",
-      "slug": "brittas-bay-south"
+      "slug": "brittas-bay-south",
+      "erddapTideStationId": "IEEABWC140_0000_0200_MODELLED",
+      "erddapHighLowStationId": "Arklow",
+      "daeraSiteId": null
     },
     {
       "id": "daera-brompton-bay",
@@ -658,7 +761,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
       "seedAsOf": "2026-12-04T17:32:14.903Z",
-      "slug": "brompton-bay"
+      "slug": "brompton-bay",
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": 30202
     },
     {
       "id": "daera-browns-bay",
@@ -679,7 +785,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
       "seedAsOf": "2026-12-04T17:32:14.903Z",
-      "slug": "browns-bay"
+      "slug": "browns-bay",
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": 30095
     },
     {
       "id": "IENWBWC020_0000_0100",
@@ -700,7 +809,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IENWBWC020_0000_0100",
       "seedAsOf": "2026-11-16T15:04:27Z",
-      "slug": "bundoran"
+      "slug": "bundoran",
+      "erddapTideStationId": "IENWBWC020_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Killybegs",
+      "daeraSiteId": null
     },
     {
       "id": "IESEBWC050_0000_0200",
@@ -721,7 +833,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESEBWC050_0000_0200",
       "seedAsOf": "2026-11-16T15:04:27Z",
-      "slug": "bunmahon-beach"
+      "slug": "bunmahon-beach",
+      "erddapTideStationId": "IESEBWC050_0000_0200_MODELLED",
+      "erddapHighLowStationId": "Dungarvan",
+      "daeraSiteId": null
     },
     {
       "id": "IESHBWC060_0000_0100",
@@ -742,7 +857,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESHBWC060_0000_0100",
       "seedAsOf": "2026-11-16T15:04:28Z",
-      "slug": "cappagh-pier-kilrush"
+      "slug": "cappagh-pier-kilrush",
+      "erddapTideStationId": "IESHBWC060_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Kilrush",
+      "daeraSiteId": null
     },
     {
       "id": "IESEBWC050_0000_0300",
@@ -763,7 +881,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESEBWC050_0000_0300",
       "seedAsOf": "2026-11-16T15:04:29Z",
-      "slug": "carne"
+      "slug": "carne",
+      "erddapTideStationId": "IESEBWC050_0000_0300_MODELLED",
+      "erddapHighLowStationId": "Rosslare",
+      "daeraSiteId": null
     },
     {
       "id": "daera-carnlough",
@@ -784,7 +905,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
       "seedAsOf": "2026-12-04T17:32:14.903Z",
-      "slug": "carnlough"
+      "slug": "carnlough",
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": 30082
     },
     {
       "id": "IENWBWC160_0000_0200",
@@ -805,7 +929,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IENWBWC160_0000_0200",
       "seedAsOf": "2026-11-16T15:04:27Z",
-      "slug": "carrickfinn"
+      "slug": "carrickfinn",
+      "erddapTideStationId": "IENWBWC160_0000_0200_MODELLED",
+      "erddapHighLowStationId": "Aranmore",
+      "daeraSiteId": null
     },
     {
       "id": "IESHBWC060_0000_0050",
@@ -826,7 +953,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESHBWC060_0000_0050",
       "seedAsOf": "2026-11-16T15:04:26Z",
-      "slug": "carrigaholt"
+      "slug": "carrigaholt",
+      "erddapTideStationId": "IESHBWC060_0000_0050_MODELLED",
+      "erddapHighLowStationId": "Carrigaholt",
+      "daeraSiteId": null
     },
     {
       "id": "IEWEBWC340_0000_0400",
@@ -847,7 +977,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC340_0000_0400",
       "seedAsOf": "2026-11-16T15:04:29Z",
-      "slug": "carrowmore-beach-louisburgh"
+      "slug": "carrowmore-beach-louisburgh",
+      "erddapTideStationId": "IEWEBWC340_0000_0400_MODELLED",
+      "erddapHighLowStationId": "Roonagh",
+      "daeraSiteId": null
     },
     {
       "id": "IEWEBWC250_0000_0350",
@@ -868,7 +1001,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC250_0000_0350",
       "seedAsOf": "2026-11-16T15:04:29Z",
-      "slug": "carrowniskey-louisburgh"
+      "slug": "carrowniskey-louisburgh",
+      "erddapTideStationId": "IEWEBWC250_0000_0350_MODELLED",
+      "erddapHighLowStationId": "Roonagh",
+      "daeraSiteId": null
     },
     {
       "id": "IESHBWC040_0000_0300",
@@ -889,7 +1025,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESHBWC040_0000_0300",
       "seedAsOf": "2026-11-16T15:04:28Z",
-      "slug": "castlegregory"
+      "slug": "castlegregory",
+      "erddapTideStationId": "IESHBWC040_0000_0300_MODELLED",
+      "erddapHighLowStationId": "Fenit",
+      "daeraSiteId": null
     },
     {
       "id": "daera-castlerock",
@@ -910,7 +1049,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
       "seedAsOf": "2026-12-04T17:32:14.903Z",
-      "slug": "castlerock"
+      "slug": "castlerock",
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": 30015
     },
     {
       "id": "IEWEBWT180_0100_0100",
@@ -931,7 +1073,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWT180_0100_0100",
       "seedAsOf": "2026-11-16T15:04:29Z",
-      "slug": "ceibh-an-spideil"
+      "slug": "ceibh-an-spideil",
+      "erddapTideStationId": "IEWEBWT180_0100_0100_MODELLED",
+      "erddapHighLowStationId": "Rossaveel",
+      "daeraSiteId": null
     },
     {
       "id": "IEWEBWC010_0000_0200",
@@ -952,7 +1097,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC010_0000_0200",
       "seedAsOf": "2026-11-16T15:04:28Z",
-      "slug": "cill-mhuirbhigh-inis-mor"
+      "slug": "cill-mhuirbhigh-inis-mor",
+      "erddapTideStationId": "IEWEBWC010_0000_0200_MODELLED",
+      "erddapHighLowStationId": "Inishmore",
+      "daeraSiteId": null
     },
     {
       "id": "IEWEBWC340_0000_0100",
@@ -973,7 +1121,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC340_0000_0100",
       "seedAsOf": "2026-11-16T15:04:29Z",
-      "slug": "clare-island-louisburgh"
+      "slug": "clare-island-louisburgh",
+      "erddapTideStationId": "IEWEBWC340_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Clare_Island",
+      "daeraSiteId": null
     },
     {
       "id": "IEEABWC070_0000_0500",
@@ -994,7 +1145,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWC070_0000_0500",
       "seedAsOf": "2026-11-16T15:04:29Z",
-      "slug": "claremont-beach"
+      "slug": "claremont-beach",
+      "erddapTideStationId": "IEEABWC070_0000_0500_MODELLED",
+      "erddapHighLowStationId": "Howth",
+      "daeraSiteId": null
     },
     {
       "id": "IEEABWC140_0000_0100",
@@ -1015,7 +1169,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWC140_0000_0100",
       "seedAsOf": "2026-11-16T15:04:27Z",
-      "slug": "clogga"
+      "slug": "clogga",
+      "erddapTideStationId": "IEEABWC140_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Arklow",
+      "daeraSiteId": null
     },
     {
       "id": "IENBBWC025_0000_0200",
@@ -1036,7 +1193,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IENBBWC025_0000_0200",
       "seedAsOf": "2026-11-16T15:04:27Z",
-      "slug": "clogherhead"
+      "slug": "clogherhead",
+      "erddapTideStationId": "IENBBWC025_0000_0200_MODELLED",
+      "erddapHighLowStationId": "Port_Oriel",
+      "daeraSiteId": null
     },
     {
       "id": "IESEBWC140_0000_0100",
@@ -1057,7 +1217,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESEBWC140_0000_0100",
       "seedAsOf": "2026-11-16T15:04:27Z",
-      "slug": "clonea-beach"
+      "slug": "clonea-beach",
+      "erddapTideStationId": "IESEBWC140_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Dungarvan",
+      "daeraSiteId": null
     },
     {
       "id": "daera-cloughey",
@@ -1078,7 +1241,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
       "seedAsOf": "2026-12-04T17:32:14.903Z",
-      "slug": "cloughey"
+      "slug": "cloughey",
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": 30186
     },
     {
       "id": "IESEBWC100_0000_0100",
@@ -1099,7 +1265,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESEBWC100_0000_0100",
       "seedAsOf": "2026-11-16T15:04:27Z",
-      "slug": "counsellors-strand-dunmore-east"
+      "slug": "counsellors-strand-dunmore-east",
+      "erddapTideStationId": "IESEBWC100_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Dunmore",
+      "daeraSiteId": null
     },
     {
       "id": "IESEBWC010_0000_0400",
@@ -1120,7 +1289,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESEBWC010_0000_0400",
       "seedAsOf": "2026-11-16T15:04:27Z",
-      "slug": "courtown-north-beach"
+      "slug": "courtown-north-beach",
+      "erddapTideStationId": "IESEBWC010_0000_0400_MODELLED",
+      "erddapHighLowStationId": "Arklow",
+      "daeraSiteId": null
     },
     {
       "id": "daera-cranfield",
@@ -1141,7 +1313,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
       "seedAsOf": "2026-12-04T17:32:14.903Z",
-      "slug": "cranfield"
+      "slug": "cranfield",
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": 30173
     },
     {
       "id": "daera-crawfordsburn",
@@ -1162,7 +1337,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
       "seedAsOf": "2026-12-04T17:32:14.903Z",
-      "slug": "crawfordsburn"
+      "slug": "crawfordsburn",
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": 30103
     },
     {
       "id": "IESWBWC230_0000_0500",
@@ -1183,7 +1361,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESWBWC230_0000_0500",
       "seedAsOf": "2026-11-16T15:04:26Z",
-      "slug": "cuas-crom"
+      "slug": "cuas-crom",
+      "erddapTideStationId": "IESWBWC230_0000_0500_MODELLED",
+      "erddapHighLowStationId": "Dingle",
+      "daeraSiteId": null
     },
     {
       "id": "IENWBWC230_0000_0200",
@@ -1204,7 +1385,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IENWBWC230_0000_0200",
       "seedAsOf": "2026-11-16T15:04:27Z",
-      "slug": "culdaff"
+      "slug": "culdaff",
+      "erddapTideStationId": "IENWBWC230_0000_0200_MODELLED",
+      "erddapHighLowStationId": "Malin_Head",
+      "daeraSiteId": null
     },
     {
       "id": "IESEBWC010_0000_0200",
@@ -1225,7 +1409,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESEBWC010_0000_0200",
       "seedAsOf": "2026-11-16T15:04:27Z",
-      "slug": "curracloe"
+      "slug": "curracloe",
+      "erddapTideStationId": "IESEBWC010_0000_0200_MODELLED",
+      "erddapHighLowStationId": "Wexford",
+      "daeraSiteId": null
     },
     {
       "id": "daera-cushendall",
@@ -1246,7 +1433,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
       "seedAsOf": "2026-12-04T17:32:14.903Z",
-      "slug": "cushendall"
+      "slug": "cushendall",
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": 30195
     },
     {
       "id": "IESWBWC150_0000_0100",
@@ -1267,7 +1457,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESWBWC150_0000_0100",
       "seedAsOf": "2026-11-16T15:04:28Z",
-      "slug": "doire-fhionain-derrynane"
+      "slug": "doire-fhionain-derrynane",
+      "erddapTideStationId": "IESWBWC150_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Castletownbere",
+      "daeraSiteId": null
     },
     {
       "id": "IEEABWC090_0000_0400",
@@ -1288,7 +1481,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWC090_0000_0400",
       "seedAsOf": "2026-11-16T15:04:26Z",
-      "slug": "dollymount-strand"
+      "slug": "dollymount-strand",
+      "erddapTideStationId": "IEEABWC090_0000_0400_MODELLED",
+      "erddapHighLowStationId": "Dublin_Port",
+      "daeraSiteId": null
     },
     {
       "id": "IEEABWC020_0000_0100",
@@ -1309,7 +1505,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWC020_0000_0100",
       "seedAsOf": "2026-11-16T15:04:26Z",
-      "slug": "donabate-balcarrick-beach"
+      "slug": "donabate-balcarrick-beach",
+      "erddapTideStationId": "IEEABWC020_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Howth",
+      "daeraSiteId": null
     },
     {
       "id": "daera-donaghadee",
@@ -1330,7 +1529,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
       "seedAsOf": "2026-12-04T17:32:14.903Z",
-      "slug": "donaghadee"
+      "slug": "donaghadee",
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": 30205
     },
     {
       "id": "IEWEBWC250_0000_0300",
@@ -1351,7 +1553,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC250_0000_0300",
       "seedAsOf": "2026-11-16T15:04:29Z",
-      "slug": "dooega-beach-achill-island"
+      "slug": "dooega-beach-achill-island",
+      "erddapTideStationId": "IEWEBWC250_0000_0300_MODELLED",
+      "erddapHighLowStationId": "Achill_Island",
+      "daeraSiteId": null
     },
     {
       "id": "IENWBWC120_0000_0200",
@@ -1372,7 +1577,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IENWBWC120_0000_0200",
       "seedAsOf": "2026-11-16T15:04:26Z",
-      "slug": "dooey"
+      "slug": "dooey",
+      "erddapTideStationId": "IENWBWC120_0000_0200_MODELLED",
+      "erddapHighLowStationId": "Aranmore",
+      "daeraSiteId": null
     },
     {
       "id": "daera-downhill",
@@ -1393,7 +1601,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
       "seedAsOf": "2026-12-04T17:32:14.903Z",
-      "slug": "downhill"
+      "slug": "downhill",
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": 30010
     },
     {
       "id": "IENWBWC190_0000_0100",
@@ -1414,7 +1625,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IENWBWC190_0000_0100",
       "seedAsOf": "2026-11-16T15:04:27Z",
-      "slug": "downings"
+      "slug": "downings",
+      "erddapTideStationId": "IENWBWC190_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Tory_Island",
+      "daeraSiteId": null
     },
     {
       "id": "daera-drains-bay",
@@ -1435,7 +1649,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
       "seedAsOf": "2026-12-04T17:32:14.903Z",
-      "slug": "drains-bay"
+      "slug": "drains-bay",
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": 30197
     },
     {
       "id": "IESHBWL25_191a_0190",
@@ -1456,7 +1673,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESHBWL25_191a_0190",
       "seedAsOf": "2026-11-16T15:04:29Z",
-      "slug": "dromineer-beach"
+      "slug": "dromineer-beach",
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": null
     },
     {
       "id": "IENWBWC100_0000_0200",
@@ -1477,7 +1697,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IENWBWC100_0000_0200",
       "seedAsOf": "2026-11-16T15:04:27Z",
-      "slug": "drumnatinny"
+      "slug": "drumnatinny",
+      "erddapTideStationId": "IENWBWC100_0000_0200_MODELLED",
+      "erddapHighLowStationId": "Tory_Island",
+      "daeraSiteId": null
     },
     {
       "id": "IEWEBWC360_0000_0400",
@@ -1498,7 +1721,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC360_0000_0400",
       "seedAsOf": "2026-11-16T15:04:29Z",
-      "slug": "dugort-beach-achill-island"
+      "slug": "dugort-beach-achill-island",
+      "erddapTideStationId": "IEWEBWC360_0000_0400_MODELLED",
+      "erddapHighLowStationId": "Achill_Island",
+      "daeraSiteId": null
     },
     {
       "id": "IEEABWC090_0000_0060",
@@ -1519,7 +1745,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWC090_0000_0060",
       "seedAsOf": "2026-11-16T15:04:26Z",
-      "slug": "dun-laoghaire-baths"
+      "slug": "dun-laoghaire-baths",
+      "erddapTideStationId": "IEEABWC090_0000_0060_MODELLED",
+      "erddapHighLowStationId": "Bray_Harbour",
+      "daeraSiteId": null
     },
     {
       "id": "IESEBWT100_0100_0100",
@@ -1540,7 +1769,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESEBWT100_0100_0100",
       "seedAsOf": "2026-11-16T15:04:27Z",
-      "slug": "duncannon"
+      "slug": "duncannon",
+      "erddapTideStationId": "IESEBWT100_0100_0100_MODELLED",
+      "erddapHighLowStationId": "Dunmore",
+      "daeraSiteId": null
     },
     {
       "id": "IEWEBWC450_0000_0200",
@@ -1561,7 +1793,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC450_0000_0200",
       "seedAsOf": "2026-11-16T15:04:29Z",
-      "slug": "dunmoran-beach"
+      "slug": "dunmoran-beach",
+      "erddapTideStationId": "IEWEBWC450_0000_0200_MODELLED",
+      "erddapHighLowStationId": "Sligo",
+      "daeraSiteId": null
     },
     {
       "id": "IESEBWC100_0000_0200",
@@ -1582,7 +1817,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESEBWC100_0000_0200",
       "seedAsOf": "2026-11-16T15:04:27Z",
-      "slug": "dunmore-strand-dunmore-east"
+      "slug": "dunmore-strand-dunmore-east",
+      "erddapTideStationId": "IESEBWC100_0000_0200_MODELLED",
+      "erddapHighLowStationId": "Dunmore",
+      "daeraSiteId": null
     },
     {
       "id": "IEWEBWC360_0000_0200",
@@ -1603,7 +1841,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC360_0000_0200",
       "seedAsOf": "2026-11-16T15:04:29Z",
-      "slug": "elly-bay-belmullet"
+      "slug": "elly-bay-belmullet",
+      "erddapTideStationId": "IEWEBWC360_0000_0200_MODELLED",
+      "erddapHighLowStationId": "Ballyglass",
+      "daeraSiteId": null
     },
     {
       "id": "IEWEBWC420_0000_0100",
@@ -1624,7 +1865,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC420_0000_0100",
       "seedAsOf": "2026-11-16T15:04:29Z",
-      "slug": "enniscrone-beach"
+      "slug": "enniscrone-beach",
+      "erddapTideStationId": "IEWEBWC420_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Sligo",
+      "daeraSiteId": null
     },
     {
       "id": "IESHBWC070_0000_0100",
@@ -1645,7 +1889,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESHBWC070_0000_0100",
       "seedAsOf": "2026-11-16T15:04:28Z",
-      "slug": "fanore"
+      "slug": "fanore",
+      "erddapTideStationId": "IESHBWC070_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Galway",
+      "daeraSiteId": null
     },
     {
       "id": "IESHBWC040_0000_0250",
@@ -1666,7 +1913,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESHBWC040_0000_0250",
       "seedAsOf": "2026-11-16T15:04:28Z",
-      "slug": "fenit"
+      "slug": "fenit",
+      "erddapTideStationId": "IESHBWC040_0000_0250_MODELLED",
+      "erddapHighLowStationId": "Fenit",
+      "daeraSiteId": null
     },
     {
       "id": "IENWBWC070_0000_0100",
@@ -1687,7 +1937,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IENWBWC070_0000_0100",
       "seedAsOf": "2026-11-16T15:04:27Z",
-      "slug": "fintra"
+      "slug": "fintra",
+      "erddapTideStationId": "IENWBWC070_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Killybegs",
+      "daeraSiteId": null
     },
     {
       "id": "IESWBWC230_0000_0100",
@@ -1708,7 +1961,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESWBWC230_0000_0100",
       "seedAsOf": "2026-11-16T15:04:28Z",
-      "slug": "fionntra-ventry"
+      "slug": "fionntra-ventry",
+      "erddapTideStationId": "IESWBWC230_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Dingle",
+      "daeraSiteId": null
     },
     {
       "id": "IEEABWC090_0000_0040",
@@ -1729,7 +1985,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWC090_0000_0040",
       "seedAsOf": "2026-11-23T06:19:53Z",
-      "slug": "forty-foot-bathing-place"
+      "slug": "forty-foot-bathing-place",
+      "erddapTideStationId": "IEEABWC090_0000_0040_MODELLED",
+      "erddapHighLowStationId": "Bray_Harbour",
+      "daeraSiteId": null
     },
     {
       "id": "IESWBWC050_0000_0100",
@@ -1750,7 +2009,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESWBWC050_0000_0100",
       "seedAsOf": "2026-11-16T15:04:28Z",
-      "slug": "fountainstown"
+      "slug": "fountainstown",
+      "erddapTideStationId": "IESWBWC050_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Crosshaven",
+      "daeraSiteId": null
     },
     {
       "id": "IESWBWC090_0000_0200",
@@ -1771,7 +2033,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESWBWC090_0000_0200",
       "seedAsOf": "2026-11-16T15:04:28Z",
-      "slug": "garretstown"
+      "slug": "garretstown",
+      "erddapTideStationId": "IESWBWC090_0000_0200_MODELLED",
+      "erddapHighLowStationId": "Kinsale",
+      "daeraSiteId": null
     },
     {
       "id": "IESWBWC090_0000_0300",
@@ -1792,7 +2057,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESWBWC090_0000_0300",
       "seedAsOf": "2026-11-16T15:04:28Z",
-      "slug": "garrylucas-white-strand"
+      "slug": "garrylucas-white-strand",
+      "erddapTideStationId": "IESWBWC090_0000_0300_MODELLED",
+      "erddapHighLowStationId": "Kinsale",
+      "daeraSiteId": null
     },
     {
       "id": "IESWBWC040_0000_0100",
@@ -1813,7 +2081,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESWBWC040_0000_0100",
       "seedAsOf": "2026-11-16T15:04:28Z",
-      "slug": "garryvoe"
+      "slug": "garryvoe",
+      "erddapTideStationId": "IESWBWC040_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Ballycotton",
+      "daeraSiteId": null
     },
     {
       "id": "IEWEBWC230_0000_0100",
@@ -1834,7 +2105,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC230_0000_0100",
       "seedAsOf": "2026-11-16T15:04:29Z",
-      "slug": "goirtin-cloch-na-ron"
+      "slug": "goirtin-cloch-na-ron",
+      "erddapTideStationId": "IEWEBWC230_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Letterfrack",
+      "daeraSiteId": null
     },
     {
       "id": "IEWEBWC360_0000_0300",
@@ -1855,7 +2129,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC360_0000_0300",
       "seedAsOf": "2026-11-16T15:04:29Z",
-      "slug": "golden-strand-achill-island"
+      "slug": "golden-strand-achill-island",
+      "erddapTideStationId": "IEWEBWC360_0000_0300_MODELLED",
+      "erddapHighLowStationId": "Achill_Island",
+      "daeraSiteId": null
     },
     {
       "id": "IEWEBWT170_0700_0100",
@@ -1876,7 +2153,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWT170_0700_0100",
       "seedAsOf": "2026-11-16T15:04:29Z",
-      "slug": "grattan-road-beach"
+      "slug": "grattan-road-beach",
+      "erddapTideStationId": "IEWEBWT170_0700_0100_MODELLED",
+      "erddapHighLowStationId": "Galway",
+      "daeraSiteId": null
     },
     {
       "id": "IEEABWC100_0000_0200",
@@ -1897,7 +2177,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWC100_0000_0200",
       "seedAsOf": "2026-11-16T15:04:26Z",
-      "slug": "greystones-south"
+      "slug": "greystones-south",
+      "erddapTideStationId": "IEEABWC100_0000_0200_MODELLED",
+      "erddapHighLowStationId": "Bray_Harbour",
+      "daeraSiteId": null
     },
     {
       "id": "daera-groomsport",
@@ -1918,7 +2201,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
       "seedAsOf": "2026-12-04T17:32:14.903Z",
-      "slug": "groomsport"
+      "slug": "groomsport",
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": 30115
     },
     {
       "id": "IEEABWC090_0000_0350",
@@ -1939,7 +2225,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWC090_0000_0350",
       "seedAsOf": "2026-11-16T15:04:26Z",
-      "slug": "half-moon"
+      "slug": "half-moon",
+      "erddapTideStationId": "IEEABWC090_0000_0350_MODELLED",
+      "erddapHighLowStationId": "Dublin_Port",
+      "daeraSiteId": null
     },
     {
       "id": "daera-helens-bay",
@@ -1960,7 +2249,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
       "seedAsOf": "2026-12-04T17:32:14.903Z",
-      "slug": "helens-bay"
+      "slug": "helens-bay",
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": 30099
     },
     {
       "id": "IESWBWC230_0000_0200",
@@ -1981,7 +2273,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESWBWC230_0000_0200",
       "seedAsOf": "2026-11-16T15:04:28Z",
-      "slug": "inch"
+      "slug": "inch",
+      "erddapTideStationId": "IESWBWC230_0000_0200_MODELLED",
+      "erddapHighLowStationId": "Fenit",
+      "daeraSiteId": null
     },
     {
       "id": "IESWBWC100_0000_0150",
@@ -2002,7 +2297,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESWBWC100_0000_0150",
       "seedAsOf": "2026-11-16T15:04:26Z",
-      "slug": "inchydoney-east-beach"
+      "slug": "inchydoney-east-beach",
+      "erddapTideStationId": "IESWBWC100_0000_0150_MODELLED",
+      "erddapHighLowStationId": "Union_Hall",
+      "daeraSiteId": null
     },
     {
       "id": "IESWBWC100_0000_0100",
@@ -2023,7 +2321,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESWBWC100_0000_0100",
       "seedAsOf": "2026-11-16T15:04:28Z",
-      "slug": "inchydoney-west-beach"
+      "slug": "inchydoney-west-beach",
+      "erddapTideStationId": "IESWBWC100_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Union_Hall",
+      "daeraSiteId": null
     },
     {
       "id": "IEWEBWC250_0000_0200",
@@ -2044,7 +2345,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC250_0000_0200",
       "seedAsOf": "2026-11-16T15:04:29Z",
-      "slug": "keel-beach-achill-island"
+      "slug": "keel-beach-achill-island",
+      "erddapTideStationId": "IEWEBWC250_0000_0200_MODELLED",
+      "erddapHighLowStationId": "Achill_Island",
+      "daeraSiteId": null
     },
     {
       "id": "IESHBWL26_624_0100",
@@ -2065,7 +2369,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESHBWL26_624_0100",
       "seedAsOf": "2026-11-16T15:04:28Z",
-      "slug": "keeldra-lough"
+      "slug": "keeldra-lough",
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": null
     },
     {
       "id": "IEWEBWC250_0000_0100",
@@ -2086,7 +2393,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC250_0000_0100",
       "seedAsOf": "2026-11-16T15:04:29Z",
-      "slug": "keem-beach-achill-island"
+      "slug": "keem-beach-achill-island",
+      "erddapTideStationId": "IEWEBWC250_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Achill_Island",
+      "daeraSiteId": null
     },
     {
       "id": "IESWBWC230_0000_0400",
@@ -2107,7 +2417,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESWBWC230_0000_0400",
       "seedAsOf": "2026-11-16T15:04:28Z",
-      "slug": "kells"
+      "slug": "kells",
+      "erddapTideStationId": "IESWBWC230_0000_0400_MODELLED",
+      "erddapHighLowStationId": "Dingle",
+      "daeraSiteId": null
     },
     {
       "id": "daera-kilclief",
@@ -2128,7 +2441,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
       "seedAsOf": "2026-12-04T17:32:14.903Z",
-      "slug": "kilclief"
+      "slug": "kilclief",
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": 30187
     },
     {
       "id": "IESHBWC070_0000_0400",
@@ -2149,7 +2465,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESHBWC070_0000_0400",
       "seedAsOf": "2026-11-16T15:04:28Z",
-      "slug": "kilkee"
+      "slug": "kilkee",
+      "erddapTideStationId": "IESHBWC070_0000_0400_MODELLED",
+      "erddapHighLowStationId": "Carrigaholt",
+      "daeraSiteId": null
     },
     {
       "id": "IENWBWC190_0000_0400",
@@ -2170,7 +2489,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IENWBWC190_0000_0400",
       "seedAsOf": "2026-11-16T15:04:27Z",
-      "slug": "killahoey"
+      "slug": "killahoey",
+      "erddapTideStationId": "IENWBWC190_0000_0400_MODELLED",
+      "erddapHighLowStationId": "Tory_Island",
+      "daeraSiteId": null
     },
     {
       "id": "IEEABWC100_0000_0400",
@@ -2191,7 +2513,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWC100_0000_0400",
       "seedAsOf": "2026-11-16T15:04:27Z",
-      "slug": "killiney"
+      "slug": "killiney",
+      "erddapTideStationId": "IEEABWC100_0000_0400_MODELLED",
+      "erddapHighLowStationId": "Bray_Harbour",
+      "daeraSiteId": null
     },
     {
       "id": "IENWBWT220_0400_0100",
@@ -2212,7 +2537,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IENWBWT220_0400_0100",
       "seedAsOf": "2026-11-16T15:04:27Z",
-      "slug": "ladys-bay-buncrana"
+      "slug": "ladys-bay-buncrana",
+      "erddapTideStationId": "IENWBWT220_0400_0100_MODELLED",
+      "erddapHighLowStationId": "Buncranna",
+      "daeraSiteId": null
     },
     {
       "id": "IESHBWC100_0000_0100",
@@ -2233,7 +2561,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESHBWC100_0000_0100",
       "seedAsOf": "2026-11-16T15:04:28Z",
-      "slug": "lahinch"
+      "slug": "lahinch",
+      "erddapTideStationId": "IESHBWC100_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Lahinch",
+      "daeraSiteId": null
     },
     {
       "id": "IEEABWC020_0000_0700",
@@ -2254,7 +2585,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWC020_0000_0700",
       "seedAsOf": "2026-11-16T15:04:26Z",
-      "slug": "laytown-bettystown"
+      "slug": "laytown-bettystown",
+      "erddapTideStationId": "IEEABWC020_0000_0700_MODELLED",
+      "erddapHighLowStationId": "Port_Oriel",
+      "daeraSiteId": null
     },
     {
       "id": "IESHBWL25_188_0100",
@@ -2275,7 +2609,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESHBWL25_188_0100",
       "seedAsOf": "2026-11-16T15:04:28Z",
-      "slug": "lilliput-lough-ennell"
+      "slug": "lilliput-lough-ennell",
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": null
     },
     {
       "id": "IENWBWC220_0000_0100",
@@ -2296,7 +2633,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IENWBWC220_0000_0100",
       "seedAsOf": "2026-11-16T15:04:27Z",
-      "slug": "lisfannon"
+      "slug": "lisfannon",
+      "erddapTideStationId": "IENWBWC220_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Buncranna",
+      "daeraSiteId": null
     },
     {
       "id": "IEWEBWL29_194_0100",
@@ -2317,7 +2657,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWL29_194_0100",
       "seedAsOf": "2026-11-16T15:04:29Z",
-      "slug": "loughrea-lake"
+      "slug": "loughrea-lake",
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": null
     },
     {
       "id": "IEEABWC020_0000_0400",
@@ -2338,7 +2681,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWC020_0000_0400",
       "seedAsOf": "2026-11-16T15:04:26Z",
-      "slug": "loughshinny-beach"
+      "slug": "loughshinny-beach",
+      "erddapTideStationId": "IEEABWC020_0000_0400_MODELLED",
+      "erddapHighLowStationId": "Skerries",
+      "daeraSiteId": null
     },
     {
       "id": "IENWBWC100_0000_0300",
@@ -2359,7 +2705,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IENWBWC100_0000_0300",
       "seedAsOf": "2026-11-16T15:04:26Z",
-      "slug": "magheraroarty"
+      "slug": "magheraroarty",
+      "erddapTideStationId": "IENWBWC100_0000_0300_MODELLED",
+      "erddapHighLowStationId": "Tory_Island",
+      "daeraSiteId": null
     },
     {
       "id": "daera-magilligan",
@@ -2380,7 +2729,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
       "seedAsOf": "2026-12-04T17:32:14.903Z",
-      "slug": "magilligan"
+      "slug": "magilligan",
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": 30003
     },
     {
       "id": "IESHBWC040_0000_0400",
@@ -2401,7 +2753,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESHBWC040_0000_0400",
       "seedAsOf": "2026-11-16T15:04:28Z",
-      "slug": "maharabeg"
+      "slug": "maharabeg",
+      "erddapTideStationId": "IESHBWC040_0000_0400_MODELLED",
+      "erddapHighLowStationId": "Fenit",
+      "daeraSiteId": null
     },
     {
       "id": "IENWBWC190_0000_0200",
@@ -2422,7 +2777,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IENWBWC190_0000_0200",
       "seedAsOf": "2026-11-16T15:04:27Z",
-      "slug": "marble-hill"
+      "slug": "marble-hill",
+      "erddapTideStationId": "IENWBWC190_0000_0200_MODELLED",
+      "erddapHighLowStationId": "Tory_Island",
+      "daeraSiteId": null
     },
     {
       "id": "daera-millisle",
@@ -2443,7 +2801,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
       "seedAsOf": "2026-12-04T17:32:14.903Z",
-      "slug": "millisle"
+      "slug": "millisle",
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": 30119
     },
     {
       "id": "IESEBWC010_0000_0300",
@@ -2464,7 +2825,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESEBWC010_0000_0300",
       "seedAsOf": "2026-11-16T15:04:27Z",
-      "slug": "morriscastle"
+      "slug": "morriscastle",
+      "erddapTideStationId": "IESEBWC010_0000_0300_MODELLED",
+      "erddapHighLowStationId": "Wexford",
+      "daeraSiteId": null
     },
     {
       "id": "IESHBWL25_191a_0200",
@@ -2485,7 +2849,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESHBWL25_191a_0200",
       "seedAsOf": "2026-11-16T15:04:28Z",
-      "slug": "mountshannon-lough-derg"
+      "slug": "mountshannon-lough-derg",
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": null
     },
     {
       "id": "IENWBWC010_0000_0300",
@@ -2506,7 +2873,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IENWBWC010_0000_0300",
       "seedAsOf": "2026-11-16T15:04:27Z",
-      "slug": "mullaghmore-beach"
+      "slug": "mullaghmore-beach",
+      "erddapTideStationId": "IENWBWC010_0000_0300_MODELLED",
+      "erddapHighLowStationId": "Sligo",
+      "daeraSiteId": null
     },
     {
       "id": "IEWEBWC360_0000_0100",
@@ -2527,7 +2897,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC360_0000_0100",
       "seedAsOf": "2026-11-16T15:04:29Z",
-      "slug": "mullaghroe-beach-belmullet"
+      "slug": "mullaghroe-beach-belmullet",
+      "erddapTideStationId": "IEWEBWC360_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Ballyglass",
+      "daeraSiteId": null
     },
     {
       "id": "IEWEBWC340_0000_0200",
@@ -2548,7 +2921,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC340_0000_0200",
       "seedAsOf": "2026-11-16T15:04:29Z",
-      "slug": "mulranny-beach"
+      "slug": "mulranny-beach",
+      "erddapTideStationId": "IEWEBWC340_0000_0200_MODELLED",
+      "erddapHighLowStationId": "Clare_Island",
+      "daeraSiteId": null
     },
     {
       "id": "daera-murlough",
@@ -2569,7 +2945,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
       "seedAsOf": "2026-12-04T17:32:14.903Z",
-      "slug": "murlough"
+      "slug": "murlough",
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": 30157
     },
     {
       "id": "IENWBWC010_0000_0100",
@@ -2590,7 +2969,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IENWBWC010_0000_0100",
       "seedAsOf": "2026-11-16T15:04:27Z",
-      "slug": "murvagh"
+      "slug": "murvagh",
+      "erddapTideStationId": "IENWBWC010_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Killybegs",
+      "daeraSiteId": null
     },
     {
       "id": "IENWBWC120_0000_0100",
@@ -2611,7 +2993,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IENWBWC120_0000_0100",
       "seedAsOf": "2026-11-16T15:04:27Z",
-      "slug": "naran"
+      "slug": "naran",
+      "erddapTideStationId": "IENWBWC120_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Aranmore",
+      "daeraSiteId": null
     },
     {
       "id": "daera-newcastle",
@@ -2632,7 +3017,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
       "seedAsOf": "2026-12-04T17:32:14.903Z",
-      "slug": "newcastle"
+      "slug": "newcastle",
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": 30151
     },
     {
       "id": "IEWEBWC340_0000_0300",
@@ -2653,7 +3041,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC340_0000_0300",
       "seedAsOf": "2026-11-16T15:04:29Z",
-      "slug": "old-head-beach-louisburgh"
+      "slug": "old-head-beach-louisburgh",
+      "erddapTideStationId": "IEWEBWC340_0000_0300_MODELLED",
+      "erddapHighLowStationId": "Roonagh",
+      "daeraSiteId": null
     },
     {
       "id": "IESWBWC110_0000_0200",
@@ -2674,7 +3065,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESWBWC110_0000_0200",
       "seedAsOf": "2026-11-16T15:04:28Z",
-      "slug": "owenahincha-little-island-strand"
+      "slug": "owenahincha-little-island-strand",
+      "erddapTideStationId": "IESWBWC110_0000_0200_MODELLED",
+      "erddapHighLowStationId": "Union_Hall",
+      "daeraSiteId": null
     },
     {
       "id": "IENBBWC025_0000_0300",
@@ -2695,7 +3089,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IENBBWC025_0000_0300",
       "seedAsOf": "2026-11-16T15:04:27Z",
-      "slug": "port-lurganboy"
+      "slug": "port-lurganboy",
+      "erddapTideStationId": "IENBBWC025_0000_0300_MODELLED",
+      "erddapHighLowStationId": "Port_Oriel",
+      "daeraSiteId": null
     },
     {
       "id": "IENWBWC160_0000_0100",
@@ -2716,7 +3113,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IENWBWC160_0000_0100",
       "seedAsOf": "2026-11-16T15:04:27Z",
-      "slug": "portarthur-derrybeg"
+      "slug": "portarthur-derrybeg",
+      "erddapTideStationId": "IENWBWC160_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Aranmore",
+      "daeraSiteId": null
     },
     {
       "id": "daera-portballintrae-salmon-rock",
@@ -2737,7 +3137,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
       "seedAsOf": "2026-12-04T17:32:14.903Z",
-      "slug": "portballintrae-salmon-rock"
+      "slug": "portballintrae-salmon-rock",
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": 30184
     },
     {
       "id": "IEEABWC070_0000_0200",
@@ -2758,7 +3161,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWC070_0000_0200",
       "seedAsOf": "2026-11-16T15:04:26Z",
-      "slug": "portmarnock-velvet-strand-beach"
+      "slug": "portmarnock-velvet-strand-beach",
+      "erddapTideStationId": "IEEABWC070_0000_0200_MODELLED",
+      "erddapHighLowStationId": "Howth",
+      "daeraSiteId": null
     },
     {
       "id": "daera-portmuck",
@@ -2779,7 +3185,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
       "seedAsOf": "2026-12-04T17:32:14.903Z",
-      "slug": "portmuck"
+      "slug": "portmuck",
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": 30200
     },
     {
       "id": "IENWBWC190_0000_0300",
@@ -2800,7 +3209,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IENWBWC190_0000_0300",
       "seedAsOf": "2026-11-16T15:04:27Z",
-      "slug": "portnablagh"
+      "slug": "portnablagh",
+      "erddapTideStationId": "IENWBWC190_0000_0300_MODELLED",
+      "erddapHighLowStationId": "Tory_Island",
+      "daeraSiteId": null
     },
     {
       "id": "IESHBWL26_703_0100",
@@ -2821,7 +3233,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESHBWL26_703_0100",
       "seedAsOf": "2026-11-16T15:04:28Z",
-      "slug": "portnashangan-lough-owel"
+      "slug": "portnashangan-lough-owel",
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": null
     },
     {
       "id": "IEEABWC020_0000_0200",
@@ -2842,7 +3257,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWC020_0000_0200",
       "seedAsOf": "2026-11-16T15:04:26Z",
-      "slug": "portrane-the-brook-beach"
+      "slug": "portrane-the-brook-beach",
+      "erddapTideStationId": "IEEABWC020_0000_0200_MODELLED",
+      "erddapHighLowStationId": "Skerries",
+      "daeraSiteId": null
     },
     {
       "id": "daera-portrush-curran-strand",
@@ -2863,7 +3281,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
       "seedAsOf": "2026-12-04T17:32:14.903Z",
-      "slug": "portrush-curran-strand"
+      "slug": "portrush-curran-strand",
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": 30047
     },
     {
       "id": "daera-portrush-mill",
@@ -2884,7 +3305,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
       "seedAsOf": "2026-12-04T17:32:14.903Z",
-      "slug": "portrush-mill"
+      "slug": "portrush-mill",
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": 30045
     },
     {
       "id": "daera-portrush-whiterocks",
@@ -2905,7 +3329,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
       "seedAsOf": "2026-12-04T17:32:14.903Z",
-      "slug": "portrush-whiterocks"
+      "slug": "portrush-whiterocks",
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": 30052
     },
     {
       "id": "IENWBWC220_0000_0300",
@@ -2926,7 +3353,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IENWBWC220_0000_0300",
       "seedAsOf": "2026-11-16T15:04:27Z",
-      "slug": "portsalon"
+      "slug": "portsalon",
+      "erddapTideStationId": "IENWBWC220_0000_0300_MODELLED",
+      "erddapHighLowStationId": "Buncranna",
+      "daeraSiteId": null
     },
     {
       "id": "daera-portstewart",
@@ -2947,7 +3377,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
       "seedAsOf": "2026-12-04T17:32:14.903Z",
-      "slug": "portstewart"
+      "slug": "portstewart",
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": 30039
     },
     {
       "id": "IESHBWC070_0000_0330",
@@ -2968,7 +3401,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESHBWC070_0000_0330",
       "seedAsOf": "2026-11-16T15:04:26Z",
-      "slug": "quilty"
+      "slug": "quilty",
+      "erddapTideStationId": "IESHBWC070_0000_0330_MODELLED",
+      "erddapHighLowStationId": "Lahinch",
+      "daeraSiteId": null
     },
     {
       "id": "IENWBWC220_0000_0200",
@@ -2989,7 +3425,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IENWBWC220_0000_0200",
       "seedAsOf": "2026-11-16T15:04:27Z",
-      "slug": "rathmullan"
+      "slug": "rathmullan",
+      "erddapTideStationId": "IENWBWC220_0000_0200_MODELLED",
+      "erddapHighLowStationId": "Buncranna",
+      "daeraSiteId": null
     },
     {
       "id": "daera-reas-wood",
@@ -3010,7 +3449,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
       "seedAsOf": "2026-12-04T17:32:14.903Z",
-      "slug": "reas-wood"
+      "slug": "reas-wood",
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": 30203
     },
     {
       "id": "IESWBWC020_0000_0100",
@@ -3031,7 +3473,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESWBWC020_0000_0100",
       "seedAsOf": "2026-11-16T15:04:28Z",
-      "slug": "redbarn"
+      "slug": "redbarn",
+      "erddapTideStationId": "IESWBWC020_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Ballycotton",
+      "daeraSiteId": null
     },
     {
       "id": "IEWEBWC400_0000_0100",
@@ -3052,7 +3497,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC400_0000_0100",
       "seedAsOf": "2026-11-16T15:04:29Z",
-      "slug": "rinroe-beach-carrowtigue"
+      "slug": "rinroe-beach-carrowtigue",
+      "erddapTideStationId": "IEWEBWC400_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Ballyglass",
+      "daeraSiteId": null
     },
     {
       "id": "IEWEBWC420_0000_0200",
@@ -3073,7 +3521,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC420_0000_0200",
       "seedAsOf": "2026-11-16T15:04:29Z",
-      "slug": "ross-beach-killala"
+      "slug": "ross-beach-killala",
+      "erddapTideStationId": "IEWEBWC420_0000_0200_MODELLED",
+      "erddapHighLowStationId": "Sligo",
+      "daeraSiteId": null
     },
     {
       "id": "IESWBWC230_0000_0300",
@@ -3094,7 +3545,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESWBWC230_0000_0300",
       "seedAsOf": "2026-11-16T15:04:28Z",
-      "slug": "rossbeigh-white-strand"
+      "slug": "rossbeigh-white-strand",
+      "erddapTideStationId": "IESWBWC230_0000_0300_MODELLED",
+      "erddapHighLowStationId": "Dingle",
+      "daeraSiteId": null
     },
     {
       "id": "IEWEBWC450_0000_0100",
@@ -3115,7 +3569,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC450_0000_0100",
       "seedAsOf": "2026-11-16T15:04:29Z",
-      "slug": "rosses-point-beach"
+      "slug": "rosses-point-beach",
+      "erddapTideStationId": "IEWEBWC450_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Sligo",
+      "daeraSiteId": null
     },
     {
       "id": "IESEBWC010_0000_0100",
@@ -3136,7 +3593,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESEBWC010_0000_0100",
       "seedAsOf": "2026-11-16T15:04:27Z",
-      "slug": "rosslare-strand"
+      "slug": "rosslare-strand",
+      "erddapTideStationId": "IESEBWC010_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Rosslare",
+      "daeraSiteId": null
     },
     {
       "id": "IENWBWC010_0000_0200",
@@ -3157,7 +3617,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IENWBWC010_0000_0200",
       "seedAsOf": "2026-11-16T15:04:27Z",
-      "slug": "rossnowlagh"
+      "slug": "rossnowlagh",
+      "erddapTideStationId": "IENWBWC010_0000_0200_MODELLED",
+      "erddapHighLowStationId": "Killybegs",
+      "daeraSiteId": null
     },
     {
       "id": "IEEABWC020_0000_0350",
@@ -3178,7 +3641,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWC020_0000_0350",
       "seedAsOf": "2026-11-16T15:04:26Z",
-      "slug": "rush-north-beach"
+      "slug": "rush-north-beach",
+      "erddapTideStationId": "IEEABWC020_0000_0350_MODELLED",
+      "erddapHighLowStationId": "Skerries",
+      "daeraSiteId": null
     },
     {
       "id": "IEEABWC020_0000_0300",
@@ -3199,7 +3665,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWC020_0000_0300",
       "seedAsOf": "2026-11-16T15:04:26Z",
-      "slug": "rush-south-beach"
+      "slug": "rush-south-beach",
+      "erddapTideStationId": "IEEABWC020_0000_0300_MODELLED",
+      "erddapHighLowStationId": "Skerries",
+      "daeraSiteId": null
     },
     {
       "id": "IEWEBWC170_0000_0200",
@@ -3220,7 +3689,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC170_0000_0200",
       "seedAsOf": "2026-11-16T15:04:29Z",
-      "slug": "salthill-beach"
+      "slug": "salthill-beach",
+      "erddapTideStationId": "IEWEBWC170_0000_0200_MODELLED",
+      "erddapHighLowStationId": "Galway",
+      "daeraSiteId": null
     },
     {
       "id": "IEEABWC090_0000_0050",
@@ -3241,7 +3713,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWC090_0000_0050",
       "seedAsOf": "2026-11-16T15:04:26Z",
-      "slug": "sandycove-beach"
+      "slug": "sandycove-beach",
+      "erddapTideStationId": "IEEABWC090_0000_0050_MODELLED",
+      "erddapHighLowStationId": "Bray_Harbour",
+      "daeraSiteId": null
     },
     {
       "id": "IEEABWC090_0000_0300",
@@ -3262,7 +3737,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWC090_0000_0300",
       "seedAsOf": "2026-11-16T15:04:26Z",
-      "slug": "sandymount-strand"
+      "slug": "sandymount-strand",
+      "erddapTideStationId": "IEEABWC090_0000_0300_MODELLED",
+      "erddapHighLowStationId": "Dublin_Port",
+      "daeraSiteId": null
     },
     {
       "id": "IESHBWC070_0000_0350",
@@ -3283,7 +3761,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESHBWC070_0000_0350",
       "seedAsOf": "2026-11-16T15:04:29Z",
-      "slug": "seafield-quilty"
+      "slug": "seafield-quilty",
+      "erddapTideStationId": "IESHBWC070_0000_0350_MODELLED",
+      "erddapHighLowStationId": "Lahinch",
+      "daeraSiteId": null
     },
     {
       "id": "IEEABWC090_0000_0100",
@@ -3304,7 +3785,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWC090_0000_0100",
       "seedAsOf": "2026-11-16T15:04:26Z",
-      "slug": "seapoint-dublin"
+      "slug": "seapoint-dublin",
+      "erddapTideStationId": "IEEABWC090_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Dublin_Port",
+      "daeraSiteId": null
     },
     {
       "id": "IENBBWC025_0000_0100",
@@ -3325,7 +3809,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IENBBWC025_0000_0100",
       "seedAsOf": "2026-11-16T15:04:27Z",
-      "slug": "seapoint-louth"
+      "slug": "seapoint-louth",
+      "erddapTideStationId": "IENBBWC025_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Port_Oriel",
+      "daeraSiteId": null
     },
     {
       "id": "IENBBWC040_0000_0100",
@@ -3346,7 +3833,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IENBBWC040_0000_0100",
       "seedAsOf": "2026-11-16T15:04:27Z",
-      "slug": "shelling-hill-templetown"
+      "slug": "shelling-hill-templetown",
+      "erddapTideStationId": "IENBBWC040_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Port_Oriel",
+      "daeraSiteId": null
     },
     {
       "id": "IEEABWC100_0000_0100",
@@ -3367,7 +3857,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWC100_0000_0100",
       "seedAsOf": "2026-11-16T15:04:26Z",
-      "slug": "silver-strand"
+      "slug": "silver-strand",
+      "erddapTideStationId": "IEEABWC100_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Wicklow",
+      "daeraSiteId": null
     },
     {
       "id": "IEWEBWC170_0000_0100",
@@ -3388,7 +3881,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC170_0000_0100",
       "seedAsOf": "2026-11-16T15:04:29Z",
-      "slug": "silverstrand-beach"
+      "slug": "silverstrand-beach",
+      "erddapTideStationId": "IEWEBWC170_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Galway",
+      "daeraSiteId": null
     },
     {
       "id": "IEEABWC020_0000_0500",
@@ -3409,7 +3905,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWC020_0000_0500",
       "seedAsOf": "2026-11-16T15:04:26Z",
-      "slug": "skerries-south-beach"
+      "slug": "skerries-south-beach",
+      "erddapTideStationId": "IEEABWC020_0000_0500_MODELLED",
+      "erddapHighLowStationId": "Skerries",
+      "daeraSiteId": null
     },
     {
       "id": "IESHBWC070_0000_0300",
@@ -3430,7 +3929,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESHBWC070_0000_0300",
       "seedAsOf": "2026-11-16T15:04:28Z",
-      "slug": "spanish-point"
+      "slug": "spanish-point",
+      "erddapTideStationId": "IESHBWC070_0000_0300_MODELLED",
+      "erddapHighLowStationId": "Lahinch",
+      "daeraSiteId": null
     },
     {
       "id": "IEWEBWC430_0000_0100",
@@ -3451,7 +3953,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC430_0000_0100",
       "seedAsOf": "2026-11-16T15:04:29Z",
-      "slug": "streedagh-beach"
+      "slug": "streedagh-beach",
+      "erddapTideStationId": "IEWEBWC430_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Sligo",
+      "daeraSiteId": null
     },
     {
       "id": "IENWBWC230_0000_0100",
@@ -3472,7 +3977,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IENWBWC230_0000_0100",
       "seedAsOf": "2026-11-16T15:04:27Z",
-      "slug": "stroove"
+      "slug": "stroove",
+      "erddapTideStationId": "IENWBWC230_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Malin_Head",
+      "daeraSiteId": null
     },
     {
       "id": "IEEABWC070_0000_0100",
@@ -3493,7 +4001,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWC070_0000_0100",
       "seedAsOf": "2026-11-16T15:04:26Z",
-      "slug": "sutton-burrow-beach"
+      "slug": "sutton-burrow-beach",
+      "erddapTideStationId": "IEEABWC070_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Howth",
+      "daeraSiteId": null
     },
     {
       "id": "IEEABWC100_0000_0220",
@@ -3514,7 +4025,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWC100_0000_0220",
       "seedAsOf": "2026-11-16T15:04:26Z",
-      "slug": "the-cove-greystones"
+      "slug": "the-cove-greystones",
+      "erddapTideStationId": "IEEABWC100_0000_0220_MODELLED",
+      "erddapHighLowStationId": "Bray_Harbour",
+      "daeraSiteId": null
     },
     {
       "id": "IEEABWL07_274_0100",
@@ -3535,7 +4049,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWL07_274_0100",
       "seedAsOf": "2026-11-16T15:04:27Z",
-      "slug": "the-cut-lough-lene"
+      "slug": "the-cut-lough-lene",
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": null
     },
     {
       "id": "IEWEBWC200_0000_0100",
@@ -3556,7 +4073,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC200_0000_0100",
       "seedAsOf": "2026-11-16T15:04:29Z",
-      "slug": "tra-an-doilin-an-ceathru-rua"
+      "slug": "tra-an-doilin-an-ceathru-rua",
+      "erddapTideStationId": "IEWEBWC200_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Rossaveel",
+      "daeraSiteId": null
     },
     {
       "id": "IEWEBWC010_0000_0100",
@@ -3577,7 +4097,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC010_0000_0100",
       "seedAsOf": "2026-11-16T15:04:28Z",
-      "slug": "tra-chaladh-finis-carna"
+      "slug": "tra-chaladh-finis-carna",
+      "erddapTideStationId": "IEWEBWC010_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Rossaveel",
+      "daeraSiteId": null
     },
     {
       "id": "IEWEBWC010_0000_0250",
@@ -3598,7 +4121,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC010_0000_0250",
       "seedAsOf": "2026-11-16T15:04:29Z",
-      "slug": "tra-inis-oirr-main-beach"
+      "slug": "tra-inis-oirr-main-beach",
+      "erddapTideStationId": "IEWEBWC010_0000_0250_MODELLED",
+      "erddapHighLowStationId": "Inishmore",
+      "daeraSiteId": null
     },
     {
       "id": "IEWEBWC100_0000_0100",
@@ -3619,7 +4145,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC100_0000_0100",
       "seedAsOf": "2026-11-16T15:04:28Z",
-      "slug": "tra-na-bhforbacha-na-forbacha"
+      "slug": "tra-na-bhforbacha-na-forbacha",
+      "erddapTideStationId": "IEWEBWC100_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Galway",
+      "daeraSiteId": null
     },
     {
       "id": "IESWBWC200_0000_0200",
@@ -3640,7 +4169,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESWBWC200_0000_0200",
       "seedAsOf": "2026-11-16T15:04:28Z",
-      "slug": "tra-na-huine-inny-strand-waterville"
+      "slug": "tra-na-huine-inny-strand-waterville",
+      "erddapTideStationId": "IESWBWC200_0000_0200_MODELLED",
+      "erddapHighLowStationId": "Castletownbere",
+      "daeraSiteId": null
     },
     {
       "id": "IEWEBWC010_0000_0400",
@@ -3661,7 +4193,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC010_0000_0400",
       "seedAsOf": "2026-11-16T15:04:28Z",
-      "slug": "tra-na-mban-an-spideal"
+      "slug": "tra-na-mban-an-spideal",
+      "erddapTideStationId": "IEWEBWC010_0000_0400_MODELLED",
+      "erddapHighLowStationId": "Galway",
+      "daeraSiteId": null
     },
     {
       "id": "IEWEBWC170_0000_0010",
@@ -3682,7 +4217,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC170_0000_0010",
       "seedAsOf": "2026-02-24T16:49:12Z",
-      "slug": "tra-saorphort-boithrin-mags-bearna"
+      "slug": "tra-saorphort-boithrin-mags-bearna",
+      "erddapTideStationId": "IEWEBWC170_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Galway",
+      "daeraSiteId": null
     },
     {
       "id": "IESWBWC010_0000_0100",
@@ -3703,7 +4241,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESWBWC010_0000_0100",
       "seedAsOf": "2026-11-16T15:04:28Z",
-      "slug": "tragumna"
+      "slug": "tragumna",
+      "erddapTideStationId": "IESWBWC010_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Union_Hall",
+      "daeraSiteId": null
     },
     {
       "id": "IESEBWC110_0000_0100",
@@ -3724,7 +4265,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESEBWC110_0000_0100",
       "seedAsOf": "2026-11-16T15:04:27Z",
-      "slug": "tramore-beach"
+      "slug": "tramore-beach",
+      "erddapTideStationId": "IESEBWC110_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Dunmore",
+      "daeraSiteId": null
     },
     {
       "id": "IEWEBWC160_0000_0100",
@@ -3745,7 +4289,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEWEBWC160_0000_0100",
       "seedAsOf": "2026-11-16T15:04:29Z",
-      "slug": "traught-kinvara"
+      "slug": "traught-kinvara",
+      "erddapTideStationId": "IEWEBWC160_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Galway",
+      "daeraSiteId": null
     },
     {
       "id": "daera-tyrella",
@@ -3766,7 +4313,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
       "seedAsOf": "2026-12-04T17:32:14.903Z",
-      "slug": "tyrella"
+      "slug": "tyrella",
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": 30141
     },
     {
       "id": "IESWBWC110_0000_0100",
@@ -3787,7 +4337,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESWBWC110_0000_0100",
       "seedAsOf": "2026-11-16T15:04:28Z",
-      "slug": "warren-cregane-strand"
+      "slug": "warren-cregane-strand",
+      "erddapTideStationId": "IESWBWC110_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Union_Hall",
+      "daeraSiteId": null
     },
     {
       "id": "daera-warrenpoint",
@@ -3808,7 +4361,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
       "seedAsOf": "2026-12-04T17:32:14.903Z",
-      "slug": "warrenpoint"
+      "slug": "warrenpoint",
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": 30206
     },
     {
       "id": "daera-waterfoot",
@@ -3829,7 +4385,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
       "seedAsOf": "2026-12-04T17:32:14.903Z",
-      "slug": "waterfoot"
+      "slug": "waterfoot",
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": 30074
     },
     {
       "id": "IEEABWC100_0000_0450",
@@ -3850,7 +4409,10 @@
       "isBlueFlag": false,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IEEABWC100_0000_0450",
       "seedAsOf": "2026-11-16T15:04:26Z",
-      "slug": "white-rock-beach"
+      "slug": "white-rock-beach",
+      "erddapTideStationId": "IEEABWC100_0000_0450_MODELLED",
+      "erddapHighLowStationId": "Bray_Harbour",
+      "daeraSiteId": null
     },
     {
       "id": "IESWBWC220_0000_0100",
@@ -3871,7 +4433,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESWBWC220_0000_0100",
       "seedAsOf": "2026-11-16T15:04:28Z",
-      "slug": "white-strand-caherciveen"
+      "slug": "white-strand-caherciveen",
+      "erddapTideStationId": "IESWBWC220_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Dingle",
+      "daeraSiteId": null
     },
     {
       "id": "IESHBWC080_0000_0100",
@@ -3892,7 +4457,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESHBWC080_0000_0100",
       "seedAsOf": "2026-11-16T15:04:28Z",
-      "slug": "white-strand-doonbeg"
+      "slug": "white-strand-doonbeg",
+      "erddapTideStationId": "IESHBWC080_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Kilrush",
+      "daeraSiteId": null
     },
     {
       "id": "IESHBWC070_0000_0200",
@@ -3913,7 +4481,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESHBWC070_0000_0200",
       "seedAsOf": "2026-11-16T15:04:28Z",
-      "slug": "white-strand-miltown-malbay"
+      "slug": "white-strand-miltown-malbay",
+      "erddapTideStationId": "IESHBWC070_0000_0200_MODELLED",
+      "erddapHighLowStationId": "Lahinch",
+      "daeraSiteId": null
     },
     {
       "id": "IESWBWC020_0000_0200",
@@ -3934,7 +4505,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESWBWC020_0000_0200",
       "seedAsOf": "2026-11-16T15:04:28Z",
-      "slug": "youghal-claycastle"
+      "slug": "youghal-claycastle",
+      "erddapTideStationId": "IESWBWC020_0000_0200_MODELLED",
+      "erddapHighLowStationId": "Ballycotton",
+      "daeraSiteId": null
     },
     {
       "id": "IESWBWC020_0000_0300",
@@ -3955,7 +4529,10 @@
       "isBlueFlag": true,
       "sourceUrl": "https://www.beaches.ie/find-a-beach/#/IESWBWC020_0000_0300",
       "seedAsOf": "2026-11-16T15:04:28Z",
-      "slug": "youghal-front-strand-beach"
+      "slug": "youghal-front-strand-beach",
+      "erddapTideStationId": "IESWBWC020_0000_0300_MODELLED",
+      "erddapHighLowStationId": "Ballycotton",
+      "daeraSiteId": null
     }
   ]
 }

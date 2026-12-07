@@ -26,6 +26,12 @@ export interface SwimBeach {
   sourceUrl: string;
   /** ISO UTC timestamp for when this beach record was last updated in the official source. */
   seedAsOf: string;
+  /** Verified Marine Institute ERDDAP imiTidePredictionEpa station ID (coastal/transitional EPA beaches only). */
+  erddapTideStationId: string | null;
+  /** Nearest Marine Institute ERDDAP IMI_TidePrediction_HighLow station ID (coastal/transitional EPA beaches only). */
+  erddapHighLowStationId: string | null;
+  /** Verified DAERA ArcGIS Monitoring Points Unique_Site_ID_Code (NI DAERA beaches only). */
+  daeraSiteId: number | null;
 }
 
 export interface SwimSeedMetadata {
@@ -57,6 +63,22 @@ export interface SwimSeedMetadata {
       name: string;
       url: string;
       licence: string;
+    };
+    marineInstituteErddapTides: {
+      name: string;
+      url: string;
+      licence: string;
+      mappedCoastalEpaCount: number;
+      inlandLakesExcludedCount: number;
+    };
+    daeraWaterQuality: {
+      name: string;
+      url: string;
+      dashboardUrl: string;
+      licence: string;
+      matchedNiSitesCount: number;
+      bathingSeason: string;
+      fallbackPolicy: string;
     };
   };
 }
@@ -312,7 +334,7 @@ export interface OpenDataNiGeoJson {
 export type SourceFreshnessStatus = "ok" | "not_applicable" | "pending" | "unavailable";
 
 export interface SourceFreshnessEntry {
-  key: "seed" | "marine" | "forecast" | "waterQuality" | "alerts";
+  key: "seed" | "marine" | "forecast" | "tides" | "waterQuality" | "alerts";
   label: string;
   sourceName: string;
   sourceUrl: string;
@@ -327,4 +349,165 @@ export interface SwimDataSourceCredit {
   url: string;
   licence: string;
   description: string;
+}
+
+export type TideEventType = "HIGH" | "LOW";
+export type TideProvider = "marine-institute-erddap" | "admiralty-discovery";
+export type TideStatus = "ok" | "not_applicable" | "unconfigured" | "unavailable";
+
+export interface TideEvent {
+  type: TideEventType;
+  timeIso: string;
+  heightM: number | null;
+  approximate?: boolean;
+}
+
+export interface TideSnapshot {
+  beachId: string;
+  available: boolean;
+  status: TideStatus;
+  provider: TideProvider | null;
+  dataset: string | null;
+  stationId: string | null;
+  stationName: string | null;
+  stationDistanceKm: number | null;
+  datum: string | null;
+  nextHigh: TideEvent | null;
+  nextLow: TideEvent | null;
+  upcomingEvents: TideEvent[];
+  dataAsOf: string | null;
+  /** Strictly false for NI ADMIRALTY data (free tier forbids all caching). */
+  cacheable: boolean;
+  note?: string;
+}
+
+export interface ErddapTableResponse {
+  table: {
+    columnNames: string[];
+    columnTypes?: string[];
+    columnUnits?: Array<string | null>;
+    rows: Array<Array<string | number | null>>;
+  };
+}
+
+export interface AdmiraltyStationFeature {
+  type: "Feature";
+  geometry: {
+    type: "Point";
+    coordinates: [number, number];
+  };
+  properties: {
+    Id: string;
+    Name: string;
+    Country?: string;
+    ContinuousHeightsAvailable?: boolean;
+    Footnote?: string;
+  };
+}
+
+export interface AdmiraltyStationsGeoJson {
+  type: "FeatureCollection";
+  features: AdmiraltyStationFeature[];
+}
+
+export interface AdmiraltyTidalEventRaw {
+  EventType: "HighWater" | "LowWater" | string;
+  DateTime: string;
+  IsApproximateTime?: boolean;
+  Height?: number | null;
+  IsApproximateHeight?: boolean;
+  Filtered?: boolean;
+  Date?: string;
+}
+
+export interface DaeraArcGisQueryResponse<T> {
+  features?: Array<{
+    attributes: T;
+    geometry?: {
+      x: number;
+      y: number;
+    };
+  }>;
+  error?: {
+    code?: number;
+    message?: string;
+  };
+}
+
+export interface DaeraMonitoringPointRaw {
+  Unique_Site_ID_Code: number;
+  Site_name: string | null;
+  Bathing_Water_Site: string | null;
+  Region: string | null;
+  Type: string | null;
+  Status: string | null;
+  Bathing_Water_Operator: string | null;
+  Profile__URL: string | null;
+  Poster_URL: string | null;
+  Activity: string | null;
+  water_quality_indicator: string | null;
+  Sampling_datetime: number | null;
+  WQI_Override: string | null;
+  last_edited_date: number | null;
+}
+
+export interface DaeraSampleResultRaw {
+  OBJECTID: number;
+  wqa_location_id: number;
+  result_numeric_value_ec: number | null;
+  result_numeric_value_ie: number | null;
+  water_quality_indicator: string | null;
+  invalid_result: string | null;
+  parent_site_active: string | null;
+  bga_present: string | null;
+  sampling_datetime: number | null;
+  Publish_To_Viewer: string | null;
+  last_edited_date: number | null;
+}
+
+export interface DaeraSiteSummary {
+  siteId: number;
+  name: string;
+  region: string | null;
+  siteType: string | null;
+  status: string | null;
+  operator: string | null;
+  profileUrl: string | null;
+  indicator: string | null;
+  sampledAtIso: string | null;
+  lastEditedAtIso: string | null;
+  overrideActive: boolean;
+}
+
+export interface DaeraSampleResult {
+  objectId: number;
+  siteId: number;
+  sampledAtIso: string;
+  indicator: string | null;
+  eColiCfuPer100ml: number | null;
+  intestinalEnterococciCfuPer100ml: number | null;
+  blueGreenAlgaePresent: boolean;
+}
+
+export interface DaeraBeachSnapshot {
+  beachId: string;
+  siteId: number;
+  siteName: string;
+  operator: string | null;
+  designationStatus: string | null;
+  profileUrl: string | null;
+  indicator: string | null;
+  indicatorLabel: string;
+  blueGreenAlgaePresent: boolean;
+  latestSample: DaeraSampleResult | null;
+  siteSampledAtIso: string | null;
+  sampleAgeDays: number | null;
+  isStale: boolean;
+  inBathingSeason: boolean;
+  dataAsOf: {
+    site: string | null;
+    sample: string | null;
+    fetchedAt: string;
+  };
+  fallbackPolicy: string;
 }
