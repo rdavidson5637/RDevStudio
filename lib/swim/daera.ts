@@ -25,6 +25,16 @@ export const DAERA_DASHBOARD_URL =
  * never presents an old result as a current water-quality reading.
  */
 export const DAERA_STALE_SAMPLE_DAYS = 14;
+export const DAERA_STALE_SAMPLE_MS = DAERA_STALE_SAMPLE_DAYS * 24 * 60 * 60 * 1000;
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+export function formatDaeraStaleAgeText(sampleAgeDays: number | null): string {
+  if (sampleAgeDays === null) return "not recent";
+  if (sampleAgeDays <= DAERA_STALE_SAMPLE_DAYS) {
+    return `over ${DAERA_STALE_SAMPLE_DAYS} days ago`;
+  }
+  return `${sampleAgeDays} days ago`;
+}
 
 export const DAERA_FALLBACK_POLICY =
   "Primary source is the official public DAERA ArcGIS FeatureServer backing the Bathing Water Quality Dashboard. Samples older than 14 days are flagged as out of season or stale and never shown as current. If the feed becomes unavailable, update weekly by hand during the 1 June to 15 September bathing season or show Unknown.";
@@ -125,14 +135,42 @@ export function buildDaeraBeachSnapshot(params: {
     .sort((a, b) => Date.parse(b.sampledAtIso) - Date.parse(a.sampledAtIso));
   const latestSample = siteSamples[0] ?? null;
 
-  const indicator = site.indicator ?? latestSample?.indicator ?? null;
-  const effectiveSampleIso = latestSample?.sampledAtIso ?? site.sampledAtIso;
+  // Pair indicator and timestamp strictly from the same record so a site-level
+  // indicator is never stamped with an unrelated sample's date (or vice versa).
+  let indicator: string | null = null;
+  let effectiveSampleIso: string | null = null;
+
+  if (site.overrideActive && site.indicator) {
+    indicator = site.indicator;
+    effectiveSampleIso = site.lastEditedAtIso ?? site.sampledAtIso;
+  } else if (latestSample?.indicator && site.indicator) {
+    const latestSampleMs = Date.parse(latestSample.sampledAtIso);
+    const siteSampleMs = site.sampledAtIso ? Date.parse(site.sampledAtIso) : NaN;
+
+    if (!Number.isNaN(siteSampleMs) && (Number.isNaN(latestSampleMs) || siteSampleMs > latestSampleMs)) {
+      indicator = site.indicator;
+      effectiveSampleIso = site.sampledAtIso;
+    } else {
+      indicator = latestSample.indicator;
+      effectiveSampleIso = latestSample.sampledAtIso;
+    }
+  } else if (latestSample?.indicator) {
+    indicator = latestSample.indicator;
+    effectiveSampleIso = latestSample.sampledAtIso;
+  } else if (site.indicator) {
+    indicator = site.indicator;
+    effectiveSampleIso = site.sampledAtIso;
+  } else {
+    indicator = null;
+    effectiveSampleIso = latestSample?.sampledAtIso ?? site.sampledAtIso;
+  }
+
   const sampleMs = effectiveSampleIso ? Date.parse(effectiveSampleIso) : NaN;
-  const sampleAgeDays =
-    !Number.isNaN(sampleMs)
-      ? Math.max(0, Math.floor((now.getTime() - sampleMs) / (24 * 60 * 60 * 1000)))
-      : null;
-  const isStale = sampleAgeDays === null || sampleAgeDays > DAERA_STALE_SAMPLE_DAYS;
+  const ageMs = !Number.isNaN(sampleMs) ? now.getTime() - sampleMs : null;
+  const sampleAgeDays = ageMs !== null ? Math.max(0, Math.floor(ageMs / DAY_MS)) : null;
+  // Check exact elapsed milliseconds before flooring so a sample older than
+  // 14 days (e.g. 14 days + 1 hour) is immediately marked stale.
+  const isStale = ageMs === null || ageMs > DAERA_STALE_SAMPLE_MS;
 
   return {
     beachId,
