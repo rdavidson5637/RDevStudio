@@ -330,3 +330,32 @@ export function predictVisibleIssPasses({
 
   return passes;
 }
+
+/** How far the prediction anchor moves at a time on a page left open. */
+export const ISS_PREDICTION_STEP_MS = 15 * 60_000;
+export const ISS_LOOKAHEAD_HOURS = 24;
+
+/**
+ * Start of the prediction run for a given moment, rounded down to the step so
+ * an open page re-propagates every 15 minutes rather than every tick.
+ */
+export function issPredictionAnchorMs(nowMs: number): number {
+  return Math.floor(nowMs / ISS_PREDICTION_STEP_MS) * ISS_PREDICTION_STEP_MS;
+}
+
+/** Hours to propagate from the anchor so the run always covers now + 24 hours. */
+export const ISS_PREDICTION_WINDOW_HOURS =
+  ISS_LOOKAHEAD_HOURS + ISS_PREDICTION_STEP_MS / 3_600_000;
+
+/**
+ * Passes still to come within the next 24 hours of `nowMs`. A pass that has
+ * already ended is dropped; one in progress stays until it ends.
+ */
+export function selectUpcomingIssPasses(
+  passes: IssVisiblePass[],
+  nowMs: number,
+  lookaheadHours: number = ISS_LOOKAHEAD_HOURS,
+): IssVisiblePass[] {
+  const endMs = nowMs + lookaheadHours * 3_600_000;
+  return passes.filter((pass) => pass.endTimeMs > nowMs && pass.startTimeMs <= endMs);
+}
