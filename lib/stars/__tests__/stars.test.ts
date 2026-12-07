@@ -12,6 +12,7 @@ import {
   buildForecastUrl,
   buildGeocodingUrl,
   computeEffectiveCloud,
+  forecastForLocation,
   parseForecastResponse,
   parseGeocodingResponse,
 } from "../open-meteo";
@@ -285,7 +286,11 @@ describe("Real Open-Meteo fixtures", () => {
     expect(result.verdict).toBe("No");
     expect(result.twilight.darkHours).toBeGreaterThan(12);
 
-    // Real Belfast forecast clears on 2026-12-05 evening (0% cloud 18:00-22:00 UTC)
+    expect(result.forecastComplete).toBe(true);
+    expect(result.missingDarkHours).toBe(0);
+
+    // The fixture stops at 2026-12-05 23:00 UTC, so the 5 -> 6 Dec night is only
+    // part covered (the clear evening hours). A part night must not get a verdict.
     const nextEvening = scoreStargazingNight({
       lat: BELFAST.lat,
       lon: BELFAST.lon,
@@ -293,9 +298,93 @@ describe("Real Open-Meteo fixtures", () => {
       forecast: forecastFixture as OpenMeteoForecastResponse,
       referenceDate: new Date("2026-12-05T12:00:00Z"),
     });
+    expect(nextEvening.forecastComplete).toBe(false);
+    expect(nextEvening.missingDarkHours).toBeGreaterThan(0);
+    expect(nextEvening.verdict).toBe("Not enough data");
+    expect(nextEvening.score).toBeNull();
     expect(nextEvening.cloudOverride).toBe(false);
-    expect(nextEvening.hourly.length).toBeGreaterThanOrEqual(5);
-    expect(nextEvening.verdict).toBe("Yes");
+    expect(nextEvening.bestWindow).toBeNull();
+  });
+
+  it("does not score a night in progress from the hours after midnight only", () => {
+    // Same real fixture with 4 Dec removed, which is what a request starting on the
+    // current UTC date returns after midnight: the 4 Dec evening hours are gone.
+    const full = forecastFixture as OpenMeteoForecastResponse;
+    const keep = full.hourly.time.map((t) => t >= "2026-12-05T00:00");
+    const pick = <T,>(values: T[]) => values.filter((_, i) => keep[i]);
+    const fromMidnight: OpenMeteoForecastResponse = {
+      ...full,
+      hourly: {
+        time: pick(full.hourly.time),
+        cloud_cover: pick(full.hourly.cloud_cover),
+        cloud_cover_low: pick(full.hourly.cloud_cover_low),
+        cloud_cover_mid: pick(full.hourly.cloud_cover_mid),
+        cloud_cover_high: pick(full.hourly.cloud_cover_high),
+      },
+    };
+    const referenceDate = new Date("2026-12-05T02:00:00Z");
+
+    const partial = scoreStargazingNight({
+      lat: BELFAST.lat,
+      lon: BELFAST.lon,
+      lightPollution: "city",
+      forecast: fromMidnight,
+      referenceDate,
+    });
+    expect(partial.forecastComplete).toBe(false);
+    expect(partial.cloudOverride).toBe(false);
+    expect(partial.verdict).toBe("Not enough data");
+    expect(partial.score).toBeNull();
+    expect(partial.summary).not.toContain("80%");
+
+    // With the previous evening included the same night scores in full.
+    const whole = scoreStargazingNight({
+      lat: BELFAST.lat,
+      lon: BELFAST.lon,
+      lightPollution: "city",
+      forecast: full,
+      referenceDate,
+    });
+    expect(whole.forecastComplete).toBe(true);
+    expect(whole.cloudOverride).toBe(true);
+    expect(whole.verdict).toBe("No");
+  });
+
+  it("treats missing or null cloud values as no data, not clear sky", () => {
+    const forecast = makeUniformForecast("2026-01-18T00:00:00Z", 48, {
+      total: 100,
+      low: 100,
+      mid: 100,
+      high: 100,
+    });
+    // Null out 2026-01-18 18:00 to 23:00 (indexes 18..23). Dark starts after 18:00 at
+    // the park in January, so 19:00 to 23:00 are the 5 dark hours this removes.
+    for (let i = 18; i <= 23; i++) {
+      forecast.hourly.cloud_cover[i] = null;
+      forecast.hourly.cloud_cover_low[i] = null;
+      forecast.hourly.cloud_cover_mid[i] = null;
+      forecast.hourly.cloud_cover_high[i] = null;
+    }
+    // Drop one value off the end of the low cloud array entirely.
+    forecast.hourly.cloud_cover_low.length = 47;
+
+    const parsed = parseForecastResponse(forecast);
+    expect(parsed.length).toBe(48 - 6 - 1);
+    expect(parsed.some((p) => p.timeIso.startsWith("2026-01-18T20"))).toBe(false);
+    expect(parsed.every((p) => p.effective === 100)).toBe(true);
+
+    const result = scoreStargazingNight({
+      lat: OM_DARK_SKY_PARK.lat,
+      lon: OM_DARK_SKY_PARK.lon,
+      lightPollution: "dark_site",
+      forecast,
+      referenceDate: new Date("2026-01-18T12:00:00Z"),
+    });
+    expect(result.forecastComplete).toBe(false);
+    expect(result.missingDarkHours).toBe(5);
+    expect(result.verdict).toBe("Not enough data");
+    expect(result.score).toBeNull();
+    expect(result.hourly.every((h) => h.cloudTotal === 100)).toBe(true);
   });
 
   it("does not trigger cloud override when clear breaks appear during the night", () => {
@@ -343,9 +432,247 @@ describe("Real Open-Meteo fixtures", () => {
     expect(forecastUrl).toContain("cloud_cover_mid");
     expect(forecastUrl).toContain("cloud_cover_high");
 
+    // Includes the previous UTC day so a night in progress after midnight keeps its evening.
+    expect(new URL(forecastUrl).searchParams.get("past_days")).toBe("1");
+
     const geoUrl = buildGeocodingUrl("Omagh");
     expect(geoUrl).toContain("https://geocoding-api.open-meteo.com/v1/search");
     expect(geoUrl).toContain("name=Omagh");
+  });
+});
+
+describe("Short-night fallback (dark window between two forecast hours)", () => {
+  // Belfast, night of 7 to 8 June 2026: dark from about 00:06 to 00:38 UTC on 8 June,
+  // so no whole forecast hour falls inside the dark window. Inline data, no live calls.
+  const SHORT_NIGHT_REF = new Date("2026-06-07T12:00:00Z");
+  const MIDNIGHT_INDEX = 24; // 2026-06-08T00:00 UTC
+  const ONE_AM_INDEX = 25; // 2026-06-08T01:00 UTC
+  const MIDNIGHT_MS = Date.parse("2026-06-08T00:00:00Z");
+  const ONE_AM_MS = Date.parse("2026-06-08T01:00:00Z");
+
+  function overcastJuneForecast(): OpenMeteoForecastResponse {
+    return makeUniformForecast("2026-06-07T00:00:00Z", 48, {
+      total: 100,
+      low: 100,
+      mid: 100,
+      high: 100,
+    });
+  }
+
+  function nullHour(forecast: OpenMeteoForecastResponse, index: number) {
+    forecast.hourly.cloud_cover[index] = null;
+    forecast.hourly.cloud_cover_low[index] = null;
+    forecast.hourly.cloud_cover_mid[index] = null;
+    forecast.hourly.cloud_cover_high[index] = null;
+  }
+
+  function scoreShortNight(forecast: OpenMeteoForecastResponse) {
+    return scoreStargazingNight({
+      lat: BELFAST.lat,
+      lon: BELFAST.lon,
+      lightPollution: "town",
+      forecast,
+      referenceDate: SHORT_NIGHT_REF,
+    });
+  }
+
+  function expectIncompleteWithNoCloudClaim(result: ReturnType<typeof scoreShortNight>) {
+    expect(result.isTooLight).toBe(false);
+    expect(result.forecastComplete).toBe(false);
+    expect(result.verdict).toBe("Not enough data");
+    expect(result.score).toBeNull();
+    expect(result.cloudOverride).toBe(false);
+    expect(result.cloudInterpolated).toBe(false);
+    expect(result.avgTotalCloud).toBeNull();
+    expect(result.summary).not.toContain("80%");
+    expect(result.summary.toLowerCase()).not.toContain("cloud stays");
+    expect(result.hourly).toHaveLength(0);
+    expect(result.bestWindow).toBeNull();
+  }
+
+  it("has a dark window of about 00:06 to 00:38 UTC with no whole hour inside it", () => {
+    const twilight = getTwilightInfo(SHORT_NIGHT_REF, BELFAST.lat, BELFAST.lon);
+    expect(twilight.isTooLight).toBe(false);
+    expect(twilight.darkStart!.getTime()).toBeGreaterThan(MIDNIGHT_MS);
+    expect(twilight.darkEnd!.getTime()).toBeLessThan(ONE_AM_MS);
+    expect(twilight.darkStart!.toISOString().slice(11, 16)).toBe("00:06");
+    expect(twilight.darkEnd!.toISOString().slice(11, 16)).toBe("00:38");
+  });
+
+  it("is incomplete, with no all-night cloud claim, when 00:00 is null and 01:00 is 100%", () => {
+    const forecast = overcastJuneForecast();
+    nullHour(forecast, MIDNIGHT_INDEX);
+
+    const result = scoreShortNight(forecast);
+    expectIncompleteWithNoCloudClaim(result);
+    expect(result.missingDarkHours).toBe(1);
+    expect(result.hourly.some((h) => h.timestampMs === ONE_AM_MS)).toBe(false);
+  });
+
+  it("is incomplete when 01:00 is null and 00:00 is present", () => {
+    const forecast = overcastJuneForecast();
+    nullHour(forecast, ONE_AM_INDEX);
+
+    const result = scoreShortNight(forecast);
+    expectIncompleteWithNoCloudClaim(result);
+    expect(result.missingDarkHours).toBe(1);
+    expect(result.hourly.some((h) => h.timestampMs === MIDNIGHT_MS)).toBe(false);
+  });
+
+  it("is incomplete when both bracketing hours are null, even with data further away", () => {
+    const forecast = overcastJuneForecast();
+    nullHour(forecast, MIDNIGHT_INDEX);
+    nullHour(forecast, ONE_AM_INDEX);
+
+    const result = scoreShortNight(forecast);
+    expectIncompleteWithNoCloudClaim(result);
+    expect(result.missingDarkHours).toBe(2);
+  });
+
+  it("interpolates between both bracketing hours when both are present and says so", () => {
+    const result = scoreShortNight(overcastJuneForecast());
+    const twilight = result.twilight;
+
+    expect(result.forecastComplete).toBe(true);
+    expect(result.cloudInterpolated).toBe(true);
+    expect(result.cloudOverride).toBe(true);
+    expect(result.verdict).toBe("No");
+    expect(result.summary.toLowerCase()).toContain("interpolated");
+    expect(result.hourly).toHaveLength(1);
+    const [point] = result.hourly;
+    expect(point.timestampMs).toBeGreaterThanOrEqual(twilight.darkStart!.getTime());
+    expect(point.timestampMs).toBeLessThanOrEqual(twilight.darkEnd!.getTime());
+    expect(point.cloudTotal).toBe(100);
+  });
+
+  it("weights the interpolation by where the dark window sits between the two hours", () => {
+    const forecast = overcastJuneForecast();
+    for (const key of ["cloud_cover", "cloud_cover_low", "cloud_cover_mid", "cloud_cover_high"] as const) {
+      forecast.hourly[key][MIDNIGHT_INDEX] = 0;
+      forecast.hourly[key][ONE_AM_INDEX] = 100;
+    }
+
+    const result = scoreShortNight(forecast);
+    const darkStartMs = result.twilight.darkStart!.getTime();
+    const darkEndMs = result.twilight.darkEnd!.getTime();
+    const expected = (((darkStartMs + darkEndMs) / 2 - MIDNIGHT_MS) / (ONE_AM_MS - MIDNIGHT_MS)) * 100;
+
+    expect(result.forecastComplete).toBe(true);
+    expect(result.cloudInterpolated).toBe(true);
+    expect(result.cloudOverride).toBe(false);
+    expect(result.hourly).toHaveLength(1);
+    expect(result.hourly[0].cloudTotal).toBeCloseTo(expected, 6);
+    expect(result.hourly[0].cloudTotal).toBeGreaterThan(30);
+    expect(result.hourly[0].cloudTotal).toBeLessThan(45);
+  });
+
+  function setBracketingHours(
+    forecast: OpenMeteoForecastResponse,
+    midnightPercent: number,
+    oneAmPercent: number,
+  ) {
+    // Total cloud only, layers zero, so effective cloud equals total cloud and
+    // the test pins the reviewer's readings exactly.
+    forecast.hourly.cloud_cover[MIDNIGHT_INDEX] = midnightPercent;
+    forecast.hourly.cloud_cover[ONE_AM_INDEX] = oneAmPercent;
+    for (const key of ["cloud_cover_low", "cloud_cover_mid", "cloud_cover_high"] as const) {
+      forecast.hourly[key][MIDNIGHT_INDEX] = 0;
+      forecast.hourly[key][ONE_AM_INDEX] = 0;
+    }
+  }
+
+  function cloudAt(ms: number, midnightPercent: number, oneAmPercent: number) {
+    return midnightPercent + (oneAmPercent - midnightPercent) * ((ms - MIDNIGHT_MS) / (ONE_AM_MS - MIDNIGHT_MS));
+  }
+
+  it("makes no all-night claim when the average is above 80% but dark start is not (70% to 100%)", () => {
+    const forecast = overcastJuneForecast();
+    setBracketingHours(forecast, 70, 100);
+
+    const result = scoreShortNight(forecast);
+    const darkStartMs = result.twilight.darkStart!.getTime();
+    const darkEndMs = result.twilight.darkEnd!.getTime();
+
+    // The reviewer's case: averaged reading above 80%, value at dark start about 73%.
+    expect(result.hourly[0].cloudTotal).toBeGreaterThan(80);
+    expect(result.hourly[0].cloudEffective).toBeGreaterThan(80);
+    expect(cloudAt(darkStartMs, 70, 100)).toBeGreaterThan(72);
+    expect(cloudAt(darkStartMs, 70, 100)).toBeLessThan(74);
+    expect(cloudAt(darkEndMs, 70, 100)).toBeGreaterThan(80);
+
+    expect(result.forecastComplete).toBe(true);
+    expect(result.cloudInterpolated).toBe(true);
+    expect(result.cloudOverride).toBe(false);
+    expect(result.summary.toLowerCase()).not.toContain("cloud stays");
+    expect(result.summary).not.toContain("above 80%");
+    expect(result.summary.toLowerCase()).toContain("interpolated");
+  });
+
+  it("makes the all-night claim when both ends of the dark window are above 80%", () => {
+    const forecast = overcastJuneForecast();
+    setBracketingHours(forecast, 85, 95);
+
+    const result = scoreShortNight(forecast);
+    expect(cloudAt(result.twilight.darkStart!.getTime(), 85, 95)).toBeGreaterThan(80);
+    expect(cloudAt(result.twilight.darkEnd!.getTime(), 85, 95)).toBeGreaterThan(80);
+
+    expect(result.forecastComplete).toBe(true);
+    expect(result.cloudInterpolated).toBe(true);
+    expect(result.cloudOverride).toBe(true);
+    expect(result.verdict).toBe("No");
+    expect(result.summary).toContain("above 80%");
+    expect(result.summary.toLowerCase()).toContain("interpolated");
+  });
+
+  it("makes no all-night claim when dark start is above 80% but dark end is below", () => {
+    const forecast = overcastJuneForecast();
+    setBracketingHours(forecast, 100, 40);
+
+    const result = scoreShortNight(forecast);
+    expect(cloudAt(result.twilight.darkStart!.getTime(), 100, 40)).toBeGreaterThan(80);
+    expect(cloudAt(result.twilight.darkEnd!.getTime(), 100, 40)).toBeLessThan(80);
+
+    expect(result.forecastComplete).toBe(true);
+    expect(result.cloudInterpolated).toBe(true);
+    expect(result.cloudOverride).toBe(false);
+    expect(result.summary.toLowerCase()).not.toContain("cloud stays");
+  });
+
+  it("still scores a normal full night from its own hours, without interpolation", () => {
+    const forecast = makeUniformForecast("2026-01-18T00:00:00Z", 48, {
+      total: 100,
+      low: 100,
+      mid: 100,
+      high: 100,
+    });
+    const result = scoreStargazingNight({
+      lat: BELFAST.lat,
+      lon: BELFAST.lon,
+      lightPollution: "town",
+      forecast,
+      referenceDate: new Date("2026-01-18T12:00:00Z"),
+    });
+    expect(result.forecastComplete).toBe(true);
+    expect(result.missingDarkHours).toBe(0);
+    expect(result.cloudInterpolated).toBe(false);
+    expect(result.cloudOverride).toBe(true);
+    expect(result.verdict).toBe("No");
+    expect(result.hourly.length).toBeGreaterThan(6);
+    expect(result.summary.toLowerCase()).not.toContain("interpolated");
+  });
+});
+
+describe("Forecast and location matching", () => {
+  it("only returns a loaded forecast for the coordinates it was fetched for", () => {
+    const loaded = {
+      data: forecastFixture as OpenMeteoForecastResponse,
+      lat: BELFAST.lat,
+      lon: BELFAST.lon,
+      fetchedAt: new Date("2026-12-04T16:50:00Z"),
+    };
+    expect(forecastForLocation(loaded, BELFAST.lat, BELFAST.lon)).toBe(loaded);
+    expect(forecastForLocation(loaded, OM_DARK_SKY_PARK.lat, OM_DARK_SKY_PARK.lon)).toBeNull();
+    expect(forecastForLocation(null, BELFAST.lat, BELFAST.lon)).toBeNull();
   });
 });
 

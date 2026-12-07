@@ -1,0 +1,20 @@
+{
+  "repository": "https://github.com/ofrohn/d3-celestial",
+  "commit": "7e720a3de062059d4c5400a379146a601d9010e0",
+  "commitDateIso": "2022-07-05T18:03:41Z",
+  "license": "BSD-3-Clause",
+  "files": {
+    "constellations.json": {
+      "url": "https://raw.githubusercontent.com/ofrohn/d3-celestial/7e720a3de062059d4c5400a379146a601d9010e0/data/constellations.json",
+      "sha256": "ab4ae692027cbc042c0d6791a84456a65eb7c55656107fd00c58ff6e55d4d8b2"
+    },
+    "starnames.json": {
+      "url": "https://raw.githubusercontent.com/ofrohn/d3-celestial/7e720a3de062059d4c5400a379146a601d9010e0/data/starnames.json",
+      "sha256": "19c84bc885f8a97c3b8e1f6a380084c575a9758dedfe35256e911a823ec3a695"
+    },
+    "stars.6.json": {
+      "url": "https://raw.githubusercontent.com/ofrohn/d3-celestial/7e720a3de062059d4c5400a379146a601d9010e0/data/stars.6.json",
+      "sha256": "0297b8fa3adfbce1dc26566f61c4abcc1df4f29c6a28729ca06b56d1c6d25602"
+    }
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "source": "https://www.heavens-above.com/PassSummary.aspx?satid=25544&lat=54.5973&lng=-5.9301&loc=Belfast&alt=0&tz=GMT",
+  "capturedAtIso": "2026-12-07T10:16:12Z",
+  "kind": "prediction",
+  "note": "Every row of the Heavens-Above visible pass summary for Belfast as served on 7 Dec 2026 (all six rows, nothing removed). These are Heavens-Above predictions for 12 to 16 Dec, not observed passes. No visible passes were listed for 7 to 11 Dec.",
+  "observer": {
+    "name": "Belfast",
+    "lat": 54.5973,
+    "lon": -5.9301,
+    "altitudeMeters": 0,
+    "timezone": "GMT"
+  },
+  "passes": [
+    {
+      "dateLabel": "12 Dec 2026",
+      "magnitude": -0.6,
+      "startIso": "2026-12-12T07:14:41Z",
+      "startElevationDeg": 10,
+      "startDirection": "S",
+      "maxIso": "2026-12-12T07:16:34Z",
+      "maxElevationDeg": 14,
+      "maxDirection": "SE",
+      "endIso": "2026-12-12T07:18:27Z",
+      "endElevationDeg": 10,
+      "endDirection": "ESE"
+    },
+    {
+      "dateLabel": "13 Dec 2026",
+      "magnitude": -0.2,
+      "startIso": "2026-12-13T06:28:18Z",
+      "startElevationDeg": 10,
+      "startDirection": "SE",
+      "maxIso": "2026-12-13T06:28:34Z",
+      "maxElevationDeg": 10,
+      "maxDirection": "SE",
+      "endIso": "2026-12-13T06:28:50Z",
+      "endElevationDeg": 10,
+      "endDirection": "SE"
+    },
+    {
+      "dateLabel": "14 Dec 2026",
+      "magnitude": -1.4,
+      "startIso": "2026-12-14T07:13:38Z",
+      "startElevationDeg": 10,
+      "startDirection": "SSW",
+      "maxIso": "2026-12-14T07:16:25Z",
+      "maxElevationDeg": 24,
+      "maxDirection": "SSE",
+      "endIso": "2026-12-14T07:19:12Z",
+      "endElevationDeg": 10,
+      "endDirection": "E"
+    },
+    {
+      "dateLabel": "15 Dec 2026",
+      "magnitude": -1.1,
+      "startIso": "2026-12-15T06:25:53Z",
+      "startElevationDeg": 10,
+      "startDirection": "SSW",
+      "maxIso": "2026-12-15T06:28:18Z",
+      "maxElevationDeg": 19,
+      "maxDirection": "SSE",
+      "endIso": "2026-12-15T06:30:43Z",
+      "endElevationDeg": 10,
+      "endDirection": "ESE"
+    },
+    {
+      "dateLabel": "16 Dec 2026",
+      "magnitude": -1.0,
+      "startIso": "2026-12-16T05:39:09Z",
+      "startElevationDeg": 12,
+      "startDirection": "SSE",
+      "maxIso": "2026-12-16T05:40:12Z",
+      "maxElevationDeg": 14,
+      "maxDirection": "SE",
+      "endIso": "2026-12-16T05:42:00Z",
+      "endElevationDeg": 10,
+      "endDirection": "ESE"
+    },
+    {
+      "dateLabel": "16 Dec 2026",
+      "magnitude": -2.4,
+      "startIso": "2026-12-16T07:13:12Z",
+      "startElevationDeg": 10,
+      "startDirection": "SW",
+      "maxIso": "2026-12-16T07:16:19Z",
+      "maxElevationDeg": 37,
+      "maxDirection": "SSE",
+      "endIso": "2026-12-16T07:19:27Z",
+      "endElevationDeg": 10,
+      "endDirection": "E"
+    }
+  ]
+}

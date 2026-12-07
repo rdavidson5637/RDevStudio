@@ -1,10 +1,16 @@
 {
   "source": "d3-celestial (IAU 88 constellations J2000 + Hipparcos bright star magnitudes)",
+  "sourceCommit": "7e720a3de062059d4c5400a379146a601d9010e0",
   "sourceUrls": [
-    "https://raw.githubusercontent.com/ofrohn/d3-celestial/master/data/constellations.json",
-    "https://raw.githubusercontent.com/ofrohn/d3-celestial/master/data/stars.6.json",
-    "https://raw.githubusercontent.com/ofrohn/d3-celestial/master/data/starnames.json"
+    "https://raw.githubusercontent.com/ofrohn/d3-celestial/7e720a3de062059d4c5400a379146a601d9010e0/data/constellations.json",
+    "https://raw.githubusercontent.com/ofrohn/d3-celestial/7e720a3de062059d4c5400a379146a601d9010e0/data/stars.6.json",
+    "https://raw.githubusercontent.com/ofrohn/d3-celestial/7e720a3de062059d4c5400a379146a601d9010e0/data/starnames.json"
   ],
+  "sourceSha256": {
+    "constellations.json": "ab4ae692027cbc042c0d6791a84456a65eb7c55656107fd00c58ff6e55d4d8b2",
+    "starnames.json": "19c84bc885f8a97c3b8e1f6a380084c575a9758dedfe35256e911a823ec3a695",
+    "stars.6.json": "0297b8fa3adfbce1dc26566f61c4abcc1df4f29c6a28729ca06b56d1c6d25602"
+  },
   "license": "BSD-3-Clause (Olaf Frohn / d3-celestial; IAU constellation catalog; ESA Hipparcos)",
   "epoch": "J2000.0",
   "verifiedAtIso": "2026-12-07T01:27:56.121Z",
