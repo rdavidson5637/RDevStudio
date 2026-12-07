@@ -1510,14 +1510,16 @@ export function StarsTonightApp() {
         </div>
       </section>
 
-      <DarkSkyCalendar
-        lat={location.lat}
-        lon={location.lon}
-        locationName={location.name}
-        lightPollution={location.lightPollution}
-        forecast={forecast}
-        referenceDate={referenceDate}
-      />
+      {nowMs !== null ? (
+        <DarkSkyCalendar
+          lat={location.lat}
+          lon={location.lon}
+          locationName={location.name}
+          lightPollution={location.lightPollution}
+          forecast={forecast}
+          referenceDate={new Date(nowMs)}
+        />
+      ) : null}
 
       {result ? (
         <section

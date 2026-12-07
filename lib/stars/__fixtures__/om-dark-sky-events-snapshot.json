@@ -4,6 +4,7 @@
   "capturedAtIso": "2026-12-07T02:15:00Z",
   "publishedFrom": "2026-12-11",
   "publishedThrough": "2027-03-31",
+  "yearInferenceNote": "Published pages list weekday, day and month without a year. Years are assigned inside the published window (Dec 2026 through Mar 2027) so each weekday matches the resolved ISO date.",
   "pagesChecked": [
     "https://omdarksky.com/whats-on/",
     "https://omdarksky.com/guided-tours/new-moon-observing-sessions/",
@@ -58,6 +59,136 @@
         "Friday 26 February - 7PM to 8PM",
         "Friday 26 March - 7PM to 8PM"
       ]
+    }
+  ],
+  "resolvedEvents": [
+    {
+      "series": "New Moon Observing Sessions",
+      "publishedLine": "Friday 11 December - 6PM to 7.30PM",
+      "weekday": "Friday",
+      "date": "2026-12-11",
+      "timeLabel": "18:00 to 19:30",
+      "pageUrl": "https://omdarksky.com/guided-tours/new-moon-observing-sessions/"
+    },
+    {
+      "series": "New Moon Observing Sessions",
+      "publishedLine": "Friday 8 January - 6PM to 7.30PM",
+      "weekday": "Friday",
+      "date": "2027-01-08",
+      "timeLabel": "18:00 to 19:30",
+      "pageUrl": "https://omdarksky.com/guided-tours/new-moon-observing-sessions/"
+    },
+    {
+      "series": "New Moon Observing Sessions",
+      "publishedLine": "Saturday 6 February - 6.30PM to 8PM",
+      "weekday": "Saturday",
+      "date": "2027-02-06",
+      "timeLabel": "18:30 to 20:00",
+      "pageUrl": "https://omdarksky.com/guided-tours/new-moon-observing-sessions/"
+    },
+    {
+      "series": "New Moon Observing Sessions",
+      "publishedLine": "Saturday 6 March - 7.30PM to 9PM",
+      "weekday": "Saturday",
+      "date": "2027-03-06",
+      "timeLabel": "19:30 to 21:00",
+      "pageUrl": "https://omdarksky.com/guided-tours/new-moon-observing-sessions/"
+    },
+    {
+      "series": "Lunar Observing Sessions",
+      "publishedLine": "Friday 18 December - 5PM to 6.30PM (Winter Solstice Special located at Beaghmore Stone Circles)",
+      "weekday": "Friday",
+      "date": "2026-12-18",
+      "timeLabel": "17:00 to 18:30",
+      "pageUrl": "https://omdarksky.com/guided-tours/lunar-observing-session/"
+    },
+    {
+      "series": "Lunar Observing Sessions",
+      "publishedLine": "Saturday 16 January - 5PM to 6.30PM",
+      "weekday": "Saturday",
+      "date": "2027-01-16",
+      "timeLabel": "17:00 to 18:30",
+      "pageUrl": "https://omdarksky.com/guided-tours/lunar-observing-session/"
+    },
+    {
+      "series": "Lunar Observing Sessions",
+      "publishedLine": "Saturday 13 February - 5.30PM to 7PM",
+      "weekday": "Saturday",
+      "date": "2027-02-13",
+      "timeLabel": "17:30 to 19:00",
+      "pageUrl": "https://omdarksky.com/guided-tours/lunar-observing-session/"
+    },
+    {
+      "series": "Lunar Observing Sessions",
+      "publishedLine": "Sunday 14 March - 6PM to 7.30PM",
+      "weekday": "Sunday",
+      "date": "2027-03-14",
+      "timeLabel": "18:00 to 19:30",
+      "pageUrl": "https://omdarksky.com/guided-tours/lunar-observing-session/"
+    },
+    {
+      "series": "Astronomy & Beyond",
+      "publishedLine": "Saturday 12 December - 6PM to 7PM",
+      "weekday": "Saturday",
+      "date": "2026-12-12",
+      "timeLabel": "18:00 to 19:00",
+      "pageUrl": "https://omdarksky.com/guided-tours/astronomy-beyond/"
+    },
+    {
+      "series": "Astronomy & Beyond",
+      "publishedLine": "Sunday 14 February - 3PM to 4.30PM",
+      "weekday": "Sunday",
+      "date": "2027-02-14",
+      "timeLabel": "15:00 to 16:30",
+      "pageUrl": "https://omdarksky.com/guided-tours/astronomy-beyond/"
+    },
+    {
+      "series": "Stars and Stones Explored",
+      "publishedLine": "Saturday 2 January - 4PM to 7PM",
+      "weekday": "Saturday",
+      "date": "2027-01-02",
+      "timeLabel": "16:00 to 19:00",
+      "pageUrl": "https://omdarksky.com/guided-tours/stars-and-stones-explored/"
+    },
+    {
+      "series": "Stars and Stones Explored",
+      "publishedLine": "Friday 19 February - 6PM to 9PM",
+      "weekday": "Friday",
+      "date": "2027-02-19",
+      "timeLabel": "18:00 to 21:00",
+      "pageUrl": "https://omdarksky.com/guided-tours/stars-and-stones-explored/"
+    },
+    {
+      "series": "Stars and Stones Explored",
+      "publishedLine": "Saturday 20 March - 5PM to 8PM",
+      "weekday": "Saturday",
+      "date": "2027-03-20",
+      "timeLabel": "17:00 to 20:00",
+      "pageUrl": "https://omdarksky.com/guided-tours/stars-and-stones-explored/"
+    },
+    {
+      "series": "AstronOMy Club",
+      "publishedLine": "Friday 29 January - 7PM to 8PM",
+      "weekday": "Friday",
+      "date": "2027-01-29",
+      "timeLabel": "19:00 to 20:00",
+      "pageUrl": "https://omdarksky.com/guided-tours/astronomy-club/"
+    },
+    {
+      "series": "AstronOMy Club",
+      "publishedLine": "Friday 26 February - 7PM to 8PM",
+      "weekday": "Friday",
+      "date": "2027-02-26",
+      "timeLabel": "19:00 to 20:00",
+      "pageUrl": "https://omdarksky.com/guided-tours/astronomy-club/"
+    },
+    {
+      "series": "AstronOMy Club",
+      "publishedLine": "Friday 26 March - 7PM to 8PM",
+      "weekday": "Friday",
+      "date": "2027-03-26",
+      "timeLabel": "19:00 to 20:00",
+      "pageUrl": "https://omdarksky.com/guided-tours/astronomy-club/"
     }
   ]
 }

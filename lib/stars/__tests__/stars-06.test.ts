@@ -13,26 +13,60 @@ import {
   buildDarkSkyMonthCalendar,
   computeEra5NighttimeCloudStats,
   findMonthKeyMoonPhases,
+  londonDateString,
 } from "../calendar";
 import type { OpenMeteoForecastResponse } from "../types";
 
 const BELFAST = { lat: 54.5973, lon: -5.9301 };
 const OM_PARK = { lat: 54.71022, lon: -6.87889 };
+const WEEKDAY_UTC = [
+  "Sunday",
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+  "Saturday",
+] as const;
 
 const forecastFixture = belfastForecastFixture as OpenMeteoForecastResponse;
 
 describe("STARS-06: Verified data files, fixtures, and content rules", () => {
-  it("loads 16 verified OM Dark Sky Park events matching the saved omdarksky.com snapshot", () => {
+  it("matches each OM Dark Sky Park event date and time to the saved omdarksky.com snapshot with weekday-checked years", () => {
     expect(OM_DARK_SKY_EVENTS_META.count).toBe(16);
     expect(OM_DARK_SKY_EVENTS).toHaveLength(16);
     expect(OM_DARK_SKY_EVENTS_META.sourceUrl).toBe("https://omdarksky.com/whats-on/");
     expect(OM_DARK_SKY_EVENTS_META.publishedThrough).toBe("2027-03-31");
+    expect(omEventsSnapshotFixture.yearInferenceNote.toLowerCase()).toContain("weekday");
 
     const snapshotCount = omEventsSnapshotFixture.rawPublishedLines.reduce(
       (sum, series) => sum + series.publishedDates.length,
       0,
     );
     expect(snapshotCount).toBe(OM_DARK_SKY_EVENTS.length);
+    expect(omEventsSnapshotFixture.resolvedEvents).toHaveLength(OM_DARK_SKY_EVENTS.length);
+
+    const catalogByDate = new Map(OM_DARK_SKY_EVENTS.map((event) => [event.date, event]));
+    for (const resolved of omEventsSnapshotFixture.resolvedEvents) {
+      const [y, m, d] = resolved.date.split("-").map(Number);
+      const weekday = WEEKDAY_UTC[new Date(Date.UTC(y, m - 1, d, 12)).getUTCDay()];
+      expect(weekday, `${resolved.date} weekday`).toBe(resolved.weekday);
+      expect(resolved.publishedLine.startsWith(resolved.weekday)).toBe(true);
+      expect(resolved.date >= OM_DARK_SKY_EVENTS_META.publishedFrom).toBe(true);
+      expect(resolved.date <= OM_DARK_SKY_EVENTS_META.publishedThrough).toBe(true);
+
+      const event = catalogByDate.get(resolved.date);
+      expect(event, `catalog missing ${resolved.date}`).toBeDefined();
+      expect(event!.timeLabel).toBe(resolved.timeLabel);
+      expect(event!.sourceUrl).toBe(resolved.pageUrl);
+      expect(
+        omEventsSnapshotFixture.rawPublishedLines.some(
+          (series) =>
+            series.pageUrl === resolved.pageUrl &&
+            series.publishedDates.includes(resolved.publishedLine),
+        ),
+      ).toBe(true);
+    }
 
     const ids = new Set<string>();
     for (const event of OM_DARK_SKY_EVENTS) {
@@ -81,59 +115,72 @@ describe("STARS-06: Verified data files, fixtures, and content rules", () => {
 });
 
 describe("STARS-06: Acceptance test 1 - Calendar shows only verifiable dates", () => {
-  it("matches every USNO 2026 and 2027 New Moon and Full Moon UTC date within +/- 1 day (exact UTC date on >= 95%)", () => {
+  it("matches every USNO 2026 and 2027 New Moon and Full Moon within 6 hours and labels the Europe/London date", () => {
     let totalChecked = 0;
-    let exactDateMatches = 0;
+    const expectedByLondonYm = new Map<
+      string,
+      Array<{ phase: string; utcDate: string; londonDate: string; utcMs: number }>
+    >();
 
     for (const yearKey of ["2026", "2027"] as const) {
-      const year = Number(yearKey);
       const usnoYear = usnoMoonPhasesFixture.years[yearKey];
-      const expectedByMonth = new Map<number, Array<{ phase: string; date: string; utcMs: number }>>();
-
       for (const item of usnoYear.phasedata) {
         if (item.phase !== "New Moon" && item.phase !== "Full Moon") continue;
         const mm = String(item.month).padStart(2, "0");
         const dd = String(item.day).padStart(2, "0");
-        const dateStr = `${item.year}-${mm}-${dd}`;
-        const utcMs = Date.parse(`${dateStr}T${item.time}:00Z`);
-        const list = expectedByMonth.get(item.month) ?? [];
-        list.push({ phase: item.phase, date: dateStr, utcMs });
-        expectedByMonth.set(item.month, list);
+        const utcDate = `${item.year}-${mm}-${dd}`;
+        const utcMs = Date.parse(`${utcDate}T${item.time}:00Z`);
+        const londonDate = londonDateString(new Date(utcMs));
+        const londonYm = londonDate.slice(0, 7);
+        const list = expectedByLondonYm.get(londonYm) ?? [];
+        list.push({ phase: item.phase, utcDate, londonDate, utcMs });
+        expectedByLondonYm.set(londonYm, list);
       }
+    }
 
-      for (let month = 1; month <= 12; month++) {
-        const computed = findMonthKeyMoonPhases(year, month).filter(
-          (p) => p.phase === "new" || p.phase === "full",
+    for (const [londonYm, expected] of expectedByLondonYm) {
+      const year = Number(londonYm.slice(0, 4));
+      const month = Number(londonYm.slice(5, 7));
+      // Skip UK months outside the 2026-2027 verification window.
+      if (year < 2026 || year > 2027) continue;
+
+      const computed = findMonthKeyMoonPhases(year, month).filter(
+        (p) => p.phase === "new" || p.phase === "full",
+      );
+
+      expect(computed.length, `${londonYm} key phase count mismatch`).toBe(expected.length);
+
+      for (const ref of expected) {
+        const targetPhase = ref.phase === "New Moon" ? "new" : "full";
+        const match = computed.find(
+          (c) =>
+            c.phase === targetPhase &&
+            Math.abs(Date.parse(c.utcIso) - ref.utcMs) <= 6 * 3_600_000,
         );
-        const expected = expectedByMonth.get(month) ?? [];
-
         expect(
-          computed.length,
-          `${year}-${String(month).padStart(2, "0")} key phase count mismatch`,
-        ).toBe(expected.length);
+          match,
+          `Expected ${ref.phase} near ${ref.utcDate} (${ref.londonDate} UK) in ${londonYm}`,
+        ).toBeDefined();
 
-        for (const ref of expected) {
-          const targetPhase = ref.phase === "New Moon" ? "new" : "full";
-          const match = computed.find(
-            (c) =>
-              c.phase === targetPhase &&
-              Math.abs(Date.parse(c.utcIso) - ref.utcMs) <= 6 * 3_600_000,
-          );
-          expect(
-            match,
-            `Expected ${ref.phase} near ${ref.date}T${ref.utcMs} in ${year}-${month}`,
-          ).toBeDefined();
-
-          totalChecked += 1;
-          if (match!.date === ref.date) {
-            exactDateMatches += 1;
-          }
-        }
+        expect(match!.date).toBe(londonDateString(new Date(match!.utcIso)));
+        expect(match!.date).toBe(ref.londonDate);
+        totalChecked += 1;
       }
     }
 
     expect(totalChecked).toBeGreaterThanOrEqual(48);
-    expect(exactDateMatches / totalChecked).toBeGreaterThanOrEqual(0.95);
+  });
+
+  it("labels the 6 April 2027 UTC new moon on 7 April UK time, matching the displayed clock", () => {
+    const april = findMonthKeyMoonPhases(2027, 4).filter((p) => p.phase === "new");
+    expect(april).toHaveLength(1);
+    const newMoon = april[0];
+    expect(newMoon.utcIso.startsWith("2027-04-06T")).toBe(true);
+    expect(londonDateString(new Date(newMoon.utcIso))).toBe("2027-04-07");
+    expect(newMoon.date).toBe("2027-04-07");
+
+    const march = findMonthKeyMoonPhases(2027, 3).filter((p) => p.phase === "new");
+    expect(march.every((p) => p.date !== "2027-04-07")).toBe(true);
   });
 
   it("marks verified IMO meteor shower peaks (Geminids, Ursids in Dec 2026; Quadrantids in Jan 2027) and never invents 2028+ peaks", () => {
@@ -235,9 +282,10 @@ describe("STARS-06: Acceptance test 2 - Nothing presented as a forecast further 
     expect(dec2026.days.find((d) => d.date === "2026-12-04")?.forecast?.sourceLabel).toBe(
       "Open-Meteo forecast",
     );
+    expect(dec2026.forecastDisclaimer.toLowerCase()).toContain("whole dark window");
     // Past nights never get a forecast, even if the data overlaps them
     expect(dec2026.days.filter((d) => d.isPast).every((d) => d.forecast === null)).toBe(true);
-    // Partly covered night is not presented as forecast
+    // Partly covered night is not presented as that night's forecast
     expect(dec2026.days.find((d) => d.date === "2026-12-05")?.forecast).toBeNull();
 
     for (const day of dec2026.days) {
