@@ -1,0 +1,103 @@
+{
+  "source": "Open-Meteo Historical Weather API (ERA5 reanalysis, CC BY 4.0)",
+  "sourceUrl": "https://open-meteo.com/en/docs/historical-weather-api",
+  "apiQueryUrl": "https://archive-api.open-meteo.com/v1/archive?latitude=54.71022&longitude=-6.87889&start_date=2016-01-01&end_date=2025-12-31&hourly=cloud_cover&timezone=UTC",
+  "model": "ERA5",
+  "referenceSite": "OM Dark Sky Park (Davagh Forest, Co. Tyrone, NI)",
+  "latitude": 54.71022,
+  "longitude": -6.87889,
+  "gridLatitude": 54.727592,
+  "gridLongitude": -6.9367676,
+  "period": "2016-2025",
+  "nightHoursUtc": "21:00 to 04:00 UTC",
+  "lowCloudThresholdPercent": 30,
+  "isForecast": false,
+  "note": "Historical 10-year monthly nighttime cloud averages for Northern Ireland. Climatology is background context only, never a weather forecast for any date.",
+  "verifiedAtIso": "2026-12-07T02:15:00Z",
+  "months": [
+    {
+      "month": 1,
+      "monthName": "January",
+      "meanNightCloudPercent": 80,
+      "lowCloudNightsPercent": 8,
+      "sampleNights": 310
+    },
+    {
+      "month": 2,
+      "monthName": "February",
+      "meanNightCloudPercent": 78,
+      "lowCloudNightsPercent": 8,
+      "sampleNights": 283
+    },
+    {
+      "month": 3,
+      "monthName": "March",
+      "meanNightCloudPercent": 75,
+      "lowCloudNightsPercent": 12,
+      "sampleNights": 310
+    },
+    {
+      "month": 4,
+      "monthName": "April",
+      "meanNightCloudPercent": 66,
+      "lowCloudNightsPercent": 23,
+      "sampleNights": 300
+    },
+    {
+      "month": 5,
+      "monthName": "May",
+      "meanNightCloudPercent": 64,
+      "lowCloudNightsPercent": 23,
+      "sampleNights": 310
+    },
+    {
+      "month": 6,
+      "monthName": "June",
+      "meanNightCloudPercent": 73,
+      "lowCloudNightsPercent": 14,
+      "sampleNights": 300
+    },
+    {
+      "month": 7,
+      "monthName": "July",
+      "meanNightCloudPercent": 75,
+      "lowCloudNightsPercent": 11,
+      "sampleNights": 310
+    },
+    {
+      "month": 8,
+      "monthName": "August",
+      "meanNightCloudPercent": 75,
+      "lowCloudNightsPercent": 8,
+      "sampleNights": 310
+    },
+    {
+      "month": 9,
+      "monthName": "September",
+      "meanNightCloudPercent": 73,
+      "lowCloudNightsPercent": 12,
+      "sampleNights": 300
+    },
+    {
+      "month": 10,
+      "monthName": "October",
+      "meanNightCloudPercent": 80,
+      "lowCloudNightsPercent": 8,
+      "sampleNights": 310
+    },
+    {
+      "month": 11,
+      "monthName": "November",
+      "meanNightCloudPercent": 78,
+      "lowCloudNightsPercent": 8,
+      "sampleNights": 300
+    },
+    {
+      "month": 12,
+      "monthName": "December",
+      "meanNightCloudPercent": 83,
+      "lowCloudNightsPercent": 6,
+      "sampleNights": 309
+    }
+  ]
+}

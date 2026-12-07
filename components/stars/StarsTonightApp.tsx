@@ -6,6 +6,7 @@ import {
   QUICK_LOCATIONS,
   getDarkSitesWithDistance,
 } from "@/lib/stars/dark-sites";
+import { DarkSkyCalendar } from "@/components/stars/DarkSkyCalendar";
 import { getConstellationsForTonight } from "@/lib/stars/constellations";
 import { isIssTleCacheFresh, predictVisibleIssPasses } from "@/lib/stars/iss";
 import {
@@ -1368,6 +1369,15 @@ export function StarsTonightApp() {
         </div>
       </section>
 
+      <DarkSkyCalendar
+        lat={location.lat}
+        lon={location.lon}
+        locationName={location.name}
+        lightPollution={location.lightPollution}
+        forecast={forecast}
+        referenceDate={referenceDate}
+      />
+
       {result ? (
         <section
           aria-labelledby="hourly-cloud-heading"
@@ -1516,8 +1526,8 @@ export function StarsTonightApp() {
           </h2>
           <p className="mb-prose mt-2">
             Free sources only. Cloud and place lookups run straight from your browser; sun, moon,
-            ISS passes, constellations, planet positions and meteor shower moon interference are
-            calculated on your device.
+            ISS passes, constellations, planet positions, meteor shower moon interference and the dark-sky
+            calendar are calculated on your device.
           </p>
 
           <dl className="mt-6 divide-y divide-[var(--mb-line)] border-y border-[var(--mb-line)]">
@@ -1694,6 +1704,54 @@ export function StarsTonightApp() {
                 Calendars 2026 and 2027, Table 5 Working List of Visual Meteor Showers). Moon
                 interference, radiant height and best-night calls are calculated locally on your
                 device from IMO peak data and SunCalc.
+              </dd>
+            </div>
+            <div className="grid gap-1 py-4 sm:grid-cols-[15rem_minmax(0,1fr)] sm:items-baseline sm:gap-6">
+              <dt className="mb-step-title">
+                <a
+                  href="https://open-meteo.com/en/docs/historical-weather-api"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mb-text-link"
+                >
+                  Open-Meteo Historical Weather API (ERA5)
+                </a>
+              </dt>
+              <dd className="mb-prose">
+                Dark-sky calendar cloud averages: hourly ERA5 reanalysis cloud cover for OM Dark Sky Park,
+                2016 to 2025, nights 21:00 to 04:00 UTC (CC BY 4.0). A historical average, not a forecast.
+              </dd>
+            </div>
+            <div className="grid gap-1 py-4 sm:grid-cols-[15rem_minmax(0,1fr)] sm:items-baseline sm:gap-6">
+              <dt className="mb-step-title">
+                <a
+                  href="https://omdarksky.com/whats-on/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mb-text-link"
+                >
+                  OM Dark Sky Park and Observatory
+                </a>
+              </dt>
+              <dd className="mb-prose">
+                Published event dates and times for the dark-sky calendar, copied from the official programme
+                and checked by hand. Always check omdarksky.com before you travel.
+              </dd>
+            </div>
+            <div className="grid gap-1 py-4 sm:grid-cols-[15rem_minmax(0,1fr)] sm:items-baseline sm:gap-6">
+              <dt className="mb-step-title">
+                <a
+                  href="https://aa.usno.navy.mil/data/MoonPhases"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mb-text-link"
+                >
+                  USNO Phases of the Moon
+                </a>
+              </dt>
+              <dd className="mb-prose">
+                2026 and 2027 new moon and full moon times used to check the calendar&apos;s moon phase dates
+                in our test fixtures.
               </dd>
             </div>
             <div className="grid gap-1 py-4 sm:grid-cols-[15rem_minmax(0,1fr)] sm:items-baseline sm:gap-6">

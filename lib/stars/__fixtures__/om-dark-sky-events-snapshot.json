@@ -1,0 +1,63 @@
+{
+  "source": "OM Dark Sky Park and Observatory (Mid Ulster District Council) - omdarksky.com/whats-on/",
+  "sourceUrl": "https://omdarksky.com/whats-on/",
+  "capturedAtIso": "2026-12-07T02:15:00Z",
+  "publishedFrom": "2026-12-11",
+  "publishedThrough": "2027-03-31",
+  "pagesChecked": [
+    "https://omdarksky.com/whats-on/",
+    "https://omdarksky.com/guided-tours/new-moon-observing-sessions/",
+    "https://omdarksky.com/guided-tours/lunar-observing-session/",
+    "https://omdarksky.com/guided-tours/astronomy-beyond/",
+    "https://omdarksky.com/guided-tours/stars-and-stones-explored/",
+    "https://omdarksky.com/guided-tours/astronomy-club/"
+  ],
+  "rawPublishedLines": [
+    {
+      "series": "New Moon Observing Sessions",
+      "pageUrl": "https://omdarksky.com/guided-tours/new-moon-observing-sessions/",
+      "publishedDates": [
+        "Friday 11 December - 6PM to 7.30PM",
+        "Friday 8 January - 6PM to 7.30PM",
+        "Saturday 6 February - 6.30PM to 8PM",
+        "Saturday 6 March - 7.30PM to 9PM"
+      ]
+    },
+    {
+      "series": "Lunar Observing Sessions",
+      "pageUrl": "https://omdarksky.com/guided-tours/lunar-observing-session/",
+      "publishedDates": [
+        "Friday 18 December - 5PM to 6.30PM (Winter Solstice Special located at Beaghmore Stone Circles)",
+        "Saturday 16 January - 5PM to 6.30PM",
+        "Saturday 13 February - 5.30PM to 7PM",
+        "Sunday 14 March - 6PM to 7.30PM"
+      ]
+    },
+    {
+      "series": "Astronomy & Beyond",
+      "pageUrl": "https://omdarksky.com/guided-tours/astronomy-beyond/",
+      "publishedDates": [
+        "Saturday 12 December - 6PM to 7PM",
+        "Sunday 14 February - 3PM to 4.30PM"
+      ]
+    },
+    {
+      "series": "Stars and Stones Explored",
+      "pageUrl": "https://omdarksky.com/guided-tours/stars-and-stones-explored/",
+      "publishedDates": [
+        "Saturday 2 January - 4PM to 7PM",
+        "Friday 19 February - 6PM to 9PM",
+        "Saturday 20 March - 5PM to 8PM"
+      ]
+    },
+    {
+      "series": "AstronOMy Club",
+      "pageUrl": "https://omdarksky.com/guided-tours/astronomy-club/",
+      "publishedDates": [
+        "Friday 29 January - 7PM to 8PM",
+        "Friday 26 February - 7PM to 8PM",
+        "Friday 26 March - 7PM to 8PM"
+      ]
+    }
+  ]
+}
