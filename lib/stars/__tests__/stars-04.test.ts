@@ -1,7 +1,17 @@
+import { createHash } from "node:crypto";
+import fs from "node:fs";
+import path from "node:path";
+import { deflateSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
 import catalogJson from "@/data/stars/meteor-showers.json";
 import imoSnapshotFixture from "../__fixtures__/imo-calendar-snapshot.json";
-import imoTable5Fixture from "../__fixtures__/imo-table5-reference.json";
+import imoManifest from "../__fixtures__/imo/manifest.json";
+import {
+  extractImoPdfPages,
+  parseImoExtractText,
+  parseImoTable5Rows,
+  verifyCatalogAgainstImoData,
+} from "../imo-calendar-pdf";
 import {
   METEOR_SHOWER_CATALOG,
   METEOR_SHOWER_CATALOG_META,
@@ -11,6 +21,11 @@ import {
 
 const BELFAST = { lat: 54.5973, lon: -5.9301 };
 const SYDNEY = { lat: -33.8688, lon: 151.2093 };
+const IMO_FIXTURE_DIR = path.resolve(__dirname, "../__fixtures__/imo");
+
+function sha256(content: string): string {
+  return createHash("sha256").update(content).digest("hex");
+}
 
 describe("STARS-04: Verified IMO meteor shower catalog & fixtures", () => {
   it("contains 13 verified annual meteor showers with valid coordinates, rates, and 2026/2027 peaks", () => {
@@ -18,6 +33,12 @@ describe("STARS-04: Verified IMO meteor shower catalog & fixtures", () => {
     expect(METEOR_SHOWER_CATALOG).toHaveLength(13);
     expect(METEOR_SHOWER_CATALOG_META.verifiedYears).toEqual([2026, 2027]);
     expect(METEOR_SHOWER_CATALOG_META.sourceUrls).toContain("https://www.imo.net");
+    expect(METEOR_SHOWER_CATALOG_META.sourceSha256?.["cal2026.pdf"]).toBe(
+      imoManifest.calendars["2026"].pdfSha256,
+    );
+    expect(METEOR_SHOWER_CATALOG_META.sourceSha256?.["cal2027.pdf"]).toBe(
+      imoManifest.calendars["2027"].pdfSha256,
+    );
 
     const ids = new Set<string>();
     for (const shower of METEOR_SHOWER_CATALOG) {
@@ -68,27 +89,55 @@ describe("STARS-04: Verified IMO meteor shower catalog & fixtures", () => {
     expect(qua?.radiantRaDeg).toBeCloseTo(230, 0);
     expect(qua?.radiantDecDeg).toBeCloseTo(49, 0);
   });
+
+  it("decodes FlateDecode PDF streams and parses IMO Table 5 rows directly", () => {
+    const sampleStream =
+      "BT /F1 10 Tf (Geminids \\(004 GEM\\) Dec 04{Dec 20 Dec 14 262 : 2 112 +33 35 2.6 150) Tj ET";
+    const compressed = deflateSync(Buffer.from(sampleStream, "latin1"));
+    const fakePdf = Buffer.concat([
+      Buffer.from("%PDF-1.5\n1 0 obj\n<< /Filter /FlateDecode >>\nstream\n", "latin1"),
+      compressed,
+      Buffer.from("\nendstream\nendobj\n%%EOF", "latin1"),
+    ]);
+
+    const pages = extractImoPdfPages(fakePdf);
+    expect(pages).toHaveLength(1);
+    const rows = parseImoTable5Rows(pages[0], 2026, ["004 GEM"]);
+    expect(rows["004 GEM"].peakDate).toBe("2026-12-14");
+    expect(rows["004 GEM"].solarLongitudeDeg).toBe(262.2);
+    expect(rows["004 GEM"].zhr).toBe(150);
+    expect(rows["004 GEM"].radiantRaDeg).toBe(112);
+    expect(rows["004 GEM"].radiantDecDeg).toBe(33);
+  });
 });
 
-describe("STARS-04: Acceptance test 1 - Peak dates match verified IMO 2026 and 2027 sources", () => {
-  it("matches every 2026 peak date and ZHR from IMO Calendar 2026 Table 5", () => {
-    const expected2026 = imoTable5Fixture.years["2026"];
-    for (const [id, ref] of Object.entries(expected2026)) {
-      const entry = METEOR_SHOWER_CATALOG.find((s) => s.id === id);
-      expect(entry, `Missing shower ${id}`).toBeDefined();
-      expect(entry!.peaksByYear["2026"].peakDate).toBe(ref.peakDate);
-      expect(entry!.peaksByYear["2026"].zhr).toBe(ref.zhr);
-    }
-  });
+describe("STARS-04: Acceptance test 1 - Peak dates match verified IMO 2026 and 2027 PDF extracts", () => {
+  it("matches every 2026 and 2027 peak date, UTC time, solar longitude, ZHR, activity span, velocity, and radiant parsed from verbatim IMO PDF extracts", () => {
+    const orderedCodes = METEOR_SHOWER_CATALOG.map((s) => s.iauCode);
 
-  it("matches every 2027 peak date and ZHR from IMO Calendar 2027 Table 5", () => {
-    const expected2027 = imoTable5Fixture.years["2027"];
-    for (const [id, ref] of Object.entries(expected2027)) {
-      const entry = METEOR_SHOWER_CATALOG.find((s) => s.id === id);
-      expect(entry, `Missing shower ${id}`).toBeDefined();
-      expect(entry!.peaksByYear["2027"].peakDate).toBe(ref.peakDate);
-      expect(entry!.peaksByYear["2027"].zhr).toBe(ref.zhr);
-    }
+    const extract2026 = fs.readFileSync(
+      path.join(IMO_FIXTURE_DIR, imoManifest.calendars["2026"].extractFile),
+      "utf8",
+    );
+    const extract2027 = fs.readFileSync(
+      path.join(IMO_FIXTURE_DIR, imoManifest.calendars["2027"].extractFile),
+      "utf8",
+    );
+
+    expect(sha256(extract2026)).toBe(imoManifest.calendars["2026"].extractSha256);
+    expect(sha256(extract2027)).toBe(imoManifest.calendars["2027"].extractSha256);
+
+    const parsed2026 = parseImoExtractText(extract2026, 2026, orderedCodes);
+    const parsed2027 = parseImoExtractText(extract2027, 2027, orderedCodes);
+
+    expect(Object.keys(parsed2026.table5Rows)).toHaveLength(13);
+    expect(Object.keys(parsed2027.table5Rows)).toHaveLength(13);
+
+    const mismatches = verifyCatalogAgainstImoData(METEOR_SHOWER_CATALOG, {
+      "2026": parsed2026,
+      "2027": parsed2027,
+    });
+    expect(mismatches).toEqual([]);
   });
 });
 
@@ -124,7 +173,11 @@ describe("STARS-04: Acceptance test 2 - Past showers are never shown as upcoming
     for (const shower of result.upcoming) {
       expect(seenIds.has(shower.id)).toBe(false);
       seenIds.add(shower.id);
+      expect(shower.peakCutoffMs).toBeGreaterThanOrEqual(refDate.getTime());
       expect(shower.bestNightEndMs).toBeGreaterThanOrEqual(refDate.getTime());
+      if (shower.peakUtcIso) {
+        expect(Date.parse(shower.peakUtcIso)).toBeGreaterThanOrEqual(refDate.getTime());
+      }
       expect(shower.peakSortMs).toBeGreaterThanOrEqual(prevPeakMs);
       prevPeakMs = shower.peakSortMs;
       if (shower.peakYear === 2026) {
@@ -133,7 +186,67 @@ describe("STARS-04: Acceptance test 2 - Past showers are never shown as upcoming
     }
   });
 
-  it("excludes 2026 Perseids after its peak night has passed (14 Aug 2026 midday)", () => {
+  it("at Belfast on 14 Dec 2026 at 15:00 UTC, excludes 2026 Geminids because its 14:00 UTC peak has passed", () => {
+    const beforePeak = getUpcomingMeteorShowers({
+      lat: BELFAST.lat,
+      lon: BELFAST.lon,
+      referenceDate: new Date("2026-12-14T13:59:00Z"),
+    });
+    expect(beforePeak.upcoming[0].id).toBe("geminids");
+    expect(beforePeak.upcoming[0].peakYear).toBe(2026);
+    expect(beforePeak.upcoming[0].isPeakTonight).toBe(true);
+
+    const justAfterPeak = getUpcomingMeteorShowers({
+      lat: BELFAST.lat,
+      lon: BELFAST.lon,
+      referenceDate: new Date("2026-12-14T14:01:00Z"),
+    });
+    expect(
+      justAfterPeak.upcoming.find((s) => s.id === "geminids" && s.peakYear === 2026),
+    ).toBeUndefined();
+    expect(justAfterPeak.upcoming[0].id).toBe("ursids");
+    expect(justAfterPeak.upcoming[0].peakYear).toBe(2026);
+
+    const oneHourAfterPeak = getUpcomingMeteorShowers({
+      lat: BELFAST.lat,
+      lon: BELFAST.lon,
+      referenceDate: new Date("2026-12-14T15:00:00Z"),
+    });
+    expect(
+      oneHourAfterPeak.upcoming.find((s) => s.id === "geminids" && s.peakYear === 2026),
+    ).toBeUndefined();
+    expect(oneHourAfterPeak.upcoming[0].id).toBe("ursids");
+    expect(oneHourAfterPeak.upcoming[0].peakYear).toBe(2026);
+    expect(oneHourAfterPeak.upcoming[0].isPeakTonight).toBe(false);
+
+    const nextGeminids = oneHourAfterPeak.upcoming.find((s) => s.id === "geminids");
+    expect(nextGeminids?.peakYear).toBe(2027);
+    expect(nextGeminids?.peakDate).toBe("2027-12-14");
+  });
+
+  it("excludes broad date-only showers once their peak date passes (2026 Orionids on 22 Oct 2026)", () => {
+    const afterOrionids = getUpcomingMeteorShowers({
+      lat: BELFAST.lat,
+      lon: BELFAST.lon,
+      referenceDate: new Date("2026-10-22T00:01:00Z"),
+    });
+    expect(
+      afterOrionids.upcoming.find((s) => s.id === "orionids" && s.peakYear === 2026),
+    ).toBeUndefined();
+    expect(afterOrionids.upcoming[0].id).toBe("southern-taurids");
+    expect(afterOrionids.upcoming[0].peakYear).toBe(2026);
+  });
+
+  it("excludes 2026 Perseids after its peak time passes (13 Aug 2026 03:01 UTC and 14 Aug midday)", () => {
+    const justAfterPerseids = getUpcomingMeteorShowers({
+      lat: BELFAST.lat,
+      lon: BELFAST.lon,
+      referenceDate: new Date("2026-08-13T03:01:00Z"),
+    });
+    expect(
+      justAfterPerseids.upcoming.find((s) => s.id === "perseids" && s.peakYear === 2026),
+    ).toBeUndefined();
+
     const refDate = new Date("2026-08-14T12:00:00Z");
     const result = getUpcomingMeteorShowers({
       lat: BELFAST.lat,

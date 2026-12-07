@@ -317,6 +317,7 @@ export interface MeteorShowerCatalogFile {
   source: string;
   sourceUrls: string[];
   license: string;
+  sourceSha256?: Record<string, string>;
   verifiedYears: number[];
   verifiedAtIso: string;
   count: number;
@@ -365,6 +366,7 @@ export interface UpcomingMeteorShower {
   bestNightStartMs: number;
   bestNightDarkEndMs: number;
   bestNightEndMs: number;
+  peakCutoffMs: number;
   bestNightCall: string;
   daysUntilPeak: number;
   isPeakTonight: boolean;

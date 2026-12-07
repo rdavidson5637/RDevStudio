@@ -1,0 +1,34 @@
+# Verbatim short extract from International Meteor Organization (IMO) 2026 Meteor Shower Calendar
+# Source: International Meteor Organization (IMO) - www.imo.net (IMOINFO(3-25))
+# URL: https://www.imo.net/files/meteor-shower/cal2026.pdf
+# Policy: Short extracts only per https://www.imo.net/about/using-imo-data/ (full PDF is not republished).
+
+[TABLE_5 page=25]
+(010 QUA) Dec 28{Jan 12 Jan 03 283 : 15 230 +49 41 2.1 80
+(006 LYR) Apr 14{Apr 30 Apr 22 32 : 32 271 +34 49 2.1 18
+(031 ETA) Apr 19{May28 May 06 45 : 5 338 01 66 2.4 50
+(005 SDA) Jul 12{Aug 23 Jul 31 128 340 16 41 2.5 25
+(001 CAP) Jul 03{Aug 15 Jul 31 128 307 10 23 2.5 5
+(007 PER) Jul 17{Aug 24 Aug 13 140 : 0 48 +58 59 2.2 100
+(009 DRA) Oct 06{Oct 10 Oct 09 195 : 4 262 +54 20 2.6 5
+(008 ORI) Oct 02{Nov 07 Oct 21 208 95 +16 66 2.5 20
+(002 STA) Sep 20{Nov 20 Nov 05 223 52 +15 27 2.3 7
+(017 NTA) Oct 20{Dec 10 Nov 12 230 58 +22 29 2.3 5
+(013 LEO) Nov 06{Nov 30 Nov 17 235 : 27 152 +22 71 2.5 15
+(004 GEM) Dec 04{Dec 20 Dec 14 262 : 2 112 +33 35 2.6 150
+(015 URS) Dec 17{Dec 26 Dec 22 270 : 7 217 +76 33 2.8 10
+
+[PEAK_EXCERPTS]
+010 QUA | page=3 | (010 QUA) , peak on January 3 close to 21 h UT
+006 LYR | page=7 | (006 LYR)Active: April 14{30; Maximum: April 22, 19 h 40 m UT ( = 32 : 32, but may vary { see text)
+031 ETA | page=25 | (031 ETA) Apr 19{May28 May 06 45 : 5 338 01 66 2.4 50
+005 SDA | page=25 | (005 SDA) Jul 12{Aug 23 Jul 31 128 340 16 41 2.5 25
+001 CAP | page=25 | (001 CAP) Jul 03{Aug 15 Jul 31 128 307 10 23 2.5 5
+007 PER | page=11 | (007 PER)Active: July 17{August 24; Maximum: August 13, 02 h to 04 h UT (node at = 140 : 0 140 : 1), but see text
+009 DRA | page=15 | (009 DRA)Active: October 6{10; Maximum: October 9, 01 h UT ( = 195 : 4)
+008 ORI | page=16 | (008 ORI)Active: October 2{November 7; Maximum: October 21 ( = 208 )
+002 STA | page=17 | (002 STA)Active: September 20{November 20; Maximum: November 05 ( = 223 )
+017 NTA | page=18 | (017 NTA)Active: October 20{December 10; Maximum: November 12 ( = 230 )
+013 LEO | page=18 | (013 LEO)Active: November 6{30; Maximum: November 17, 23 h 45 m UT (nodal crossing at = 235 : 27), but see text
+004 GEM | page=20 | (004 GEM)Active: December 4{20; Maximum: December 14, 14 h UT ( = 262 : 2)
+015 URS | page=14 | (015 URS) reach their maximum on December 22, 22 h UT, two days before Full Moon

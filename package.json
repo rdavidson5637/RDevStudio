@@ -7,11 +7,12 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "tsx scripts/verify-constellations.ts && next build",
+    "build": "npm run verify:constellations && npm run verify:meteor-showers && next build",
     "start": "next start",
     "lint": "eslint .",
     "test": "vitest run",
     "verify:constellations": "tsx scripts/verify-constellations.ts",
+    "verify:meteor-showers": "tsx scripts/verify-meteor-showers.ts",
     "capture:work": "tsx scripts/capture-work.ts",
     "test:smoke": "tsx scripts/smoke.ts",
     "screenshots": "tsx scripts/screenshots.ts",

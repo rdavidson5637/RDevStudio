@@ -25,6 +25,12 @@ jobs:
       - name: Lint
         run: npm run lint
 
+      - name: Design check
+        run: npm run lint:design
+
+      - name: Verify meteor showers
+        run: npm run verify:meteor-showers
+
       - name: Generate Next.js types
         run: npx next typegen
 
