@@ -138,19 +138,26 @@ describe("STARS-02: Best 2-hour window", () => {
   });
 
   it("computes the best 2-hour window on the saved real Belfast Open-Meteo fixture", () => {
-    // On 2026-12-05 evening the real Belfast fixture clears to 0% cloud (18:00-22:00 UTC).
+    // The fixture only covers the whole 4 -> 5 Dec night (the 5 Dec evening clear spell
+    // runs past the end of the fixture, so that night is not scored). The 4 Dec night is
+    // overcast; the least cloudy pair is 04:00-06:00 UTC on 5 Dec as low cloud breaks.
     const result = scoreStargazingNight({
       lat: BELFAST.lat,
       lon: BELFAST.lon,
       lightPollution: "dark_site",
       forecast: forecastFixture as OpenMeteoForecastResponse,
-      referenceDate: new Date("2026-12-05T12:00:00Z"),
+      referenceDate: new Date("2026-12-04T16:50:00Z"),
     });
 
+    expect(result.forecastComplete).toBe(true);
     expect(result.bestWindow).not.toBeNull();
     expect(result.bestWindow?.durationMinutes).toBe(120);
-    expect(result.bestWindow?.avgTotalCloud).toBeLessThanOrEqual(10);
-    expect(result.bestWindow?.score).toBeGreaterThanOrEqual(80);
+    expect(result.bestWindow?.startIso).toBe("2026-12-05T04:00:00.000Z");
+
+    const pairAverages = result.hourly
+      .slice(0, -1)
+      .map((hour, i) => (hour.cloudEffective + result.hourly[i + 1].cloudEffective) / 2);
+    expect(result.bestWindow?.avgEffectiveCloud).toBe(Math.round(Math.min(...pairAverages)));
   });
 
   it("returns null for midsummer too-light nights in Belfast", () => {
