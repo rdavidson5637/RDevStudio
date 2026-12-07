@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { getNightWindow } from "@/lib/stars/astronomy";
 import {
   DEFAULT_LOCATION,
   QUICK_LOCATIONS,
@@ -28,6 +29,14 @@ import {
   saveCachedIssTle,
   saveLocation,
 } from "@/lib/stars/storage";
+import {
+  formatClock,
+  formatLocationTimeZoneLabel,
+  formatPassDayAndClock,
+  formatTimeZoneShort,
+  getBrowserTimeZone,
+  resolveLocationTimeZone,
+} from "@/lib/stars/time";
 import type {
   IssTlePayload,
   LightPollutionLevel,
@@ -36,45 +45,6 @@ import type {
   PlaceSuggestion,
   StarLocation,
 } from "@/lib/stars/types";
-
-function formatClock(date: Date | null): string {
-  if (!date || Number.isNaN(date.getTime())) return "None tonight";
-  return new Intl.DateTimeFormat("en-GB", {
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: false,
-  }).format(date);
-}
-
-function formatPassDayAndClock(date: Date, referenceDate: Date): string {
-  const clock = formatClock(date);
-  const sameDay =
-    date.getFullYear() === referenceDate.getFullYear() &&
-    date.getMonth() === referenceDate.getMonth() &&
-    date.getDate() === referenceDate.getDate();
-
-  if (sameDay) {
-    return `Today ${clock}`;
-  }
-
-  const tomorrow = new Date(referenceDate);
-  tomorrow.setDate(referenceDate.getDate() + 1);
-  const isTomorrow =
-    date.getFullYear() === tomorrow.getFullYear() &&
-    date.getMonth() === tomorrow.getMonth() &&
-    date.getDate() === tomorrow.getDate();
-
-  if (isTomorrow) {
-    return `Tomorrow ${clock}`;
-  }
-
-  const day = new Intl.DateTimeFormat("en-GB", {
-    weekday: "short",
-    day: "numeric",
-    month: "short",
-  }).format(date);
-  return `${day} ${clock}`;
-}
 
 function formatPassDuration(seconds: number): string {
   if (seconds < 60) return `${seconds} sec`;
@@ -109,9 +79,11 @@ export function StarsTonightApp() {
   const [loadingIss, setLoadingIss] = useState(true);
   const [issError, setIssError] = useState<string | null>(null);
 
-  // Wall clock for a page left open: passes, the 24-hour ISS window and the
-  // best dark window all move forward with it.
-  const [nowMs, setNowMs] = useState(() => Date.now());
+  // Wall clock for a page left open: passes, the 24-hour ISS window, the
+  // best dark window, and tonight's constellations all move forward with it.
+  // Initialized on mount so static prerendered HTML never mismatches a later
+  // visit date or browser ICU formatting.
+  const [nowMs, setNowMs] = useState<number | null>(null);
 
   const [geoLoading, setGeoLoading] = useState(false);
   const [geoError, setGeoError] = useState<string | null>(null);
@@ -122,12 +94,13 @@ export function StarsTonightApp() {
   const [suggestions, setSuggestions] = useState<PlaceSuggestion[]>([]);
   const [showAllConstellations, setShowAllConstellations] = useState(false);
 
-  // Load saved location on mount (client-only).
+  // Load saved location and initialize live clock on mount (client-only).
   useEffect(() => {
     const saved = loadSavedLocation();
     if (saved) {
       setLocation(saved);
     }
+    setNowMs(Date.now());
     setHydrated(true);
   }, []);
 
@@ -200,12 +173,40 @@ export function StarsTonightApp() {
     }
   }, []);
 
+  // Anchor the active observing night to the live wall clock (not the forecast
+  // fetch timestamp) so a page left open past sunrise rolls over to the new
+  // night automatically and re-fetches cloud data for it.
+  const currentNightStartMs = useMemo(
+    () =>
+      nowMs === null
+        ? null
+        : getNightWindow(new Date(nowMs), location.lat, location.lon).windowStart.getTime(),
+    [nowMs, location.lat, location.lon],
+  );
+  const nightReferenceDate = useMemo(
+    () => (currentNightStartMs === null ? null : new Date(currentNightStartMs + 60_000)),
+    [currentNightStartMs],
+  );
+
+  const displayTimeZone = useMemo(() => resolveLocationTimeZone(location), [location]);
+  const timeZoneShort = useMemo(
+    () => (nightReferenceDate ? formatTimeZoneShort(nightReferenceDate, displayTimeZone) : null),
+    [nightReferenceDate, displayTimeZone],
+  );
+  const timeZoneLabel = useMemo(
+    () =>
+      nightReferenceDate
+        ? formatLocationTimeZoneLabel(nightReferenceDate, displayTimeZone)
+        : displayTimeZone ?? "local time",
+    [nightReferenceDate, displayTimeZone],
+  );
+
   useEffect(() => {
-    if (!hydrated) return;
+    if (!hydrated || currentNightStartMs === null) return;
     const controller = new AbortController();
     void fetchForecast(location.lat, location.lon, controller.signal);
     return () => controller.abort();
-  }, [hydrated, location.lat, location.lon, fetchForecast]);
+  }, [hydrated, location.lat, location.lon, currentNightStartMs, fetchForecast]);
 
   useEffect(() => {
     if (!hydrated) return;
@@ -231,7 +232,9 @@ export function StarsTonightApp() {
 
   // Orbital elements are refreshed once a day. On a page left open, fetch new
   // ones once the loaded copy is more than a day old.
-  const issTleStale = Boolean(issTle && !isIssTleCacheFresh(issTle, new Date(nowMs)));
+  const issTleStale = Boolean(
+    issTle && nowMs !== null && !isIssTleCacheFresh(issTle, new Date(nowMs)),
+  );
   useEffect(() => {
     if (!hydrated || !issTleStale) return;
     const controller = new AbortController();
@@ -244,26 +247,24 @@ export function StarsTonightApp() {
   const forecast = currentForecast?.data ?? null;
   const fetchedAt = currentForecast?.fetchedAt ?? null;
 
-  const referenceDate = useMemo(() => fetchedAt ?? new Date(), [fetchedAt]);
-
   const result = useMemo(() => {
-    if (!forecast) return null;
+    if (!forecast || !nightReferenceDate || nowMs === null) return null;
     return scoreStargazingNight({
       lat: location.lat,
       lon: location.lon,
       lightPollution: location.lightPollution,
       forecast,
-      referenceDate,
+      referenceDate: nightReferenceDate,
       now: new Date(nowMs),
     });
-  }, [forecast, location.lat, location.lon, location.lightPollution, referenceDate, nowMs]);
+  }, [forecast, location.lat, location.lon, location.lightPollution, nightReferenceDate, nowMs]);
   const isScored = Boolean(result && !result.isTooLight && result.forecastComplete);
 
   // Propagate from the current 15-minute step, not from the forecast fetch
   // time, then keep only passes that have not ended yet.
-  const issAnchorMs = issPredictionAnchorMs(nowMs);
+  const issAnchorMs = nowMs === null ? null : issPredictionAnchorMs(nowMs);
   const issPredicted = useMemo(() => {
-    if (!issTle) return [];
+    if (!issTle || issAnchorMs === null) return [];
     return predictVisibleIssPasses({
       tle: issTle,
       lat: location.lat,
@@ -273,24 +274,28 @@ export function StarsTonightApp() {
     });
   }, [issTle, location.lat, location.lon, issAnchorMs]);
   const issPasses = useMemo(
-    () => selectUpcomingIssPasses(issPredicted, nowMs),
+    () => (nowMs === null ? [] : selectUpcomingIssPasses(issPredicted, nowMs)),
     [issPredicted, nowMs],
   );
 
   const constellationsTonight = useMemo(
     () =>
-      getConstellationsForTonight({
-        lat: location.lat,
-        lon: location.lon,
-        referenceDate,
-        twilight: result?.twilight,
-      }),
-    [location.lat, location.lon, referenceDate, result?.twilight],
+      nightReferenceDate
+        ? getConstellationsForTonight({
+            lat: location.lat,
+            lon: location.lon,
+            referenceDate: nightReferenceDate,
+            twilight: result?.twilight,
+          })
+        : null,
+    [location.lat, location.lon, nightReferenceDate, result?.twilight],
   );
 
-  const displayedConstellations = showAllConstellations
-    ? constellationsTonight.allVisible
-    : constellationsTonight.highlights;
+  const displayedConstellations = constellationsTonight
+    ? showAllConstellations
+      ? constellationsTonight.allVisible
+      : constellationsTonight.highlights
+    : [];
 
   const bestWindowHourSet = useMemo(() => {
     const set = new Set<string>();
@@ -325,6 +330,7 @@ export function StarsTonightApp() {
           lat,
           lon,
           lightPollution: prev.lightPollution,
+          timeZone: getBrowserTimeZone(),
         }));
         setSuggestions([]);
         setShowAllConstellations(false);
@@ -377,6 +383,7 @@ export function StarsTonightApp() {
       lat: place.lat,
       lon: place.lon,
       lightPollution: place.suggestedLightPollution,
+      timeZone: place.timeZone,
     });
     setSuggestions([]);
     setShowAllConstellations(false);
@@ -419,9 +426,16 @@ export function StarsTonightApp() {
                   {formatCoords(location.lat, location.lon)}
                 </p>
               </div>
-              {fetchedAt ? (
-                <p className="mb-caption">Updated {formatClock(fetchedAt)}</p>
-              ) : null}
+              <div className="sm:text-right">
+                <p className="mb-caption" data-testid="stars-timezone">
+                  Times in {timeZoneLabel}
+                </p>
+                {fetchedAt ? (
+                  <p className="mb-caption">
+                    Updated {formatClock(fetchedAt, displayTimeZone)} {timeZoneShort}
+                  </p>
+                ) : null}
+              </div>
             </div>
 
             {!result && !forecastError ? (
@@ -488,8 +502,8 @@ export function StarsTonightApp() {
                               : "Best dark window"}
                         </p>
                         <p className="mb-h3 mt-1 text-[var(--mb-ink)]">
-                          {formatClock(new Date(result.bestWindow.startMs))} to{" "}
-                          {formatClock(new Date(result.bestWindow.endMs))}
+                          {formatClock(new Date(result.bestWindow.startMs), displayTimeZone)} to{" "}
+                          {formatClock(new Date(result.bestWindow.endMs), displayTimeZone)}
                         </p>
                       </div>
                       <div className="sm:text-right">
@@ -522,8 +536,9 @@ export function StarsTonightApp() {
 
                 {result.twilight.darkStart && result.twilight.darkEnd && !result.isTooLight ? (
                   <p className="mb-caption mt-4">
-                    Darkest hours tonight: {formatClock(result.twilight.darkStart)} to{" "}
-                    {formatClock(result.twilight.darkEnd)} (
+                    Darkest hours tonight:{" "}
+                    {formatClock(result.twilight.darkStart, displayTimeZone)} to{" "}
+                    {formatClock(result.twilight.darkEnd, displayTimeZone)} {timeZoneShort} (
                     {formatDarkDuration(result.twilight.darkHours)}).
                   </p>
                 ) : null}
@@ -737,14 +752,16 @@ export function StarsTonightApp() {
                 <dl className="mt-4 divide-y divide-[var(--mb-line)] border-y border-[var(--mb-line)]">
                   <div className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-4 py-3.5">
                     <dt className="mb-kicker-muted">Sunset</dt>
-                    <dd className="mb-fact-value">{formatClock(result.twilight.sunset)}</dd>
+                    <dd className="mb-fact-value">
+                      {formatClock(result.twilight.sunset, displayTimeZone)}
+                    </dd>
                   </div>
                   <div className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-4 py-3.5">
                     <dt className="mb-kicker-muted">Dark hours start (sun -12 deg)</dt>
                     <dd className="mb-fact-value">
                       {result.isTooLight
                         ? "Never reaches -12 deg"
-                        : formatClock(result.twilight.darkStart)}
+                        : formatClock(result.twilight.darkStart, displayTimeZone)}
                     </dd>
                   </div>
                   <div className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-4 py-3.5">
@@ -752,12 +769,14 @@ export function StarsTonightApp() {
                     <dd className="mb-fact-value">
                       {result.isTooLight
                         ? "Never reaches -12 deg"
-                        : formatClock(result.twilight.darkEnd)}
+                        : formatClock(result.twilight.darkEnd, displayTimeZone)}
                     </dd>
                   </div>
                   <div className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-4 py-3.5">
                     <dt className="mb-kicker-muted">Sunrise</dt>
-                    <dd className="mb-fact-value">{formatClock(result.twilight.sunrise)}</dd>
+                    <dd className="mb-fact-value">
+                      {formatClock(result.twilight.sunrise, displayTimeZone)}
+                    </dd>
                   </div>
                   <div className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-4 py-3.5">
                     <dt className="mb-kicker-muted">Length of darkness</dt>
@@ -794,7 +813,7 @@ export function StarsTonightApp() {
                         ? "Up all night"
                         : result.moon.alwaysDown
                           ? "Below horizon"
-                          : formatClock(result.moon.rise)}
+                          : formatClock(result.moon.rise, displayTimeZone)}
                     </dd>
                   </div>
                   <div className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-4 py-3.5">
@@ -804,7 +823,7 @@ export function StarsTonightApp() {
                         ? "Up all night"
                         : result.moon.alwaysDown
                           ? "Below horizon"
-                          : formatClock(result.moon.set)}
+                          : formatClock(result.moon.set, displayTimeZone)}
                     </dd>
                   </div>
                   <div className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-4 py-3.5">
@@ -874,18 +893,24 @@ export function StarsTonightApp() {
                 >
                   <div>
                     <p className="mb-fact-value">
-                      {formatPassDayAndClock(new Date(pass.startTimeMs), new Date(nowMs))}
+                      {formatPassDayAndClock(
+                        new Date(pass.startTimeMs),
+                        new Date(nowMs ?? pass.startTimeMs),
+                        displayTimeZone,
+                      )}
                     </p>
                     <p className="mb-caption">
                       Visible for {formatPassDuration(pass.durationSeconds)} (ends{" "}
-                      {formatClock(new Date(pass.endTimeMs))})
+                      {formatClock(new Date(pass.endTimeMs), displayTimeZone)})
                     </p>
                   </div>
                   <div className="grid grid-cols-2 gap-4 sm:contents">
                     <div>
                       <p className="mb-caption sm:hidden">Max height</p>
                       <p className="mb-fact-value">{pass.maxElevationDeg} deg</p>
-                      <p className="mb-caption">Peak at {formatClock(new Date(pass.maxTimeMs))}</p>
+                      <p className="mb-caption">
+                        Peak at {formatClock(new Date(pass.maxTimeMs), displayTimeZone)}
+                      </p>
                     </div>
                     <div className="sm:text-right">
                       <p className="mb-caption sm:hidden">Direction</p>
@@ -904,7 +929,8 @@ export function StarsTonightApp() {
               {issTle.source === "celestrak"
                 ? "CelesTrak GP/TLE"
                 : "ARISS NORAD TLE mirror fallback"}
-              , refreshed {formatClock(new Date(issTle.fetchedAtIso))}).
+              , refreshed {formatClock(new Date(issTle.fetchedAtIso), displayTimeZone)}{" "}
+              {timeZoneShort}).
             </p>
           ) : null}
         </div>
@@ -914,12 +940,17 @@ export function StarsTonightApp() {
         aria-labelledby="constellations-heading"
         className="border-t border-[var(--mb-line)]"
         data-testid="stars-constellations-section"
+        data-night-start={constellationsTonight?.windowStartIso ?? ""}
       >
         <div className="mb-shell mb-section-pad max-w-6xl sm:px-6">
           <h2 id="constellations-heading" className="mb-h2 text-[var(--mb-ink)]">
             What to look for tonight
           </h2>
-          {constellationsTonight.noDarkness ? (
+          {!constellationsTonight ? (
+            <p className="mb-body mt-6" role="status" aria-live="polite">
+              Calculating constellations visible from {location.name}.
+            </p>
+          ) : constellationsTonight.noDarkness ? (
             <p className="mb-prose mt-2">
               The sun stays above the horizon all night at {location.name}, so constellations are
               not visible tonight.
@@ -927,23 +958,25 @@ export function StarsTonightApp() {
           ) : constellationsTonight.isTwilightFallback &&
             constellationsTonight.windowStartMs !== null &&
             constellationsTonight.windowEndMs !== null ? (
-            <p className="mb-prose mt-2">
+            <p className="mb-prose mt-2" data-testid="stars-constellations-window">
               Midsummer twilight at {location.name} (
-              {formatClock(new Date(constellationsTonight.windowStartMs))} to{" "}
-              {formatClock(new Date(constellationsTonight.windowEndMs))}). Only brighter
-              constellations stand out while the sun stays above -12 degrees.
+              {formatClock(new Date(constellationsTonight.windowStartMs), displayTimeZone)} to{" "}
+              {formatClock(new Date(constellationsTonight.windowEndMs), displayTimeZone)}{" "}
+              {timeZoneShort}). Only brighter constellations stand out while the sun stays above
+              -12 degrees.
             </p>
           ) : constellationsTonight.windowStartMs !== null &&
             constellationsTonight.windowEndMs !== null ? (
-            <p className="mb-prose mt-2">
+            <p className="mb-prose mt-2" data-testid="stars-constellations-window">
               Named constellations visible from {location.name} between{" "}
-              {formatClock(new Date(constellationsTonight.windowStartMs))} and{" "}
-              {formatClock(new Date(constellationsTonight.windowEndMs))}. Best time is when each
-              reaches its highest point during tonight&apos;s dark hours.
+              {formatClock(new Date(constellationsTonight.windowStartMs), displayTimeZone)} and{" "}
+              {formatClock(new Date(constellationsTonight.windowEndMs), displayTimeZone)}{" "}
+              {timeZoneShort}. Best time is when each reaches its highest point during
+              tonight&apos;s dark hours.
             </p>
           ) : null}
 
-          {displayedConstellations.length === 0 ? (
+          {!constellationsTonight ? null : displayedConstellations.length === 0 ? (
             <div className="mt-6 border-y border-[var(--mb-line)] py-5">
               <p className="mb-step-title">No constellations visible tonight</p>
               <p className="mb-prose mt-1">
@@ -985,12 +1018,12 @@ export function StarsTonightApp() {
                       <div className="sm:text-right">
                         <p className="mb-caption sm:hidden">Best time</p>
                         <p className="mb-fact-value">
-                          {formatClock(new Date(item.bestTimeMs))}
+                          {formatClock(new Date(item.bestTimeMs), displayTimeZone)}
                         </p>
                         <p className="mb-caption">
                           {item.aboveHorizonAllNight
                             ? "Up all dark window"
-                            : `Visible ${formatClock(new Date(item.visibleFromMs))} to ${formatClock(new Date(item.visibleUntilMs))}`}
+                            : `Visible ${formatClock(new Date(item.visibleFromMs), displayTimeZone)} to ${formatClock(new Date(item.visibleUntilMs), displayTimeZone)}`}
                         </p>
                       </div>
                     </div>
@@ -1068,7 +1101,7 @@ export function StarsTonightApp() {
                       }
                     >
                       <span className="mb-fact-value">
-                        {formatClock(new Date(hour.timestampMs))}
+                        {formatClock(new Date(hour.timestampMs), displayTimeZone)}
                       </span>
                       <span className="mb-fact-value hidden sm:inline">{hour.cloudTotal}%</span>
                       <span className="mb-caption sm:text-sm sm:text-[var(--mb-muted)]">
@@ -1139,6 +1172,7 @@ export function StarsTonightApp() {
                           lat: site.lat,
                           lon: site.lon,
                           lightPollution: "dark_site",
+                          timeZone: site.timeZone,
                         })
                       }
                       className="mb-btn-secondary w-full sm:w-auto"

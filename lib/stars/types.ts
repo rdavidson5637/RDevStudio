@@ -6,6 +6,7 @@ export interface StarLocation {
   lat: number;
   lon: number;
   lightPollution: LightPollutionLevel;
+  timeZone?: string;
 }
 
 export interface DarkSite {
@@ -15,6 +16,7 @@ export interface DarkSite {
   lat: number;
   lon: number;
   note: string;
+  timeZone: string;
 }
 
 export interface DarkSiteWithDistance extends DarkSite {
@@ -47,6 +49,7 @@ export interface OpenMeteoGeocodingResult {
   admin1?: string;
   admin2?: string;
   population?: number;
+  timezone?: string;
 }
 
 export interface OpenMeteoGeocodingResponse {
@@ -60,6 +63,7 @@ export interface PlaceSuggestion {
   lat: number;
   lon: number;
   suggestedLightPollution: LightPollutionLevel;
+  timeZone?: string;
 }
 
 export interface HourlyCloudPoint {
@@ -229,7 +233,9 @@ export interface ConstellationCatalogEntry {
 
 export interface ConstellationCatalogFile {
   source: string;
+  sourceCommit?: string;
   sourceUrls: string[];
+  sourceSha256?: Record<string, string>;
   license: string;
   epoch: string;
   verifiedAtIso: string;

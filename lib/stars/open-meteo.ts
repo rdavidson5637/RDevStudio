@@ -1,3 +1,4 @@
+import { isValidTimeZone } from "./time";
 import type {
   HourlyCloudPoint,
   LightPollutionLevel,
@@ -157,6 +158,7 @@ export function parseGeocodingResponse(data: OpenMeteoGeocodingResponse): PlaceS
       lat: item.latitude,
       lon: item.longitude,
       suggestedLightPollution: suggestLightPollution(item.population),
+      ...(isValidTimeZone(item.timezone) ? { timeZone: item.timezone.trim() } : {}),
     };
   });
 }
