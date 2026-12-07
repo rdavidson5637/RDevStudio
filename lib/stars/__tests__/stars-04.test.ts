@@ -505,6 +505,57 @@ describe("RD-FIX3-06: an open page drops a passed peak at the peak instant, not 
     expect(rendered[0].id).toBe("ursids");
   });
 
+  it("location change at 13:59:50 rearms the peak timer from a fresh clock, not the 13:59:30 tick", () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-12-14T13:59:30Z"));
+
+    // Page computed its list on the last minute tick.
+    const staleNowMs = Date.now();
+    const shown = getUpcomingMeteorShowers({
+      lat: BELFAST.lat,
+      lon: BELFAST.lon,
+      referenceDate: new Date(staleNowMs),
+    }).upcoming;
+    expect(shown.find(isGem2026)?.peakCutoffMs).toBe(Date.parse("2026-12-14T14:00:00Z"));
+
+    // 20 seconds later a location change recomputes and rearms, but React
+    // state still holds the stale tick. The component must pass Date.now().
+    vi.advanceTimersByTime(20_000);
+    expect(new Date(Date.now()).toISOString()).toBe("2026-12-14T13:59:50.000Z");
+
+    // Stale nowMs would schedule a 30.001s delay and fire at 14:00:20.
+    expect(getNextMeteorShowerChangeMs(shown, staleNowMs)! - staleNowMs).toBe(30_001);
+
+    let refreshes = 0;
+    let liveShown = shown;
+    // Same call shape as StarsTonightApp after a location change: delay from
+    // Date.now(), then refresh nowMs; render filter also uses a fresh clock.
+    scheduleMeteorShowerRefresh(shown, Date.now(), () => {
+      refreshes += 1;
+      liveShown = getUpcomingMeteorShowers({
+        lat: BELFAST.lat,
+        lon: BELFAST.lon,
+        referenceDate: new Date(Date.now()),
+      }).upcoming;
+    });
+    expect(vi.getTimerCount()).toBe(1);
+
+    // Peak cutoff is 10s away from the fresh clock, not 30s from the stale tick.
+    vi.advanceTimersByTime(10_000);
+    expect(new Date(Date.now()).toISOString()).toBe("2026-12-14T14:00:00.000Z");
+    expect(refreshes).toBe(0);
+    vi.advanceTimersByTime(1);
+    expect(refreshes).toBe(1);
+    expect(liveShown.some(isGem2026)).toBe(false);
+
+    // By 14:00:10 the render-time filter also drops the peak with no minute tick.
+    vi.advanceTimersByTime(9_999);
+    expect(new Date(Date.now()).toISOString()).toBe("2026-12-14T14:00:10.000Z");
+    expect(
+      selectUnpassedMeteorShowers(shown, Math.max(staleNowMs, Date.now())).some(isGem2026),
+    ).toBe(false);
+  });
+
   it("cancels the pending timer when the page moves on", () => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date("2026-12-14T13:59:30Z"));

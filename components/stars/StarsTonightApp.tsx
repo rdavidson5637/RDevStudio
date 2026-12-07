@@ -372,9 +372,12 @@ export function StarsTonightApp() {
 
   // Wake exactly when the next listed peak passes (or a peak night starts),
   // not on the next minute tick, so a passed peak never lingers on screen.
+  // Measure the delay from Date.now(), not nowMs: a location change can
+  // rearm this effect while nowMs is still the last minute tick (up to ~60s
+  // stale), which would push the timer past the real peak cutoff.
   useEffect(() => {
     if (!meteorShowers || nowMs === null) return;
-    return scheduleMeteorShowerRefresh(meteorShowers.upcoming, nowMs, () =>
+    return scheduleMeteorShowerRefresh(meteorShowers.upcoming, Date.now(), () =>
       setNowMs(Date.now()),
     );
   }, [meteorShowers, nowMs]);
