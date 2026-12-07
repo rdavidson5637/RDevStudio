@@ -19,6 +19,8 @@ import {
 import {
   formatShortUtcDate,
   getUpcomingMeteorShowers,
+  scheduleMeteorShowerRefresh,
+  selectUnpassedMeteorShowers,
 } from "@/lib/stars/meteor-showers";
 import { getPlanetsForTonight } from "@/lib/stars/planets";
 import {
@@ -368,12 +370,26 @@ export function StarsTonightApp() {
     });
   }, [location.lat, location.lon, nowMs]);
 
+  // Wake exactly when the next listed peak passes (or a peak night starts),
+  // not on the next minute tick, so a passed peak never lingers on screen.
+  useEffect(() => {
+    if (!meteorShowers || nowMs === null) return;
+    return scheduleMeteorShowerRefresh(meteorShowers.upcoming, nowMs, () =>
+      setNowMs(Date.now()),
+    );
+  }, [meteorShowers, nowMs]);
+
+  // Re-filter against the real clock at render too, so a render between ticks
+  // (any other state change) never shows a peak that has already passed.
+  const liveShowers =
+    meteorShowers && nowMs !== null
+      ? selectUnpassedMeteorShowers(meteorShowers.upcoming, Math.max(nowMs, Date.now()))
+      : [];
+
   const INITIAL_SHOWER_COUNT = 5;
-  const displayedShowers = meteorShowers
-    ? showAllShowers
-      ? meteorShowers.upcoming
-      : meteorShowers.upcoming.slice(0, INITIAL_SHOWER_COUNT)
-    : [];
+  const displayedShowers = showAllShowers
+    ? liveShowers
+    : liveShowers.slice(0, INITIAL_SHOWER_COUNT);
 
   const bestWindowHourSet = useMemo(() => {
     const set = new Set<string>();
@@ -1486,7 +1502,7 @@ export function StarsTonightApp() {
                 })}
               </div>
 
-              {meteorShowers.upcoming.length > INITIAL_SHOWER_COUNT ? (
+              {liveShowers.length > INITIAL_SHOWER_COUNT ? (
                 <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
                   <button
                     type="button"
@@ -1497,10 +1513,10 @@ export function StarsTonightApp() {
                   >
                     {showAllShowers
                       ? `Show next ${INITIAL_SHOWER_COUNT} upcoming showers`
-                      : `Show all ${meteorShowers.upcoming.length} upcoming showers`}
+                      : `Show all ${liveShowers.length} upcoming showers`}
                   </button>
                   <p className="mb-caption">
-                    Showing {displayedShowers.length} of {meteorShowers.upcoming.length} verified
+                    Showing {displayedShowers.length} of {liveShowers.length} verified
                     upcoming showers ({meteorShowers.verifiedYears.join(" and ")} IMO calendar).
                   </p>
                 </div>

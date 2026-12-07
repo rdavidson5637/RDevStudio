@@ -662,3 +662,55 @@ export function getUpcomingMeteorShowers(params: {
     upcoming,
   };
 }
+
+/**
+ * Drops any shower whose peak cutoff has passed at `nowMs`. The list from
+ * getUpcomingMeteorShowers is computed against the clock at the time it ran,
+ * so an open page re-filters it against the current time before rendering.
+ * Uses the same rule as getUpcomingMeteorShowers: past once now > cutoff.
+ */
+export function selectUnpassedMeteorShowers(
+  upcoming: readonly UpcomingMeteorShower[],
+  nowMs: number,
+): UpcomingMeteorShower[] {
+  return upcoming.filter((shower) => nowMs <= shower.peakCutoffMs);
+}
+
+/**
+ * The next instant after `nowMs` at which the listed showers change: a peak
+ * cutoff passing (cutoff + 1 ms, the first millisecond it counts as past) or a
+ * peak viewing night starting. Returns null when nothing in the list changes.
+ */
+export function getNextMeteorShowerChangeMs(
+  upcoming: readonly UpcomingMeteorShower[],
+  nowMs: number,
+): number | null {
+  let next: number | null = null;
+  for (const shower of upcoming) {
+    for (const candidate of [shower.peakCutoffMs + 1, shower.bestNightStartMs]) {
+      if (candidate > nowMs && (next === null || candidate < next)) {
+        next = candidate;
+      }
+    }
+  }
+  return next;
+}
+
+// setTimeout overflows above 2^31 - 1 ms (about 24.8 days) and fires at once.
+const MAX_TIMEOUT_MS = 2_147_483_647;
+
+/**
+ * Sets one timer for the next meteor shower change in `upcoming` and calls
+ * `onChange` exactly then, so a passed peak leaves the page at its cutoff
+ * instead of on the next minute tick. Returns a cancel function.
+ */
+export function scheduleMeteorShowerRefresh(
+  upcoming: readonly UpcomingMeteorShower[],
+  nowMs: number,
+  onChange: () => void,
+): () => void {
+  const nextMs = getNextMeteorShowerChangeMs(upcoming, nowMs);
+  if (nextMs === null) return () => {};
+  const timer = setTimeout(onChange, Math.min(nextMs - nowMs, MAX_TIMEOUT_MS));
+  return () => clearTimeout(timer);
+}
