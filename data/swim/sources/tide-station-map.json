@@ -1,0 +1,953 @@
+{
+  "_note": "Per-beach tide station and DAERA site mappings carried over unchanged from SWIM-DATA-02 (data/swim/beaches.json at a326ed2). Read by lib/swim/seed-build.ts.",
+  "marineInstituteErddapTides": {
+    "name": "Marine Institute Ireland Tide Predictions (ERDDAP: imiTidePredictionEpa + IMI_TidePrediction_HighLow)",
+    "url": "https://erddap.marine.ie/erddap/tabledap/imiTidePredictionEpa.html",
+    "licence": "CC BY 4.0"
+  },
+  "daeraWaterQuality": {
+    "name": "DAERA NI Bathing Water Quality Feed (ArcGIS Public View FeatureServer)",
+    "url": "https://services-eu1.arcgis.com/kswen6BYexuc1SUk/arcgis/rest/services/Bathing_Water_Monitoring_Points_Public_View_PRD/FeatureServer",
+    "dashboardUrl": "https://daerani.maps.arcgis.com/apps/dashboards/d676449ba9794912aa21ac8904e14cb8",
+    "licence": "UK Open Government Licence v3.0",
+    "bathingSeason": "1 June to 15 September",
+    "fallbackPolicy": "Primary source is the official public DAERA ArcGIS FeatureServer backing the Bathing Water Quality Dashboard. Samples older than 14 days are flagged as out of season or stale and never shown as current. If the feed becomes unavailable, update weekly by hand during the 1 June to 15 September bathing season or show Unknown."
+  },
+  "beaches": {
+    "IEEABWC020_0000_0100": {
+      "erddapTideStationId": "IEEABWC020_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Howth",
+      "daeraSiteId": null
+    },
+    "IEEABWC020_0000_0200": {
+      "erddapTideStationId": "IEEABWC020_0000_0200_MODELLED",
+      "erddapHighLowStationId": "Skerries",
+      "daeraSiteId": null
+    },
+    "IEEABWC020_0000_0300": {
+      "erddapTideStationId": "IEEABWC020_0000_0300_MODELLED",
+      "erddapHighLowStationId": "Skerries",
+      "daeraSiteId": null
+    },
+    "IEEABWC020_0000_0350": {
+      "erddapTideStationId": "IEEABWC020_0000_0350_MODELLED",
+      "erddapHighLowStationId": "Skerries",
+      "daeraSiteId": null
+    },
+    "IEEABWC020_0000_0400": {
+      "erddapTideStationId": "IEEABWC020_0000_0400_MODELLED",
+      "erddapHighLowStationId": "Skerries",
+      "daeraSiteId": null
+    },
+    "IEEABWC020_0000_0500": {
+      "erddapTideStationId": "IEEABWC020_0000_0500_MODELLED",
+      "erddapHighLowStationId": "Skerries",
+      "daeraSiteId": null
+    },
+    "IEEABWC020_0000_0600": {
+      "erddapTideStationId": "IEEABWC020_0000_0600_MODELLED",
+      "erddapHighLowStationId": "Skerries",
+      "daeraSiteId": null
+    },
+    "IEEABWC020_0000_0700": {
+      "erddapTideStationId": "IEEABWC020_0000_0700_MODELLED",
+      "erddapHighLowStationId": "Port_Oriel",
+      "daeraSiteId": null
+    },
+    "IEEABWC070_0000_0100": {
+      "erddapTideStationId": "IEEABWC070_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Howth",
+      "daeraSiteId": null
+    },
+    "IEEABWC070_0000_0200": {
+      "erddapTideStationId": "IEEABWC070_0000_0200_MODELLED",
+      "erddapHighLowStationId": "Howth",
+      "daeraSiteId": null
+    },
+    "IEEABWC070_0000_0500": {
+      "erddapTideStationId": "IEEABWC070_0000_0500_MODELLED",
+      "erddapHighLowStationId": "Howth",
+      "daeraSiteId": null
+    },
+    "IEEABWC090_0000_0040": {
+      "erddapTideStationId": "IEEABWC090_0000_0040_MODELLED",
+      "erddapHighLowStationId": "Bray_Harbour",
+      "daeraSiteId": null
+    },
+    "IEEABWC090_0000_0050": {
+      "erddapTideStationId": "IEEABWC090_0000_0050_MODELLED",
+      "erddapHighLowStationId": "Bray_Harbour",
+      "daeraSiteId": null
+    },
+    "IEEABWC090_0000_0060": {
+      "erddapTideStationId": "IEEABWC090_0000_0060_MODELLED",
+      "erddapHighLowStationId": "Bray_Harbour",
+      "daeraSiteId": null
+    },
+    "IEEABWC090_0000_0100": {
+      "erddapTideStationId": "IEEABWC090_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Dublin_Port",
+      "daeraSiteId": null
+    },
+    "IEEABWC090_0000_0300": {
+      "erddapTideStationId": "IEEABWC090_0000_0300_MODELLED",
+      "erddapHighLowStationId": "Dublin_Port",
+      "daeraSiteId": null
+    },
+    "IEEABWC090_0000_0350": {
+      "erddapTideStationId": "IEEABWC090_0000_0350_MODELLED",
+      "erddapHighLowStationId": "Dublin_Port",
+      "daeraSiteId": null
+    },
+    "IEEABWC090_0000_0400": {
+      "erddapTideStationId": "IEEABWC090_0000_0400_MODELLED",
+      "erddapHighLowStationId": "Dublin_Port",
+      "daeraSiteId": null
+    },
+    "IEEABWC100_0000_0100": {
+      "erddapTideStationId": "IEEABWC100_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Wicklow",
+      "daeraSiteId": null
+    },
+    "IEEABWC100_0000_0200": {
+      "erddapTideStationId": "IEEABWC100_0000_0200_MODELLED",
+      "erddapHighLowStationId": "Bray_Harbour",
+      "daeraSiteId": null
+    },
+    "IEEABWC100_0000_0220": {
+      "erddapTideStationId": "IEEABWC100_0000_0220_MODELLED",
+      "erddapHighLowStationId": "Bray_Harbour",
+      "daeraSiteId": null
+    },
+    "IEEABWC100_0000_0300": {
+      "erddapTideStationId": "IEEABWC100_0000_0300_MODELLED",
+      "erddapHighLowStationId": "Bray_Harbour",
+      "daeraSiteId": null
+    },
+    "IEEABWC100_0000_0400": {
+      "erddapTideStationId": "IEEABWC100_0000_0400_MODELLED",
+      "erddapHighLowStationId": "Bray_Harbour",
+      "daeraSiteId": null
+    },
+    "IEEABWC100_0000_0450": {
+      "erddapTideStationId": "IEEABWC100_0000_0450_MODELLED",
+      "erddapHighLowStationId": "Bray_Harbour",
+      "daeraSiteId": null
+    },
+    "IEEABWC140_0000_0100": {
+      "erddapTideStationId": "IEEABWC140_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Arklow",
+      "daeraSiteId": null
+    },
+    "IEEABWC140_0000_0200": {
+      "erddapTideStationId": "IEEABWC140_0000_0200_MODELLED",
+      "erddapHighLowStationId": "Arklow",
+      "daeraSiteId": null
+    },
+    "IEEABWC140_0000_0300": {
+      "erddapTideStationId": "IEEABWC140_0000_0300_MODELLED",
+      "erddapHighLowStationId": "Arklow",
+      "daeraSiteId": null
+    },
+    "IEEABWL07_274_0100": {
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": null
+    },
+    "IENBBWC025_0000_0100": {
+      "erddapTideStationId": "IENBBWC025_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Port_Oriel",
+      "daeraSiteId": null
+    },
+    "IENBBWC025_0000_0200": {
+      "erddapTideStationId": "IENBBWC025_0000_0200_MODELLED",
+      "erddapHighLowStationId": "Port_Oriel",
+      "daeraSiteId": null
+    },
+    "IENBBWC025_0000_0300": {
+      "erddapTideStationId": "IENBBWC025_0000_0300_MODELLED",
+      "erddapHighLowStationId": "Port_Oriel",
+      "daeraSiteId": null
+    },
+    "IENBBWC040_0000_0100": {
+      "erddapTideStationId": "IENBBWC040_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Port_Oriel",
+      "daeraSiteId": null
+    },
+    "IENWBWC010_0000_0100": {
+      "erddapTideStationId": "IENWBWC010_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Killybegs",
+      "daeraSiteId": null
+    },
+    "IENWBWC010_0000_0200": {
+      "erddapTideStationId": "IENWBWC010_0000_0200_MODELLED",
+      "erddapHighLowStationId": "Killybegs",
+      "daeraSiteId": null
+    },
+    "IENWBWC010_0000_0300": {
+      "erddapTideStationId": "IENWBWC010_0000_0300_MODELLED",
+      "erddapHighLowStationId": "Sligo",
+      "daeraSiteId": null
+    },
+    "IENWBWC020_0000_0100": {
+      "erddapTideStationId": "IENWBWC020_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Killybegs",
+      "daeraSiteId": null
+    },
+    "IENWBWC070_0000_0100": {
+      "erddapTideStationId": "IENWBWC070_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Killybegs",
+      "daeraSiteId": null
+    },
+    "IENWBWC100_0000_0100": {
+      "erddapTideStationId": "IENWBWC100_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Buncranna",
+      "daeraSiteId": null
+    },
+    "IENWBWC100_0000_0200": {
+      "erddapTideStationId": "IENWBWC100_0000_0200_MODELLED",
+      "erddapHighLowStationId": "Tory_Island",
+      "daeraSiteId": null
+    },
+    "IENWBWC100_0000_0300": {
+      "erddapTideStationId": "IENWBWC100_0000_0300_MODELLED",
+      "erddapHighLowStationId": "Tory_Island",
+      "daeraSiteId": null
+    },
+    "IENWBWC120_0000_0100": {
+      "erddapTideStationId": "IENWBWC120_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Aranmore",
+      "daeraSiteId": null
+    },
+    "IENWBWC120_0000_0200": {
+      "erddapTideStationId": "IENWBWC120_0000_0200_MODELLED",
+      "erddapHighLowStationId": "Aranmore",
+      "daeraSiteId": null
+    },
+    "IENWBWC160_0000_0100": {
+      "erddapTideStationId": "IENWBWC160_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Aranmore",
+      "daeraSiteId": null
+    },
+    "IENWBWC160_0000_0200": {
+      "erddapTideStationId": "IENWBWC160_0000_0200_MODELLED",
+      "erddapHighLowStationId": "Aranmore",
+      "daeraSiteId": null
+    },
+    "IENWBWC190_0000_0100": {
+      "erddapTideStationId": "IENWBWC190_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Tory_Island",
+      "daeraSiteId": null
+    },
+    "IENWBWC190_0000_0200": {
+      "erddapTideStationId": "IENWBWC190_0000_0200_MODELLED",
+      "erddapHighLowStationId": "Tory_Island",
+      "daeraSiteId": null
+    },
+    "IENWBWC190_0000_0300": {
+      "erddapTideStationId": "IENWBWC190_0000_0300_MODELLED",
+      "erddapHighLowStationId": "Tory_Island",
+      "daeraSiteId": null
+    },
+    "IENWBWC190_0000_0400": {
+      "erddapTideStationId": "IENWBWC190_0000_0400_MODELLED",
+      "erddapHighLowStationId": "Tory_Island",
+      "daeraSiteId": null
+    },
+    "IENWBWC220_0000_0100": {
+      "erddapTideStationId": "IENWBWC220_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Buncranna",
+      "daeraSiteId": null
+    },
+    "IENWBWC220_0000_0200": {
+      "erddapTideStationId": "IENWBWC220_0000_0200_MODELLED",
+      "erddapHighLowStationId": "Buncranna",
+      "daeraSiteId": null
+    },
+    "IENWBWC220_0000_0300": {
+      "erddapTideStationId": "IENWBWC220_0000_0300_MODELLED",
+      "erddapHighLowStationId": "Buncranna",
+      "daeraSiteId": null
+    },
+    "IENWBWC230_0000_0100": {
+      "erddapTideStationId": "IENWBWC230_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Malin_Head",
+      "daeraSiteId": null
+    },
+    "IENWBWC230_0000_0200": {
+      "erddapTideStationId": "IENWBWC230_0000_0200_MODELLED",
+      "erddapHighLowStationId": "Malin_Head",
+      "daeraSiteId": null
+    },
+    "IENWBWT220_0400_0100": {
+      "erddapTideStationId": "IENWBWT220_0400_0100_MODELLED",
+      "erddapHighLowStationId": "Buncranna",
+      "daeraSiteId": null
+    },
+    "IESEBWC010_0000_0100": {
+      "erddapTideStationId": "IESEBWC010_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Rosslare",
+      "daeraSiteId": null
+    },
+    "IESEBWC010_0000_0200": {
+      "erddapTideStationId": "IESEBWC010_0000_0200_MODELLED",
+      "erddapHighLowStationId": "Wexford",
+      "daeraSiteId": null
+    },
+    "IESEBWC010_0000_0250": {
+      "erddapTideStationId": "IESEBWC010_0000_0250_MODELLED",
+      "erddapHighLowStationId": "Wexford",
+      "daeraSiteId": null
+    },
+    "IESEBWC010_0000_0300": {
+      "erddapTideStationId": "IESEBWC010_0000_0300_MODELLED",
+      "erddapHighLowStationId": "Wexford",
+      "daeraSiteId": null
+    },
+    "IESEBWC010_0000_0400": {
+      "erddapTideStationId": "IESEBWC010_0000_0400_MODELLED",
+      "erddapHighLowStationId": "Arklow",
+      "daeraSiteId": null
+    },
+    "IESEBWC010_0000_0500": {
+      "erddapTideStationId": "IESEBWC010_0000_0500_MODELLED",
+      "erddapHighLowStationId": "Arklow",
+      "daeraSiteId": null
+    },
+    "IESEBWC050_0000_0100": {
+      "erddapTideStationId": "IESEBWC050_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Dungarvan",
+      "daeraSiteId": null
+    },
+    "IESEBWC050_0000_0200": {
+      "erddapTideStationId": "IESEBWC050_0000_0200_MODELLED",
+      "erddapHighLowStationId": "Dungarvan",
+      "daeraSiteId": null
+    },
+    "IESEBWC050_0000_0235": {
+      "erddapTideStationId": "IESEBWC050_0000_0235_MODELLED",
+      "erddapHighLowStationId": "Dunmore",
+      "daeraSiteId": null
+    },
+    "IESEBWC050_0000_0300": {
+      "erddapTideStationId": "IESEBWC050_0000_0300_MODELLED",
+      "erddapHighLowStationId": "Rosslare",
+      "daeraSiteId": null
+    },
+    "IESEBWC100_0000_0100": {
+      "erddapTideStationId": "IESEBWC100_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Dunmore",
+      "daeraSiteId": null
+    },
+    "IESEBWC100_0000_0200": {
+      "erddapTideStationId": "IESEBWC100_0000_0200_MODELLED",
+      "erddapHighLowStationId": "Dunmore",
+      "daeraSiteId": null
+    },
+    "IESEBWC110_0000_0100": {
+      "erddapTideStationId": "IESEBWC110_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Dunmore",
+      "daeraSiteId": null
+    },
+    "IESEBWC140_0000_0100": {
+      "erddapTideStationId": "IESEBWC140_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Dungarvan",
+      "daeraSiteId": null
+    },
+    "IESEBWT100_0100_0100": {
+      "erddapTideStationId": "IESEBWT100_0100_0100_MODELLED",
+      "erddapHighLowStationId": "Dunmore",
+      "daeraSiteId": null
+    },
+    "IESHBWC040_0000_0100": {
+      "erddapTideStationId": "IESHBWC040_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Fenit",
+      "daeraSiteId": null
+    },
+    "IESHBWC040_0000_0200": {
+      "erddapTideStationId": "IESHBWC040_0000_0200_MODELLED",
+      "erddapHighLowStationId": "Fenit",
+      "daeraSiteId": null
+    },
+    "IESHBWC040_0000_0250": {
+      "erddapTideStationId": "IESHBWC040_0000_0250_MODELLED",
+      "erddapHighLowStationId": "Fenit",
+      "daeraSiteId": null
+    },
+    "IESHBWC040_0000_0300": {
+      "erddapTideStationId": "IESHBWC040_0000_0300_MODELLED",
+      "erddapHighLowStationId": "Fenit",
+      "daeraSiteId": null
+    },
+    "IESHBWC040_0000_0400": {
+      "erddapTideStationId": "IESHBWC040_0000_0400_MODELLED",
+      "erddapHighLowStationId": "Fenit",
+      "daeraSiteId": null
+    },
+    "IESHBWC060_0000_0050": {
+      "erddapTideStationId": "IESHBWC060_0000_0050_MODELLED",
+      "erddapHighLowStationId": "Carrigaholt",
+      "daeraSiteId": null
+    },
+    "IESHBWC060_0000_0100": {
+      "erddapTideStationId": "IESHBWC060_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Kilrush",
+      "daeraSiteId": null
+    },
+    "IESHBWC060_0000_0200": {
+      "erddapTideStationId": "IESHBWC060_0000_0200_MODELLED",
+      "erddapHighLowStationId": "Carrigaholt",
+      "daeraSiteId": null
+    },
+    "IESHBWC060_0000_0300": {
+      "erddapTideStationId": "IESHBWC060_0000_0300_MODELLED",
+      "erddapHighLowStationId": "Carrigaholt",
+      "daeraSiteId": null
+    },
+    "IESHBWC070_0000_0100": {
+      "erddapTideStationId": "IESHBWC070_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Galway",
+      "daeraSiteId": null
+    },
+    "IESHBWC070_0000_0200": {
+      "erddapTideStationId": "IESHBWC070_0000_0200_MODELLED",
+      "erddapHighLowStationId": "Lahinch",
+      "daeraSiteId": null
+    },
+    "IESHBWC070_0000_0300": {
+      "erddapTideStationId": "IESHBWC070_0000_0300_MODELLED",
+      "erddapHighLowStationId": "Lahinch",
+      "daeraSiteId": null
+    },
+    "IESHBWC070_0000_0330": {
+      "erddapTideStationId": "IESHBWC070_0000_0330_MODELLED",
+      "erddapHighLowStationId": "Lahinch",
+      "daeraSiteId": null
+    },
+    "IESHBWC070_0000_0350": {
+      "erddapTideStationId": "IESHBWC070_0000_0350_MODELLED",
+      "erddapHighLowStationId": "Lahinch",
+      "daeraSiteId": null
+    },
+    "IESHBWC070_0000_0400": {
+      "erddapTideStationId": "IESHBWC070_0000_0400_MODELLED",
+      "erddapHighLowStationId": "Carrigaholt",
+      "daeraSiteId": null
+    },
+    "IESHBWC080_0000_0100": {
+      "erddapTideStationId": "IESHBWC080_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Kilrush",
+      "daeraSiteId": null
+    },
+    "IESHBWC100_0000_0100": {
+      "erddapTideStationId": "IESHBWC100_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Lahinch",
+      "daeraSiteId": null
+    },
+    "IESHBWL25_188_0100": {
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": null
+    },
+    "IESHBWL25_191a_0100": {
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": null
+    },
+    "IESHBWL25_191a_0190": {
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": null
+    },
+    "IESHBWL25_191a_0200": {
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": null
+    },
+    "IESHBWL25_191a_0300": {
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": null
+    },
+    "IESHBWL26_624_0100": {
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": null
+    },
+    "IESHBWL26_703_0100": {
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": null
+    },
+    "IESHBWL27_72_0100": {
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": null
+    },
+    "IESWBWC010_0000_0100": {
+      "erddapTideStationId": "IESWBWC010_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Union_Hall",
+      "daeraSiteId": null
+    },
+    "IESWBWC020_0000_0100": {
+      "erddapTideStationId": "IESWBWC020_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Ballycotton",
+      "daeraSiteId": null
+    },
+    "IESWBWC020_0000_0200": {
+      "erddapTideStationId": "IESWBWC020_0000_0200_MODELLED",
+      "erddapHighLowStationId": "Ballycotton",
+      "daeraSiteId": null
+    },
+    "IESWBWC020_0000_0300": {
+      "erddapTideStationId": "IESWBWC020_0000_0300_MODELLED",
+      "erddapHighLowStationId": "Ballycotton",
+      "daeraSiteId": null
+    },
+    "IESWBWC040_0000_0100": {
+      "erddapTideStationId": "IESWBWC040_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Ballycotton",
+      "daeraSiteId": null
+    },
+    "IESWBWC050_0000_0100": {
+      "erddapTideStationId": "IESWBWC050_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Crosshaven",
+      "daeraSiteId": null
+    },
+    "IESWBWC090_0000_0200": {
+      "erddapTideStationId": "IESWBWC090_0000_0200_MODELLED",
+      "erddapHighLowStationId": "Kinsale",
+      "daeraSiteId": null
+    },
+    "IESWBWC090_0000_0300": {
+      "erddapTideStationId": "IESWBWC090_0000_0300_MODELLED",
+      "erddapHighLowStationId": "Kinsale",
+      "daeraSiteId": null
+    },
+    "IESWBWC100_0000_0100": {
+      "erddapTideStationId": "IESWBWC100_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Union_Hall",
+      "daeraSiteId": null
+    },
+    "IESWBWC100_0000_0150": {
+      "erddapTideStationId": "IESWBWC100_0000_0150_MODELLED",
+      "erddapHighLowStationId": "Union_Hall",
+      "daeraSiteId": null
+    },
+    "IESWBWC110_0000_0100": {
+      "erddapTideStationId": "IESWBWC110_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Union_Hall",
+      "daeraSiteId": null
+    },
+    "IESWBWC110_0000_0200": {
+      "erddapTideStationId": "IESWBWC110_0000_0200_MODELLED",
+      "erddapHighLowStationId": "Union_Hall",
+      "daeraSiteId": null
+    },
+    "IESWBWC150_0000_0100": {
+      "erddapTideStationId": "IESWBWC150_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Castletownbere",
+      "daeraSiteId": null
+    },
+    "IESWBWC150_0000_0200": {
+      "erddapTideStationId": "IESWBWC150_0000_0200_MODELLED",
+      "erddapHighLowStationId": "Castletownbere",
+      "daeraSiteId": null
+    },
+    "IESWBWC200_0000_0100": {
+      "erddapTideStationId": "IESWBWC200_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Castletownbere",
+      "daeraSiteId": null
+    },
+    "IESWBWC200_0000_0200": {
+      "erddapTideStationId": "IESWBWC200_0000_0200_MODELLED",
+      "erddapHighLowStationId": "Castletownbere",
+      "daeraSiteId": null
+    },
+    "IESWBWC220_0000_0100": {
+      "erddapTideStationId": "IESWBWC220_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Dingle",
+      "daeraSiteId": null
+    },
+    "IESWBWC230_0000_0100": {
+      "erddapTideStationId": "IESWBWC230_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Dingle",
+      "daeraSiteId": null
+    },
+    "IESWBWC230_0000_0200": {
+      "erddapTideStationId": "IESWBWC230_0000_0200_MODELLED",
+      "erddapHighLowStationId": "Fenit",
+      "daeraSiteId": null
+    },
+    "IESWBWC230_0000_0300": {
+      "erddapTideStationId": "IESWBWC230_0000_0300_MODELLED",
+      "erddapHighLowStationId": "Dingle",
+      "daeraSiteId": null
+    },
+    "IESWBWC230_0000_0400": {
+      "erddapTideStationId": "IESWBWC230_0000_0400_MODELLED",
+      "erddapHighLowStationId": "Dingle",
+      "daeraSiteId": null
+    },
+    "IESWBWC230_0000_0500": {
+      "erddapTideStationId": "IESWBWC230_0000_0500_MODELLED",
+      "erddapHighLowStationId": "Dingle",
+      "daeraSiteId": null
+    },
+    "IEWEBWC010_0000_0040": {
+      "erddapTideStationId": "IEWEBWC010_0000_0040_MODELLED",
+      "erddapHighLowStationId": "Letterfrack",
+      "daeraSiteId": null
+    },
+    "IEWEBWC010_0000_0100": {
+      "erddapTideStationId": "IEWEBWC010_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Rossaveel",
+      "daeraSiteId": null
+    },
+    "IEWEBWC010_0000_0200": {
+      "erddapTideStationId": "IEWEBWC010_0000_0200_MODELLED",
+      "erddapHighLowStationId": "Inishmore",
+      "daeraSiteId": null
+    },
+    "IEWEBWC010_0000_0250": {
+      "erddapTideStationId": "IEWEBWC010_0000_0250_MODELLED",
+      "erddapHighLowStationId": "Inishmore",
+      "daeraSiteId": null
+    },
+    "IEWEBWC010_0000_0300": {
+      "erddapTideStationId": "IEWEBWC010_0000_0300_MODELLED",
+      "erddapHighLowStationId": "Rossaveel",
+      "daeraSiteId": null
+    },
+    "IEWEBWC010_0000_0400": {
+      "erddapTideStationId": "IEWEBWC010_0000_0400_MODELLED",
+      "erddapHighLowStationId": "Galway",
+      "daeraSiteId": null
+    },
+    "IEWEBWC100_0000_0100": {
+      "erddapTideStationId": "IEWEBWC100_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Galway",
+      "daeraSiteId": null
+    },
+    "IEWEBWC110_0000_0100": {
+      "erddapTideStationId": "IEWEBWC110_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Galway",
+      "daeraSiteId": null
+    },
+    "IEWEBWC160_0000_0100": {
+      "erddapTideStationId": "IEWEBWC160_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Galway",
+      "daeraSiteId": null
+    },
+    "IEWEBWC170_0000_0010": {
+      "erddapTideStationId": "IEWEBWC170_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Galway",
+      "daeraSiteId": null
+    },
+    "IEWEBWC170_0000_0100": {
+      "erddapTideStationId": "IEWEBWC170_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Galway",
+      "daeraSiteId": null
+    },
+    "IEWEBWC170_0000_0200": {
+      "erddapTideStationId": "IEWEBWC170_0000_0200_MODELLED",
+      "erddapHighLowStationId": "Galway",
+      "daeraSiteId": null
+    },
+    "IEWEBWC200_0000_0100": {
+      "erddapTideStationId": "IEWEBWC200_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Rossaveel",
+      "daeraSiteId": null
+    },
+    "IEWEBWC230_0000_0100": {
+      "erddapTideStationId": "IEWEBWC230_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Letterfrack",
+      "daeraSiteId": null
+    },
+    "IEWEBWC250_0000_0100": {
+      "erddapTideStationId": "IEWEBWC250_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Achill_Island",
+      "daeraSiteId": null
+    },
+    "IEWEBWC250_0000_0200": {
+      "erddapTideStationId": "IEWEBWC250_0000_0200_MODELLED",
+      "erddapHighLowStationId": "Achill_Island",
+      "daeraSiteId": null
+    },
+    "IEWEBWC250_0000_0300": {
+      "erddapTideStationId": "IEWEBWC250_0000_0300_MODELLED",
+      "erddapHighLowStationId": "Achill_Island",
+      "daeraSiteId": null
+    },
+    "IEWEBWC250_0000_0350": {
+      "erddapTideStationId": "IEWEBWC250_0000_0350_MODELLED",
+      "erddapHighLowStationId": "Roonagh",
+      "daeraSiteId": null
+    },
+    "IEWEBWC340_0000_0100": {
+      "erddapTideStationId": "IEWEBWC340_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Clare_Island",
+      "daeraSiteId": null
+    },
+    "IEWEBWC340_0000_0200": {
+      "erddapTideStationId": "IEWEBWC340_0000_0200_MODELLED",
+      "erddapHighLowStationId": "Clare_Island",
+      "daeraSiteId": null
+    },
+    "IEWEBWC340_0000_0300": {
+      "erddapTideStationId": "IEWEBWC340_0000_0300_MODELLED",
+      "erddapHighLowStationId": "Roonagh",
+      "daeraSiteId": null
+    },
+    "IEWEBWC340_0000_0400": {
+      "erddapTideStationId": "IEWEBWC340_0000_0400_MODELLED",
+      "erddapHighLowStationId": "Roonagh",
+      "daeraSiteId": null
+    },
+    "IEWEBWC350_0000_0100": {
+      "erddapTideStationId": "IEWEBWC350_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Roonagh",
+      "daeraSiteId": null
+    },
+    "IEWEBWC360_0000_0100": {
+      "erddapTideStationId": "IEWEBWC360_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Ballyglass",
+      "daeraSiteId": null
+    },
+    "IEWEBWC360_0000_0200": {
+      "erddapTideStationId": "IEWEBWC360_0000_0200_MODELLED",
+      "erddapHighLowStationId": "Ballyglass",
+      "daeraSiteId": null
+    },
+    "IEWEBWC360_0000_0300": {
+      "erddapTideStationId": "IEWEBWC360_0000_0300_MODELLED",
+      "erddapHighLowStationId": "Achill_Island",
+      "daeraSiteId": null
+    },
+    "IEWEBWC360_0000_0400": {
+      "erddapTideStationId": "IEWEBWC360_0000_0400_MODELLED",
+      "erddapHighLowStationId": "Achill_Island",
+      "daeraSiteId": null
+    },
+    "IEWEBWC360_0000_0500": {
+      "erddapTideStationId": "IEWEBWC360_0000_0500_MODELLED",
+      "erddapHighLowStationId": "Ballyglass",
+      "daeraSiteId": null
+    },
+    "IEWEBWC400_0000_0100": {
+      "erddapTideStationId": "IEWEBWC400_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Ballyglass",
+      "daeraSiteId": null
+    },
+    "IEWEBWC420_0000_0100": {
+      "erddapTideStationId": "IEWEBWC420_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Sligo",
+      "daeraSiteId": null
+    },
+    "IEWEBWC420_0000_0200": {
+      "erddapTideStationId": "IEWEBWC420_0000_0200_MODELLED",
+      "erddapHighLowStationId": "Sligo",
+      "daeraSiteId": null
+    },
+    "IEWEBWC430_0000_0100": {
+      "erddapTideStationId": "IEWEBWC430_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Sligo",
+      "daeraSiteId": null
+    },
+    "IEWEBWC450_0000_0100": {
+      "erddapTideStationId": "IEWEBWC450_0000_0100_MODELLED",
+      "erddapHighLowStationId": "Sligo",
+      "daeraSiteId": null
+    },
+    "IEWEBWC450_0000_0200": {
+      "erddapTideStationId": "IEWEBWC450_0000_0200_MODELLED",
+      "erddapHighLowStationId": "Sligo",
+      "daeraSiteId": null
+    },
+    "IEWEBWL29_194_0100": {
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": null
+    },
+    "IEWEBWT170_0700_0100": {
+      "erddapTideStationId": "IEWEBWT170_0700_0100_MODELLED",
+      "erddapHighLowStationId": "Galway",
+      "daeraSiteId": null
+    },
+    "IEWEBWT170_0700_0200": {
+      "erddapTideStationId": "IEWEBWT170_0700_0200_MODELLED",
+      "erddapHighLowStationId": "Galway",
+      "daeraSiteId": null
+    },
+    "IEWEBWT180_0100_0100": {
+      "erddapTideStationId": "IEWEBWT180_0100_0100_MODELLED",
+      "erddapHighLowStationId": "Rossaveel",
+      "daeraSiteId": null
+    },
+    "daera-ballycastle": {
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": 30061
+    },
+    "daera-ballygalley": {
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": 30182
+    },
+    "daera-ballyholme": {
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": 30109
+    },
+    "daera-ballyhornan": {
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": 30185
+    },
+    "daera-ballywalter": {
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": 30127
+    },
+    "daera-brompton-bay": {
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": 30202
+    },
+    "daera-browns-bay": {
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": 30095
+    },
+    "daera-carnlough": {
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": 30082
+    },
+    "daera-castlerock": {
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": 30015
+    },
+    "daera-cloughey": {
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": 30186
+    },
+    "daera-cranfield": {
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": 30173
+    },
+    "daera-crawfordsburn": {
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": 30103
+    },
+    "daera-cushendall": {
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": 30195
+    },
+    "daera-donaghadee": {
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": 30205
+    },
+    "daera-downhill": {
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": 30010
+    },
+    "daera-drains-bay": {
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": 30197
+    },
+    "daera-groomsport": {
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": 30115
+    },
+    "daera-helens-bay": {
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": 30099
+    },
+    "daera-kilclief": {
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": 30187
+    },
+    "daera-magilligan": {
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": 30003
+    },
+    "daera-millisle": {
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": 30119
+    },
+    "daera-murlough": {
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": 30157
+    },
+    "daera-newcastle": {
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": 30151
+    },
+    "daera-portballintrae-salmon-rock": {
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": 30184
+    },
+    "daera-portmuck": {
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": 30200
+    },
+    "daera-portrush-curran-strand": {
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": 30047
+    },
+    "daera-portrush-mill": {
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": 30045
+    },
+    "daera-portrush-whiterocks": {
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": 30052
+    },
+    "daera-portstewart": {
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": 30039
+    },
+    "daera-reas-wood": {
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": 30203
+    },
+    "daera-tyrella": {
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": 30141
+    },
+    "daera-warrenpoint": {
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": 30206
+    },
+    "daera-waterfoot": {
+      "erddapTideStationId": null,
+      "erddapHighLowStationId": null,
+      "daeraSiteId": 30074
+    }
+  }
+}

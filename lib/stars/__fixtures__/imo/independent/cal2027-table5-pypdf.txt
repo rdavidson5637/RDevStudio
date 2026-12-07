@@ -1,0 +1,22 @@
+# Independent extract of IMO 2027 Meteor Shower Calendar, Table 5 (13 catalog rows only)
+# Source: International Meteor Organization (IMO) - www.imo.net
+# URL: https://www.imo.net/files/meteor-shower/cal2027.pdf
+# Captured: 2026-12-07T15:10:11Z
+# PDF bytes: 837985
+# PDF sha256: 9e6b9a1609fb89ebb8571756b15670b2ccf22e64ed22ae999ff604705d773eec
+# Tool: pypdf 5.1.0 PdfReader.pages[24].extract_text(), rows copied unchanged
+# PDF page: 25
+
+Quadrantids (010 QUA) Dec 28–Jan 12 Jan 04 283 .◦15 230 ◦ +49◦ 41 2.1 80+
+April Lyrids (006 LYR) Apr 14–Apr 30 Apr 23 32 .◦32 271 ◦ +34◦ 49 2.1 18
+η-Aquariids (031 ETA) Apr 19–May 28 May 06 45 .◦5 338 ◦ −01◦ 66 2.4 50
+S. δ-Aquariids (005 SDA) Jul 12–Aug 23 Jul 31 128 ◦ 340◦ −16◦ 41 2.5 25
+α-Capricornids (001 CAP) Jul 03–Aug 15 Jul 31 128 ◦ 307◦ −10◦ 23 2.5 5
+Perseids (007 PER) Jul 17–Aug 24 Aug 13 140 .◦0 48 ◦ +58◦ 59 2.2 110+
+Draconids (009 DRA) Oct 06–Oct 10 Oct 09 195 .◦4 263 ◦ +56◦ 20 2.6 5
+Orionids (008 ORI) Oct 02–Nov 07 Oct 22 208 ◦ 95◦ +16◦ 66 2.5 20
+S. Taurids (002 STA) Sep 20–Nov 20 Nov 06 223 ◦ 52◦ +15◦ 27 2.3 7
+N. Taurids (017 NTA) Oct 20–Dec 10 Nov 13 230 ◦ 58◦ +22◦ 29 2.3 5
+Leonids (013 LEO) Nov 06–Nov 30 Nov 18 235 .◦27 152 ◦ +22◦ 71 2.5 15+
+Geminids (004 GEM) Dec 04–Dec 20 Dec 14 262 .◦2 112 ◦ +33◦ 35 2.6 150
+Ursids (015 URS) Dec 17–Dec 26 Dec 23 270 .◦7 217 ◦ +76◦ 33 2.8 10

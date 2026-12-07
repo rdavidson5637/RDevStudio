@@ -3,8 +3,10 @@ import { createPageMetadata } from "@/lib/metadata";
 
 export const metadata = createPageMetadata({
   title: "Quiz Builder",
-  description: "Draft quiz questions and host with Pub Quiz.",
+  description:
+    "Draft multiple-choice quiz questions in your browser, export as JSON, and host a live multiplayer night with Pub Quiz. Free, no sign-up.",
   path: "/interactive/quiz-builder",
+  useRouteOgImage: true,
 });
 
 export default function Page() {

@@ -9,6 +9,7 @@ export const metadata: Metadata = {
     title: "Gradient Generator",
     description: "Build CSS and Tailwind gradients with live preview.",
     path: "/toolkit/gradient-generator",
+    useRouteOgImage: true,
   }),
   robots: { index: false, follow: false },
 };

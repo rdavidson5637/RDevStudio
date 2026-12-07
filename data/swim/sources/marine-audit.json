@@ -1,0 +1,4220 @@
+{
+  "note": "Open-Meteo Marine current values for every designated site with cell_selection=sea, keyed by seed beach id. Recaptured in RD-FIX-03 because the SWIM-DATA-01 audit file (/tmp/marine-audit-187.json) was not kept.",
+  "startedAt": "2026-12-07T10:29:33.743Z",
+  "checkedAt": "2026-12-07T10:30:07.257Z",
+  "fields": [
+    "wave_height",
+    "wave_direction",
+    "wave_period",
+    "swell_wave_height",
+    "swell_wave_direction",
+    "swell_wave_period",
+    "sea_surface_temperature"
+  ],
+  "siteCount": 187,
+  "allFieldsPopulatedCount": 176,
+  "perBeach": [
+    {
+      "id": "IEWEBWL29_194_0100",
+      "waterType": "lake",
+      "lat": 53.185907,
+      "lon": -8.563229,
+      "grid": {
+        "lat": 53.208336,
+        "lon": -8.5416565
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": null,
+        "wave_direction": null,
+        "wave_period": null,
+        "swell_wave_height": null,
+        "swell_wave_direction": null,
+        "swell_wave_period": null,
+        "sea_surface_temperature": null
+      },
+      "missingFields": [
+        "wave_height",
+        "wave_direction",
+        "wave_period",
+        "swell_wave_height",
+        "swell_wave_direction",
+        "swell_wave_period",
+        "sea_surface_temperature"
+      ],
+      "error": null
+    },
+    {
+      "id": "IESWBWC090_0000_0300",
+      "waterType": "coastal",
+      "lat": 51.640106,
+      "lon": -8.569455,
+      "grid": {
+        "lat": 51.625008,
+        "lon": -8.5416565
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 1.04,
+        "wave_direction": 197,
+        "wave_period": 5.95,
+        "swell_wave_height": 0.58,
+        "swell_wave_direction": 219,
+        "swell_wave_period": 4.75,
+        "sea_surface_temperature": 11.9
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IESWBWC040_0000_0100",
+      "waterType": "coastal",
+      "lat": 51.857749,
+      "lon": -8.002322,
+      "grid": {
+        "lat": 51.791664,
+        "lon": -8.0416565
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.92,
+        "wave_direction": 182,
+        "wave_period": 5.3,
+        "swell_wave_height": 0.52,
+        "swell_wave_direction": 205,
+        "swell_wave_period": 4.45,
+        "sea_surface_temperature": 11.8
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IESEBWC010_0000_0500",
+      "waterType": "coastal",
+      "lat": 52.680215,
+      "lon": -6.200983,
+      "grid": {
+        "lat": 52.625008,
+        "lon": -6.2083282
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.48,
+        "wave_direction": 161,
+        "wave_period": 3.7,
+        "swell_wave_height": 0.34,
+        "swell_wave_direction": 177,
+        "swell_wave_period": 3.5,
+        "sea_surface_temperature": 10.7
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IESEBWC010_0000_0300",
+      "waterType": "coastal",
+      "lat": 52.513727,
+      "lon": -6.238081,
+      "grid": {
+        "lat": 52.541664,
+        "lon": -6.2083282
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.56,
+        "wave_direction": 169,
+        "wave_period": 3.75,
+        "swell_wave_height": 0.36,
+        "swell_wave_direction": 177,
+        "swell_wave_period": 3.5,
+        "sea_surface_temperature": 11.2
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IENBBWC025_0000_0300",
+      "waterType": "coastal",
+      "lat": 53.827047,
+      "lon": -6.25743,
+      "grid": {
+        "lat": 53.791664,
+        "lon": -6.2083282
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.28,
+        "wave_direction": 144,
+        "wave_period": 3.5,
+        "swell_wave_height": 0.24,
+        "swell_wave_direction": 150,
+        "swell_wave_period": 3.2,
+        "sea_surface_temperature": 10.6
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IEEABWC140_0000_0300",
+      "waterType": "coastal",
+      "lat": 52.882145,
+      "lon": -6.056774,
+      "grid": {
+        "lat": 52.791664,
+        "lon": -6.0416565
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.56,
+        "wave_direction": 166,
+        "wave_period": 3.75,
+        "swell_wave_height": 0.4,
+        "swell_wave_direction": 175,
+        "swell_wave_period": 3.5,
+        "sea_surface_temperature": 10.7
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IEEABWL07_274_0100",
+      "waterType": "lake",
+      "lat": 53.659429,
+      "lon": -7.195812,
+      "grid": {
+        "lat": 53.625008,
+        "lon": -7.2083282
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": null,
+        "wave_direction": null,
+        "wave_period": null,
+        "swell_wave_height": null,
+        "swell_wave_direction": null,
+        "swell_wave_period": null,
+        "sea_surface_temperature": null
+      },
+      "missingFields": [
+        "wave_height",
+        "wave_direction",
+        "wave_period",
+        "swell_wave_height",
+        "swell_wave_direction",
+        "swell_wave_period",
+        "sea_surface_temperature"
+      ],
+      "error": null
+    },
+    {
+      "id": "IESHBWL27_72_0100",
+      "waterType": "lake",
+      "lat": 52.875094,
+      "lon": -8.971233,
+      "grid": {
+        "lat": 52.875008,
+        "lon": -8.958328
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": null,
+        "wave_direction": null,
+        "wave_period": null,
+        "swell_wave_height": null,
+        "swell_wave_direction": null,
+        "swell_wave_period": null,
+        "sea_surface_temperature": null
+      },
+      "missingFields": [
+        "wave_height",
+        "wave_direction",
+        "wave_period",
+        "swell_wave_height",
+        "swell_wave_direction",
+        "swell_wave_period",
+        "sea_surface_temperature"
+      ],
+      "error": null
+    },
+    {
+      "id": "IESHBWL25_191a_0300",
+      "waterType": "lake",
+      "lat": 52.837792,
+      "lon": -8.464402,
+      "grid": {
+        "lat": 52.875008,
+        "lon": -8.458328
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": null,
+        "wave_direction": null,
+        "wave_period": null,
+        "swell_wave_height": null,
+        "swell_wave_direction": null,
+        "swell_wave_period": null,
+        "sea_surface_temperature": null
+      },
+      "missingFields": [
+        "wave_height",
+        "wave_direction",
+        "wave_period",
+        "swell_wave_height",
+        "swell_wave_direction",
+        "swell_wave_period",
+        "sea_surface_temperature"
+      ],
+      "error": null
+    },
+    {
+      "id": "IESHBWL25_191a_0100",
+      "waterType": "lake",
+      "lat": 53.082157,
+      "lon": -8.210414,
+      "grid": {
+        "lat": 53.041664,
+        "lon": -8.208328
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": null,
+        "wave_direction": null,
+        "wave_period": null,
+        "swell_wave_height": null,
+        "swell_wave_direction": null,
+        "swell_wave_period": null,
+        "sea_surface_temperature": null
+      },
+      "missingFields": [
+        "wave_height",
+        "wave_direction",
+        "wave_period",
+        "swell_wave_height",
+        "swell_wave_direction",
+        "swell_wave_period",
+        "sea_surface_temperature"
+      ],
+      "error": null
+    },
+    {
+      "id": "IESHBWL26_624_0100",
+      "waterType": "lake",
+      "lat": 53.91903,
+      "lon": -7.772891,
+      "grid": {
+        "lat": 53.958336,
+        "lon": -7.7916565
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": null,
+        "wave_direction": null,
+        "wave_period": null,
+        "swell_wave_height": null,
+        "swell_wave_direction": null,
+        "swell_wave_period": null,
+        "sea_surface_temperature": null
+      },
+      "missingFields": [
+        "wave_height",
+        "wave_direction",
+        "wave_period",
+        "swell_wave_height",
+        "swell_wave_direction",
+        "swell_wave_period",
+        "sea_surface_temperature"
+      ],
+      "error": null
+    },
+    {
+      "id": "IESHBWC070_0000_0400",
+      "waterType": "coastal",
+      "lat": 52.680523,
+      "lon": -9.650151,
+      "grid": {
+        "lat": 52.708336,
+        "lon": -9.624985
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 1,
+        "wave_direction": 265,
+        "wave_period": 8.65,
+        "swell_wave_height": 0.7,
+        "swell_wave_direction": 275,
+        "swell_wave_period": 8.55,
+        "sea_surface_temperature": 11.2
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IESHBWL25_188_0100",
+      "waterType": "lake",
+      "lat": 53.448689,
+      "lon": -7.434026,
+      "grid": {
+        "lat": 53.458336,
+        "lon": -7.4583282
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": null,
+        "wave_direction": null,
+        "wave_period": null,
+        "swell_wave_height": null,
+        "swell_wave_direction": null,
+        "swell_wave_period": null,
+        "sea_surface_temperature": null
+      },
+      "missingFields": [
+        "wave_height",
+        "wave_direction",
+        "wave_period",
+        "swell_wave_height",
+        "swell_wave_direction",
+        "swell_wave_period",
+        "sea_surface_temperature"
+      ],
+      "error": null
+    },
+    {
+      "id": "IESHBWL25_191a_0200",
+      "waterType": "lake",
+      "lat": 52.929304,
+      "lon": -8.42816,
+      "grid": {
+        "lat": 52.958336,
+        "lon": -8.458328
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": null,
+        "wave_direction": null,
+        "wave_period": null,
+        "swell_wave_height": null,
+        "swell_wave_direction": null,
+        "swell_wave_period": null,
+        "sea_surface_temperature": null
+      },
+      "missingFields": [
+        "wave_height",
+        "wave_direction",
+        "wave_period",
+        "swell_wave_height",
+        "swell_wave_direction",
+        "swell_wave_period",
+        "sea_surface_temperature"
+      ],
+      "error": null
+    },
+    {
+      "id": "IESHBWL26_703_0100",
+      "waterType": "lake",
+      "lat": 53.575224,
+      "lon": -7.367907,
+      "grid": {
+        "lat": 53.541664,
+        "lon": -7.3749847
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": null,
+        "wave_direction": null,
+        "wave_period": null,
+        "swell_wave_height": null,
+        "swell_wave_direction": null,
+        "swell_wave_period": null,
+        "sea_surface_temperature": null
+      },
+      "missingFields": [
+        "wave_height",
+        "wave_direction",
+        "wave_period",
+        "swell_wave_height",
+        "swell_wave_direction",
+        "swell_wave_period",
+        "sea_surface_temperature"
+      ],
+      "error": null
+    },
+    {
+      "id": "IEWEBWC010_0000_0300",
+      "waterType": "coastal",
+      "lat": 53.240922,
+      "lon": -9.356267,
+      "grid": {
+        "lat": 53.208336,
+        "lon": -9.374985
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.76,
+        "wave_direction": 228,
+        "wave_period": 6.3,
+        "swell_wave_height": 0.58,
+        "swell_wave_direction": 228,
+        "swell_wave_period": 4.85,
+        "sea_surface_temperature": 11.3
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IEWEBWT180_0100_0100",
+      "waterType": "transitional",
+      "lat": 53.240634,
+      "lon": -9.309674,
+      "grid": {
+        "lat": 53.208336,
+        "lon": -9.2916565
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.66,
+        "wave_direction": 232,
+        "wave_period": 6.4,
+        "swell_wave_height": 0.54,
+        "swell_wave_direction": 230,
+        "swell_wave_period": 4.75,
+        "sea_surface_temperature": 11.1
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IEWEBWC350_0000_0100",
+      "waterType": "coastal",
+      "lat": 53.789314,
+      "lon": -9.661197,
+      "grid": {
+        "lat": 53.875008,
+        "lon": -9.624985
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.4,
+        "wave_direction": 233,
+        "wave_period": 4.9,
+        "swell_wave_height": 0.36,
+        "swell_wave_direction": 234,
+        "swell_wave_period": 4.15,
+        "sea_surface_temperature": 9.2
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IEWEBWC110_0000_0100",
+      "waterType": "coastal",
+      "lat": 53.134412,
+      "lon": -9.125946,
+      "grid": {
+        "lat": 53.208336,
+        "lon": -9.2916565
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.66,
+        "wave_direction": 232,
+        "wave_period": 6.4,
+        "swell_wave_height": 0.54,
+        "swell_wave_direction": 230,
+        "swell_wave_period": 4.75,
+        "sea_surface_temperature": 10.7
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IEWEBWC340_0000_0400",
+      "waterType": "coastal",
+      "lat": 53.771045,
+      "lon": -9.824487,
+      "grid": {
+        "lat": 53.791664,
+        "lon": -9.874985
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 1,
+        "wave_direction": 234,
+        "wave_period": 6.4,
+        "swell_wave_height": 0.7,
+        "swell_wave_direction": 244,
+        "swell_wave_period": 5.5,
+        "sea_surface_temperature": 10.5
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IEWEBWC010_0000_0200",
+      "waterType": "coastal",
+      "lat": 53.131742,
+      "lon": -9.749103,
+      "grid": {
+        "lat": 53.125008,
+        "lon": -9.708328
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 1.64,
+        "wave_direction": 240,
+        "wave_period": 8.15,
+        "swell_wave_height": 1.1,
+        "swell_wave_direction": 242,
+        "swell_wave_period": 8.5,
+        "sea_surface_temperature": 12
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IEWEBWC250_0000_0300",
+      "waterType": "coastal",
+      "lat": 53.920729,
+      "lon": -10.020272,
+      "grid": {
+        "lat": 53.958336,
+        "lon": -10.0416565
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 1.44,
+        "wave_direction": 233,
+        "wave_period": 7.35,
+        "swell_wave_height": 0.9,
+        "swell_wave_direction": 276,
+        "swell_wave_period": 8.35,
+        "sea_surface_temperature": 10.9
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IEWEBWC360_0000_0400",
+      "waterType": "coastal",
+      "lat": 54.012733,
+      "lon": -10.024132,
+      "grid": {
+        "lat": 54.041664,
+        "lon": -10.0416565
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 1.34,
+        "wave_direction": 230,
+        "wave_period": 6.95,
+        "swell_wave_height": 0.82,
+        "swell_wave_direction": 249,
+        "swell_wave_period": 6.55,
+        "sea_surface_temperature": 10.9
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IEWEBWC360_0000_0200",
+      "waterType": "coastal",
+      "lat": 54.161841,
+      "lon": -10.087199,
+      "grid": {
+        "lat": 54.125008,
+        "lon": -10.124985
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 1.78,
+        "wave_direction": 236,
+        "wave_period": 7.5,
+        "swell_wave_height": 1.1,
+        "swell_wave_direction": 271,
+        "swell_wave_period": 7.8,
+        "sea_surface_temperature": 11.3
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IEWEBWC420_0000_0100",
+      "waterType": "coastal",
+      "lat": 54.21237,
+      "lon": -9.103705,
+      "grid": {
+        "lat": 54.375008,
+        "lon": -9.124985
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 1.02,
+        "wave_direction": 297,
+        "wave_period": 8.9,
+        "swell_wave_height": 0.92,
+        "swell_wave_direction": 309,
+        "swell_wave_period": 8.9,
+        "sea_surface_temperature": 10.4
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IEWEBWC360_0000_0300",
+      "waterType": "coastal",
+      "lat": 54.014232,
+      "lon": -9.994652,
+      "grid": {
+        "lat": 54.041664,
+        "lon": -9.958328
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.98,
+        "wave_direction": 225,
+        "wave_period": 6.45,
+        "swell_wave_height": 0.58,
+        "swell_wave_direction": 233,
+        "swell_wave_period": 5.65,
+        "sea_surface_temperature": 10.9
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IEWEBWC230_0000_0100",
+      "waterType": "coastal",
+      "lat": 53.376313,
+      "lon": -9.959696,
+      "grid": {
+        "lat": 53.375008,
+        "lon": -9.958328
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 1.6,
+        "wave_direction": 233,
+        "wave_period": 7.8,
+        "swell_wave_height": 1.2,
+        "swell_wave_direction": 234,
+        "swell_wave_period": 6.3,
+        "sea_surface_temperature": 11.1
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IEWEBWC250_0000_0200",
+      "waterType": "coastal",
+      "lat": 53.971844,
+      "lon": -10.076989,
+      "grid": {
+        "lat": 53.958336,
+        "lon": -10.0416565
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 1.44,
+        "wave_direction": 233,
+        "wave_period": 7.35,
+        "swell_wave_height": 0.9,
+        "swell_wave_direction": 276,
+        "swell_wave_period": 8.35,
+        "sea_surface_temperature": 10.9
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IEWEBWC250_0000_0100",
+      "waterType": "coastal",
+      "lat": 53.966553,
+      "lon": -10.193648,
+      "grid": {
+        "lat": 53.958336,
+        "lon": -10.208328
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 1.94,
+        "wave_direction": 233,
+        "wave_period": 7.8,
+        "swell_wave_height": 1.22,
+        "swell_wave_direction": 276,
+        "swell_wave_period": 8.7,
+        "sea_surface_temperature": 11.7
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IEWEBWC420_0000_0200",
+      "waterType": "coastal",
+      "lat": 54.231982,
+      "lon": -9.197896,
+      "grid": {
+        "lat": 54.375008,
+        "lon": -9.208328
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 1.02,
+        "wave_direction": 300,
+        "wave_period": 9.1,
+        "swell_wave_height": 0.92,
+        "swell_wave_direction": 309,
+        "swell_wave_period": 8.9,
+        "sea_surface_temperature": 10.4
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IEWEBWC340_0000_0300",
+      "waterType": "coastal",
+      "lat": 53.777176,
+      "lon": -9.768577,
+      "grid": {
+        "lat": 53.875008,
+        "lon": -9.7916565
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.72,
+        "wave_direction": 230,
+        "wave_period": 5.5,
+        "swell_wave_height": 0.56,
+        "swell_wave_direction": 230,
+        "swell_wave_period": 4.9,
+        "sea_surface_temperature": 10
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IEWEBWC360_0000_0100",
+      "waterType": "coastal",
+      "lat": 54.138674,
+      "lon": -10.075382,
+      "grid": {
+        "lat": 54.125008,
+        "lon": -10.0416565
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 1.4,
+        "wave_direction": 236,
+        "wave_period": 7.2,
+        "swell_wave_height": 0.88,
+        "swell_wave_direction": 250,
+        "swell_wave_period": 6.75,
+        "sea_surface_temperature": 10.8
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IEWEBWC340_0000_0200",
+      "waterType": "coastal",
+      "lat": 53.897173,
+      "lon": -9.784701,
+      "grid": {
+        "lat": 53.875008,
+        "lon": -9.7916565
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.72,
+        "wave_direction": 230,
+        "wave_period": 5.5,
+        "swell_wave_height": 0.56,
+        "swell_wave_direction": 230,
+        "swell_wave_period": 4.9,
+        "sea_surface_temperature": 10
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IEWEBWC100_0000_0100",
+      "waterType": "coastal",
+      "lat": 53.24746,
+      "lon": -9.225388,
+      "grid": {
+        "lat": 53.208336,
+        "lon": -9.2916565
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.66,
+        "wave_direction": 232,
+        "wave_period": 6.4,
+        "swell_wave_height": 0.54,
+        "swell_wave_direction": 230,
+        "swell_wave_period": 4.75,
+        "sea_surface_temperature": 11
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IEWEBWC400_0000_0100",
+      "waterType": "coastal",
+      "lat": 54.301995,
+      "lon": -9.843063,
+      "grid": {
+        "lat": 54.291664,
+        "lon": -9.874985
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 1.06,
+        "wave_direction": 262,
+        "wave_period": 7.5,
+        "swell_wave_height": 0.72,
+        "swell_wave_direction": 299,
+        "swell_wave_period": 8.55,
+        "sea_surface_temperature": 10
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IEWEBWC450_0000_0100",
+      "waterType": "coastal",
+      "lat": 54.308982,
+      "lon": -8.574402,
+      "grid": {
+        "lat": 54.375008,
+        "lon": -8.624985
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.84,
+        "wave_direction": 299,
+        "wave_period": 9.35,
+        "swell_wave_height": 0.76,
+        "swell_wave_direction": 306,
+        "swell_wave_period": 8.95,
+        "sea_surface_temperature": 9.3
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IEWEBWC170_0000_0200",
+      "waterType": "coastal",
+      "lat": 53.254505,
+      "lon": -9.092222,
+      "grid": {
+        "lat": 53.208336,
+        "lon": -9.2916565
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.66,
+        "wave_direction": 232,
+        "wave_period": 6.4,
+        "swell_wave_height": 0.54,
+        "swell_wave_direction": 230,
+        "swell_wave_period": 4.75,
+        "sea_surface_temperature": 10.4
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IEWEBWC170_0000_0100",
+      "waterType": "coastal",
+      "lat": 53.24981,
+      "lon": -9.126515,
+      "grid": {
+        "lat": 53.208336,
+        "lon": -9.2916565
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.66,
+        "wave_direction": 232,
+        "wave_period": 6.4,
+        "swell_wave_height": 0.54,
+        "swell_wave_direction": 230,
+        "swell_wave_period": 4.75,
+        "sea_surface_temperature": 10.7
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IEWEBWC010_0000_0400",
+      "waterType": "coastal",
+      "lat": 53.243205,
+      "lon": -9.29642,
+      "grid": {
+        "lat": 53.208336,
+        "lon": -9.2916565
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.66,
+        "wave_direction": 232,
+        "wave_period": 6.4,
+        "swell_wave_height": 0.54,
+        "swell_wave_direction": 230,
+        "swell_wave_period": 4.75,
+        "sea_surface_temperature": 11.1
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IEWEBWC340_0000_0100",
+      "waterType": "coastal",
+      "lat": 53.800704,
+      "lon": -9.952489,
+      "grid": {
+        "lat": 53.791664,
+        "lon": -9.958328
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 1.26,
+        "wave_direction": 240,
+        "wave_period": 7.05,
+        "swell_wave_height": 0.86,
+        "swell_wave_direction": 262,
+        "swell_wave_period": 6.85,
+        "sea_surface_temperature": 10.9
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IEWEBWC200_0000_0100",
+      "waterType": "coastal",
+      "lat": 53.246932,
+      "lon": -9.629733,
+      "grid": {
+        "lat": 53.208336,
+        "lon": -9.624985
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 1.22,
+        "wave_direction": 235,
+        "wave_period": 7.65,
+        "swell_wave_height": 0.86,
+        "swell_wave_direction": 244,
+        "swell_wave_period": 7.8,
+        "sea_surface_temperature": 11.8
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IEWEBWC010_0000_0100",
+      "waterType": "coastal",
+      "lat": 53.301027,
+      "lon": -9.782519,
+      "grid": {
+        "lat": 53.291664,
+        "lon": -9.7916565
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 1.42,
+        "wave_direction": 228,
+        "wave_period": 7.8,
+        "swell_wave_height": 1.08,
+        "swell_wave_direction": 230,
+        "swell_wave_period": 6.35,
+        "sea_surface_temperature": 11.4
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IEWEBWC160_0000_0100",
+      "waterType": "coastal",
+      "lat": 53.171048,
+      "lon": -8.988129,
+      "grid": {
+        "lat": 53.208336,
+        "lon": -8.958328
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.32,
+        "wave_direction": 241,
+        "wave_period": 8.6,
+        "swell_wave_height": 0.28,
+        "swell_wave_direction": 242,
+        "swell_wave_period": 9.4,
+        "sea_surface_temperature": 10.1
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IESWBWC200_0000_0100",
+      "waterType": "coastal",
+      "lat": 51.821468,
+      "lon": -10.270937,
+      "grid": {
+        "lat": 51.791664,
+        "lon": -10.2916565
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 1.94,
+        "wave_direction": 221,
+        "wave_period": 7.75,
+        "swell_wave_height": 1.38,
+        "swell_wave_direction": 238,
+        "swell_wave_period": 7.45,
+        "sea_surface_temperature": 12.1
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IESWBWC150_0000_0200",
+      "waterType": "coastal",
+      "lat": 51.466483,
+      "lon": -9.776798,
+      "grid": {
+        "lat": 51.458336,
+        "lon": -9.7916565
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 1.82,
+        "wave_direction": 225,
+        "wave_period": 7.65,
+        "swell_wave_height": 1.38,
+        "swell_wave_direction": 245,
+        "swell_wave_period": 7.7,
+        "sea_surface_temperature": 12.2
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IESWBWC020_0000_0200",
+      "waterType": "coastal",
+      "lat": 51.933516,
+      "lon": -7.858974,
+      "grid": {
+        "lat": 51.875008,
+        "lon": -7.8749847
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.88,
+        "wave_direction": 187,
+        "wave_period": 4.95,
+        "swell_wave_height": 0.56,
+        "swell_wave_direction": 210,
+        "swell_wave_period": 4.15,
+        "sea_surface_temperature": 11.9
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IESWBWC150_0000_0100",
+      "waterType": "coastal",
+      "lat": 51.758992,
+      "lon": -10.138304,
+      "grid": {
+        "lat": 51.708336,
+        "lon": -10.124985
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 1.74,
+        "wave_direction": 225,
+        "wave_period": 7.55,
+        "swell_wave_height": 1.22,
+        "swell_wave_direction": 251,
+        "swell_wave_period": 7.85,
+        "sea_surface_temperature": 11.8
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IESWBWC050_0000_0100",
+      "waterType": "coastal",
+      "lat": 51.774746,
+      "lon": -8.31047,
+      "grid": {
+        "lat": 51.708336,
+        "lon": -8.2916565
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.96,
+        "wave_direction": 189,
+        "wave_period": 5.5,
+        "swell_wave_height": 0.56,
+        "swell_wave_direction": 216,
+        "swell_wave_period": 4.8,
+        "sea_surface_temperature": 11.9
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IESWBWC090_0000_0200",
+      "waterType": "coastal",
+      "lat": 51.642313,
+      "lon": -8.579479,
+      "grid": {
+        "lat": 51.625008,
+        "lon": -8.5416565
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 1.04,
+        "wave_direction": 197,
+        "wave_period": 5.95,
+        "swell_wave_height": 0.58,
+        "swell_wave_direction": 219,
+        "swell_wave_period": 4.75,
+        "sea_surface_temperature": 11.9
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IESWBWC230_0000_0200",
+      "waterType": "coastal",
+      "lat": 52.135919,
+      "lon": -9.983102,
+      "grid": {
+        "lat": 52.208336,
+        "lon": -9.874985
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.38,
+        "wave_direction": 227,
+        "wave_period": 6.2,
+        "swell_wave_height": 0.22,
+        "swell_wave_direction": 222,
+        "swell_wave_period": 5.3,
+        "sea_surface_temperature": 10.2
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IESWBWC100_0000_0100",
+      "waterType": "coastal",
+      "lat": 51.594926,
+      "lon": -8.863808,
+      "grid": {
+        "lat": 51.625008,
+        "lon": -8.874985
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.86,
+        "wave_direction": 194,
+        "wave_period": 5.45,
+        "swell_wave_height": 0.58,
+        "swell_wave_direction": 202,
+        "swell_wave_period": 4.6,
+        "sea_surface_temperature": 11.9
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IESWBWC200_0000_0200",
+      "waterType": "coastal",
+      "lat": 51.839555,
+      "lon": -10.207578,
+      "grid": {
+        "lat": 51.875008,
+        "lon": -10.208328
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 1.34,
+        "wave_direction": 221,
+        "wave_period": 7.2,
+        "swell_wave_height": 0.86,
+        "swell_wave_direction": 238,
+        "swell_wave_period": 7.9,
+        "sea_surface_temperature": 11.5
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IESWBWC230_0000_0400",
+      "waterType": "coastal",
+      "lat": 52.025777,
+      "lon": -10.104351,
+      "grid": {
+        "lat": 52.041664,
+        "lon": -10.208328
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 1.2,
+        "wave_direction": 231,
+        "wave_period": 7.55,
+        "swell_wave_height": 0.8,
+        "swell_wave_direction": 241,
+        "swell_wave_period": 6.65,
+        "sea_surface_temperature": 10.8
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IESWBWC110_0000_0200",
+      "waterType": "coastal",
+      "lat": 51.563429,
+      "lon": -8.992608,
+      "grid": {
+        "lat": 51.458336,
+        "lon": -8.958328
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 1.38,
+        "wave_direction": 221,
+        "wave_period": 7.05,
+        "swell_wave_height": 0.96,
+        "swell_wave_direction": 245,
+        "swell_wave_period": 8.05,
+        "sea_surface_temperature": 11.9
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IESWBWC020_0000_0100",
+      "waterType": "coastal",
+      "lat": 51.924318,
+      "lon": -7.870908,
+      "grid": {
+        "lat": 51.875008,
+        "lon": -7.8749847
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.88,
+        "wave_direction": 187,
+        "wave_period": 4.95,
+        "swell_wave_height": 0.56,
+        "swell_wave_direction": 210,
+        "swell_wave_period": 4.15,
+        "sea_surface_temperature": 11.9
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IESWBWC230_0000_0300",
+      "waterType": "coastal",
+      "lat": 52.061918,
+      "lon": -9.977285,
+      "grid": {
+        "lat": 52.208336,
+        "lon": -9.874985
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.38,
+        "wave_direction": 227,
+        "wave_period": 6.2,
+        "swell_wave_height": 0.22,
+        "swell_wave_direction": 222,
+        "swell_wave_period": 5.3,
+        "sea_surface_temperature": 10.2
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IESWBWC010_0000_0100",
+      "waterType": "coastal",
+      "lat": 51.501487,
+      "lon": -9.265854,
+      "grid": {
+        "lat": 51.458336,
+        "lon": -9.2916565
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 1.42,
+        "wave_direction": 219,
+        "wave_period": 7.05,
+        "swell_wave_height": 0.96,
+        "swell_wave_direction": 249,
+        "swell_wave_period": 8.15,
+        "sea_surface_temperature": 11.8
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IESWBWC230_0000_0100",
+      "waterType": "coastal",
+      "lat": 52.130475,
+      "lon": -10.363313,
+      "grid": {
+        "lat": 52.125008,
+        "lon": -10.374985
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 1.68,
+        "wave_direction": 218,
+        "wave_period": 7.25,
+        "swell_wave_height": 1.06,
+        "swell_wave_direction": 239,
+        "swell_wave_period": 8.1,
+        "sea_surface_temperature": 11.4
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IESWBWC110_0000_0100",
+      "waterType": "coastal",
+      "lat": 51.564853,
+      "lon": -9.013247,
+      "grid": {
+        "lat": 51.458336,
+        "lon": -9.0416565
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 1.4,
+        "wave_direction": 220,
+        "wave_period": 7.05,
+        "swell_wave_height": 0.98,
+        "swell_wave_direction": 245,
+        "swell_wave_period": 8,
+        "sea_surface_temperature": 11.9
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IESWBWC220_0000_0100",
+      "waterType": "coastal",
+      "lat": 51.943712,
+      "lon": -10.276292,
+      "grid": {
+        "lat": 51.958336,
+        "lon": -10.2916565
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 1.6,
+        "wave_direction": 225,
+        "wave_period": 7.6,
+        "swell_wave_height": 1.08,
+        "swell_wave_direction": 250,
+        "swell_wave_period": 7.95,
+        "sea_surface_temperature": 11.7
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IESWBWC020_0000_0300",
+      "waterType": "coastal",
+      "lat": 51.938354,
+      "lon": -7.847327,
+      "grid": {
+        "lat": 51.875008,
+        "lon": -7.8749847
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.88,
+        "wave_direction": 187,
+        "wave_period": 4.95,
+        "swell_wave_height": 0.56,
+        "swell_wave_direction": 210,
+        "swell_wave_period": 4.15,
+        "sea_surface_temperature": 11.8
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IESEBWC050_0000_0100",
+      "waterType": "coastal",
+      "lat": 51.9543,
+      "lon": -7.721455,
+      "grid": {
+        "lat": 51.958336,
+        "lon": -7.7083282
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.86,
+        "wave_direction": 182,
+        "wave_period": 4.75,
+        "swell_wave_height": 0.52,
+        "swell_wave_direction": 198,
+        "swell_wave_period": 4.15,
+        "sea_surface_temperature": 11.9
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IESEBWC050_0000_0200",
+      "waterType": "coastal",
+      "lat": 52.138061,
+      "lon": -7.366861,
+      "grid": {
+        "lat": 52.125008,
+        "lon": -7.3749847
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.8,
+        "wave_direction": 181,
+        "wave_period": 4.55,
+        "swell_wave_height": 0.48,
+        "swell_wave_direction": 189,
+        "swell_wave_period": 4.1,
+        "sea_surface_temperature": 12
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IESEBWC140_0000_0100",
+      "waterType": "coastal",
+      "lat": 52.096629,
+      "lon": -7.54109,
+      "grid": {
+        "lat": 51.958336,
+        "lon": -7.5416565
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.9,
+        "wave_direction": 188,
+        "wave_period": 4.95,
+        "swell_wave_height": 0.48,
+        "swell_wave_direction": 211,
+        "swell_wave_period": 4.35,
+        "sea_surface_temperature": 11.8
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IESEBWC010_0000_0400",
+      "waterType": "coastal",
+      "lat": 52.647828,
+      "lon": -6.22563,
+      "grid": {
+        "lat": 52.625008,
+        "lon": -6.2083282
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.48,
+        "wave_direction": 161,
+        "wave_period": 3.7,
+        "swell_wave_height": 0.34,
+        "swell_wave_direction": 177,
+        "swell_wave_period": 3.5,
+        "sea_surface_temperature": 11
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IESEBWC010_0000_0200",
+      "waterType": "coastal",
+      "lat": 52.388256,
+      "lon": -6.362008,
+      "grid": {
+        "lat": 52.375008,
+        "lon": -6.2916565
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.46,
+        "wave_direction": 178,
+        "wave_period": 3.8,
+        "swell_wave_height": 0.26,
+        "swell_wave_direction": 185,
+        "swell_wave_period": 3.25,
+        "sea_surface_temperature": 11.3
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IESEBWT100_0100_0100",
+      "waterType": "transitional",
+      "lat": 52.219865,
+      "lon": -6.933471,
+      "grid": {
+        "lat": 52.208336,
+        "lon": -6.8749847
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.74,
+        "wave_direction": 184,
+        "wave_period": 4.5,
+        "swell_wave_height": 0.48,
+        "swell_wave_direction": 187,
+        "swell_wave_period": 3.85,
+        "sea_surface_temperature": 12.1
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IESEBWC100_0000_0100",
+      "waterType": "coastal",
+      "lat": 52.155665,
+      "lon": -6.9911,
+      "grid": {
+        "lat": 52.125008,
+        "lon": -6.9583282
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.86,
+        "wave_direction": 191,
+        "wave_period": 4.9,
+        "swell_wave_height": 0.58,
+        "swell_wave_direction": 202,
+        "swell_wave_period": 4.3,
+        "sea_surface_temperature": 12.1
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IESEBWC100_0000_0200",
+      "waterType": "coastal",
+      "lat": 52.154342,
+      "lon": -6.994053,
+      "grid": {
+        "lat": 52.125008,
+        "lon": -6.9583282
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.86,
+        "wave_direction": 191,
+        "wave_period": 4.9,
+        "swell_wave_height": 0.58,
+        "swell_wave_direction": 202,
+        "swell_wave_period": 4.3,
+        "sea_surface_temperature": 12.1
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IESEBWC010_0000_0100",
+      "waterType": "coastal",
+      "lat": 52.273314,
+      "lon": -6.38534,
+      "grid": {
+        "lat": 52.208336,
+        "lon": -6.3749847
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.74,
+        "wave_direction": 189,
+        "wave_period": 4.7,
+        "swell_wave_height": 0.44,
+        "swell_wave_direction": 202,
+        "swell_wave_period": 4,
+        "sea_surface_temperature": 11.7
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IESEBWC110_0000_0100",
+      "waterType": "coastal",
+      "lat": 52.158226,
+      "lon": -7.144471,
+      "grid": {
+        "lat": 52.125008,
+        "lon": -7.1249847
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.86,
+        "wave_direction": 188,
+        "wave_period": 4.8,
+        "swell_wave_height": 0.52,
+        "swell_wave_direction": 200,
+        "swell_wave_period": 4.2,
+        "sea_surface_temperature": 12.2
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IEEABWC020_0000_0600",
+      "waterType": "coastal",
+      "lat": 53.612719,
+      "lon": -6.18242,
+      "grid": {
+        "lat": 53.625008,
+        "lon": -6.0416565
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.4,
+        "wave_direction": 154,
+        "wave_period": 3.65,
+        "swell_wave_height": 0.38,
+        "swell_wave_direction": 156,
+        "swell_wave_period": 3.05,
+        "sea_surface_temperature": 10.5
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IEEABWC100_0000_0300",
+      "waterType": "coastal",
+      "lat": 53.202304,
+      "lon": -6.095746,
+      "grid": {
+        "lat": 53.375008,
+        "lon": -6.0416565
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.36,
+        "wave_direction": 148,
+        "wave_period": 3.55,
+        "swell_wave_height": 0.3,
+        "swell_wave_direction": 160,
+        "swell_wave_period": 3.2,
+        "sea_surface_temperature": 10.9
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IEEABWC140_0000_0200",
+      "waterType": "coastal",
+      "lat": 52.877591,
+      "lon": -6.060171,
+      "grid": {
+        "lat": 52.791664,
+        "lon": -6.0416565
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.56,
+        "wave_direction": 166,
+        "wave_period": 3.75,
+        "swell_wave_height": 0.4,
+        "swell_wave_direction": 175,
+        "swell_wave_period": 3.5,
+        "sea_surface_temperature": 10.7
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IEEABWC140_0000_0100",
+      "waterType": "coastal",
+      "lat": 52.762025,
+      "lon": -6.145567,
+      "grid": {
+        "lat": 52.791664,
+        "lon": -6.0416565
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.56,
+        "wave_direction": 166,
+        "wave_period": 3.75,
+        "swell_wave_height": 0.4,
+        "swell_wave_direction": 175,
+        "swell_wave_period": 3.5,
+        "sea_surface_temperature": 10.8
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IEEABWC090_0000_0400",
+      "waterType": "coastal",
+      "lat": 53.366267,
+      "lon": -6.148596,
+      "grid": {
+        "lat": 53.375008,
+        "lon": -6.0416565
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.36,
+        "wave_direction": 148,
+        "wave_period": 3.55,
+        "swell_wave_height": 0.3,
+        "swell_wave_direction": 160,
+        "swell_wave_period": 3.2,
+        "sea_surface_temperature": 10.1
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IEEABWC020_0000_0100",
+      "waterType": "coastal",
+      "lat": 53.476402,
+      "lon": -6.115785,
+      "grid": {
+        "lat": 53.458336,
+        "lon": -6.0416565
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.38,
+        "wave_direction": 156,
+        "wave_period": 3.55,
+        "swell_wave_height": 0.36,
+        "swell_wave_direction": 160,
+        "swell_wave_period": 3.05,
+        "sea_surface_temperature": 10.7
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IEEABWC100_0000_0200",
+      "waterType": "coastal",
+      "lat": 53.142758,
+      "lon": -6.057954,
+      "grid": {
+        "lat": 53.125008,
+        "lon": -5.8749847
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.54,
+        "wave_direction": 171,
+        "wave_period": 3.7,
+        "swell_wave_height": 0.44,
+        "swell_wave_direction": 168,
+        "swell_wave_period": 3.3,
+        "sea_surface_temperature": 10.6
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IEEABWC100_0000_0400",
+      "waterType": "coastal",
+      "lat": 53.257218,
+      "lon": -6.111395,
+      "grid": {
+        "lat": 53.375008,
+        "lon": -6.0416565
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.36,
+        "wave_direction": 148,
+        "wave_period": 3.55,
+        "swell_wave_height": 0.3,
+        "swell_wave_direction": 160,
+        "swell_wave_period": 3.2,
+        "sea_surface_temperature": 10.8
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IEEABWC020_0000_0700",
+      "waterType": "coastal",
+      "lat": 53.700533,
+      "lon": -6.23739,
+      "grid": {
+        "lat": 53.791664,
+        "lon": -6.2083282
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.28,
+        "wave_direction": 144,
+        "wave_period": 3.5,
+        "swell_wave_height": 0.24,
+        "swell_wave_direction": 150,
+        "swell_wave_period": 3.2,
+        "sea_surface_temperature": 10.5
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IEEABWC020_0000_0400",
+      "waterType": "coastal",
+      "lat": 53.546279,
+      "lon": -6.080816,
+      "grid": {
+        "lat": 53.541664,
+        "lon": -6.0416565
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.4,
+        "wave_direction": 155,
+        "wave_period": 3.6,
+        "swell_wave_height": 0.38,
+        "swell_wave_direction": 159,
+        "swell_wave_period": 3.05,
+        "sea_surface_temperature": 10.7
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IEEABWC070_0000_0200",
+      "waterType": "coastal",
+      "lat": 53.432807,
+      "lon": -6.121898,
+      "grid": {
+        "lat": 53.458336,
+        "lon": -6.0416565
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.38,
+        "wave_direction": 156,
+        "wave_period": 3.55,
+        "swell_wave_height": 0.36,
+        "swell_wave_direction": 160,
+        "swell_wave_period": 3.05,
+        "sea_surface_temperature": 10.1
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IEEABWC020_0000_0200",
+      "waterType": "coastal",
+      "lat": 53.495137,
+      "lon": -6.107224,
+      "grid": {
+        "lat": 53.458336,
+        "lon": -6.0416565
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.38,
+        "wave_direction": 156,
+        "wave_period": 3.55,
+        "swell_wave_height": 0.36,
+        "swell_wave_direction": 160,
+        "swell_wave_period": 3.05,
+        "sea_surface_temperature": 10.7
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IEEABWC020_0000_0300",
+      "waterType": "coastal",
+      "lat": 53.515324,
+      "lon": -6.095016,
+      "grid": {
+        "lat": 53.541664,
+        "lon": -6.0416565
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.4,
+        "wave_direction": 155,
+        "wave_period": 3.6,
+        "swell_wave_height": 0.38,
+        "swell_wave_direction": 159,
+        "swell_wave_period": 3.05,
+        "sea_surface_temperature": 10.7
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IEEABWC090_0000_0300",
+      "waterType": "coastal",
+      "lat": 53.325294,
+      "lon": -6.206521,
+      "grid": {
+        "lat": 53.375008,
+        "lon": -6.0416565
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.36,
+        "wave_direction": 148,
+        "wave_period": 3.55,
+        "swell_wave_height": 0.3,
+        "swell_wave_direction": 160,
+        "swell_wave_period": 3.2,
+        "sea_surface_temperature": 9.8
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IEEABWC090_0000_0100",
+      "waterType": "coastal",
+      "lat": 53.29694,
+      "lon": -6.158616,
+      "grid": {
+        "lat": 53.375008,
+        "lon": -6.0416565
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.36,
+        "wave_direction": 148,
+        "wave_period": 3.55,
+        "swell_wave_height": 0.3,
+        "swell_wave_direction": 160,
+        "swell_wave_period": 3.2,
+        "sea_surface_temperature": 10.8
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IEEABWC100_0000_0100",
+      "waterType": "coastal",
+      "lat": 52.953336,
+      "lon": -6.011946,
+      "grid": {
+        "lat": 52.958336,
+        "lon": -5.8749847
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.58,
+        "wave_direction": 176,
+        "wave_period": 3.7,
+        "swell_wave_height": 0.44,
+        "swell_wave_direction": 168,
+        "swell_wave_period": 3.35,
+        "sea_surface_temperature": 10.5
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IEEABWC020_0000_0500",
+      "waterType": "coastal",
+      "lat": 53.582601,
+      "lon": -6.102773,
+      "grid": {
+        "lat": 53.541664,
+        "lon": -6.0416565
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.4,
+        "wave_direction": 155,
+        "wave_period": 3.6,
+        "swell_wave_height": 0.38,
+        "swell_wave_direction": 159,
+        "swell_wave_period": 3.05,
+        "sea_surface_temperature": 10.7
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IEEABWC070_0000_0100",
+      "waterType": "coastal",
+      "lat": 53.393151,
+      "lon": -6.096961,
+      "grid": {
+        "lat": 53.375008,
+        "lon": -6.0416565
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.36,
+        "wave_direction": 148,
+        "wave_period": 3.55,
+        "swell_wave_height": 0.3,
+        "swell_wave_direction": 160,
+        "swell_wave_period": 3.2,
+        "sea_surface_temperature": 10.1
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IENBBWC025_0000_0200",
+      "waterType": "coastal",
+      "lat": 53.785613,
+      "lon": -6.234598,
+      "grid": {
+        "lat": 53.791664,
+        "lon": -6.2083282
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.28,
+        "wave_direction": 144,
+        "wave_period": 3.5,
+        "swell_wave_height": 0.24,
+        "swell_wave_direction": 150,
+        "swell_wave_period": 3.2,
+        "sea_surface_temperature": 10.6
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IENBBWC025_0000_0100",
+      "waterType": "coastal",
+      "lat": 53.756137,
+      "lon": -6.241718,
+      "grid": {
+        "lat": 53.791664,
+        "lon": -6.2083282
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.28,
+        "wave_direction": 144,
+        "wave_period": 3.5,
+        "swell_wave_height": 0.24,
+        "swell_wave_direction": 150,
+        "swell_wave_period": 3.2,
+        "sea_surface_temperature": 10.6
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IENBBWC040_0000_0100",
+      "waterType": "coastal",
+      "lat": 53.98108,
+      "lon": -6.147297,
+      "grid": {
+        "lat": 53.958336,
+        "lon": -6.1249847
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.42,
+        "wave_direction": 154,
+        "wave_period": 3.55,
+        "swell_wave_height": 0.36,
+        "swell_wave_direction": 150,
+        "swell_wave_period": 3.2,
+        "sea_surface_temperature": 10.6
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IENWBWC100_0000_0100",
+      "waterType": "coastal",
+      "lat": 55.249824,
+      "lon": -7.703104,
+      "grid": {
+        "lat": 55.291664,
+        "lon": -7.7083282
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.94,
+        "wave_direction": 289,
+        "wave_period": 9.6,
+        "swell_wave_height": 0.84,
+        "swell_wave_direction": 298,
+        "swell_wave_period": 8.95,
+        "sea_surface_temperature": 9.7
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IENWBWC020_0000_0100",
+      "waterType": "coastal",
+      "lat": 54.48259,
+      "lon": -8.278343,
+      "grid": {
+        "lat": 54.541664,
+        "lon": -8.374985
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.92,
+        "wave_direction": 277,
+        "wave_period": 8.9,
+        "swell_wave_height": 0.82,
+        "swell_wave_direction": 289,
+        "swell_wave_period": 8.75,
+        "sea_surface_temperature": 10.2
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IENWBWC160_0000_0200",
+      "waterType": "coastal",
+      "lat": 55.042449,
+      "lon": -8.348233,
+      "grid": {
+        "lat": 55.041664,
+        "lon": -8.458328
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 1.46,
+        "wave_direction": 269,
+        "wave_period": 8.45,
+        "swell_wave_height": 1.14,
+        "swell_wave_direction": 294,
+        "swell_wave_period": 9.2,
+        "sea_surface_temperature": 9.7
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IENWBWC230_0000_0200",
+      "waterType": "coastal",
+      "lat": 55.29397,
+      "lon": -7.146344,
+      "grid": {
+        "lat": 55.375008,
+        "lon": -7.0416565
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.96,
+        "wave_direction": 302,
+        "wave_period": 9.55,
+        "swell_wave_height": 0.88,
+        "swell_wave_direction": 309,
+        "swell_wave_period": 8.8,
+        "sea_surface_temperature": 11.4
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IENWBWC190_0000_0100",
+      "waterType": "coastal",
+      "lat": 55.192902,
+      "lon": -7.841762,
+      "grid": {
+        "lat": 55.291664,
+        "lon": -7.8749847
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 1.04,
+        "wave_direction": 287,
+        "wave_period": 9.4,
+        "swell_wave_height": 0.94,
+        "swell_wave_direction": 298,
+        "swell_wave_period": 9.05,
+        "sea_surface_temperature": 10
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IENWBWC100_0000_0200",
+      "waterType": "coastal",
+      "lat": 55.162982,
+      "lon": -8.087485,
+      "grid": {
+        "lat": 55.291664,
+        "lon": -8.124985
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 1.36,
+        "wave_direction": 271,
+        "wave_period": 8.65,
+        "swell_wave_height": 1.1,
+        "swell_wave_direction": 295,
+        "swell_wave_period": 9.1,
+        "sea_surface_temperature": 10.4
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IENWBWC070_0000_0100",
+      "waterType": "coastal",
+      "lat": 54.635128,
+      "lon": -8.487837,
+      "grid": {
+        "lat": 54.625008,
+        "lon": -8.458328
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.98,
+        "wave_direction": 263,
+        "wave_period": 8.2,
+        "swell_wave_height": 0.82,
+        "swell_wave_direction": 280,
+        "swell_wave_period": 8.5,
+        "sea_surface_temperature": 10.5
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IENWBWC190_0000_0300",
+      "waterType": "coastal",
+      "lat": 55.181028,
+      "lon": -7.927231,
+      "grid": {
+        "lat": 55.291664,
+        "lon": -7.9583282
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 1.12,
+        "wave_direction": 281,
+        "wave_period": 9,
+        "swell_wave_height": 0.94,
+        "swell_wave_direction": 298,
+        "swell_wave_period": 9,
+        "sea_surface_temperature": 10.3
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IENWBWT220_0400_0100",
+      "waterType": "transitional",
+      "lat": 55.131435,
+      "lon": -7.463494,
+      "grid": {
+        "lat": 55.208336,
+        "lon": -7.4583282
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.42,
+        "wave_direction": 302,
+        "wave_period": 7.7,
+        "swell_wave_height": 0.36,
+        "swell_wave_direction": 311,
+        "swell_wave_period": 8.95,
+        "sea_surface_temperature": 9.7
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IENWBWC220_0000_0100",
+      "waterType": "coastal",
+      "lat": 55.097523,
+      "lon": -7.481461,
+      "grid": {
+        "lat": 55.208336,
+        "lon": -7.4583282
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.42,
+        "wave_direction": 302,
+        "wave_period": 7.7,
+        "swell_wave_height": 0.36,
+        "swell_wave_direction": 311,
+        "swell_wave_period": 8.95,
+        "sea_surface_temperature": 9.7
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IENWBWC190_0000_0200",
+      "waterType": "coastal",
+      "lat": 55.176813,
+      "lon": -7.89916,
+      "grid": {
+        "lat": 55.291664,
+        "lon": -7.8749847
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 1.04,
+        "wave_direction": 287,
+        "wave_period": 9.4,
+        "swell_wave_height": 0.94,
+        "swell_wave_direction": 298,
+        "swell_wave_period": 9.05,
+        "sea_surface_temperature": 10
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IENWBWC010_0000_0300",
+      "waterType": "coastal",
+      "lat": 54.460285,
+      "lon": -8.448688,
+      "grid": {
+        "lat": 54.541664,
+        "lon": -8.458328
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 1.02,
+        "wave_direction": 276,
+        "wave_period": 8.8,
+        "swell_wave_height": 0.88,
+        "swell_wave_direction": 290,
+        "swell_wave_period": 8.8,
+        "sea_surface_temperature": 10.1
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IENWBWC010_0000_0200",
+      "waterType": "coastal",
+      "lat": 54.553597,
+      "lon": -8.21526,
+      "grid": {
+        "lat": 54.541664,
+        "lon": -8.374985
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.92,
+        "wave_direction": 277,
+        "wave_period": 8.9,
+        "swell_wave_height": 0.82,
+        "swell_wave_direction": 289,
+        "swell_wave_period": 8.75,
+        "sea_surface_temperature": 10
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IENWBWC010_0000_0100",
+      "waterType": "coastal",
+      "lat": 54.604896,
+      "lon": -8.166136,
+      "grid": {
+        "lat": 54.625008,
+        "lon": -8.124985
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.5,
+        "wave_direction": 262,
+        "wave_period": 9.7,
+        "swell_wave_height": 0.5,
+        "swell_wave_direction": 278,
+        "swell_wave_period": 9.7,
+        "sea_surface_temperature": 9.8
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IENWBWC120_0000_0100",
+      "waterType": "coastal",
+      "lat": 54.840578,
+      "lon": -8.450683,
+      "grid": {
+        "lat": 54.875008,
+        "lon": -8.458328
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.96,
+        "wave_direction": 277,
+        "wave_period": 8.85,
+        "swell_wave_height": 0.84,
+        "swell_wave_direction": 288,
+        "swell_wave_period": 8.6,
+        "sea_surface_temperature": 10.4
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IENWBWC160_0000_0100",
+      "waterType": "coastal",
+      "lat": 55.099966,
+      "lon": -8.314646,
+      "grid": {
+        "lat": 55.208336,
+        "lon": -8.374985
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 1.62,
+        "wave_direction": 268,
+        "wave_period": 8.5,
+        "swell_wave_height": 1.26,
+        "swell_wave_direction": 293,
+        "swell_wave_period": 9.1,
+        "sea_surface_temperature": 10.3
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IENWBWC190_0000_0400",
+      "waterType": "coastal",
+      "lat": 55.186996,
+      "lon": -7.952464,
+      "grid": {
+        "lat": 55.291664,
+        "lon": -7.9583282
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 1.12,
+        "wave_direction": 281,
+        "wave_period": 9,
+        "swell_wave_height": 0.94,
+        "swell_wave_direction": 298,
+        "swell_wave_period": 9,
+        "sea_surface_temperature": 10.3
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IENWBWC220_0000_0300",
+      "waterType": "coastal",
+      "lat": 55.190881,
+      "lon": -7.607471,
+      "grid": {
+        "lat": 55.208336,
+        "lon": -7.5416565
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.42,
+        "wave_direction": 303,
+        "wave_period": 7.85,
+        "swell_wave_height": 0.38,
+        "swell_wave_direction": 310,
+        "swell_wave_period": 8.95,
+        "sea_surface_temperature": 9.8
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IENWBWC220_0000_0200",
+      "waterType": "coastal",
+      "lat": 55.096632,
+      "lon": -7.529732,
+      "grid": {
+        "lat": 55.208336,
+        "lon": -7.5416565
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.42,
+        "wave_direction": 303,
+        "wave_period": 7.85,
+        "swell_wave_height": 0.38,
+        "swell_wave_direction": 310,
+        "swell_wave_period": 8.95,
+        "sea_surface_temperature": 9.8
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IENWBWC230_0000_0100",
+      "waterType": "coastal",
+      "lat": 55.227354,
+      "lon": -6.927674,
+      "grid": {
+        "lat": 55.291664,
+        "lon": -6.8749847
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.68,
+        "wave_direction": 302,
+        "wave_period": 9.35,
+        "swell_wave_height": 0.62,
+        "swell_wave_direction": 308,
+        "swell_wave_period": 8.9,
+        "sea_surface_temperature": 10.6
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IESHBWC060_0000_0200",
+      "waterType": "coastal",
+      "lat": 52.513481,
+      "lon": -9.679447,
+      "grid": {
+        "lat": 52.541664,
+        "lon": -9.708328
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.88,
+        "wave_direction": 259,
+        "wave_period": 8.65,
+        "swell_wave_height": 0.62,
+        "swell_wave_direction": 275,
+        "swell_wave_period": 8.3,
+        "sea_surface_temperature": 11.1
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IESHBWC060_0000_0300",
+      "waterType": "coastal",
+      "lat": 52.510634,
+      "lon": -9.682491,
+      "grid": {
+        "lat": 52.541664,
+        "lon": -9.708328
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.88,
+        "wave_direction": 259,
+        "wave_period": 8.65,
+        "swell_wave_height": 0.62,
+        "swell_wave_direction": 275,
+        "swell_wave_period": 8.3,
+        "sea_surface_temperature": 11.1
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IESHBWC040_0000_0100",
+      "waterType": "coastal",
+      "lat": 52.387218,
+      "lon": -9.839433,
+      "grid": {
+        "lat": 52.375008,
+        "lon": -9.874985
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.76,
+        "wave_direction": 284,
+        "wave_period": 9.15,
+        "swell_wave_height": 0.6,
+        "swell_wave_direction": 299,
+        "swell_wave_period": 9.05,
+        "sea_surface_temperature": 10.4
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IESHBWC040_0000_0200",
+      "waterType": "coastal",
+      "lat": 52.33837,
+      "lon": -9.837757,
+      "grid": {
+        "lat": 52.375008,
+        "lon": -9.874985
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.76,
+        "wave_direction": 284,
+        "wave_period": 9.15,
+        "swell_wave_height": 0.6,
+        "swell_wave_direction": 299,
+        "swell_wave_period": 9.05,
+        "sea_surface_temperature": 10.4
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IESHBWC060_0000_0100",
+      "waterType": "coastal",
+      "lat": 52.628352,
+      "lon": -9.499461,
+      "grid": {
+        "lat": 52.708336,
+        "lon": -9.458328
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.52,
+        "wave_direction": 265,
+        "wave_period": 8.05,
+        "swell_wave_height": 0.36,
+        "swell_wave_direction": 272,
+        "swell_wave_period": 8.35,
+        "sea_surface_temperature": 11.2
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IESHBWC040_0000_0300",
+      "waterType": "coastal",
+      "lat": 52.261153,
+      "lon": -10.01158,
+      "grid": {
+        "lat": 52.375008,
+        "lon": -10.0416565
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 1.14,
+        "wave_direction": 277,
+        "wave_period": 9.4,
+        "swell_wave_height": 0.88,
+        "swell_wave_direction": 301,
+        "swell_wave_period": 8.95,
+        "sea_surface_temperature": 10.8
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IESHBWC070_0000_0100",
+      "waterType": "coastal",
+      "lat": 53.119712,
+      "lon": -9.28982,
+      "grid": {
+        "lat": 53.125008,
+        "lon": -9.374985
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.88,
+        "wave_direction": 231,
+        "wave_period": 6.8,
+        "swell_wave_height": 0.64,
+        "swell_wave_direction": 232,
+        "swell_wave_period": 5.5,
+        "sea_surface_temperature": 11.4
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IESHBWC040_0000_0250",
+      "waterType": "coastal",
+      "lat": 52.275547,
+      "lon": -9.866865,
+      "grid": {
+        "lat": 52.291664,
+        "lon": -9.874985
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.44,
+        "wave_direction": 284,
+        "wave_period": 7.35,
+        "swell_wave_height": 0.34,
+        "swell_wave_direction": 299,
+        "swell_wave_period": 6.8,
+        "sea_surface_temperature": 9.9
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IESHBWC100_0000_0100",
+      "waterType": "coastal",
+      "lat": 52.933456,
+      "lon": -9.349745,
+      "grid": {
+        "lat": 52.958336,
+        "lon": -9.374985
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 1.22,
+        "wave_direction": 259,
+        "wave_period": 8.95,
+        "swell_wave_height": 0.96,
+        "swell_wave_direction": 271,
+        "swell_wave_period": 8.5,
+        "sea_surface_temperature": 11.2
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IESHBWC040_0000_0400",
+      "waterType": "coastal",
+      "lat": 52.275896,
+      "lon": -10.024072,
+      "grid": {
+        "lat": 52.375008,
+        "lon": -10.0416565
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 1.14,
+        "wave_direction": 277,
+        "wave_period": 9.4,
+        "swell_wave_height": 0.88,
+        "swell_wave_direction": 301,
+        "swell_wave_period": 8.95,
+        "sea_surface_temperature": 10.8
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IESHBWC070_0000_0300",
+      "waterType": "coastal",
+      "lat": 52.842109,
+      "lon": -9.434906,
+      "grid": {
+        "lat": 52.875008,
+        "lon": -9.458328
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 1.1,
+        "wave_direction": 268,
+        "wave_period": 9.25,
+        "swell_wave_height": 0.88,
+        "swell_wave_direction": 268,
+        "swell_wave_period": 8.4,
+        "sea_surface_temperature": 11.6
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IESHBWC080_0000_0100",
+      "waterType": "coastal",
+      "lat": 52.74805,
+      "lon": -9.548914,
+      "grid": {
+        "lat": 52.708336,
+        "lon": -9.5416565
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.68,
+        "wave_direction": 265,
+        "wave_period": 8.2,
+        "swell_wave_height": 0.46,
+        "swell_wave_direction": 273,
+        "swell_wave_period": 8.45,
+        "sea_surface_temperature": 11.8
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IESHBWC070_0000_0200",
+      "waterType": "coastal",
+      "lat": 52.868287,
+      "lon": -9.428909,
+      "grid": {
+        "lat": 52.875008,
+        "lon": -9.458328
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 1.1,
+        "wave_direction": 268,
+        "wave_period": 9.25,
+        "swell_wave_height": 0.88,
+        "swell_wave_direction": 268,
+        "swell_wave_period": 8.4,
+        "sea_surface_temperature": 11.6
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IEWEBWT170_0700_0100",
+      "waterType": "transitional",
+      "lat": 53.259307,
+      "lon": -9.066015,
+      "grid": {
+        "lat": 53.291664,
+        "lon": -9.0416565
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.54,
+        "wave_direction": 257,
+        "wave_period": 9.35,
+        "swell_wave_height": 0.52,
+        "swell_wave_direction": 258,
+        "swell_wave_period": 9.5,
+        "sea_surface_temperature": 10
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IEWEBWT170_0700_0200",
+      "waterType": "transitional",
+      "lat": 53.267407,
+      "lon": -9.018316,
+      "grid": {
+        "lat": 53.291664,
+        "lon": -9.0416565
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.32,
+        "wave_direction": 254,
+        "wave_period": 8.6,
+        "swell_wave_height": 0.28,
+        "swell_wave_direction": 259,
+        "swell_wave_period": 9.4,
+        "sea_surface_temperature": 10
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IEWEBWC250_0000_0350",
+      "waterType": "coastal",
+      "lat": 53.735318,
+      "lon": -9.893973,
+      "grid": {
+        "lat": 53.708336,
+        "lon": -9.874985
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.82,
+        "wave_direction": 231,
+        "wave_period": 6.4,
+        "swell_wave_height": 0.52,
+        "swell_wave_direction": 232,
+        "swell_wave_period": 5.65,
+        "sea_surface_temperature": 10.8
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IEWEBWC450_0000_0200",
+      "waterType": "coastal",
+      "lat": 54.263833,
+      "lon": -8.727087,
+      "grid": {
+        "lat": 54.375008,
+        "lon": -8.708328
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.94,
+        "wave_direction": 300,
+        "wave_period": 9.55,
+        "swell_wave_height": 0.86,
+        "swell_wave_direction": 307,
+        "swell_wave_period": 9,
+        "sea_surface_temperature": 10.6
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IEWEBWC430_0000_0100",
+      "waterType": "coastal",
+      "lat": 54.406128,
+      "lon": -8.559589,
+      "grid": {
+        "lat": 54.375008,
+        "lon": -8.624985
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.84,
+        "wave_direction": 299,
+        "wave_period": 9.35,
+        "swell_wave_height": 0.76,
+        "swell_wave_direction": 306,
+        "swell_wave_period": 8.95,
+        "sea_surface_temperature": 9.4
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IEEABWC070_0000_0500",
+      "waterType": "coastal",
+      "lat": 53.390343,
+      "lon": -6.076552,
+      "grid": {
+        "lat": 53.375008,
+        "lon": -6.0416565
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.36,
+        "wave_direction": 148,
+        "wave_period": 3.55,
+        "swell_wave_height": 0.3,
+        "swell_wave_direction": 160,
+        "swell_wave_period": 3.2,
+        "sea_surface_temperature": 10.7
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IEWEBWC010_0000_0250",
+      "waterType": "coastal",
+      "lat": 53.065973,
+      "lon": -9.519194,
+      "grid": {
+        "lat": 53.041664,
+        "lon": -9.5416565
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 1.46,
+        "wave_direction": 245,
+        "wave_period": 8.35,
+        "swell_wave_height": 1.1,
+        "swell_wave_direction": 247,
+        "swell_wave_period": 8.2,
+        "sea_surface_temperature": 11.9
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IESEBWC010_0000_0250",
+      "waterType": "coastal",
+      "lat": 52.399528,
+      "lon": -6.35755,
+      "grid": {
+        "lat": 52.375008,
+        "lon": -6.2916565
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.46,
+        "wave_direction": 178,
+        "wave_period": 3.8,
+        "swell_wave_height": 0.26,
+        "swell_wave_direction": 185,
+        "swell_wave_period": 3.25,
+        "sea_surface_temperature": 11.3
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IEEABWC020_0000_0350",
+      "waterType": "coastal",
+      "lat": 53.526162,
+      "lon": -6.082676,
+      "grid": {
+        "lat": 53.541664,
+        "lon": -6.0416565
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.4,
+        "wave_direction": 155,
+        "wave_period": 3.6,
+        "swell_wave_height": 0.38,
+        "swell_wave_direction": 159,
+        "swell_wave_period": 3.05,
+        "sea_surface_temperature": 10.7
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IENWBWC100_0000_0300",
+      "waterType": "coastal",
+      "lat": 55.145962,
+      "lon": -8.17154,
+      "grid": {
+        "lat": 55.291664,
+        "lon": -8.208328
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 1.52,
+        "wave_direction": 266,
+        "wave_period": 8.55,
+        "swell_wave_height": 1.2,
+        "swell_wave_direction": 294,
+        "swell_wave_period": 9.1,
+        "sea_surface_temperature": 10.6
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IENWBWC120_0000_0200",
+      "waterType": "coastal",
+      "lat": 54.873462,
+      "lon": -8.391576,
+      "grid": {
+        "lat": 54.875008,
+        "lon": -8.458328
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.96,
+        "wave_direction": 277,
+        "wave_period": 8.85,
+        "swell_wave_height": 0.84,
+        "swell_wave_direction": 288,
+        "swell_wave_period": 8.6,
+        "sea_surface_temperature": 9.7
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IESEBWC050_0000_0300",
+      "waterType": "coastal",
+      "lat": 52.199711,
+      "lon": -6.348708,
+      "grid": {
+        "lat": 52.208336,
+        "lon": -6.3749847
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.74,
+        "wave_direction": 189,
+        "wave_period": 4.7,
+        "swell_wave_height": 0.44,
+        "swell_wave_direction": 202,
+        "swell_wave_period": 4,
+        "sea_surface_temperature": 11.7
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IESHBWC070_0000_0350",
+      "waterType": "coastal",
+      "lat": 52.806652,
+      "lon": -9.493605,
+      "grid": {
+        "lat": 52.791664,
+        "lon": -9.458328
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.82,
+        "wave_direction": 268,
+        "wave_period": 8.8,
+        "swell_wave_height": 0.64,
+        "swell_wave_direction": 268,
+        "swell_wave_period": 8.15,
+        "sea_surface_temperature": 11.5
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IEEABWC090_0000_0040",
+      "waterType": "coastal",
+      "lat": 53.289547,
+      "lon": -6.113973,
+      "grid": {
+        "lat": 53.375008,
+        "lon": -6.0416565
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.36,
+        "wave_direction": 148,
+        "wave_period": 3.55,
+        "swell_wave_height": 0.3,
+        "swell_wave_direction": 160,
+        "swell_wave_period": 3.2,
+        "sea_surface_temperature": 10.8
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IEEABWC090_0000_0050",
+      "waterType": "coastal",
+      "lat": 53.288624,
+      "lon": -6.114719,
+      "grid": {
+        "lat": 53.375008,
+        "lon": -6.0416565
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.36,
+        "wave_direction": 148,
+        "wave_period": 3.55,
+        "swell_wave_height": 0.3,
+        "swell_wave_direction": 160,
+        "swell_wave_period": 3.2,
+        "sea_surface_temperature": 10.8
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IEEABWC100_0000_0450",
+      "waterType": "coastal",
+      "lat": 53.266012,
+      "lon": -6.106646,
+      "grid": {
+        "lat": 53.375008,
+        "lon": -6.0416565
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.36,
+        "wave_direction": 148,
+        "wave_period": 3.55,
+        "swell_wave_height": 0.3,
+        "swell_wave_direction": 160,
+        "swell_wave_period": 3.2,
+        "sea_surface_temperature": 10.8
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IESWBWC100_0000_0150",
+      "waterType": "coastal",
+      "lat": 51.596916,
+      "lon": -8.859631,
+      "grid": {
+        "lat": 51.625008,
+        "lon": -8.874985
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.86,
+        "wave_direction": 194,
+        "wave_period": 5.45,
+        "swell_wave_height": 0.58,
+        "swell_wave_direction": 202,
+        "swell_wave_period": 4.6,
+        "sea_surface_temperature": 11.9
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IESWBWC230_0000_0500",
+      "waterType": "coastal",
+      "lat": 51.964636,
+      "lon": -10.264751,
+      "grid": {
+        "lat": 51.958336,
+        "lon": -10.2916565
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 1.6,
+        "wave_direction": 225,
+        "wave_period": 7.6,
+        "swell_wave_height": 1.08,
+        "swell_wave_direction": 250,
+        "swell_wave_period": 7.95,
+        "sea_surface_temperature": 11.7
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IESHBWC060_0000_0050",
+      "waterType": "coastal",
+      "lat": 52.608409,
+      "lon": -9.706136,
+      "grid": {
+        "lat": 52.625008,
+        "lon": -9.708328
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 1,
+        "wave_direction": 258,
+        "wave_period": 8.5,
+        "swell_wave_height": 0.66,
+        "swell_wave_direction": 277,
+        "swell_wave_period": 8.75,
+        "sea_surface_temperature": 11.4
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IESHBWC070_0000_0330",
+      "waterType": "coastal",
+      "lat": 52.818837,
+      "lon": -9.455292,
+      "grid": {
+        "lat": 52.791664,
+        "lon": -9.458328
+      },
+      "currentTime": "2026-12-07T10:15",
+      "values": {
+        "wave_height": 0.82,
+        "wave_direction": 268,
+        "wave_period": 8.8,
+        "swell_wave_height": 0.64,
+        "swell_wave_direction": 268,
+        "swell_wave_period": 8.15,
+        "sea_surface_temperature": 11.5
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IEWEBWC010_0000_0040",
+      "waterType": "coastal",
+      "lat": 53.419905,
+      "lon": -10.148871,
+      "grid": {
+        "lat": 53.458336,
+        "lon": -10.124985
+      },
+      "currentTime": "2026-12-07T10:30",
+      "values": {
+        "wave_height": 1.84,
+        "wave_direction": 234,
+        "wave_period": 7.9,
+        "swell_wave_height": 1.34,
+        "swell_wave_direction": 241,
+        "swell_wave_period": 6.85,
+        "sea_surface_temperature": 11.3
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IEEABWC090_0000_0350",
+      "waterType": "coastal",
+      "lat": 53.341102,
+      "lon": -6.164086,
+      "grid": {
+        "lat": 53.375008,
+        "lon": -6.0416565
+      },
+      "currentTime": "2026-12-07T10:30",
+      "values": {
+        "wave_height": 0.36,
+        "wave_direction": 148,
+        "wave_period": 3.55,
+        "swell_wave_height": 0.3,
+        "swell_wave_direction": 160,
+        "swell_wave_period": 3.2,
+        "sea_surface_temperature": 10.1
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IEWEBWC170_0000_0010",
+      "waterType": "coastal",
+      "lat": 53.250265,
+      "lon": -9.145719,
+      "grid": {
+        "lat": 53.208336,
+        "lon": -9.2916565
+      },
+      "currentTime": "2026-12-07T10:30",
+      "values": {
+        "wave_height": 0.66,
+        "wave_direction": 233,
+        "wave_period": 6.45,
+        "swell_wave_height": 0.54,
+        "swell_wave_direction": 230,
+        "swell_wave_period": 4.8,
+        "sea_surface_temperature": 10.4
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IEEABWC100_0000_0220",
+      "waterType": "coastal",
+      "lat": 53.149047,
+      "lon": -6.062259,
+      "grid": {
+        "lat": 53.125008,
+        "lon": -5.8749847
+      },
+      "currentTime": "2026-12-07T10:30",
+      "values": {
+        "wave_height": 0.54,
+        "wave_direction": 171,
+        "wave_period": 3.7,
+        "swell_wave_height": 0.44,
+        "swell_wave_direction": 166,
+        "swell_wave_period": 3.25,
+        "sea_surface_temperature": 10.6
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IESHBWL25_191a_0190",
+      "waterType": "lake",
+      "lat": 52.92475,
+      "lon": -8.279712,
+      "grid": {
+        "lat": 52.958336,
+        "lon": -8.2916565
+      },
+      "currentTime": "2026-12-07T10:30",
+      "values": {
+        "wave_height": null,
+        "wave_direction": null,
+        "wave_period": null,
+        "swell_wave_height": null,
+        "swell_wave_direction": null,
+        "swell_wave_period": null,
+        "sea_surface_temperature": null
+      },
+      "missingFields": [
+        "wave_height",
+        "wave_direction",
+        "wave_period",
+        "swell_wave_height",
+        "swell_wave_direction",
+        "swell_wave_period",
+        "sea_surface_temperature"
+      ],
+      "error": null
+    },
+    {
+      "id": "IEEABWC090_0000_0060",
+      "waterType": "coastal",
+      "lat": 53.29139,
+      "lon": -6.12772,
+      "grid": {
+        "lat": 53.375008,
+        "lon": -6.0416565
+      },
+      "currentTime": "2026-12-07T10:30",
+      "values": {
+        "wave_height": 0.36,
+        "wave_direction": 148,
+        "wave_period": 3.55,
+        "swell_wave_height": 0.3,
+        "swell_wave_direction": 160,
+        "swell_wave_period": 3.2,
+        "sea_surface_temperature": 10.8
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IEWEBWC360_0000_0500",
+      "waterType": "coastal",
+      "lat": 54.217329,
+      "lon": -9.990446,
+      "grid": {
+        "lat": 54.208336,
+        "lon": -9.958328
+      },
+      "currentTime": "2026-12-07T10:30",
+      "values": {
+        "wave_height": 1.08,
+        "wave_direction": 239,
+        "wave_period": 7.15,
+        "swell_wave_height": 0.72,
+        "swell_wave_direction": 266,
+        "swell_wave_period": 7.65,
+        "sea_surface_temperature": 10.6
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "IESEBWC050_0000_0235",
+      "waterType": "coastal",
+      "lat": 52.176342,
+      "lon": -6.829392,
+      "grid": {
+        "lat": 52.208336,
+        "lon": -6.7916565
+      },
+      "currentTime": "2026-12-07T10:30",
+      "values": {
+        "wave_height": 0.76,
+        "wave_direction": 187,
+        "wave_period": 4.55,
+        "swell_wave_height": 0.46,
+        "swell_wave_direction": 184,
+        "swell_wave_period": 3.95,
+        "sea_surface_temperature": 12.2
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "daera-portballintrae-salmon-rock",
+      "waterType": "coastal",
+      "lat": 55.220361,
+      "lon": -6.543778,
+      "grid": {
+        "lat": 55.375008,
+        "lon": -6.5416565
+      },
+      "currentTime": "2026-12-07T10:30",
+      "values": {
+        "wave_height": 1.24,
+        "wave_direction": 301,
+        "wave_period": 9.75,
+        "swell_wave_height": 1.18,
+        "swell_wave_direction": 306,
+        "swell_wave_period": 8.9,
+        "sea_surface_temperature": 11.7
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "daera-portrush-whiterocks",
+      "waterType": "coastal",
+      "lat": 55.208049,
+      "lon": -6.614868,
+      "grid": {
+        "lat": 55.375008,
+        "lon": -6.6249847
+      },
+      "currentTime": "2026-12-07T10:30",
+      "values": {
+        "wave_height": 1.22,
+        "wave_direction": 302,
+        "wave_period": 9.75,
+        "swell_wave_height": 1.14,
+        "swell_wave_direction": 307,
+        "swell_wave_period": 8.9,
+        "sea_surface_temperature": 11.7
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "daera-waterfoot",
+      "waterType": "coastal",
+      "lat": 55.060553,
+      "lon": -6.052456,
+      "grid": {
+        "lat": 55.041664,
+        "lon": -5.8749847
+      },
+      "currentTime": "2026-12-07T10:30",
+      "values": {
+        "wave_height": 0.34,
+        "wave_direction": 216,
+        "wave_period": 4.65,
+        "swell_wave_height": 0.2,
+        "swell_wave_direction": 153,
+        "swell_wave_period": 3.45,
+        "sea_surface_temperature": 11.9
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "daera-donaghadee",
+      "waterType": "coastal",
+      "lat": 54.643732,
+      "lon": -5.53594,
+      "grid": {
+        "lat": 54.625008,
+        "lon": -5.5416565
+      },
+      "currentTime": "2026-12-07T10:30",
+      "values": {
+        "wave_height": 0.32,
+        "wave_direction": 168,
+        "wave_period": 3.6,
+        "swell_wave_height": 0.26,
+        "swell_wave_direction": 160,
+        "swell_wave_period": 3.25,
+        "sea_surface_temperature": 11.6
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "daera-ballywalter",
+      "waterType": "coastal",
+      "lat": 54.538587,
+      "lon": -5.481536,
+      "grid": {
+        "lat": 54.541664,
+        "lon": -5.4583282
+      },
+      "currentTime": "2026-12-07T10:30",
+      "values": {
+        "wave_height": 0.4,
+        "wave_direction": 173,
+        "wave_period": 3.65,
+        "swell_wave_height": 0.36,
+        "swell_wave_direction": 169,
+        "swell_wave_period": 3.3,
+        "sea_surface_temperature": 10.9
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "daera-browns-bay",
+      "waterType": "coastal",
+      "lat": 54.853726,
+      "lon": -5.766593,
+      "grid": {
+        "lat": 54.875008,
+        "lon": -5.7083282
+      },
+      "currentTime": "2026-12-07T10:30",
+      "values": {
+        "wave_height": 0.36,
+        "wave_direction": 189,
+        "wave_period": 3.95,
+        "swell_wave_height": 0.2,
+        "swell_wave_direction": 149,
+        "swell_wave_period": 3.5,
+        "sea_surface_temperature": 11.8
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "daera-ballyhornan",
+      "waterType": "coastal",
+      "lat": 54.302391,
+      "lon": -5.551984,
+      "grid": {
+        "lat": 54.208336,
+        "lon": -5.5416565
+      },
+      "currentTime": "2026-12-07T10:30",
+      "values": {
+        "wave_height": 0.7,
+        "wave_direction": 181,
+        "wave_period": 3.95,
+        "swell_wave_height": 0.58,
+        "swell_wave_direction": 172,
+        "swell_wave_period": 3.65,
+        "sea_surface_temperature": 10.8
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "daera-ballycastle",
+      "waterType": "coastal",
+      "lat": 55.20628,
+      "lon": -6.229273,
+      "grid": {
+        "lat": 55.375008,
+        "lon": -6.2083282
+      },
+      "currentTime": "2026-12-07T10:30",
+      "values": {
+        "wave_height": 1.16,
+        "wave_direction": 297,
+        "wave_period": 9.6,
+        "swell_wave_height": 1.04,
+        "swell_wave_direction": 305,
+        "swell_wave_period": 8.85,
+        "sea_surface_temperature": 11.7
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "daera-groomsport",
+      "waterType": "coastal",
+      "lat": 54.676235,
+      "lon": -5.609112,
+      "grid": {
+        "lat": 54.708336,
+        "lon": -5.5416565
+      },
+      "currentTime": "2026-12-07T10:30",
+      "values": {
+        "wave_height": 0.34,
+        "wave_direction": 186,
+        "wave_period": 3.5,
+        "swell_wave_height": 0.22,
+        "swell_wave_direction": 157,
+        "swell_wave_period": 3.5,
+        "sea_surface_temperature": 11.4
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "daera-drains-bay",
+      "waterType": "coastal",
+      "lat": 54.88173,
+      "lon": -5.835054,
+      "grid": {
+        "lat": 54.875008,
+        "lon": -5.7083282
+      },
+      "currentTime": "2026-12-07T10:30",
+      "values": {
+        "wave_height": 0.36,
+        "wave_direction": 189,
+        "wave_period": 3.95,
+        "swell_wave_height": 0.2,
+        "swell_wave_direction": 149,
+        "swell_wave_period": 3.5,
+        "sea_surface_temperature": 11.8
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "daera-tyrella",
+      "waterType": "coastal",
+      "lat": 54.250781,
+      "lon": -5.740138,
+      "grid": {
+        "lat": 54.208336,
+        "lon": -5.7083282
+      },
+      "currentTime": "2026-12-07T10:30",
+      "values": {
+        "wave_height": 0.62,
+        "wave_direction": 171,
+        "wave_period": 3.95,
+        "swell_wave_height": 0.58,
+        "swell_wave_direction": 169,
+        "swell_wave_period": 3.5,
+        "sea_surface_temperature": 10
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "daera-helens-bay",
+      "waterType": "coastal",
+      "lat": 54.673821,
+      "lon": -5.735448,
+      "grid": {
+        "lat": 54.791664,
+        "lon": -5.7083282
+      },
+      "currentTime": "2026-12-07T10:30",
+      "values": {
+        "wave_height": 0.24,
+        "wave_direction": 189,
+        "wave_period": 3.05,
+        "swell_wave_height": 0.14,
+        "swell_wave_direction": 149,
+        "swell_wave_period": 3.4,
+        "sea_surface_temperature": 11.4
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "daera-ballygalley",
+      "waterType": "coastal",
+      "lat": 54.899936,
+      "lon": -5.857012,
+      "grid": {
+        "lat": 55.041664,
+        "lon": -5.8749847
+      },
+      "currentTime": "2026-12-07T10:30",
+      "values": {
+        "wave_height": 0.34,
+        "wave_direction": 216,
+        "wave_period": 4.65,
+        "swell_wave_height": 0.2,
+        "swell_wave_direction": 153,
+        "swell_wave_period": 3.45,
+        "sea_surface_temperature": 11.8
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "daera-castlerock",
+      "waterType": "coastal",
+      "lat": 55.169385,
+      "lon": -6.782202,
+      "grid": {
+        "lat": 55.291664,
+        "lon": -6.7916565
+      },
+      "currentTime": "2026-12-07T10:30",
+      "values": {
+        "wave_height": 0.76,
+        "wave_direction": 302,
+        "wave_period": 9.75,
+        "swell_wave_height": 0.72,
+        "swell_wave_direction": 308,
+        "swell_wave_period": 8.9,
+        "sea_surface_temperature": 11.1
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "daera-crawfordsburn",
+      "waterType": "coastal",
+      "lat": 54.669594,
+      "lon": -5.724275,
+      "grid": {
+        "lat": 54.791664,
+        "lon": -5.7083282
+      },
+      "currentTime": "2026-12-07T10:30",
+      "values": {
+        "wave_height": 0.24,
+        "wave_direction": 189,
+        "wave_period": 3.05,
+        "swell_wave_height": 0.14,
+        "swell_wave_direction": 149,
+        "swell_wave_period": 3.4,
+        "sea_surface_temperature": 11.4
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "daera-magilligan",
+      "waterType": "coastal",
+      "lat": 55.168572,
+      "lon": -6.864425,
+      "grid": {
+        "lat": 55.291664,
+        "lon": -6.8749847
+      },
+      "currentTime": "2026-12-07T10:30",
+      "values": {
+        "wave_height": 0.66,
+        "wave_direction": 302,
+        "wave_period": 9.35,
+        "swell_wave_height": 0.62,
+        "swell_wave_direction": 308,
+        "swell_wave_period": 8.9,
+        "sea_surface_temperature": 10.6
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "daera-millisle",
+      "waterType": "coastal",
+      "lat": 54.60465,
+      "lon": -5.523072,
+      "grid": {
+        "lat": 54.625008,
+        "lon": -5.5416565
+      },
+      "currentTime": "2026-12-07T10:30",
+      "values": {
+        "wave_height": 0.32,
+        "wave_direction": 168,
+        "wave_period": 3.6,
+        "swell_wave_height": 0.26,
+        "swell_wave_direction": 160,
+        "swell_wave_period": 3.25,
+        "sea_surface_temperature": 11.6
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "daera-cloughey",
+      "waterType": "coastal",
+      "lat": 54.437283,
+      "lon": -5.465052,
+      "grid": {
+        "lat": 54.458336,
+        "lon": -5.3749847
+      },
+      "currentTime": "2026-12-07T10:30",
+      "values": {
+        "wave_height": 0.6,
+        "wave_direction": 183,
+        "wave_period": 3.9,
+        "swell_wave_height": 0.52,
+        "swell_wave_direction": 175,
+        "swell_wave_period": 3.55,
+        "sea_surface_temperature": 10.9
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "daera-cushendall",
+      "waterType": "coastal",
+      "lat": 55.08346,
+      "lon": -6.05381,
+      "grid": {
+        "lat": 55.125008,
+        "lon": -5.8749847
+      },
+      "currentTime": "2026-12-07T10:30",
+      "values": {
+        "wave_height": 0.46,
+        "wave_direction": 238,
+        "wave_period": 5.8,
+        "swell_wave_height": 0.3,
+        "swell_wave_direction": 308,
+        "swell_wave_period": 7.9,
+        "sea_surface_temperature": 12
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "daera-newcastle",
+      "waterType": "coastal",
+      "lat": 54.211685,
+      "lon": -5.883888,
+      "grid": {
+        "lat": 54.125008,
+        "lon": -5.8749847
+      },
+      "currentTime": "2026-12-07T10:30",
+      "values": {
+        "wave_height": 0.54,
+        "wave_direction": 169,
+        "wave_period": 3.85,
+        "swell_wave_height": 0.52,
+        "swell_wave_direction": 166,
+        "swell_wave_period": 3.35,
+        "sea_surface_temperature": 10.5
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "daera-warrenpoint",
+      "waterType": "coastal",
+      "lat": 54.097945,
+      "lon": -6.247434,
+      "grid": {
+        "lat": 54.125008,
+        "lon": -6.1249847
+      },
+      "currentTime": "2026-12-07T10:30",
+      "values": {
+        "wave_height": 0.3,
+        "wave_direction": 157,
+        "wave_period": 3.6,
+        "swell_wave_height": 0.3,
+        "swell_wave_direction": 156,
+        "swell_wave_period": 3,
+        "sea_surface_temperature": 10.6
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "daera-downhill",
+      "waterType": "coastal",
+      "lat": 55.168068,
+      "lon": -6.83223,
+      "grid": {
+        "lat": 55.291664,
+        "lon": -6.7916565
+      },
+      "currentTime": "2026-12-07T10:30",
+      "values": {
+        "wave_height": 0.76,
+        "wave_direction": 302,
+        "wave_period": 9.75,
+        "swell_wave_height": 0.72,
+        "swell_wave_direction": 308,
+        "swell_wave_period": 8.9,
+        "sea_surface_temperature": 11.1
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "daera-portmuck",
+      "waterType": "coastal",
+      "lat": 54.848161,
+      "lon": -5.729239,
+      "grid": {
+        "lat": 54.875008,
+        "lon": -5.7083282
+      },
+      "currentTime": "2026-12-07T10:30",
+      "values": {
+        "wave_height": 0.36,
+        "wave_direction": 189,
+        "wave_period": 3.95,
+        "swell_wave_height": 0.2,
+        "swell_wave_direction": 149,
+        "swell_wave_period": 3.5,
+        "sea_surface_temperature": 11.3
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "daera-brompton-bay",
+      "waterType": "coastal",
+      "lat": 54.668158,
+      "lon": -5.683921,
+      "grid": {
+        "lat": 54.791664,
+        "lon": -5.7083282
+      },
+      "currentTime": "2026-12-07T10:30",
+      "values": {
+        "wave_height": 0.24,
+        "wave_direction": 189,
+        "wave_period": 3.05,
+        "swell_wave_height": 0.14,
+        "swell_wave_direction": 149,
+        "swell_wave_period": 3.4,
+        "sea_surface_temperature": 11.4
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "daera-portrush-mill",
+      "waterType": "coastal",
+      "lat": 55.201847,
+      "lon": -6.660269,
+      "grid": {
+        "lat": 55.291664,
+        "lon": -6.7916565
+      },
+      "currentTime": "2026-12-07T10:30",
+      "values": {
+        "wave_height": 0.76,
+        "wave_direction": 302,
+        "wave_period": 9.75,
+        "swell_wave_height": 0.72,
+        "swell_wave_direction": 308,
+        "swell_wave_period": 8.9,
+        "sea_surface_temperature": 11.7
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "daera-ballyholme",
+      "waterType": "coastal",
+      "lat": 54.667461,
+      "lon": -5.643894,
+      "grid": {
+        "lat": 54.708336,
+        "lon": -5.5416565
+      },
+      "currentTime": "2026-12-07T10:30",
+      "values": {
+        "wave_height": 0.34,
+        "wave_direction": 186,
+        "wave_period": 3.5,
+        "swell_wave_height": 0.22,
+        "swell_wave_direction": 157,
+        "swell_wave_period": 3.5,
+        "sea_surface_temperature": 11.4
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "daera-murlough",
+      "waterType": "coastal",
+      "lat": 54.22856,
+      "lon": -5.855003,
+      "grid": {
+        "lat": 54.125008,
+        "lon": -5.8749847
+      },
+      "currentTime": "2026-12-07T10:30",
+      "values": {
+        "wave_height": 0.54,
+        "wave_direction": 169,
+        "wave_period": 3.85,
+        "swell_wave_height": 0.52,
+        "swell_wave_direction": 166,
+        "swell_wave_period": 3.35,
+        "sea_surface_temperature": 10.5
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "daera-portrush-curran-strand",
+      "waterType": "coastal",
+      "lat": 55.20739,
+      "lon": -6.638027,
+      "grid": {
+        "lat": 55.375008,
+        "lon": -6.6249847
+      },
+      "currentTime": "2026-12-07T10:30",
+      "values": {
+        "wave_height": 1.22,
+        "wave_direction": 302,
+        "wave_period": 9.75,
+        "swell_wave_height": 1.14,
+        "swell_wave_direction": 307,
+        "swell_wave_period": 8.9,
+        "sea_surface_temperature": 11.7
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "daera-kilclief",
+      "waterType": "coastal",
+      "lat": 54.333358,
+      "lon": -5.543051,
+      "grid": {
+        "lat": 54.208336,
+        "lon": -5.5416565
+      },
+      "currentTime": "2026-12-07T10:30",
+      "values": {
+        "wave_height": 0.7,
+        "wave_direction": 181,
+        "wave_period": 3.95,
+        "swell_wave_height": 0.58,
+        "swell_wave_direction": 172,
+        "swell_wave_period": 3.65,
+        "sea_surface_temperature": 10.8
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "daera-cranfield",
+      "waterType": "coastal",
+      "lat": 54.028437,
+      "lon": -6.072754,
+      "grid": {
+        "lat": 54.041664,
+        "lon": -6.0416565
+      },
+      "currentTime": "2026-12-07T10:30",
+      "values": {
+        "wave_height": 0.48,
+        "wave_direction": 161,
+        "wave_period": 3.65,
+        "swell_wave_height": 0.44,
+        "swell_wave_direction": 157,
+        "swell_wave_period": 3.25,
+        "sea_surface_temperature": 10.5
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "daera-reas-wood",
+      "waterType": "lake",
+      "lat": 54.713068,
+      "lon": -6.238074,
+      "grid": {
+        "lat": 54.708336,
+        "lon": -6.2083282
+      },
+      "currentTime": "2026-12-07T10:30",
+      "values": {
+        "wave_height": null,
+        "wave_direction": null,
+        "wave_period": null,
+        "swell_wave_height": null,
+        "swell_wave_direction": null,
+        "swell_wave_period": null,
+        "sea_surface_temperature": null
+      },
+      "missingFields": [
+        "wave_height",
+        "wave_direction",
+        "wave_period",
+        "swell_wave_height",
+        "swell_wave_direction",
+        "swell_wave_period",
+        "sea_surface_temperature"
+      ],
+      "error": null
+    },
+    {
+      "id": "daera-carnlough",
+      "waterType": "coastal",
+      "lat": 54.984679,
+      "lon": -5.987056,
+      "grid": {
+        "lat": 55.041664,
+        "lon": -5.8749847
+      },
+      "currentTime": "2026-12-07T10:30",
+      "values": {
+        "wave_height": 0.34,
+        "wave_direction": 216,
+        "wave_period": 4.65,
+        "swell_wave_height": 0.2,
+        "swell_wave_direction": 153,
+        "swell_wave_period": 3.45,
+        "sea_surface_temperature": 11.9
+      },
+      "missingFields": [],
+      "error": null
+    },
+    {
+      "id": "daera-portstewart",
+      "waterType": "coastal",
+      "lat": 55.170108,
+      "lon": -6.747745,
+      "grid": {
+        "lat": 55.291664,
+        "lon": -6.7916565
+      },
+      "currentTime": "2026-12-07T10:30",
+      "values": {
+        "wave_height": 0.76,
+        "wave_direction": 302,
+        "wave_period": 9.75,
+        "swell_wave_height": 0.72,
+        "swell_wave_direction": 308,
+        "swell_wave_period": 8.9,
+        "sea_surface_temperature": 11.1
+      },
+      "missingFields": [],
+      "error": null
+    }
+  ]
+}

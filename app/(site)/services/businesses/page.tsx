@@ -12,7 +12,7 @@ import { createPageMetadata } from "@/lib/metadata";
 export const metadata = createPageMetadata({
   title: "Websites for NI plumbers, HVAC, dentists and salons",
   description:
-    "Fixed-quote websites for Northern Ireland plumbers, HVAC firms, dentists, salons and other local services. Optional care plan, social and content packages. Based in Carrickfergus.",
+    "Fixed-quote websites for NI plumbers, HVAC firms, dentists, salons and local services. Optional care plan, social and content. Based in Carrickfergus.",
   path: "/services/businesses",
 });
 

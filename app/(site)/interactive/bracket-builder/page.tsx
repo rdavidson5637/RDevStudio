@@ -3,8 +3,10 @@ import { createPageMetadata } from "@/lib/metadata";
 
 export const metadata = createPageMetadata({
   title: "Bracket Builder",
-  description: "8-team single-elimination bracket builder.",
+  description:
+    "Build an 8-team single-elimination knockout bracket in the browser and tap winners round by round to crown a champion. Free, no sign-up.",
   path: "/interactive/bracket-builder",
+  useRouteOgImage: true,
 });
 
 export default function Page() {

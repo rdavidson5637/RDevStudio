@@ -6,7 +6,7 @@ export const metadata = createPageMetadata({
   description:
     "Volunteer rotas, roles, and an admin dashboard for Assisi Animal Sanctuary.",
   path: "/work/shelterlink",
-  ogImage: "/work/shelterlink/opengraph-image",
+  useRouteOgImage: true,
 });
 
 export default function ShelterLinkCaseStudyPage() {

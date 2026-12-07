@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { createPageMetadata } from "@/lib/metadata";
 import { PUB_QUIZ } from "@/lib/pub-quiz-feature";
 
-export const metadata: Metadata = {
-  title: `${PUB_QUIZ.title} | RDev Studio`,
+export const metadata: Metadata = createPageMetadata({
+  title: PUB_QUIZ.title,
   description: PUB_QUIZ.description,
-  // Without this the page inherits the root canonical ("/") and tells search
-  // engines /pub-quiz is a copy of the homepage.
-  alternates: { canonical: "/pub-quiz" },
-};
+  path: PUB_QUIZ.href,
+});
 
 export default function PubQuizLayout({
   children,

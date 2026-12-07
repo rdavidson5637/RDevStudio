@@ -1,0 +1,46 @@
+{
+  "source": "International Meteor Organization (IMO) - www.imo.net",
+  "policyUrl": "https://www.imo.net/about/using-imo-data/",
+  "note": "Short verbatim extracts only (13 Table 5 rows and 13 peak sentences per year) to comply with IMO's policy against republishing full Meteor Shower Calendar PDFs. Run `npm run verify:meteor-showers -- --fetch` to download and verify the full PDFs directly from www.imo.net.",
+  "verifiedAtIso": "2026-12-07T11:36:18Z",
+  "calendars": {
+    "2026": {
+      "year": 2026,
+      "edition": "IMOINFO(3-25)",
+      "url": "https://www.imo.net/files/meteor-shower/cal2026.pdf",
+      "pdfFilename": "cal2026.pdf",
+      "pdfBytes": 988146,
+      "pdfSha256": "fde5388889ebda9fe13436d793da5e9935ae46b99edf20e0b19f7fe32ce1ed9f",
+      "pdfLastModified": "Wed, 14 Oct 2026 16:17:13 GMT",
+      "pdfEtag": "W/\"cc8a00988bb71c2c5cb64a332b3c35b7\"",
+      "extractFile": "cal2026-extract.txt",
+      "extractSha256": "31a3589b77b2dbec12a5a909a042b91211c9824d594536a4dc1160a347dd9475",
+      "independentExtract": {
+        "file": "independent/cal2026-table5-pypdf.txt",
+        "sha256": "069bdd396f8ac2b7a9d3e3fe192141d067475313fa86569444b224675aae27b8",
+        "capturedAtIso": "2026-12-07T15:10:11Z",
+        "tool": "pypdf 5.1.0 (third-party), scripts/extract-imo-table5-pypdf.py",
+        "pdfSha256AtCapture": "fde5388889ebda9fe13436d793da5e9935ae46b99edf20e0b19f7fe32ce1ed9f"
+      }
+    },
+    "2027": {
+      "year": 2027,
+      "edition": "IMOINFO(3-26)",
+      "url": "https://www.imo.net/files/meteor-shower/cal2027.pdf",
+      "pdfFilename": "cal2027.pdf",
+      "pdfBytes": 837985,
+      "pdfSha256": "9e6b9a1609fb89ebb8571756b15670b2ccf22e64ed22ae999ff604705d773eec",
+      "pdfLastModified": "Wed, 14 Oct 2026 16:17:13 GMT",
+      "pdfEtag": "W/\"77ea426b5ec14be8d9f98eb35d91a34f\"",
+      "extractFile": "cal2027-extract.txt",
+      "extractSha256": "d0074e6781fde44a816d32621496e6e71b38dbe32d8517b3614499bad634bac0",
+      "independentExtract": {
+        "file": "independent/cal2027-table5-pypdf.txt",
+        "sha256": "d7a3c6a3a31e0686f6dc7e9861da0ea067139a9164830d95448d218d4437d23e",
+        "capturedAtIso": "2026-12-07T15:10:11Z",
+        "tool": "pypdf 5.1.0 (third-party), scripts/extract-imo-table5-pypdf.py",
+        "pdfSha256AtCapture": "9e6b9a1609fb89ebb8571756b15670b2ccf22e64ed22ae999ff604705d773eec"
+      }
+    }
+  }
+}

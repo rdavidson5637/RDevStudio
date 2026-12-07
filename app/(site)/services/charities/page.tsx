@@ -6,7 +6,7 @@ import { PackageList } from "@/components/studio/PackageList";
 import { createPageMetadata } from "@/lib/metadata";
 
 export const metadata = createPageMetadata({
-  title: "Free packages for registered charities and animal rescues",
+  title: "Free packages for registered charities",
   description:
     "Registered charities in Northern Ireland get the same website, social media, and content packages free. Animal rescues and community groups welcome.",
   path: "/services/charities",

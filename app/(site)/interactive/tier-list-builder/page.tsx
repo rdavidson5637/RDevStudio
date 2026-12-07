@@ -3,8 +3,10 @@ import { createPageMetadata } from "@/lib/metadata";
 
 export const metadata = createPageMetadata({
   title: "Tier List Builder",
-  description: "Build S-through-F tier lists with drag and drop.",
+  description:
+    "Build S-through-F tier lists in the browser with drag and drop. Add your own items, sort tiers, and settle group debates. Free, no sign-up.",
   path: "/interactive/tier-list-builder",
+  useRouteOgImage: true,
 });
 
 export default function Page() {
