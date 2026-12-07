@@ -191,6 +191,9 @@ export function buildSwimSeed(
       sourceUrl: `https://www.beaches.ie/find-a-beach/#/${encodeURIComponent(b.beach_id)}`,
       seedAsOf,
       seedAsOfField: "EPA last_updated",
+      erddapTideStationId: null,
+      erddapHighLowStationId: null,
+      daeraSiteId: null,
     });
   }
 
@@ -228,6 +231,9 @@ export function buildSwimSeed(
       sourceUrl: p.HYPERLINK || "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
       seedAsOf,
       seedAsOfField: "OpenDataNI BEGIN_LIFE",
+      erddapTideStationId: null,
+      erddapHighLowStationId: null,
+      daeraSiteId: null,
     });
   }
 

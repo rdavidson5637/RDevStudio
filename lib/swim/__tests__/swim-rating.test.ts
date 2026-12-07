@@ -153,7 +153,7 @@ function epaSnapshot(opts: {
       { count: opts.alerts?.length ?? 0, length: 0, page: 1, list: opts.alerts ?? [] },
       now,
     ),
-    fetchedAtIso: now.toISOString(),
+    alertsAsOfIso: now.toISOString(),
   });
 }
 
@@ -350,6 +350,30 @@ describe("Red rules", () => {
   it("Red: thunder in the hourly forecast within 3 hours, not only now", () => {
     expect(factor(withForecast({}, 0, 95), "thunder").level).toBe("red");
   });
+
+  it("does not treat one non-thunder code as a clear next-3-hours window", () => {
+    const raw = forecastResponse({ weather_code: 3 }, 0, 3);
+    // Keep only the current hour coded; blank the rest of the look-ahead.
+    const refIso = raw.current!.time!;
+    const refMs = Date.parse(/[zZ]|[+-]\d{2}:\d{2}$/.test(refIso) ? refIso : `${refIso}Z`);
+    raw.hourly!.weather_code = raw.hourly!.time.map((time, index) => {
+      const ms = Date.parse(/[zZ]|[+-]\d{2}:\d{2}$/.test(time) ? time : `${time}Z`);
+      if (ms > refMs && ms <= refMs + 3 * 60 * 60 * 1000) return null;
+      return raw.hourly!.weather_code![index];
+    });
+    const forecast = parseSwimForecastResponse(raw, OUT_OF_SEASON.toISOString());
+    const input = buildSwimRatingInput({
+      beach: { authority: "EPA", facingBearing: portrush.facingBearing, marineCoverage: true },
+      forecast,
+      marine: parseMarineResponse(marineResponse(), OUT_OF_SEASON.toISOString()),
+      epa: epaSnapshot(),
+      daera: null,
+      now: OUT_OF_SEASON,
+    });
+    expect(input.weather?.next3HoursComplete).toBe(false);
+    expect(factor(input, "thunder").level).toBe("unknown");
+    expect(rateSwim(input).rating).not.toBe("green");
+  });
 });
 
 describe("Amber rules", () => {
@@ -361,6 +385,67 @@ describe("Amber rules", () => {
 
   it("edge: exactly 4 mm in one hour is not heavy rain", () => {
     expect(factor(withForecast({}, 4), "rain").level).toBe("ok");
+  });
+
+  it("does not treat a single calm rain hour as a clear 48-hour history", () => {
+    const raw = forecastResponse({}, 0, 3);
+    const refIso = raw.current!.time!;
+    const refMs = Date.parse(/[zZ]|[+-]\d{2}:\d{2}$/.test(refIso) ? refIso : `${refIso}Z`);
+    let keptOne = false;
+    raw.hourly!.precipitation = raw.hourly!.time.map((time) => {
+      const ms = Date.parse(/[zZ]|[+-]\d{2}:\d{2}$/.test(time) ? time : `${time}Z`);
+      if (ms > refMs - 48 * 60 * 60 * 1000 && ms <= refMs) {
+        if (!keptOne) {
+          keptOne = true;
+          return 0;
+        }
+        return null;
+      }
+      return 0;
+    });
+    const forecast = parseSwimForecastResponse(raw, OUT_OF_SEASON.toISOString());
+    const input = buildSwimRatingInput({
+      beach: { authority: "EPA", facingBearing: portrush.facingBearing, marineCoverage: true },
+      forecast,
+      marine: parseMarineResponse(marineResponse(), OUT_OF_SEASON.toISOString()),
+      epa: epaSnapshot(),
+      daera: null,
+      now: OUT_OF_SEASON,
+    });
+    expect(input.weather?.rainHistoryComplete).toBe(false);
+    expect(input.weather?.maxHourlyRainLast48hMm).toBe(0);
+    expect(factor(input, "rain").level).toBe("unknown");
+    expect(rateSwim(input).rating).not.toBe("green");
+  });
+
+  it("still flags Amber when heavy rain appears in an incomplete history", () => {
+    const raw = forecastResponse({}, 0, 3);
+    const refIso = raw.current!.time!;
+    const refMs = Date.parse(/[zZ]|[+-]\d{2}:\d{2}$/.test(refIso) ? refIso : `${refIso}Z`);
+    let keptHeavy = false;
+    raw.hourly!.precipitation = raw.hourly!.time.map((time) => {
+      const ms = Date.parse(/[zZ]|[+-]\d{2}:\d{2}$/.test(time) ? time : `${time}Z`);
+      if (ms > refMs - 48 * 60 * 60 * 1000 && ms <= refMs) {
+        if (!keptHeavy) {
+          keptHeavy = true;
+          return 5;
+        }
+        return null;
+      }
+      return 0;
+    });
+    const forecast = parseSwimForecastResponse(raw, OUT_OF_SEASON.toISOString());
+    const input = buildSwimRatingInput({
+      beach: { authority: "EPA", facingBearing: portrush.facingBearing, marineCoverage: true },
+      forecast,
+      marine: parseMarineResponse(marineResponse(), OUT_OF_SEASON.toISOString()),
+      epa: epaSnapshot(),
+      daera: null,
+      now: OUT_OF_SEASON,
+    });
+    expect(input.weather?.rainHistoryComplete).toBe(false);
+    expect(factor(input, "rain").level).toBe("amber");
+    expect(rateSwim(input).rating).toBe("amber");
   });
 
   it("Amber: waves 0.8 to 1.5 m (1.0 m)", () => {

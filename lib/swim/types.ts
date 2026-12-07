@@ -73,14 +73,16 @@ export interface SwimSeedMetadata {
       inlandLakeExcludedCount: number;
     };
     geometry: SwimGeometrySourceCredit[];
-    marineInstituteErddapTides: {
+    /** Present after SWIM-DATA-02 tide station mapping is layered onto the geometry seed. */
+    marineInstituteErddapTides?: {
       name: string;
       url: string;
       licence: string;
       mappedCoastalEpaCount: number;
       inlandLakesExcludedCount: number;
     };
-    daeraWaterQuality: {
+    /** Present after SWIM-DATA-02 DAERA site mapping is layered onto the geometry seed. */
+    daeraWaterQuality?: {
       name: string;
       url: string;
       dashboardUrl: string;

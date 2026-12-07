@@ -23,13 +23,6 @@ function pageFileFor(routePath: string): string | undefined {
     const file = path.join(process.cwd(), "app", group, routePath, "page.tsx");
     if (existsSync(file)) return file;
   }
-  if (routePath.startsWith("/swim/")) {
-    const slug = routePath.slice("/swim/".length);
-    if (slug && !slug.includes("/") && getBeachBySlug(slug)) {
-      const dynamicFile = path.join(process.cwd(), "app", "(site)", "swim", "[slug]", "page.tsx");
-      if (existsSync(dynamicFile)) return dynamicFile;
-    }
-  }
   return undefined;
 }
 

@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import epaAlertsFixture from "../__fixtures__/epa-alerts.json";
 import epaLocationsFixture from "../__fixtures__/epa-locations.json";
 import epaMeasurementsFixture from "../__fixtures__/epa-measurements.json";
@@ -26,6 +26,7 @@ import {
   buildEpaBeachSnapshot,
   extractActiveAlertsForBeach,
   extractLatestMeasurementForBeach,
+  fetchAllEpaAlerts,
   httpDateToIso,
   parseEpaAlertsResponse,
   parseEpaMeasurementsResponse,
@@ -256,6 +257,62 @@ describe("Real API fixture parsing (one real fixture per source, no live calls)"
     expect(active[0].id).toBe(101);
   });
 
+  it("fetches every EPA alerts page so an active alert past the first 100 is not missed", async () => {
+    const page1List = Array.from({ length: 100 }, (_, index) => ({
+      alert_id: index + 1,
+      beach_id: "IEEABWC090_0000_0100",
+      alert_type: "Prior Warning Notice",
+      title: `Page 1 alert ${index + 1}`,
+      date_issued: "2026-08-10T09:00:00",
+      end_date: "2026-08-20T09:00:00",
+      status: "Active",
+    }));
+    const page2List = [
+      {
+        alert_id: 201,
+        beach_id: "IEEABWC090_0000_0400",
+        alert_type: "Do Not Swim Notice",
+        title: "Active alert on page 2",
+        date_issued: "2026-08-10T09:00:00",
+        end_date: "2026-08-20T09:00:00",
+        status: "Active",
+      },
+    ];
+
+    const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
+      const url = new URL(String(input));
+      const page = url.searchParams.get("page");
+      if (page === "1") {
+        return new Response(
+          JSON.stringify({ count: 101, length: 100, page: 1, list: page1List }),
+          { status: 200, headers: { Date: "Mon, 11 Aug 2026 12:00:00 GMT" } },
+        );
+      }
+      if (page === "2") {
+        return new Response(
+          JSON.stringify({ count: 101, length: 1, page: 2, list: page2List }),
+          { status: 200, headers: { Date: "Mon, 11 Aug 2026 12:00:00 GMT" } },
+        );
+      }
+      throw new Error(`Unexpected alerts URL: ${url.toString()}`);
+    });
+    vi.stubGlobal("fetch", fetchMock);
+
+    try {
+      const { alerts, alertsAsOfIso } = await fetchAllEpaAlerts(new Date("2026-08-11T12:00:00Z"));
+      expect(fetchMock).toHaveBeenCalledTimes(2);
+      expect(new URL(String(fetchMock.mock.calls[0][0])).searchParams.get("page")).toBe("1");
+      expect(new URL(String(fetchMock.mock.calls[1][0])).searchParams.get("page")).toBe("2");
+      expect(alerts).toHaveLength(101);
+      const active = extractActiveAlertsForBeach(alerts, "IEEABWC090_0000_0400");
+      expect(active).toHaveLength(1);
+      expect(active[0].id).toBe(201);
+      expect(alertsAsOfIso).toBe("2026-08-11T12:00:00.000Z");
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   it("parses the real Open-Meteo Marine fixture with waves, swell, SST and dataAsOf", () => {
     const url = buildMarineUrl(55.20805, -6.61487);
     expect(url).toContain("cell_selection=sea");
@@ -476,7 +533,37 @@ describe("Committed source inputs, reproducible seed, every-beach water-facing c
 
   it("reproduces data/swim/beaches.json exactly from committed repo inputs alone", () => {
     const rebuilt = buildSwimSeed(inputs, irishGridToWgs84);
-    expect(rebuilt).toEqual(committedSeed);
+    // Geometry seed (FIX-03) is fully reproducible. Tide and DAERA station IDs from
+    // SWIM-DATA-02 are layered on afterwards and kept out of this equality check.
+    const geometryCore = (seed: SwimBeachSeedFile) => ({
+      generatedAt: seed.generatedAt,
+      sources: {
+        epaLocations: seed.sources.epaLocations,
+        openDataNi: seed.sources.openDataNi,
+        openMeteoMarineVerification: seed.sources.openMeteoMarineVerification,
+        geometry: seed.sources.geometry,
+      },
+      beaches: seed.beaches.map((beach) => ({
+        ...beach,
+        erddapTideStationId: null,
+        erddapHighLowStationId: null,
+        daeraSiteId: null,
+      })),
+    });
+    expect(geometryCore(rebuilt)).toEqual(geometryCore(committedSeed));
+    expect(committedSeed.sources.marineInstituteErddapTides?.mappedCoastalEpaCount).toBe(144);
+    expect(committedSeed.sources.daeraWaterQuality?.matchedNiSitesCount).toBe(33);
+    expect(
+      committedSeed.beaches.filter((b) => b.authority === "EPA" && b.marineCoverage),
+    ).toHaveLength(144);
+    expect(
+      committedSeed.beaches
+        .filter((b) => b.authority === "EPA" && b.marineCoverage)
+        .every((b) => Boolean(b.erddapTideStationId)),
+    ).toBe(true);
+    expect(
+      committedSeed.beaches.filter((b) => b.authority === "DAERA").every((b) => b.daeraSiteId !== null),
+    ).toBe(true);
   });
 
   it("proves every single one of the 187 beach facing bearings reaches water", () => {

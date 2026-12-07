@@ -99,8 +99,18 @@ export interface SwimWeatherInput {
   windFromDeg: number | null;
   /** Wettest single hour in the last 48 hours, mm. */
   maxHourlyRainLast48hMm: number | null;
+  /**
+   * True only when every hour in the rain window has a precipitation reading.
+   * A single valid hour must not clear the 48-hour history as fine.
+   */
+  rainHistoryComplete: boolean;
   /** WMO weather codes for now and the next 3 hours. Empty means unknown. */
   next3HoursWeatherCodes: number[];
+  /**
+   * True only when weather codes cover the full thunder window (one coded hour
+   * per hour of the window). A single non-thunder code must not clear the window.
+   */
+  next3HoursComplete: boolean;
 }
 
 export interface SwimRatingInput {
@@ -301,11 +311,15 @@ function rateThunder(weather: SwimWeatherInput | null): SwimRatingFactor {
   if (!weather) {
     return { ...base, level: "unknown", detail: "Unknown. The weather source did not respond." };
   }
-  if (weather.next3HoursWeatherCodes.length === 0) {
-    return { ...base, level: "unknown", detail: "Unknown. No forecast for the next 3 hours." };
-  }
   if (weather.next3HoursWeatherCodes.some((c) => SWIM_THRESHOLDS.thunderWeatherCodes.includes(c))) {
     return { ...base, level: "red", detail: "Thunder forecast in the next 3 hours." };
+  }
+  if (weather.next3HoursWeatherCodes.length === 0 || !weather.next3HoursComplete) {
+    return {
+      ...base,
+      level: "unknown",
+      detail: "Unknown. Forecast for the next 3 hours is missing or incomplete.",
+    };
   }
   return { ...base, level: "ok", detail: "No thunder forecast in the next 3 hours." };
 }
@@ -316,14 +330,18 @@ function rateRain(weather: SwimWeatherInput | null): SwimRatingFactor {
     return { ...base, level: "unknown", detail: "Unknown. The weather source did not respond." };
   }
   const r = weather.maxHourlyRainLast48hMm;
-  if (!isNum(r)) {
-    return { ...base, level: "unknown", detail: "Unknown. No rainfall history." };
-  }
-  if (r > SWIM_THRESHOLDS.heavyRainHourlyOverMm) {
+  if (isNum(r) && r > SWIM_THRESHOLDS.heavyRainHourlyOverMm) {
     return {
       ...base,
       level: "amber",
       detail: `Heavy rain in the last 48 hours (${fmt(r)} mm in one hour). Run-off can carry pollution into the sea.`,
+    };
+  }
+  if (!isNum(r) || !weather.rainHistoryComplete) {
+    return {
+      ...base,
+      level: "unknown",
+      detail: "Unknown. Rainfall history for the last 48 hours is missing or incomplete.",
     };
   }
   return { ...base, level: "ok", detail: "No heavy rain in the last 48 hours." };
@@ -387,31 +405,74 @@ export function rateSwim(input: SwimRatingInput): SwimRatingResult {
   };
 }
 
+const HOUR_MS = 60 * 60 * 1000;
+
 /** Wettest single hour in the `windowHours` up to and including `forecast.dataAsOf`. */
 export function maxHourlyRain(
   forecast: ForecastConditions,
   windowHours: number = SWIM_THRESHOLDS.rainWindowHours,
 ): number | null {
+  return rainHistoryCoverage(forecast, windowHours).maxMm;
+}
+
+/**
+ * Rainfall coverage for the look-back window. `complete` is true only when every
+ * hour in the window has a precipitation reading, so a single calm hour cannot
+ * clear the factor as fine.
+ */
+export function rainHistoryCoverage(
+  forecast: ForecastConditions,
+  windowHours: number = SWIM_THRESHOLDS.rainWindowHours,
+): { maxMm: number | null; hourCount: number; complete: boolean } {
   const refMs = forecast.dataAsOf ? Date.parse(forecast.dataAsOf) : NaN;
-  if (Number.isNaN(refMs)) return null;
-  const startMs = refMs - windowHours * 60 * 60 * 1000;
-  let max: number | null = null;
+  if (Number.isNaN(refMs)) return { maxMm: null, hourCount: 0, complete: false };
+  const startMs = refMs - windowHours * HOUR_MS;
+  let maxMm: number | null = null;
+  let hourCount = 0;
   for (const pt of forecast.hourly) {
     if (pt.timestampMs <= startMs || pt.timestampMs > refMs) continue;
     if (!isNum(pt.precipitationMm)) continue;
-    max = max === null ? pt.precipitationMm : Math.max(max, pt.precipitationMm);
+    hourCount += 1;
+    maxMm = maxMm === null ? pt.precipitationMm : Math.max(maxMm, pt.precipitationMm);
   }
-  return max;
+  return { maxMm, hourCount, complete: hourCount >= windowHours };
+}
+
+/**
+ * Distinct hours in `[dataAsOf, dataAsOf + thunderWindow]` that have a weather
+ * code. The window is only complete when every hour is coded.
+ */
+export function next3HoursCoverage(
+  forecast: ForecastConditions,
+  windowHours: number = SWIM_THRESHOLDS.thunderWindowHours,
+): { codedHours: number; complete: boolean } {
+  const refMs = forecast.dataAsOf ? Date.parse(forecast.dataAsOf) : NaN;
+  if (Number.isNaN(refMs)) return { codedHours: 0, complete: false };
+  const endMs = refMs + windowHours * HOUR_MS;
+  const hours = new Set<number>();
+  if (isNum(forecast.weatherCode)) {
+    hours.add(Math.floor(refMs / HOUR_MS));
+  }
+  for (const pt of forecast.hourly) {
+    if (pt.timestampMs < refMs || pt.timestampMs > endMs) continue;
+    if (!isNum(pt.weatherCode)) continue;
+    hours.add(Math.floor(pt.timestampMs / HOUR_MS));
+  }
+  return { codedHours: hours.size, complete: hours.size >= windowHours };
 }
 
 export function weatherInputFromForecast(forecast: ForecastConditions | null): SwimWeatherInput | null {
   if (!forecast || !forecast.available) return null;
+  const rain = rainHistoryCoverage(forecast);
+  const thunder = next3HoursCoverage(forecast);
   return {
     windSpeedKmh: forecast.windSpeedKmh,
     windGustsKmh: forecast.windGustsKmh,
     windFromDeg: forecast.windDirectionDeg,
-    maxHourlyRainLast48hMm: maxHourlyRain(forecast),
+    maxHourlyRainLast48hMm: rain.maxMm,
+    rainHistoryComplete: rain.complete,
     next3HoursWeatherCodes: forecast.next3HoursWeatherCodes,
+    next3HoursComplete: thunder.complete,
   };
 }
 
@@ -455,7 +516,9 @@ export function waterQualityInputFromDaera(
     restriction: noBathing ? "DAERA advises no bathing" : null,
     latestResult: noBathing ? null : daera.indicator,
     annualClassification: null,
-    latestResultAt: daera.latestSample?.sampledAtIso ?? daera.dataAsOf.sample,
+    // Prefer the paired sample timestamp from buildDaeraBeachSnapshot so the
+    // rating never uses a site-level indicator with an unrelated sample date.
+    latestResultAt: daera.dataAsOf.sample ?? daera.latestSample?.sampledAtIso ?? null,
   };
 }
 

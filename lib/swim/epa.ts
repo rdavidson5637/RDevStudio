@@ -196,22 +196,52 @@ async function fetchRecentEpaMeasurements(): Promise<EpaMeasurement[]> {
   return pages.flatMap((page) => parseEpaMeasurementsResponse(page));
 }
 
+const EPA_ALERTS_PER_PAGE = 100;
+
+/**
+ * Fetches every page of EPA alerts. A single `page=1&per_page=100` call can miss
+ * an active alert that sits on a later page when `count` is over 100.
+ */
+export async function fetchAllEpaAlerts(
+  now: Date = new Date(),
+): Promise<{ alerts: EpaAlert[]; alertsAsOfIso: string | null }> {
+  const first = await fetchJsonWithDate<EpaAlertsResponse>(
+    `${EPA_BW_API_BASE}/Alerts?page=1&per_page=${EPA_ALERTS_PER_PAGE}`,
+  );
+  const total = Number.isFinite(first.data.count) ? first.data.count : first.data.list?.length ?? 0;
+  const lastPage = Math.max(1, Math.ceil(total / EPA_ALERTS_PER_PAGE));
+  const pages: EpaAlertsResponse[] = [first.data];
+
+  if (lastPage > 1) {
+    const rest = await Promise.all(
+      Array.from({ length: lastPage - 1 }, (_, index) =>
+        fetchJson<EpaAlertsResponse>(
+          `${EPA_BW_API_BASE}/Alerts?page=${index + 2}&per_page=${EPA_ALERTS_PER_PAGE}`,
+        ),
+      ),
+    );
+    pages.push(...rest);
+  }
+
+  const alerts = pages.flatMap((page) => parseEpaAlertsResponse(page, now));
+  return { alerts, alertsAsOfIso: first.sourceDateIso };
+}
+
 /**
  * Server-side fetch for a single EPA designated beach (data.epa.ie does not emit
  * CORS headers for browser fetches).
  */
 export async function fetchEpaBeachSnapshot(beachId: string): Promise<EpaBeachSnapshot> {
-  const [location, alertsRes, measurements] = await Promise.all([
+  const [location, alertsPack, measurements] = await Promise.all([
     fetchJson<EpaLocationRaw>(`${EPA_BW_API_BASE}/Locations/${encodeURIComponent(beachId)}`),
-    fetchJsonWithDate<EpaAlertsResponse>(`${EPA_BW_API_BASE}/Alerts?page=1&per_page=100`),
+    fetchAllEpaAlerts(),
     fetchRecentEpaMeasurements(),
   ]);
 
-  const alerts = parseEpaAlertsResponse(alertsRes.data, new Date());
   return buildEpaBeachSnapshot({
     location,
     measurements,
-    alerts,
-    alertsAsOfIso: alertsRes.sourceDateIso,
+    alerts: alertsPack.alerts,
+    alertsAsOfIso: alertsPack.alertsAsOfIso,
   });
 }
