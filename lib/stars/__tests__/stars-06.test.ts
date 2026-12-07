@@ -6,6 +6,7 @@ import belfastForecastFixture from "../__fixtures__/open-meteo-forecast-belfast.
 import omEventsSnapshotFixture from "../__fixtures__/om-dark-sky-events-snapshot.json";
 import usnoMoonPhasesFixture from "../__fixtures__/usno-moon-phases-2026-2027.json";
 import {
+  FORECAST_COVERAGE_MIN,
   NI_CLOUD_CLIMATOLOGY,
   NI_CLOUD_CLIMATOLOGY_META,
   OM_DARK_SKY_EVENTS,
@@ -263,6 +264,59 @@ describe("STARS-06: Acceptance test 1 - Calendar shows only verifiable dates", (
 });
 
 describe("STARS-06: Acceptance test 2 - Nothing presented as a forecast further out than the data supports", () => {
+  it("requires every dark hour (100%) before labelling a night as forecast; rejects a 75%-style partial night", () => {
+    expect(FORECAST_COVERAGE_MIN).toBe(1);
+
+    const astronomyOnly = buildDarkSkyMonthCalendar({
+      year: 2026,
+      month: 12,
+      lat: BELFAST.lat,
+      lon: BELFAST.lon,
+      lightPollution: "city",
+      referenceDate: new Date("2026-12-04T12:00:00Z"),
+    });
+    const night = astronomyOnly.days.find((d) => d.date === "2026-12-04")!;
+    expect(night.darkStartIso).not.toBeNull();
+    expect(night.darkEndIso).not.toBeNull();
+
+    const MS_PER_HOUR = 3_600_000;
+    const darkStartMs = Date.parse(night.darkStartIso!);
+    const darkEndMs = Date.parse(night.darkEndIso!);
+    const firstHour = Math.ceil(darkStartMs / MS_PER_HOUR) * MS_PER_HOUR;
+    const darkHours: string[] = [];
+    for (let ms = firstHour; ms <= darkEndMs; ms += MS_PER_HOUR) {
+      darkHours.push(new Date(ms).toISOString().slice(0, 16));
+    }
+    expect(darkHours.length).toBeGreaterThanOrEqual(4);
+
+    // All but the last dark hour: above the old 0.75 bar for 4+ hour nights, below 1.0.
+    const partialHours = darkHours.slice(0, -1);
+    const partialForecast: OpenMeteoForecastResponse = {
+      ...forecastFixture,
+      hourly: {
+        time: partialHours,
+        cloud_cover: partialHours.map(() => 40),
+        cloud_cover_low: partialHours.map(() => 20),
+        cloud_cover_mid: partialHours.map(() => 10),
+        cloud_cover_high: partialHours.map(() => 5),
+      },
+    };
+
+    const withPartial = buildDarkSkyMonthCalendar({
+      year: 2026,
+      month: 12,
+      lat: BELFAST.lat,
+      lon: BELFAST.lon,
+      lightPollution: "city",
+      referenceDate: new Date("2026-12-04T12:00:00Z"),
+      forecast: partialForecast,
+    });
+
+    expect(withPartial.days.find((d) => d.date === "2026-12-04")?.forecast).toBeNull();
+    expect(withPartial.forecastCoveredDaysCount).toBe(0);
+    expect(withPartial.forecastDisclaimer.toLowerCase()).toContain("whole dark window");
+  });
+
   it("attaches Open-Meteo cloud forecast ONLY to nights actually covered by the loaded forecast, never beyond it", () => {
     // belfastForecastFixture covers 2026-12-04T00:00Z through 2026-12-05T23:00Z (48 hours).
     // Only the night starting 4 Dec is inside it; the night of 5 Dec runs past 23:00Z on the 5th.

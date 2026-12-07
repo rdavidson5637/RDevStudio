@@ -29,9 +29,10 @@ const FULL_DARKNESS_HOURS = 6;
 /**
  * A night gets a cloud forecast only when every dark-hour sample is inside the
  * loaded Open-Meteo response. Partial nights are left without a forecast rather
- * than presented as that night's full forecast.
+ * than presented as that night's full forecast. Was 0.75; raised to 1 so a night
+ * with uncovered hours is never labelled as that night's forecast.
  */
-const FORECAST_COVERAGE_MIN = 1;
+export const FORECAST_COVERAGE_MIN = 1;
 /** Darkest nights: the moon is up for no more than this share of the dark hours... */
 const BEST_MAX_MOON_UP_PERCENT = 10;
 /** ...or is no more than this percent lit. */
