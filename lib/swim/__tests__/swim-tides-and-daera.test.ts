@@ -804,6 +804,25 @@ describe("DAERA Northern Ireland water quality feed and stale/fallback handling"
     expect(sampleWithoutIndicator.indicator).toBe("Poor");
     expect(sampleWithoutIndicator.dataAsOf.sample).toBe("2026-07-01T10:00:00.000Z");
     expect(sampleWithoutIndicator.isStale).toBe(true);
+
+    // 5. Good override must not mask a Poor latest sample (RD-FIX3-09).
+    const poorSampleMasked = buildDaeraBeachSnapshot({
+      beachId: "NI-30052",
+      site: {
+        ...baseSite,
+        indicator: "Good",
+        sampledAtIso: "2026-08-01T10:00:00.000Z",
+        lastEditedAtIso: "2026-08-11T16:00:00.000Z",
+        overrideActive: true,
+      },
+      samples: [{ ...newerSample, indicator: "Poor", sampledAtIso: "2026-08-10T10:00:00.000Z" }],
+      fetchedAtIso: "2026-08-12T10:00:00.000Z",
+      now: new Date("2026-08-12T10:00:00.000Z"),
+    });
+    expect(poorSampleMasked.indicator).toBe("Poor");
+    expect(poorSampleMasked.overrideActive).toBe(true);
+    expect(poorSampleMasked.dataAsOf.sample).toBe("2026-08-10T10:00:00.000Z");
+    expect(poorSampleMasked.dataAsOf.overrideEditedAt).toBe("2026-08-11T16:00:00.000Z");
   });
 });
 

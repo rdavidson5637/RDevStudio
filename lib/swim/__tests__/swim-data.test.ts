@@ -694,6 +694,10 @@ describe("Committed source inputs, reproducible seed, every-beach water-facing c
    * quay or breakwater swim spot: the land behind is a thin structure, or missing at this
    * map scale. Listed for Ryan in docs/rd-fix3-3/BLOCKED.md. The test fails if any other
    * beach fails, or if one of these starts passing (so the list cannot go stale).
+   *
+   * TODO (Ryan, deferred 7 Dec 2026 15:35 UK): Céibh an Spidéil, Half Moon, Portnablagh
+   * and Sandycove still need a map or in-person check before any bearing flip. Do not
+   * invent or flip those bearings here.
    */
   const UNDECIDED_BY_POLYGONS: Record<string, string> = {
     IEWEBWT180_0100_0100: "Céibh an Spidéil",

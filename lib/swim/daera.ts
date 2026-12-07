@@ -154,13 +154,21 @@ export function buildDaeraBeachSnapshot(params: {
   let indicator: string | null = null;
   let effectiveSampleIso: string | null = null;
 
-  // An override replaces the indicator only. Its edit time is when someone changed the
+  // An override can replace the displayed indicator, but never improves a Poor (or
+  // worse) latest sample to Good/Excellent. Its edit time is when someone changed the
   // site record, not when water was sampled, so it is never used as the sample time or
   // for the stale check. The sample time stays the newest real sample date we have.
   const overrideApplied = Boolean(site.overrideActive && site.indicator);
 
   if (overrideApplied) {
-    indicator = site.indicator;
+    const sampleInd = latestSample?.indicator ?? null;
+    const overrideInd = site.indicator;
+    const overrideIsNoBathing = overrideInd?.trim().toLowerCase() === "nobathing";
+    const sampleIsPoor = Boolean(sampleInd && /\bpoor\b/i.test(sampleInd));
+    const overrideIsPoorOrWorse =
+      overrideIsNoBathing || Boolean(overrideInd && /\bpoor\b/i.test(overrideInd));
+    // Keep a Poor latest sample when the override would otherwise mask it as Good.
+    indicator = sampleIsPoor && !overrideIsPoorOrWorse ? sampleInd : overrideInd;
     effectiveSampleIso = latestIso([latestSample?.sampledAtIso ?? null, site.sampledAtIso]);
   } else if (latestSample?.indicator && site.indicator) {
     const latestSampleMs = Date.parse(latestSample.sampledAtIso);

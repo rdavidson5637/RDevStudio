@@ -21,7 +21,10 @@ import {
   SWIM_THRESHOLDS,
   buildSwimRatingInput,
   isInBathingSeason,
+  next3HoursCoverage,
+  rainHistoryCoverage,
   rateSwim,
+  waterQualityInputFromDaera,
   type SwimFactorKey,
   type SwimRatingInput,
 } from "../rating";
@@ -276,6 +279,56 @@ describe("Red rules", () => {
     expect(factor(input, "pollution").level).toBe("red");
   });
 
+  it("Red: a Good DAERA override never masks a Poor latest sample", () => {
+    const now = new Date("2026-08-12T10:00:00Z");
+    const daera = buildDaeraBeachSnapshot({
+      beachId: "NI-30052",
+      site: {
+        siteId: 30052,
+        name: "Portrush Whiterocks",
+        region: "North Coast",
+        siteType: "Coastal",
+        status: "Confirmed",
+        operator: "Causeway Coast and Glens Borough Council",
+        profileUrl: null,
+        indicator: "Good",
+        sampledAtIso: "2026-08-01T10:00:00.000Z",
+        lastEditedAtIso: "2026-08-11T16:00:00.000Z",
+        overrideActive: true,
+      },
+      samples: [
+        {
+          objectId: 9,
+          siteId: 30052,
+          sampledAtIso: "2026-08-10T10:00:00.000Z",
+          indicator: "Poor",
+          eColiCfuPer100ml: 500,
+          intestinalEnterococciCfuPer100ml: 200,
+          blueGreenAlgaePresent: false,
+        },
+      ],
+      fetchedAtIso: now.toISOString(),
+      now,
+    });
+    expect(daera.indicator).toBe("Poor");
+    const wq = waterQualityInputFromDaera(daera);
+    expect(wq?.latestResult).toBe("Poor");
+    expect(wq?.restriction).toBeNull();
+    const input = {
+      ...calmInput(),
+      waterQuality: buildSwimRatingInput({
+        beach: portrush,
+        forecast: null,
+        marine: null,
+        epa: null,
+        daera,
+        now,
+      }).waterQuality,
+    };
+    expect(factor(input, "pollution").level).toBe("red");
+    expect(rateSwim(input).rating).toBe("red");
+  });
+
   it("Red: Poor annual classification", () => {
     const input = { ...calmInput(), waterQuality: buildSwimRatingInput({
       beach: { authority: "EPA", facingBearing: 0, marineCoverage: true },
@@ -374,6 +427,69 @@ describe("Red rules", () => {
     expect(factor(input, "thunder").level).toBe("unknown");
     expect(rateSwim(input).rating).not.toBe("green");
   });
+
+  it("treats a gap in the three-hour thunder window as incomplete (12, 13, 15 missing 14)", () => {
+    const refMs = Date.parse("2026-12-04T12:00:00.000Z");
+    const hour = 60 * 60 * 1000;
+    const forecast = {
+      available: true,
+      dataAsOf: new Date(refMs).toISOString(),
+      airTempC: 10,
+      windSpeedKmh: 10,
+      windGustsKmh: 15,
+      windDirectionDeg: 0,
+      weatherCode: 3,
+      rainLast48hMm: 0,
+      next3HoursWeatherCodes: [3],
+      hourly: [
+        {
+          timeIso: new Date(refMs).toISOString(),
+          timestampMs: refMs,
+          airTempC: 10,
+          precipitationMm: 0,
+          windSpeedKmh: 10,
+          windGustsKmh: 15,
+          windDirectionDeg: 0,
+          weatherCode: 3,
+        },
+        {
+          timeIso: new Date(refMs + hour).toISOString(),
+          timestampMs: refMs + hour,
+          airTempC: 10,
+          precipitationMm: 0,
+          windSpeedKmh: 10,
+          windGustsKmh: 15,
+          windDirectionDeg: 0,
+          weatherCode: 3,
+        },
+        // Missing 14:00 on purpose.
+        {
+          timeIso: new Date(refMs + 3 * hour).toISOString(),
+          timestampMs: refMs + 3 * hour,
+          airTempC: 10,
+          precipitationMm: 0,
+          windSpeedKmh: 10,
+          windGustsKmh: 15,
+          windDirectionDeg: 0,
+          weatherCode: 3,
+        },
+      ],
+    };
+    const coverage = next3HoursCoverage(forecast);
+    expect(coverage.codedHours).toBe(3);
+    expect(coverage.complete).toBe(false);
+    const input = buildSwimRatingInput({
+      beach: { authority: "EPA", facingBearing: portrush.facingBearing, marineCoverage: true },
+      forecast,
+      marine: parseMarineResponse(marineResponse(), OUT_OF_SEASON.toISOString()),
+      epa: epaSnapshot(),
+      daera: null,
+      now: OUT_OF_SEASON,
+    });
+    expect(input.weather?.next3HoursComplete).toBe(false);
+    expect(factor(input, "thunder").level).toBe("unknown");
+    expect(rateSwim(input).rating).not.toBe("green");
+  });
 });
 
 describe("Amber rules", () => {
@@ -414,6 +530,49 @@ describe("Amber rules", () => {
     });
     expect(input.weather?.rainHistoryComplete).toBe(false);
     expect(input.weather?.maxHourlyRainLast48hMm).toBe(0);
+    expect(factor(input, "rain").level).toBe("unknown");
+    expect(rateSwim(input).rating).not.toBe("green");
+  });
+
+  it("does not let duplicate rain hours conceal a missing hour", () => {
+    const refMs = Date.parse("2026-12-04T12:00:00.000Z");
+    const hour = 60 * 60 * 1000;
+    const mk = (offsetHours: number, precipitationMm: number) => ({
+      timeIso: new Date(refMs - offsetHours * hour).toISOString(),
+      timestampMs: refMs - offsetHours * hour,
+      airTempC: 10,
+      precipitationMm,
+      windSpeedKmh: 10,
+      windGustsKmh: 15,
+      windDirectionDeg: 0,
+      weatherCode: 3,
+    });
+    // 48 duplicate readings of the same hour would previously look "complete".
+    const hourly = Array.from({ length: 48 }, () => mk(1, 0));
+    const forecast = {
+      available: true,
+      dataAsOf: new Date(refMs).toISOString(),
+      airTempC: 10,
+      windSpeedKmh: 10,
+      windGustsKmh: 15,
+      windDirectionDeg: 0,
+      weatherCode: 3,
+      rainLast48hMm: 0,
+      next3HoursWeatherCodes: [3],
+      hourly,
+    };
+    const coverage = rainHistoryCoverage(forecast);
+    expect(coverage.hourCount).toBe(1);
+    expect(coverage.complete).toBe(false);
+    const input = buildSwimRatingInput({
+      beach: { authority: "EPA", facingBearing: portrush.facingBearing, marineCoverage: true },
+      forecast,
+      marine: parseMarineResponse(marineResponse(), OUT_OF_SEASON.toISOString()),
+      epa: epaSnapshot(),
+      daera: null,
+      now: OUT_OF_SEASON,
+    });
+    expect(input.weather?.rainHistoryComplete).toBe(false);
     expect(factor(input, "rain").level).toBe("unknown");
     expect(rateSwim(input).rating).not.toBe("green");
   });
@@ -686,13 +845,21 @@ describe("safety footer", () => {
     expect(footer).toContain("{SWIM_SAFETY_FOOTER_TEXT}");
   });
 
-  it("Swim pages stay noindex until Ryan clears the thresholds", () => {
-    const root = path.resolve(__dirname, "../../../app/(site)/swim");
-    for (const file of [path.join(root, "page.tsx"), path.join(root, "[slug]/page.tsx")]) {
-      expect(fs.readFileSync(file, "utf8")).toMatch(/index:\s*false/);
-    }
+  it("indexes /swim (Ryan decision 7 Dec 2026 15:35 UK)", () => {
+    const directory = fs.readFileSync(
+      path.resolve(__dirname, "../../../app/(site)/swim/page.tsx"),
+      "utf8",
+    );
+    expect(directory).not.toMatch(/robots:\s*\{\s*index:\s*false/);
+    const detail = fs.readFileSync(
+      path.resolve(__dirname, "../../../app/(site)/swim/[slug]/page.tsx"),
+      "utf8",
+    );
+    // Beach pages use createPageMetadata with no noindex. The not-found branch may stay noindex.
+    expect(detail).toContain("return createPageMetadata({");
+    expect(detail).not.toMatch(/createPageMetadata\([\s\S]*robots:\s*\{\s*index:\s*false/);
     const routes = fs.readFileSync(path.resolve(__dirname, "../../site-routes.ts"), "utf8");
-    expect(routes).not.toContain('"/swim');
+    expect(routes).toContain('path: "/swim"');
   });
 });
 

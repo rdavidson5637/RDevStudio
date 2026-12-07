@@ -48,9 +48,14 @@ describe("site routes and sitemap", () => {
     expect(SITE_ROUTES.some((route) => route.path === "/hire")).toBe(false);
   });
 
-  it("keeps /swim out of the sitemap until Ryan clears the SWIM-UI-01 thresholds gate", () => {
-    const paths = SITE_ROUTES.map((route) => route.path);
-    expect(paths.some((path) => path === "/swim" || path.startsWith("/swim/"))).toBe(false);
+  it("indexes /stars and /swim in the sitemap without noindex on those pages", () => {
+    for (const path of ["/stars", "/swim"] as const) {
+      expect(SITE_ROUTES.some((route) => route.path === path), path).toBe(true);
+      const file = pageFileFor(path);
+      expect(file, path).toBeDefined();
+      const source = readFileSync(file as string, "utf8");
+      expect(/robots:\s*\{\s*index:\s*false/.test(source), path).toBe(false);
+    }
   });
 
   it("builds every URL on www", () => {
