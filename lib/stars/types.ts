@@ -154,8 +154,17 @@ export interface StargazingResult {
   isTooLight: boolean;
   /** True when every whole hour of tonight's dark window has usable cloud data. */
   forecastComplete: boolean;
-  /** Whole dark hours tonight with no usable cloud data (0 when complete). */
+  /**
+   * Whole dark hours tonight with no usable cloud data (0 when complete). On a
+   * short night with no whole hour inside the dark window, this counts the
+   * bracketing hours either side that are missing or null.
+   */
   missingDarkHours: number;
+  /**
+   * True when the dark window falls between two forecast hours and its cloud
+   * is interpolated from both of those (real, non-null) hours.
+   */
+  cloudInterpolated: boolean;
   breakdown: StargazingScoreBreakdown;
   twilight: TwilightInfo;
   moon: MoonInfo;

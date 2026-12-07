@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { deflateSync } from "node:zlib";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import catalogJson from "@/data/stars/meteor-showers.json";
 import imoSnapshotFixture from "../__fixtures__/imo-calendar-snapshot.json";
 import imoManifest from "../__fixtures__/imo/manifest.json";
@@ -15,8 +15,11 @@ import {
 import {
   METEOR_SHOWER_CATALOG,
   METEOR_SHOWER_CATALOG_META,
+  getNextMeteorShowerChangeMs,
   getUpcomingMeteorShowers,
   parseImoCalendarSnapshot,
+  scheduleMeteorShowerRefresh,
+  selectUnpassedMeteorShowers,
 } from "../meteor-showers";
 
 const BELFAST = { lat: 54.5973, lon: -5.9301 };
@@ -139,6 +142,56 @@ describe("STARS-04: Acceptance test 1 - Peak dates match verified IMO 2026 and 2
     });
     expect(mismatches).toEqual([]);
   });
+});
+
+describe("RD-FIX3-06: Catalog matches an independent pypdf extract of the official IMO PDFs", () => {
+  const MONTHS: Record<string, string> = {
+    Jan: "01", Feb: "02", Mar: "03", Apr: "04", May: "05", Jun: "06",
+    Jul: "07", Aug: "08", Sep: "09", Oct: "10", Nov: "11", Dec: "12",
+  };
+  const ROW =
+    /\((\d{3} [A-Z]{3})\)\s*(\w{3}) ?(\d{2})\s*\u2013\s*(\w{3}) ?(\d{2}) (\w{3}) (\d{2}) (\d+) ?(?:\.\u25e6(\d+)|\u25e6).* (\d+\+?)$/;
+
+  for (const year of ["2026", "2027"] as const) {
+    it(`matches every ${year} peak date, activity span, solar longitude and ZHR in the independent extract`, () => {
+      const cal = imoManifest.calendars[year];
+      const extract = fs.readFileSync(
+        path.join(IMO_FIXTURE_DIR, cal.independentExtract.file),
+        "utf8",
+      );
+      expect(sha256(extract)).toBe(cal.independentExtract.sha256);
+      // The extract header records the PDF it came from; it must be the same
+      // PDF (by sha256 and URL) that the catalog cites.
+      expect(extract).toContain(`# URL: ${cal.url}`);
+      expect(extract).toContain(`# PDF sha256: ${cal.pdfSha256}`);
+      expect(METEOR_SHOWER_CATALOG_META.sourceUrls).toContain(cal.url);
+
+      const rows = new Map<string, RegExpMatchArray>();
+      for (const line of extract.split("\n")) {
+        if (line.startsWith("#") || line.trim() === "") continue;
+        const match = line.match(ROW);
+        expect(match, `unparsed row: ${line}`).not.toBeNull();
+        rows.set(match![1], match!);
+      }
+      expect(rows.size).toBe(13);
+
+      for (const shower of METEOR_SHOWER_CATALOG) {
+        const row = rows.get(shower.iauCode);
+        expect(row, `${shower.iauCode} missing from ${year} extract`).toBeDefined();
+        const [, , aMon, aDay, eMon, eDay, pMon, pDay, lonInt, lonFrac, zhrLabel] = row!;
+        const peak = shower.peaksByYear[year];
+        expect(peak.peakDate, `${shower.id} ${year} peak date`).toBe(
+          `${year}-${MONTHS[pMon]}-${pDay}`,
+        );
+        expect(shower.activityStart).toBe(`${MONTHS[aMon]}-${aDay}`);
+        expect(shower.activityEnd).toBe(`${MONTHS[eMon]}-${eDay}`);
+        expect(peak.solarLongitudeDeg).toBe(Number(lonFrac ? `${lonInt}.${lonFrac}` : lonInt));
+        // zhrLabel can carry the calendar's text-section wording (for example
+        // "20+"), so only the Table 5 number is compared here.
+        expect(peak.zhr, `${shower.id} ${year} ZHR`).toBe(Number(zhrLabel.replace("+", "")));
+      }
+    });
+  }
 });
 
 describe("STARS-04: Acceptance test 2 - Past showers are never shown as upcoming", () => {
@@ -375,5 +428,96 @@ describe("STARS-04: Moon interference and best-night call", () => {
     expect(sydneyUrsids?.radiantRises).toBe(false);
     expect(sydneyUrsids!.maxRadiantAltitudeDeg).toBeLessThanOrEqual(0);
     expect(sydneyUrsids?.bestNightCall.toLowerCase()).toContain("below the horizon");
+  });
+});
+
+describe("RD-FIX3-06: an open page drops a passed peak at the peak instant, not on a minute tick", () => {
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  const isGem2026 = (s: { id: string; peakYear: number }) =>
+    s.id === "geminids" && s.peakYear === 2026;
+
+  it("shows the 14:00 UTC 2026 Geminids peak at 13:59:30 and removes it by 14:00:10 with no minute tick", () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-12-14T13:59:30Z"));
+
+    const compute = () =>
+      getUpcomingMeteorShowers({
+        lat: BELFAST.lat,
+        lon: BELFAST.lon,
+        referenceDate: new Date(Date.now()),
+      }).upcoming;
+
+    // The page computed its list at 13:59:30 (as after a minute tick).
+    let shown = compute();
+    expect(shown.find(isGem2026)?.peakCutoffMs).toBe(Date.parse("2026-12-14T14:00:00Z"));
+    expect(selectUnpassedMeteorShowers(shown, Date.now()).some(isGem2026)).toBe(true);
+
+    // Only the peak timer is armed: no 60-second interval runs in this test.
+    let refreshes = 0;
+    scheduleMeteorShowerRefresh(shown, Date.now(), () => {
+      refreshes += 1;
+      shown = compute();
+    });
+    expect(vi.getTimerCount()).toBe(1);
+
+    // 14:00:10, 40 seconds later and well before the next 14:00:30 minute tick.
+    vi.advanceTimersByTime(40_000);
+    expect(new Date(Date.now()).toISOString()).toBe("2026-12-14T14:00:10.000Z");
+    expect(refreshes).toBe(1);
+    expect(shown.some(isGem2026)).toBe(false);
+    expect(shown[0].id).toBe("ursids");
+  });
+
+  it("fires the refresh at the first millisecond after the peak cutoff", () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-12-14T13:59:30Z"));
+    const list = getUpcomingMeteorShowers({
+      lat: BELFAST.lat,
+      lon: BELFAST.lon,
+      referenceDate: new Date(Date.now()),
+    }).upcoming;
+    expect(getNextMeteorShowerChangeMs(list, Date.now())).toBe(
+      Date.parse("2026-12-14T14:00:00.001Z"),
+    );
+
+    let fired = false;
+    scheduleMeteorShowerRefresh(list, Date.now(), () => {
+      fired = true;
+    });
+    vi.advanceTimersByTime(30_000);
+    expect(fired).toBe(false);
+    vi.advanceTimersByTime(1);
+    expect(fired).toBe(true);
+  });
+
+  it("a stale list rendered at 14:00:10 no longer includes the passed 2026 Geminids peak", () => {
+    const staleList = getUpcomingMeteorShowers({
+      lat: BELFAST.lat,
+      lon: BELFAST.lon,
+      referenceDate: new Date("2026-12-14T13:59:30Z"),
+    }).upcoming;
+    expect(staleList.some(isGem2026)).toBe(true);
+    const rendered = selectUnpassedMeteorShowers(staleList, Date.parse("2026-12-14T14:00:10Z"));
+    expect(rendered.some(isGem2026)).toBe(false);
+    expect(rendered[0].id).toBe("ursids");
+  });
+
+  it("cancels the pending timer when the page moves on", () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-12-14T13:59:30Z"));
+    const list = getUpcomingMeteorShowers({
+      lat: BELFAST.lat,
+      lon: BELFAST.lon,
+      referenceDate: new Date(Date.now()),
+    }).upcoming;
+    const cancel = scheduleMeteorShowerRefresh(list, Date.now(), () => {
+      throw new Error("should not fire after cancel");
+    });
+    cancel();
+    expect(vi.getTimerCount()).toBe(0);
+    vi.advanceTimersByTime(60_000);
   });
 });
