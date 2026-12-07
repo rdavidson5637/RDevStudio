@@ -804,23 +804,22 @@ describe("DAERA Northern Ireland water quality feed and stale/fallback handling"
 });
 
 describe("Visible source credits and freshness entries for tides and DAERA", () => {
-  it("credits Marine Institute ERDDAP, ADMIRALTY UK Tidal API, DAERA, Tailte Eireann, OSNI and Open-Meteo Elevation separately", () => {
+  it("credits Marine Institute ERDDAP, ADMIRALTY UK Tidal API, DAERA, Tailte Eireann and OSNI separately", () => {
     const ids = SWIM_DATA_SOURCES.map((s) => s.id);
     expect(ids).not.toContain("osi-osni-coastline");
     expect(ids).toContain("tailte-eireann");
     expect(ids).toContain("osni");
     expect(ids).toContain("daera-lakes");
-    expect(ids).toContain("open-meteo-elevation");
+    // The restacked seed (RD-FIX3-03) no longer uses an elevation fallback, so it is not credited.
+    expect(ids).not.toContain("open-meteo-elevation");
     expect(ids).toContain("marine-institute-erddap");
     expect(ids).toContain("admiralty-uk-tidal-api");
     expect(ids).toContain("daera-bathing-water-feed");
 
     const tailte = SWIM_DATA_SOURCES.find((s) => s.id === "tailte-eireann")!;
     const osni = SWIM_DATA_SOURCES.find((s) => s.id === "osni")!;
-    const elevation = SWIM_DATA_SOURCES.find((s) => s.id === "open-meteo-elevation")!;
     expect(tailte.url).not.toBe(osni.url);
     expect(osni.url).toContain("spatialni.gov.uk");
-    expect(elevation.url).toContain("open-meteo.com");
 
     for (const src of SWIM_DATA_SOURCES) {
       expect(src.url).toMatch(/^https:\/\//);

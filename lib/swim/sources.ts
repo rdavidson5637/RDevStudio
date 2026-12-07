@@ -70,14 +70,6 @@ export const SWIM_DATA_SOURCES: readonly SwimDataSourceCredit[] = [
     description: "Lake polygons used for the facing of the Lough Neagh bathing site.",
   },
   {
-    id: "open-meteo-elevation",
-    name: "Open-Meteo Elevation API",
-    url: "https://open-meteo.com/en/docs/elevation-api",
-    licence: "CC BY 4.0",
-    description:
-      "Elevation fallback used by the seed generator when coastline polygons alone do not resolve which side of a beach faces open water.",
-  },
-  {
     id: "marine-institute-erddap",
     name: "Marine Institute Ireland Tide Predictions (ERDDAP)",
     url: "https://erddap.marine.ie/erddap/tabledap/imiTidePredictionEpa.html",
@@ -103,6 +95,23 @@ export const SWIM_DATA_SOURCES: readonly SwimDataSourceCredit[] = [
   },
 ] as const;
 
+function formatUtcDate(iso: string): string {
+  return new Intl.DateTimeFormat("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(iso));
+}
+
+/** BEGIN_LIFE is only shown as "site record created", never as the data date. */
+export function niSeedNote(siteRecordCreated: string | null): string {
+  const base = "Time the DAERA bathing water layer was downloaded for this site list.";
+  return siteRecordCreated
+    ? `${base} Site record created ${formatUtcDate(siteRecordCreated)}.`
+    : base;
+}
+
 export function buildSourceFreshnessList(params: {
   beach: SwimBeach;
   marine: MarineConditions | null;
@@ -127,6 +136,10 @@ export function buildSourceFreshnessList(params: {
           : "https://find.opendatani.gov.uk/dataset/bathing-water-areas",
       asOf: beach.seedAsOf,
       status: "ok",
+      note:
+        beach.authority === "EPA"
+          ? "Time EPA last updated this beach record."
+          : niSeedNote(beach.siteRecordCreated),
     },
     {
       key: "marine",
@@ -195,11 +208,11 @@ export function buildSourceFreshnessList(params: {
         label: "Water quality measurements",
         sourceName: "EPA Bathing Water API (Measurements)",
         sourceUrl: "https://www.beaches.ie/",
-        asOf: epa?.dataAsOf.measurement ?? epa?.dataAsOf.location ?? null,
-        status: epa ? "ok" : "unavailable",
+        asOf: epa?.dataAsOf.measurement ?? null,
+        status: epa?.dataAsOf.measurement ? "ok" : "unavailable",
         note:
-          epa && !epa.latestMeasurement
-            ? "No sample in the most recent EPA measurement pages; showing annual classification."
+          epa && !epa.dataAsOf.measurement
+            ? "No sample in the most recent EPA measurement pages, so there is no sample date. The annual classification is shown instead."
             : undefined,
       },
       {
@@ -208,7 +221,11 @@ export function buildSourceFreshnessList(params: {
         sourceName: "EPA Bathing Water API (Alerts)",
         sourceUrl: "https://www.beaches.ie/",
         asOf: epa?.dataAsOf.alerts ?? null,
-        status: epa ? "ok" : "unavailable",
+        status: epa?.dataAsOf.alerts ? "ok" : "unavailable",
+        note:
+          epa && !epa.dataAsOf.alerts
+            ? "EPA did not send a response time with the alerts feed."
+            : "Time EPA sent the alerts feed. All-season restrictions come from the beach record.",
       },
     );
   } else {
