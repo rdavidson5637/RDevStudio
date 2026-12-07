@@ -6,7 +6,7 @@ export const metadata = createPageMetadata({
   description:
     "Rebuilt website and brand for Assisi Animal Sanctuary in Belfast. Built and awaiting their sign-off.",
   path: "/work/assisi",
-  ogImage: "/work/assisi/opengraph-image",
+  useRouteOgImage: true,
 });
 
 export default function AssisiCaseStudyPage() {

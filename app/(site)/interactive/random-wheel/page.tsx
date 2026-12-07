@@ -3,8 +3,10 @@ import { createPageMetadata } from "@/lib/metadata";
 
 export const metadata = createPageMetadata({
   title: "Random Wheel",
-  description: "Spin the wheel to pick a random winner.",
+  description:
+    "Add names or options, spin the wheel in your browser, and let chance pick a random winner for raffles or forfeits. Free, no sign-up.",
   path: "/interactive/random-wheel",
+  useRouteOgImage: true,
 });
 
 export default function Page() {

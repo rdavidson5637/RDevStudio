@@ -10,6 +10,7 @@ export const metadata: Metadata = {
     description:
       "Shuffle name ideas from your keywords and the industry. It does not check if a name is free.",
     path: "/toolkit/business-name-generator",
+    useRouteOgImage: true,
   }),
   robots: { index: false, follow: false },
 };

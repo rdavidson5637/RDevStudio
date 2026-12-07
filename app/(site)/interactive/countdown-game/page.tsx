@@ -6,6 +6,7 @@ export const metadata = createPageMetadata({
   description:
     "Play the Countdown letters and numbers rounds solo. Beat the clock, then see the best word and number the solver could find.",
   path: "/interactive/countdown-game",
+  useRouteOgImage: true,
 });
 
 export default function Page() {

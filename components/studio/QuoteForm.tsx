@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { CONTACT_EMAIL, FORMSPREE_FORM_ID } from "@/lib/constants";
+import type { FormErrorForm } from "@/lib/form-error";
 import { SITE_URL } from "@/lib/site";
 import { reportFormError } from "@/components/contact/report-form-error";
 import { useFormFailureReport } from "@/components/contact/useFormFailureReport";
@@ -14,11 +15,13 @@ function isValidEmail(value: string) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 }
 
-type FieldName = "name" | "email" | "enquiryType" | "message";
+export type QuoteFieldName = "name" | "email" | "enquiryType" | "message";
+
+type FieldName = QuoteFieldName;
 
 type FieldErrors = Partial<Record<FieldName, string>>;
 
-function validateSingleField(field: FieldName, value: string): string | undefined {
+export function validateQuoteField(field: FieldName, value: string): string | undefined {
   const trimmed = value.trim();
   if (field === "name") {
     return trimmed ? undefined : "Please add your name.";
@@ -35,6 +38,8 @@ function validateSingleField(field: FieldName, value: string): string | undefine
   }
   return undefined;
 }
+
+const validateSingleField = validateQuoteField;
 
 type QuoteFormProps = {
   idPrefix?: string;
@@ -67,7 +72,8 @@ function QuoteFormFields({
   const messageRef = useRef<HTMLTextAreaElement>(null);
   const successRef = useRef<HTMLDivElement>(null);
 
-  useFormFailureReport("contact", null);
+  const reportForm: FormErrorForm = idPrefix === "contact" ? "contact" : "home-contact";
+  useFormFailureReport(reportForm, null);
 
   // Optional ?topic=... pre-selection from service and case study links, keeping routes static.
   useEffect(() => {
@@ -144,7 +150,7 @@ function QuoteFormFields({
 
     if (!FORMSPREE_FORM_ID) {
       setStatus("error");
-      reportFormError("contact", "formspree");
+      reportFormError(reportForm, "formspree");
       return;
     }
 
@@ -168,14 +174,14 @@ function QuoteFormFields({
 
       if (!response.ok) {
         setStatus("error");
-        reportFormError("contact", "formspree");
+        reportFormError(reportForm, "formspree");
         return;
       }
 
       setStatus("success");
     } catch {
       setStatus("error");
-      reportFormError("contact", "formspree");
+      reportFormError(reportForm, "network");
     }
   }
 
@@ -184,7 +190,7 @@ function QuoteFormFields({
       <div
         ref={successRef}
         tabIndex={-1}
-        className="border-l-2 border-[var(--mb-accent)] bg-[var(--mb-accent-subtle)] p-6 text-left outline-none sm:p-7"
+        className="border-l-2 border-[var(--mb-accent)] bg-[var(--mb-bg)] p-6 text-left outline-none sm:p-7"
         role="status"
         aria-live="polite"
       >

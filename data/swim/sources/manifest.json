@@ -1,0 +1,940 @@
+{
+  "note": "Inputs for scripts/generate-swim-seed.ts. The real HTTP responses for every source are committed in data/swim/sources/raw/: GIS layers and the EPA Locations response are stored gzip-compressed, byte for byte as downloaded (sha256 and bytes are of the decompressed response), and the DAERA Bathing Water Areas layer is stored uncompressed as downloaded. data/swim/sources/geometry/ holds layers derived from those raw responses: clipped to a window of +/-0.035 deg latitude and +/-0.06 deg longitude around each beach (overlapping windows merged), after Douglas-Peucker simplification (0.00003 deg, about 3 m; ie-water-hvd 0.0001 deg). They are derivatives, not responses. lib/swim/seed-sources.ts does the derivation and the seed tests rebuild every derived layer from the raw responses.",
+  "epaLocations": {
+    "name": "EPA Ireland Bathing Water API (Locations)",
+    "publisher": "Environmental Protection Agency (Ireland)",
+    "licence": "CC BY 4.0",
+    "url": "https://data.epa.ie/bw/api/v1/Locations?per_page=1000",
+    "retrievedAt": "2026-12-07T10:28:29.433Z",
+    "sha256": "3e85da8605649e560815f5bf7c24e27338648535b66933718db252771299f045",
+    "file": "data/swim/sources/epa-locations.json",
+    "recordCount": 243,
+    "raw": {
+      "file": "data/swim/sources/raw/epa-locations.json.gz",
+      "encoding": "gzip",
+      "sha256": "3e85da8605649e560815f5bf7c24e27338648535b66933718db252771299f045",
+      "bytes": 757192
+    },
+    "fileNote": "data/swim/sources/epa-locations.json is the same response re-serialised; the raw bytes are in raw.file."
+  },
+  "openDataNi": {
+    "name": "OpenDataNI DAERA Bathing Water Areas GeoJSON",
+    "publisher": "DAERA via OpenDataNI",
+    "licence": "UK Open Government Licence v3.0",
+    "url": "https://find.opendatani.gov.uk/dataset/bathing-water-areas",
+    "sha256": "fcee17bd61c231ef77ad895659e7af8732e67831ec89f49fc3f8c23f075c38a9",
+    "file": "lib/swim/__fixtures__/opendatani-bathing-water-areas.json",
+    "recordCount": 33,
+    "retrievedAt": null,
+    "retrievedAtNote": "Saved in SWIM-DATA-01 (PR #62) without a recorded retrieval time. Used for parser tests only. The seed takes NI sites from daeraBathingWaterAreas, which the tests check holds the same 33 sites, names, codes and centroids."
+  },
+  "layers": {
+    "ie-counties-20m": {
+      "name": "Counties - National Statutory Boundaries - 2019 - Generalised 20m",
+      "publisher": "Tailte Eireann",
+      "licence": "CC BY 4.0",
+      "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Counties___OSi_National_Statutory_Boundaries___Generalised_20m/FeatureServer/0/query?where=1%3D1&outFields=*&outSR=4326&geometryPrecision=6&f=geojson",
+      "retrievedAt": "2026-12-07T10:28:31.699Z",
+      "sha256": "bf19332e7f94f23225053d83f5447c7933668f9ff1062b64d20131b4d6426b23",
+      "rawFeatureCount": 26,
+      "file": "data/swim/sources/geometry/ie-counties-20m.json",
+      "clippedPieceCount": 2924,
+      "raw": {
+        "file": "data/swim/sources/raw/ie-counties-20m.geojson.gz",
+        "encoding": "gzip",
+        "sha256": "bf19332e7f94f23225053d83f5447c7933668f9ff1062b64d20131b4d6426b23",
+        "bytes": 2953660
+      }
+    },
+    "ni-outline": {
+      "name": "OSNI Administrative Boundaries - NI Outline",
+      "publisher": "Ordnance Survey of Northern Ireland (OSNI)",
+      "licence": "UK Open Government Licence v3.0",
+      "url": "https://utility.arcgis.com/usrsvcs/servers/07a85d2e8e1c472580e8817efcf4ddce/rest/services/Boundaries/OSNIAdministrativeBoundaries/MapServer/1/query?where=1%3D1&outFields=*&outSR=4326&geometryPrecision=6&f=geojson",
+      "retrievedAt": "2026-12-07T10:28:37.679Z",
+      "sha256": "aad2b93d4e8c5399f19b606c94e87d43c9df5f7ead186afbc13d9f40acfdfe0b",
+      "rawFeatureCount": 1,
+      "file": "data/swim/sources/geometry/ni-outline.json",
+      "clippedPieceCount": 45,
+      "raw": {
+        "file": "data/swim/sources/raw/ni-outline.geojson.gz",
+        "encoding": "gzip",
+        "sha256": "aad2b93d4e8c5399f19b606c94e87d43c9df5f7ead186afbc13d9f40acfdfe0b",
+        "bytes": 10978450
+      }
+    },
+    "ni-counties": {
+      "name": "OSNI Administrative Boundaries - County Boundaries",
+      "publisher": "Ordnance Survey of Northern Ireland (OSNI)",
+      "licence": "UK Open Government Licence v3.0",
+      "url": "https://utility.arcgis.com/usrsvcs/servers/07a85d2e8e1c472580e8817efcf4ddce/rest/services/Boundaries/OSNIAdministrativeBoundaries/MapServer/2/query?where=1%3D1&outFields=*&outSR=4326&geometryPrecision=6&f=geojson",
+      "retrievedAt": "2026-12-07T10:28:43.287Z",
+      "sha256": "5764060dad8bcc3f11874d947fe1d5612e79a0c63d643de10adab4351b7accc0",
+      "rawFeatureCount": 6,
+      "file": "data/swim/sources/geometry/ni-counties.json",
+      "clippedPieceCount": 14,
+      "raw": {
+        "file": "data/swim/sources/raw/ni-counties.geojson.gz",
+        "encoding": "gzip",
+        "sha256": "5764060dad8bcc3f11874d947fe1d5612e79a0c63d643de10adab4351b7accc0",
+        "bytes": 8348298
+      }
+    },
+    "ie-lakes-250k": {
+      "name": "Lakes & Reservoirs - National 250k Map Of Ireland",
+      "publisher": "Tailte Eireann",
+      "licence": "CC BY 4.0",
+      "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Lakes___Reservoirs___OSi_National_250k_Map_Of_Ireland/FeatureServer/0/query?where=1%3D1&outFields=*&outSR=4326&geometryPrecision=6&f=geojson",
+      "retrievedAt": "2026-12-07T10:28:44.580Z",
+      "sha256": "d7a969bd5bbe4ded7104581b6ad865603e48ae5262ad3ac6814e37772becbfb8",
+      "rawFeatureCount": 188,
+      "file": "data/swim/sources/geometry/ie-lakes-250k.json",
+      "clippedPieceCount": 27,
+      "raw": {
+        "file": "data/swim/sources/raw/ie-lakes-250k.geojson.gz",
+        "encoding": "gzip",
+        "sha256": "d7a969bd5bbe4ded7104581b6ad865603e48ae5262ad3ac6814e37772becbfb8",
+        "bytes": 1249562
+      }
+    },
+    "ni-lakes": {
+      "name": "Lakes of Northern Ireland",
+      "publisher": "DAERA",
+      "licence": "UK Open Government Licence v3.0",
+      "url": "https://services-eu1.arcgis.com/kswen6BYexuc1SUk/arcgis/rest/services/Lakes_of_Northern_Ireland/FeatureServer/0/query?where=1%3D1&outFields=*&outSR=4326&geometryPrecision=6&f=geojson",
+      "retrievedAt": "2026-12-07T10:28:51.861Z",
+      "sha256": "3d0f5f55faef282fbd110c05bf4c5fc0ea8b9744863a3df2c9b122f07bd5f6ba",
+      "rawFeatureCount": 345,
+      "file": "data/swim/sources/geometry/ni-lakes.json",
+      "clippedPieceCount": 22,
+      "raw": {
+        "file": "data/swim/sources/raw/ni-lakes.geojson.gz",
+        "encoding": "gzip",
+        "sha256": "3d0f5f55faef282fbd110c05bf4c5fc0ea8b9744863a3df2c9b122f07bd5f6ba",
+        "bytes": 8929926
+      }
+    },
+    "ie-water-hvd": {
+      "name": "High Value Dataset - Water (polygons of 10 ha or more)",
+      "publisher": "Tailte Eireann",
+      "licence": "CC BY 4.0",
+      "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area>100000&geometryType=esriGeometryEnvelope (one query per merged beach window)",
+      "retrievedAt": "2026-12-07T10:33:37.984Z",
+      "sha256": "826ba0b83beb0d187a83710504df424f0f46bfd0496e375f5e168f4bfb78739a",
+      "sha256Note": "SHA-256 over every raw page response, in window then page order.",
+      "simplifyToleranceDeg": 0.0001,
+      "requestCount": 79,
+      "rawFeatureCount": 523,
+      "clippedPieceCount": 547,
+      "rawPages": [
+        {
+          "window": "w0",
+          "offset": 0,
+          "file": "data/swim/sources/raw/ie-water-hvd/w0-0.geojson.gz",
+          "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area%3E100000&geometry=-8.623229%2C53.150907000000004%2C-8.503229%2C53.220907&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CShape__Area&outSR=4326&geometryPrecision=6&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "retrievedAt": "2026-12-07T10:33:06.236Z",
+          "sha256": "aedc4549874fd171bf8123a26b84c0880d5c4e1525b1124cc5607dd062744f0e",
+          "bytes": 40186,
+          "encoding": "gzip"
+        },
+        {
+          "window": "w1",
+          "offset": 0,
+          "file": "data/swim/sources/raw/ie-water-hvd/w1-0.geojson.gz",
+          "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area%3E100000&geometry=-8.639479%2C51.605106000000006%2C-8.509454999999999%2C51.677313&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CShape__Area&outSR=4326&geometryPrecision=6&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "retrievedAt": "2026-12-07T10:33:07.011Z",
+          "sha256": "2d7fc8690ead50f45b25f02211800cd917d61bfe538aa393755d102c67285607",
+          "bytes": 688165,
+          "encoding": "gzip"
+        },
+        {
+          "window": "w2",
+          "offset": 0,
+          "file": "data/swim/sources/raw/ie-water-hvd/w2-0.geojson.gz",
+          "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area%3E100000&geometry=-8.062322%2C51.822749%2C-7.942322%2C51.892748999999995&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CShape__Area&outSR=4326&geometryPrecision=6&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "retrievedAt": "2026-12-07T10:33:07.453Z",
+          "sha256": "bf39d9485c8c9712c151457d866cdd68a0775a7c364fe3595d72b161bd29783a",
+          "bytes": 425402,
+          "encoding": "gzip"
+        },
+        {
+          "window": "w3",
+          "offset": 0,
+          "file": "data/swim/sources/raw/ie-water-hvd/w3-0.geojson.gz",
+          "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area%3E100000&geometry=-6.285629999999999%2C52.612828%2C-6.140983%2C52.71521499999999&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CShape__Area&outSR=4326&geometryPrecision=6&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "retrievedAt": "2026-12-07T10:33:07.602Z",
+          "sha256": "40c9b6c4558b459ccb9bff31d3886a83fba781048b3201167cc73cf99ed67b19",
+          "bytes": 33164,
+          "encoding": "gzip"
+        },
+        {
+          "window": "w4",
+          "offset": 0,
+          "file": "data/swim/sources/raw/ie-water-hvd/w4-0.geojson.gz",
+          "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area%3E100000&geometry=-6.298081%2C52.478727000000006%2C-6.178081000000001%2C52.548727&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CShape__Area&outSR=4326&geometryPrecision=6&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "retrievedAt": "2026-12-07T10:33:07.782Z",
+          "sha256": "f13e9d814965c6f64a14a463582b1a51a2e0837085b077f1c1895324f666aee8",
+          "bytes": 69377,
+          "encoding": "gzip"
+        },
+        {
+          "window": "w5",
+          "offset": 0,
+          "file": "data/swim/sources/raw/ie-water-hvd/w5-0.geojson.gz",
+          "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area%3E100000&geometry=-6.31743%2C53.665533%2C-6.1745980000000005%2C53.862047&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CShape__Area&outSR=4326&geometryPrecision=6&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "retrievedAt": "2026-12-07T10:33:08.106Z",
+          "sha256": "b37a9c90c7860521f6e35bb3916179030fbf6a8a276b1e60ae43ea3a6c2eda3b",
+          "bytes": 262189,
+          "encoding": "gzip"
+        },
+        {
+          "window": "w6",
+          "offset": 0,
+          "file": "data/swim/sources/raw/ie-water-hvd/w6-0.geojson.gz",
+          "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area%3E100000&geometry=-6.120171%2C52.842591000000006%2C-5.996774%2C52.917145&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CShape__Area&outSR=4326&geometryPrecision=6&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "retrievedAt": "2026-12-07T10:33:08.342Z",
+          "sha256": "818dec2d137f3cd33326123c6bbccf60d542842fb5eeeb1819bdbdf0360065bc",
+          "bytes": 59848,
+          "encoding": "gzip"
+        },
+        {
+          "window": "w7",
+          "offset": 0,
+          "file": "data/swim/sources/raw/ie-water-hvd/w7-0.geojson.gz",
+          "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area%3E100000&geometry=-7.255812%2C53.624429000000006%2C-7.1358120000000005%2C53.694429&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CShape__Area&outSR=4326&geometryPrecision=6&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "retrievedAt": "2026-12-07T10:33:08.499Z",
+          "sha256": "55f7b0dee8a60b2a71141fe744f38e4532fb05c9664b50a668a380aacba5c023",
+          "bytes": 46826,
+          "encoding": "gzip"
+        },
+        {
+          "window": "w8",
+          "offset": 0,
+          "file": "data/swim/sources/raw/ie-water-hvd/w8-0.geojson.gz",
+          "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area%3E100000&geometry=-9.031233%2C52.840094%2C-8.911233%2C52.910093999999994&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CShape__Area&outSR=4326&geometryPrecision=6&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "retrievedAt": "2026-12-07T10:33:08.774Z",
+          "sha256": "630743f8ce31d118eef6476da8bd8515776a897f352f810d512f68e6246b0e7c",
+          "bytes": 15745,
+          "encoding": "gzip"
+        },
+        {
+          "window": "w9",
+          "offset": 0,
+          "file": "data/swim/sources/raw/ie-water-hvd/w9-0.geojson.gz",
+          "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area%3E100000&geometry=-8.524402%2C52.802792000000004%2C-8.404402%2C52.872792&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CShape__Area&outSR=4326&geometryPrecision=6&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "retrievedAt": "2026-12-07T10:33:09.435Z",
+          "sha256": "397abf26191ba3a88d54ced4ade9f9590f463ef0a0cf6ec54cfe7f578591d0f6",
+          "bytes": 1015567,
+          "encoding": "gzip"
+        },
+        {
+          "window": "w10",
+          "offset": 0,
+          "file": "data/swim/sources/raw/ie-water-hvd/w10-0.geojson.gz",
+          "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area%3E100000&geometry=-8.270414%2C53.047157000000006%2C-8.150414%2C53.117157&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CShape__Area&outSR=4326&geometryPrecision=6&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "retrievedAt": "2026-12-07T10:33:10.089Z",
+          "sha256": "8491ec78745c79289550923f36e096c4127b31a3bdf04b4622e9f3f738aabf93",
+          "bytes": 1020282,
+          "encoding": "gzip"
+        },
+        {
+          "window": "w11",
+          "offset": 0,
+          "file": "data/swim/sources/raw/ie-water-hvd/w11-0.geojson.gz",
+          "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area%3E100000&geometry=-7.832891%2C53.88403%2C-7.712891000000001%2C53.954029999999996&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CShape__Area&outSR=4326&geometryPrecision=6&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "retrievedAt": "2026-12-07T10:33:10.324Z",
+          "sha256": "3badcc0447b39637fa0f28ac0c7304e4686c6c81035ea6bf133f755ee14fc06c",
+          "bytes": 16259,
+          "encoding": "gzip"
+        },
+        {
+          "window": "w12",
+          "offset": 0,
+          "file": "data/swim/sources/raw/ie-water-hvd/w12-0.geojson.gz",
+          "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area%3E100000&geometry=-9.766136000000001%2C52.573409000000005%2C-9.289745%2C52.968455999999996&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CShape__Area&outSR=4326&geometryPrecision=6&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "retrievedAt": "2026-12-07T10:33:11.121Z",
+          "sha256": "74cabc176dfff29afc7d8dd65937f9ca6006928cd8b04709c6d34614666d9fa8",
+          "bytes": 1326962,
+          "encoding": "gzip"
+        },
+        {
+          "window": "w13",
+          "offset": 0,
+          "file": "data/swim/sources/raw/ie-water-hvd/w13-0.geojson.gz",
+          "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area%3E100000&geometry=-7.494026%2C53.413689000000005%2C-7.374026000000001%2C53.483689&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CShape__Area&outSR=4326&geometryPrecision=6&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "retrievedAt": "2026-12-07T10:33:11.412Z",
+          "sha256": "107aded9ef36d9a36a7f8af50f8fdada91dac2e37c9aa3fc584449e8ae3fa32e",
+          "bytes": 143461,
+          "encoding": "gzip"
+        },
+        {
+          "window": "w14",
+          "offset": 0,
+          "file": "data/swim/sources/raw/ie-water-hvd/w14-0.geojson.gz",
+          "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area%3E100000&geometry=-8.48816%2C52.894304000000005%2C-8.36816%2C52.964304&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CShape__Area&outSR=4326&geometryPrecision=6&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "retrievedAt": "2026-12-07T10:33:12.338Z",
+          "sha256": "ab6ad9e5a200240dd93f9f6942096a85485c3b0df780d16c26798c4c1ff486b2",
+          "bytes": 1002737,
+          "encoding": "gzip"
+        },
+        {
+          "window": "w15",
+          "offset": 0,
+          "file": "data/swim/sources/raw/ie-water-hvd/w15-0.geojson.gz",
+          "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area%3E100000&geometry=-7.427906999999999%2C53.540224%2C-7.307907%2C53.610223999999995&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CShape__Area&outSR=4326&geometryPrecision=6&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "retrievedAt": "2026-12-07T10:33:12.587Z",
+          "sha256": "a2d386c3746159d0bf605970ac09f46f08eb14c9ef3324ddab46fae81670d184",
+          "bytes": 55631,
+          "encoding": "gzip"
+        },
+        {
+          "window": "w16",
+          "offset": 0,
+          "file": "data/swim/sources/raw/ie-water-hvd/w16-0.geojson.gz",
+          "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area%3E100000&geometry=-9.416267000000001%2C53.084712%2C-8.928129%2C53.302406999999995&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CShape__Area&outSR=4326&geometryPrecision=6&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "retrievedAt": "2026-12-07T10:33:13.491Z",
+          "sha256": "d6b030266252857ef9e2a62a709ac44fc2543cd971fa5f248a987dfb252c67e4",
+          "bytes": 1294068,
+          "encoding": "gzip"
+        },
+        {
+          "window": "w17",
+          "offset": 0,
+          "file": "data/swim/sources/raw/ie-water-hvd/w17-0.geojson.gz",
+          "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area%3E100000&geometry=-10.012489%2C53.700318%2C-9.601196999999999%2C53.835704&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CShape__Area&outSR=4326&geometryPrecision=6&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "retrievedAt": "2026-12-07T10:33:14.068Z",
+          "sha256": "5f91073a5e1825f2d23dba6c89335c304a8c6b371f09a8c1ff6da7f7df8d499b",
+          "bytes": 639859,
+          "encoding": "gzip"
+        },
+        {
+          "window": "w18",
+          "offset": 0,
+          "file": "data/swim/sources/raw/ie-water-hvd/w18-0.geojson.gz",
+          "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area%3E100000&geometry=-9.809103%2C53.096742000000006%2C-9.689103%2C53.166742&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CShape__Area&outSR=4326&geometryPrecision=6&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "retrievedAt": "2026-12-07T10:33:14.264Z",
+          "sha256": "26b345878a1be02239c21028f906e7424d5ecee079167ea6b35735771ffc2973",
+          "bytes": 106562,
+          "encoding": "gzip"
+        },
+        {
+          "window": "w19",
+          "offset": 0,
+          "file": "data/swim/sources/raw/ie-water-hvd/w19-0.geojson.gz",
+          "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area%3E100000&geometry=-10.253648%2C53.885729000000005%2C-9.934652%2C54.049231999999996&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CShape__Area&outSR=4326&geometryPrecision=6&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "retrievedAt": "2026-12-07T10:33:14.792Z",
+          "sha256": "1896129ce55a8f5f1243d8f589ce452136789672f2d928d48ba1e39294ad3768",
+          "bytes": 821114,
+          "encoding": "gzip"
+        },
+        {
+          "window": "w20",
+          "offset": 0,
+          "file": "data/swim/sources/raw/ie-water-hvd/w20-0.geojson.gz",
+          "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area%3E100000&geometry=-10.147199%2C54.103674000000005%2C-9.930446%2C54.252328999999996&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CShape__Area&outSR=4326&geometryPrecision=6&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "retrievedAt": "2026-12-07T10:33:15.476Z",
+          "sha256": "7cffb20a722b3e164c4419e12ce2ee175bbca1509119347008a27e645774d53d",
+          "bytes": 1011162,
+          "encoding": "gzip"
+        },
+        {
+          "window": "w21",
+          "offset": 0,
+          "file": "data/swim/sources/raw/ie-water-hvd/w21-0.geojson.gz",
+          "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area%3E100000&geometry=-9.257896%2C54.17737%2C-9.043705%2C54.266982&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CShape__Area&outSR=4326&geometryPrecision=6&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "retrievedAt": "2026-12-07T10:33:15.855Z",
+          "sha256": "8ce9efcb5cb00febee42323dab528e61389b4b68374e1afd71cb490f24d26538",
+          "bytes": 276558,
+          "encoding": "gzip"
+        },
+        {
+          "window": "w22",
+          "offset": 0,
+          "file": "data/swim/sources/raw/ie-water-hvd/w22-0.geojson.gz",
+          "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area%3E100000&geometry=-10.019696%2C53.34131300000001%2C-9.899695999999999%2C53.411313&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CShape__Area&outSR=4326&geometryPrecision=6&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "retrievedAt": "2026-12-07T10:33:16.541Z",
+          "sha256": "af951d4303e07be023a537322e384c43c9a105e8f93de8aedee4648b117e080f",
+          "bytes": 758664,
+          "encoding": "gzip"
+        },
+        {
+          "window": "w23",
+          "offset": 0,
+          "file": "data/swim/sources/raw/ie-water-hvd/w23-0.geojson.gz",
+          "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area%3E100000&geometry=-9.844701%2C53.862173000000006%2C-9.724701%2C53.932173&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CShape__Area&outSR=4326&geometryPrecision=6&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "retrievedAt": "2026-12-07T10:33:16.725Z",
+          "sha256": "01af45ea2cb259c7b693a31e77ea6ffdad34fe1292c16ef3b6aa3529554815d8",
+          "bytes": 180777,
+          "encoding": "gzip"
+        },
+        {
+          "window": "w24",
+          "offset": 0,
+          "file": "data/swim/sources/raw/ie-water-hvd/w24-0.geojson.gz",
+          "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area%3E100000&geometry=-9.903063000000001%2C54.266995%2C-9.783063%2C54.336994999999995&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CShape__Area&outSR=4326&geometryPrecision=6&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "retrievedAt": "2026-12-07T10:33:17.063Z",
+          "sha256": "7b34f60176f5c352d4d194cd9c34117aed48da2b29022f7f7d31e9a4c6d3010f",
+          "bytes": 425098,
+          "encoding": "gzip"
+        },
+        {
+          "window": "w25",
+          "offset": 0,
+          "file": "data/swim/sources/raw/ie-water-hvd/w25-0.geojson.gz",
+          "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area%3E100000&geometry=-8.634402%2C54.273982000000004%2C-8.514401999999999%2C54.343982&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CShape__Area&outSR=4326&geometryPrecision=6&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "retrievedAt": "2026-12-07T10:33:17.455Z",
+          "sha256": "7a45cc0e0eb5aeef7013d10cdac2d58fb9e1445f35e6eddd4a2cc90281e11ee0",
+          "bytes": 431081,
+          "encoding": "gzip"
+        },
+        {
+          "window": "w26",
+          "offset": 0,
+          "file": "data/swim/sources/raw/ie-water-hvd/w26-0.geojson.gz",
+          "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area%3E100000&geometry=-9.689733%2C53.211932000000004%2C-9.569733%2C53.281932&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CShape__Area&outSR=4326&geometryPrecision=6&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "retrievedAt": "2026-12-07T10:33:18.311Z",
+          "sha256": "8000ae01367cf07b0a12b4f0619a0a76439f8898940d7938a83ff5c81637cf24",
+          "bytes": 1175943,
+          "encoding": "gzip"
+        },
+        {
+          "window": "w27",
+          "offset": 0,
+          "file": "data/swim/sources/raw/ie-water-hvd/w27-0.geojson.gz",
+          "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area%3E100000&geometry=-9.842519000000001%2C53.266027%2C-9.722519%2C53.336026999999994&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CShape__Area&outSR=4326&geometryPrecision=6&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "retrievedAt": "2026-12-07T10:33:19.028Z",
+          "sha256": "0b313fdd0186ba8a87b972b071d88443fe1fe66364dbd90aef2b33124941ec56",
+          "bytes": 1155775,
+          "encoding": "gzip"
+        },
+        {
+          "window": "w28",
+          "offset": 0,
+          "file": "data/swim/sources/raw/ie-water-hvd/w28-0.geojson.gz",
+          "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area%3E100000&geometry=-10.330937%2C51.723992%2C-10.078304%2C51.874554999999994&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CShape__Area&outSR=4326&geometryPrecision=6&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "retrievedAt": "2026-12-07T10:33:19.600Z",
+          "sha256": "cda105e2cc2b026be7fc60da6b259e569447625754065d2d7c29d7d271b38cd8",
+          "bytes": 922592,
+          "encoding": "gzip"
+        },
+        {
+          "window": "w29",
+          "offset": 0,
+          "file": "data/swim/sources/raw/ie-water-hvd/w29-0.geojson.gz",
+          "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area%3E100000&geometry=-9.836798%2C51.431483%2C-9.716797999999999%2C51.50148299999999&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CShape__Area&outSR=4326&geometryPrecision=6&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "retrievedAt": "2026-12-07T10:33:19.936Z",
+          "sha256": "dc74d9a15749a0b21d64e6c37a6a62e827406475b10598df5f90234b9aabf708",
+          "bytes": 491442,
+          "encoding": "gzip"
+        },
+        {
+          "window": "w30",
+          "offset": 0,
+          "file": "data/swim/sources/raw/ie-water-hvd/w30-0.geojson.gz",
+          "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area%3E100000&geometry=-7.930908%2C51.889318%2C-7.787327%2C51.97335399999999&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CShape__Area&outSR=4326&geometryPrecision=6&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "retrievedAt": "2026-12-07T10:33:20.257Z",
+          "sha256": "f6b69306f1e8a6c1a496c7c8c8c0f8c944e08daafee948cc58364bb384b1dde3",
+          "bytes": 288338,
+          "encoding": "gzip"
+        },
+        {
+          "window": "w31",
+          "offset": 0,
+          "file": "data/swim/sources/raw/ie-water-hvd/w31-0.geojson.gz",
+          "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area%3E100000&geometry=-8.370470000000001%2C51.739746000000004%2C-8.25047%2C51.809746&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CShape__Area&outSR=4326&geometryPrecision=6&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "retrievedAt": "2026-12-07T10:33:20.726Z",
+          "sha256": "4193b1c95c7ab32e8aaf065e161b02ef7e0c002ce659e1dd6f074c6395f79663",
+          "bytes": 709253,
+          "encoding": "gzip"
+        },
+        {
+          "window": "w32",
+          "offset": 0,
+          "file": "data/swim/sources/raw/ie-water-hvd/w32-0.geojson.gz",
+          "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area%3E100000&geometry=-10.043102000000001%2C52.100919000000005%2C-9.923102%2C52.170919&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CShape__Area&outSR=4326&geometryPrecision=6&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "retrievedAt": "2026-12-07T10:33:20.940Z",
+          "sha256": "486142c39ca26a9774de50f8c7fdb58cb865b8a8a88902d20b46332359dd89fe",
+          "bytes": 175402,
+          "encoding": "gzip"
+        },
+        {
+          "window": "w33",
+          "offset": 0,
+          "file": "data/swim/sources/raw/ie-water-hvd/w33-0.geojson.gz",
+          "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area%3E100000&geometry=-8.923808000000001%2C51.559926000000004%2C-8.799631%2C51.631916&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CShape__Area&outSR=4326&geometryPrecision=6&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "retrievedAt": "2026-12-07T10:33:21.389Z",
+          "sha256": "238d29a0496620f79a1b46f177bb5324e3ce7997e4a82c1e08d27452f22b2705",
+          "bytes": 632829,
+          "encoding": "gzip"
+        },
+        {
+          "window": "w34",
+          "offset": 0,
+          "file": "data/swim/sources/raw/ie-water-hvd/w34-0.geojson.gz",
+          "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area%3E100000&geometry=-10.164351%2C51.990777%2C-10.044350999999999%2C52.060776999999995&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CShape__Area&outSR=4326&geometryPrecision=6&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "retrievedAt": "2026-12-07T10:33:21.604Z",
+          "sha256": "64439b4eb25d8979db6ba8514fd799080621518248595b96e45b37792e298078",
+          "bytes": 151797,
+          "encoding": "gzip"
+        },
+        {
+          "window": "w35",
+          "offset": 0,
+          "file": "data/swim/sources/raw/ie-water-hvd/w35-0.geojson.gz",
+          "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area%3E100000&geometry=-9.073247%2C51.528429%2C-8.932608%2C51.599852999999996&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CShape__Area&outSR=4326&geometryPrecision=6&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "retrievedAt": "2026-12-07T10:33:22.132Z",
+          "sha256": "78e344873dd090fada38f5b7df5298c364bbb14f34176fea20fc3febbd73cd81",
+          "bytes": 721417,
+          "encoding": "gzip"
+        },
+        {
+          "window": "w36",
+          "offset": 0,
+          "file": "data/swim/sources/raw/ie-water-hvd/w36-0.geojson.gz",
+          "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area%3E100000&geometry=-10.037285%2C52.026918%2C-9.917285%2C52.096917999999995&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CShape__Area&outSR=4326&geometryPrecision=6&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "retrievedAt": "2026-12-07T10:33:22.403Z",
+          "sha256": "c4f64a87044646e9728ed0747b4e66349bf6d3a9779ef245d0f05106f74d6df3",
+          "bytes": 147173,
+          "encoding": "gzip"
+        },
+        {
+          "window": "w37",
+          "offset": 0,
+          "file": "data/swim/sources/raw/ie-water-hvd/w37-0.geojson.gz",
+          "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area%3E100000&geometry=-9.325854%2C51.466487%2C-9.205853999999999%2C51.536486999999994&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CShape__Area&outSR=4326&geometryPrecision=6&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "retrievedAt": "2026-12-07T10:33:22.902Z",
+          "sha256": "42d5e16b485bc747ec12ba64c66386187b88c2b637dd7ab4a85cbc2f5dddd61d",
+          "bytes": 667846,
+          "encoding": "gzip"
+        },
+        {
+          "window": "w38",
+          "offset": 0,
+          "file": "data/swim/sources/raw/ie-water-hvd/w38-0.geojson.gz",
+          "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area%3E100000&geometry=-10.423313%2C52.095475%2C-10.303313%2C52.165474999999994&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CShape__Area&outSR=4326&geometryPrecision=6&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "retrievedAt": "2026-12-07T10:33:23.218Z",
+          "sha256": "f4cd4f7da742666727052043b704a34d16c9bdd14fd2414388fb1d5485d35954",
+          "bytes": 436970,
+          "encoding": "gzip"
+        },
+        {
+          "window": "w39",
+          "offset": 0,
+          "file": "data/swim/sources/raw/ie-water-hvd/w39-0.geojson.gz",
+          "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area%3E100000&geometry=-10.336292%2C51.908712%2C-10.204751%2C51.999635999999995&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CShape__Area&outSR=4326&geometryPrecision=6&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "retrievedAt": "2026-12-07T10:33:23.705Z",
+          "sha256": "649e2f0a0e131d0d787ba7f6e6d0f42d57160ff2b3b83e7824d2c4fb3500528e",
+          "bytes": 558694,
+          "encoding": "gzip"
+        },
+        {
+          "window": "w40",
+          "offset": 0,
+          "file": "data/swim/sources/raw/ie-water-hvd/w40-0.geojson.gz",
+          "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area%3E100000&geometry=-7.781454999999999%2C51.91930000000001%2C-7.661455%2C51.9893&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CShape__Area&outSR=4326&geometryPrecision=6&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "retrievedAt": "2026-12-07T10:33:24.014Z",
+          "sha256": "00b5e7329c0a25be4de104044f2ef10700989d0acc37fd47a2b00cf0bc8daefe",
+          "bytes": 308417,
+          "encoding": "gzip"
+        },
+        {
+          "window": "w41",
+          "offset": 0,
+          "file": "data/swim/sources/raw/ie-water-hvd/w41-0.geojson.gz",
+          "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area%3E100000&geometry=-7.426861%2C52.103061000000004%2C-7.3068610000000005%2C52.173061&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CShape__Area&outSR=4326&geometryPrecision=6&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "retrievedAt": "2026-12-07T10:33:24.360Z",
+          "sha256": "f7fe3f8ff4444925dce6521bb85ef5fbdf6c29aef1a9d9c57c47cd7658cc32e3",
+          "bytes": 414081,
+          "encoding": "gzip"
+        },
+        {
+          "window": "w42",
+          "offset": 0,
+          "file": "data/swim/sources/raw/ie-water-hvd/w42-0.geojson.gz",
+          "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area%3E100000&geometry=-7.601089999999999%2C52.061629%2C-7.48109%2C52.131629&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CShape__Area&outSR=4326&geometryPrecision=6&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "retrievedAt": "2026-12-07T10:33:25.023Z",
+          "sha256": "7e8c5d6aa56bf7701f2f8d591565026471af26528fe3c15b03ef0bda5c2323a4",
+          "bytes": 438241,
+          "encoding": "gzip"
+        },
+        {
+          "window": "w43",
+          "offset": 0,
+          "file": "data/swim/sources/raw/ie-water-hvd/w43-0.geojson.gz",
+          "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area%3E100000&geometry=-6.422008%2C52.353256%2C-6.29755%2C52.43452799999999&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CShape__Area&outSR=4326&geometryPrecision=6&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "retrievedAt": "2026-12-07T10:33:25.181Z",
+          "sha256": "40fce3ece6e66960302b52349505b3d0050bbd9115b8c1ad50fb14453a86233b",
+          "bytes": 103685,
+          "encoding": "gzip"
+        },
+        {
+          "window": "w44",
+          "offset": 0,
+          "file": "data/swim/sources/raw/ie-water-hvd/w44-0.geojson.gz",
+          "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area%3E100000&geometry=-7.054053%2C52.119342%2C-6.769392000000001%2C52.254864999999995&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CShape__Area&outSR=4326&geometryPrecision=6&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "retrievedAt": "2026-12-07T10:33:25.876Z",
+          "sha256": "f599939b27c5d20b716e214a30a7e85ac9eddcfba3ef29d27a239f394838ff75",
+          "bytes": 874340,
+          "encoding": "gzip"
+        },
+        {
+          "window": "w45",
+          "offset": 0,
+          "file": "data/swim/sources/raw/ie-water-hvd/w45-0.geojson.gz",
+          "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area%3E100000&geometry=-6.44534%2C52.238314%2C-6.325340000000001%2C52.308313999999996&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CShape__Area&outSR=4326&geometryPrecision=6&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "retrievedAt": "2026-12-07T10:33:26.019Z",
+          "sha256": "ba49370c2d1830fa4cef3d845e34b0f13926b47daac424a30d415a8988b25c5b",
+          "bytes": 108542,
+          "encoding": "gzip"
+        },
+        {
+          "window": "w46",
+          "offset": 0,
+          "file": "data/swim/sources/raw/ie-water-hvd/w46-0.geojson.gz",
+          "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area%3E100000&geometry=-7.204471%2C52.123226%2C-7.084471000000001%2C52.193225999999996&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CShape__Area&outSR=4326&geometryPrecision=6&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "retrievedAt": "2026-12-07T10:33:26.326Z",
+          "sha256": "5f5c0c4706d4e710015defb24c18dee49559754557479397e64e8c1581a81e8d",
+          "bytes": 375899,
+          "encoding": "gzip"
+        },
+        {
+          "window": "w47",
+          "offset": 0,
+          "file": "data/swim/sources/raw/ie-water-hvd/w47-0.geojson.gz",
+          "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area%3E100000&geometry=-6.266521%2C53.107758000000004%2C-5.997954%2C53.647718999999995&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CShape__Area&outSR=4326&geometryPrecision=6&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "retrievedAt": "2026-12-07T10:33:27.150Z",
+          "sha256": "73932166838b1a5eb01591db7a8adecc35259c48e1daea13ca4e62b46658d211",
+          "bytes": 1478717,
+          "encoding": "gzip"
+        },
+        {
+          "window": "w48",
+          "offset": 0,
+          "file": "data/swim/sources/raw/ie-water-hvd/w48-0.geojson.gz",
+          "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area%3E100000&geometry=-6.205566999999999%2C52.727025000000005%2C-6.085567%2C52.797025&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CShape__Area&outSR=4326&geometryPrecision=6&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "retrievedAt": "2026-12-07T10:33:27.425Z",
+          "sha256": "d81c947fd9b58300330f9c7767df40b5c5d01dd61403c028277c8309ec4e08bb",
+          "bytes": 36611,
+          "encoding": "gzip"
+        },
+        {
+          "window": "w49",
+          "offset": 0,
+          "file": "data/swim/sources/raw/ie-water-hvd/w49-0.geojson.gz",
+          "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area%3E100000&geometry=-6.071946%2C52.918336000000004%2C-5.951946%2C52.988336&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CShape__Area&outSR=4326&geometryPrecision=6&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "retrievedAt": "2026-12-07T10:33:27.672Z",
+          "sha256": "2ae928b705ef95c6a78edc2af60bac4f4064b8f9c8a86c11a2844bcb5e45ee31",
+          "bytes": 217579,
+          "encoding": "gzip"
+        },
+        {
+          "window": "w50",
+          "offset": 0,
+          "file": "data/swim/sources/raw/ie-water-hvd/w50-0.geojson.gz",
+          "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area%3E100000&geometry=-6.307434%2C53.94608%2C-6.012754%2C54.132945&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CShape__Area&outSR=4326&geometryPrecision=6&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "retrievedAt": "2026-12-07T10:33:27.897Z",
+          "sha256": "83fb20b431ddb2340b30bf7b4b3a26369e0dfb326265f3c24fe77bfbd5c663e9",
+          "bytes": 62529,
+          "encoding": "gzip"
+        },
+        {
+          "window": "w51",
+          "offset": 0,
+          "file": "data/swim/sources/raw/ie-water-hvd/w51-0.geojson.gz",
+          "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area%3E100000&geometry=-7.763103999999999%2C55.061632%2C-7.403494%2C55.28482399999999&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CShape__Area&outSR=4326&geometryPrecision=6&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "retrievedAt": "2026-12-07T10:33:29.148Z",
+          "sha256": "a003b3847b812f7b9f9c3768f9ba126f892bf26d69497f5737f13f857b33d89f",
+          "bytes": 2137442,
+          "encoding": "gzip"
+        },
+        {
+          "window": "w52",
+          "offset": 0,
+          "file": "data/swim/sources/raw/ie-water-hvd/w52-0.geojson.gz",
+          "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area%3E100000&geometry=-8.338343%2C54.447590000000005%2C-8.218342999999999%2C54.51759&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CShape__Area&outSR=4326&geometryPrecision=6&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "retrievedAt": "2026-12-07T10:33:29.859Z",
+          "sha256": "b3f7f4565d17c6ba92601cf1e1d4040b14bf34394c0aa0cdf4f2ce13ba6163e9",
+          "bytes": 428692,
+          "encoding": "gzip"
+        },
+        {
+          "window": "w53",
+          "offset": 0,
+          "file": "data/swim/sources/raw/ie-water-hvd/w53-0.geojson.gz",
+          "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area%3E100000&geometry=-8.408233000000001%2C55.007449%2C-8.254646%2C55.134966&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CShape__Area&outSR=4326&geometryPrecision=6&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "retrievedAt": "2026-12-07T10:33:30.521Z",
+          "sha256": "8012e26bcc1eed8e630da7f6ea3ff66409180d3e575b98c5004eb63829c9c6fd",
+          "bytes": 776571,
+          "encoding": "gzip"
+        },
+        {
+          "window": "w54",
+          "offset": 0,
+          "file": "data/swim/sources/raw/ie-water-hvd/w54-0.geojson.gz",
+          "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area%3E100000&geometry=-7.206344%2C55.258970000000005%2C-7.086344%2C55.32897&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CShape__Area&outSR=4326&geometryPrecision=6&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "retrievedAt": "2026-12-07T10:33:30.790Z",
+          "sha256": "8db9412696fb6956ebf8745d37a4b4ca9d299f58a547ff8be56f07a0a7ceed92",
+          "bytes": 386324,
+          "encoding": "gzip"
+        },
+        {
+          "window": "w55",
+          "offset": 0,
+          "file": "data/swim/sources/raw/ie-water-hvd/w55-0.geojson.gz",
+          "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area%3E100000&geometry=-8.012464%2C55.141813000000006%2C-7.7817620000000005%2C55.22790199999999&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CShape__Area&outSR=4326&geometryPrecision=6&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "retrievedAt": "2026-12-07T10:33:31.572Z",
+          "sha256": "965c6ba8e1fa84974599f5e617a3bd23eaad0a379a0e44c559ee9da49e05c512",
+          "bytes": 905340,
+          "encoding": "gzip"
+        },
+        {
+          "window": "w56",
+          "offset": 0,
+          "file": "data/swim/sources/raw/ie-water-hvd/w56-0.geojson.gz",
+          "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area%3E100000&geometry=-8.23154%2C55.110962%2C-8.027484999999999%2C55.197981999999996&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CShape__Area&outSR=4326&geometryPrecision=6&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "retrievedAt": "2026-12-07T10:33:31.789Z",
+          "sha256": "db58a11ab9489099297f95dfed620bdcb797b97dd3651447e2fdf2aa480a236e",
+          "bytes": 196162,
+          "encoding": "gzip"
+        },
+        {
+          "window": "w57",
+          "offset": 0,
+          "file": "data/swim/sources/raw/ie-water-hvd/w57-0.geojson.gz",
+          "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area%3E100000&geometry=-8.547837000000001%2C54.600128000000005%2C-8.427837%2C54.670128&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CShape__Area&outSR=4326&geometryPrecision=6&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "retrievedAt": "2026-12-07T10:33:32.372Z",
+          "sha256": "7e4759b999d854089848fd716e875a75f22dfb5dd92643666bd731d42fe12aa2",
+          "bytes": 510412,
+          "encoding": "gzip"
+        },
+        {
+          "window": "w58",
+          "offset": 0,
+          "file": "data/swim/sources/raw/ie-water-hvd/w58-0.geojson.gz",
+          "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area%3E100000&geometry=-8.619589000000001%2C54.371128000000006%2C-8.388688%2C54.495284999999996&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CShape__Area&outSR=4326&geometryPrecision=6&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "retrievedAt": "2026-12-07T10:33:32.743Z",
+          "sha256": "b0af331a32e0fb3be53a284ae2776b55e1d1a9e38f9f9d7a4167c502a600ced9",
+          "bytes": 533017,
+          "encoding": "gzip"
+        },
+        {
+          "window": "w59",
+          "offset": 0,
+          "file": "data/swim/sources/raw/ie-water-hvd/w59-0.geojson.gz",
+          "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area%3E100000&geometry=-8.275260000000001%2C54.51859700000001%2C-8.106136%2C54.63989599999999&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CShape__Area&outSR=4326&geometryPrecision=6&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "retrievedAt": "2026-12-07T10:33:32.985Z",
+          "sha256": "ff37d8f6a4ff0aec2e96321c04a8507f3f397c2df348dae563b0f4d6348a8024",
+          "bytes": 350352,
+          "encoding": "gzip"
+        },
+        {
+          "window": "w60",
+          "offset": 0,
+          "file": "data/swim/sources/raw/ie-water-hvd/w60-0.geojson.gz",
+          "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area%3E100000&geometry=-8.510683%2C54.805578000000004%2C-8.331576%2C54.908462&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CShape__Area&outSR=4326&geometryPrecision=6&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "retrievedAt": "2026-12-07T10:33:33.387Z",
+          "sha256": "4dc43c2afd51d2408a293ca9415ef69b32a2eac7570704726f1c7b745d336447",
+          "bytes": 747376,
+          "encoding": "gzip"
+        },
+        {
+          "window": "w61",
+          "offset": 0,
+          "file": "data/swim/sources/raw/ie-water-hvd/w61-0.geojson.gz",
+          "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area%3E100000&geometry=-6.987673999999999%2C55.133068%2C-6.483778%2C55.262353999999995&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CShape__Area&outSR=4326&geometryPrecision=6&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "retrievedAt": "2026-12-07T10:33:33.680Z",
+          "sha256": "22bfc40230df14d6c7d406f4a08c5e9a17d5f16ce840c75ec7aed84b3ff71476",
+          "bytes": 333200,
+          "encoding": "gzip"
+        },
+        {
+          "window": "w62",
+          "offset": 0,
+          "file": "data/swim/sources/raw/ie-water-hvd/w62-0.geojson.gz",
+          "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area%3E100000&geometry=-9.742491000000001%2C52.47563400000001%2C-9.619447%2C52.548480999999995&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CShape__Area&outSR=4326&geometryPrecision=6&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "retrievedAt": "2026-12-07T10:33:33.938Z",
+          "sha256": "8626973fd975a62caadad9bb74dcc5f36e2776ca0abc7cd60feecc5094f30e94",
+          "bytes": 299976,
+          "encoding": "gzip"
+        },
+        {
+          "window": "w63",
+          "offset": 0,
+          "file": "data/swim/sources/raw/ie-water-hvd/w63-0.geojson.gz",
+          "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area%3E100000&geometry=-9.926865000000001%2C52.24054700000001%2C-9.777757%2C52.422217999999994&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CShape__Area&outSR=4326&geometryPrecision=6&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "retrievedAt": "2026-12-07T10:33:34.270Z",
+          "sha256": "88d82cd155750d5f3cb727e7ad7fd04c18e0e3d22dd61ac06dca529fd64b88f6",
+          "bytes": 404088,
+          "encoding": "gzip"
+        },
+        {
+          "window": "w64",
+          "offset": 0,
+          "file": "data/swim/sources/raw/ie-water-hvd/w64-0.geojson.gz",
+          "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area%3E100000&geometry=-10.084072%2C52.226153000000004%2C-9.95158%2C52.310896&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CShape__Area&outSR=4326&geometryPrecision=6&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "retrievedAt": "2026-12-07T10:33:34.480Z",
+          "sha256": "df004b201fbd58415de657bb49491a1b2073977757f89caa3879fbeebaccbccc",
+          "bytes": 207623,
+          "encoding": "gzip"
+        },
+        {
+          "window": "w65",
+          "offset": 0,
+          "file": "data/swim/sources/raw/ie-water-hvd/w65-0.geojson.gz",
+          "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area%3E100000&geometry=-8.787087%2C54.228833%2C-8.667086999999999%2C54.298832999999995&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CShape__Area&outSR=4326&geometryPrecision=6&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "retrievedAt": "2026-12-07T10:33:34.728Z",
+          "sha256": "908492bb004a110b56b9dffb61962c812e7e44f577c994b69ddd2d789513bc30",
+          "bytes": 210496,
+          "encoding": "gzip"
+        },
+        {
+          "window": "w66",
+          "offset": 0,
+          "file": "data/swim/sources/raw/ie-water-hvd/w66-0.geojson.gz",
+          "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area%3E100000&geometry=-9.579194000000001%2C53.030973%2C-9.459194%2C53.100972999999996&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CShape__Area&outSR=4326&geometryPrecision=6&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "retrievedAt": "2026-12-07T10:33:34.914Z",
+          "sha256": "57ab7ed33f80c162cd8acb7184ddb45069d8a84af37e8e935b5070dbc6395808",
+          "bytes": 194717,
+          "encoding": "gzip"
+        },
+        {
+          "window": "w67",
+          "offset": 0,
+          "file": "data/swim/sources/raw/ie-water-hvd/w67-0.geojson.gz",
+          "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area%3E100000&geometry=-6.408708%2C52.164711000000004%2C-6.288708000000001%2C52.234711&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CShape__Area&outSR=4326&geometryPrecision=6&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "retrievedAt": "2026-12-07T10:33:35.091Z",
+          "sha256": "cf181009ac1e1741318bf92fd665a0852d3a6bbae018e3a21cecc7df96276e26",
+          "bytes": 190751,
+          "encoding": "gzip"
+        },
+        {
+          "window": "w68",
+          "offset": 0,
+          "file": "data/swim/sources/raw/ie-water-hvd/w68-0.geojson.gz",
+          "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area%3E100000&geometry=-10.208871%2C53.384905%2C-10.088871%2C53.454905&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CShape__Area&outSR=4326&geometryPrecision=6&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "retrievedAt": "2026-12-07T10:33:35.771Z",
+          "sha256": "4803054c531e4b83da766e947eb0edc827309224cd56008197b6f02b02266159",
+          "bytes": 875518,
+          "encoding": "gzip"
+        },
+        {
+          "window": "w69",
+          "offset": 0,
+          "file": "data/swim/sources/raw/ie-water-hvd/w69-0.geojson.gz",
+          "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area%3E100000&geometry=-8.339712%2C52.88975000000001%2C-8.219712%2C52.95975&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CShape__Area&outSR=4326&geometryPrecision=6&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "retrievedAt": "2026-12-07T10:33:36.545Z",
+          "sha256": "40acc37c6deb4a6e358b8e791aa090685450c58242de9e6ef2a865cc2eb4fca8",
+          "bytes": 1005033,
+          "encoding": "gzip"
+        },
+        {
+          "window": "w70",
+          "offset": 0,
+          "file": "data/swim/sources/raw/ie-water-hvd/w70-0.geojson.gz",
+          "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area%3E100000&geometry=-6.11381%2C55.025553%2C-5.992456000000001%2C55.11846&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CShape__Area&outSR=4326&geometryPrecision=6&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "retrievedAt": "2026-12-07T10:33:36.695Z",
+          "sha256": "d1bd839d7c02a961f8e50c7d09165e5858e06c52a7b60f38901dc13d0db530c0",
+          "bytes": 1855,
+          "encoding": "gzip"
+        },
+        {
+          "window": "w71",
+          "offset": 0,
+          "file": "data/swim/sources/raw/ie-water-hvd/w71-0.geojson.gz",
+          "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area%3E100000&geometry=-5.7954479999999995%2C54.503587%2C-5.421536000000001%2C54.711234999999995&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CShape__Area&outSR=4326&geometryPrecision=6&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "retrievedAt": "2026-12-07T10:33:36.978Z",
+          "sha256": "f2b87693494e9016852e39495cb9a5013fd4a891b6981bdc049491f9b8b62138",
+          "bytes": 14226,
+          "encoding": "gzip"
+        },
+        {
+          "window": "w72",
+          "offset": 0,
+          "file": "data/swim/sources/raw/ie-water-hvd/w72-0.geojson.gz",
+          "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area%3E100000&geometry=-5.917012%2C54.813161%2C-5.669239%2C54.93493599999999&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CShape__Area&outSR=4326&geometryPrecision=6&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "retrievedAt": "2026-12-07T10:33:37.089Z",
+          "sha256": "92341cc437cddd7536d529b6d0df375f520f6abbfe5e8f7bb210aa39115ba4c4",
+          "bytes": 6503,
+          "encoding": "gzip"
+        },
+        {
+          "window": "w73",
+          "offset": 0,
+          "file": "data/swim/sources/raw/ie-water-hvd/w73-0.geojson.gz",
+          "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area%3E100000&geometry=-5.611984%2C54.267391%2C-5.483051000000001%2C54.36835799999999&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CShape__Area&outSR=4326&geometryPrecision=6&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "retrievedAt": "2026-12-07T10:33:37.192Z",
+          "sha256": "6241d0d10ee7d548444a7039a4ad9fbb70f129e2586d24ae59ad31b0e08a440b",
+          "bytes": 6446,
+          "encoding": "gzip"
+        },
+        {
+          "window": "w74",
+          "offset": 0,
+          "file": "data/swim/sources/raw/ie-water-hvd/w74-0.geojson.gz",
+          "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area%3E100000&geometry=-6.289273%2C55.17128%2C-6.1692730000000005%2C55.241279999999996&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CShape__Area&outSR=4326&geometryPrecision=6&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "retrievedAt": "2026-12-07T10:33:37.405Z",
+          "sha256": "017f03b1ca5f4157ea717fe1c6ece5fb130fae22e5d0530e2ec8a5dca8c1ad5f",
+          "bytes": 2204,
+          "encoding": "gzip"
+        },
+        {
+          "window": "w75",
+          "offset": 0,
+          "file": "data/swim/sources/raw/ie-water-hvd/w75-0.geojson.gz",
+          "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area%3E100000&geometry=-5.943887999999999%2C54.176685000000006%2C-5.680138%2C54.285781&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CShape__Area&outSR=4326&geometryPrecision=6&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "retrievedAt": "2026-12-07T10:33:37.517Z",
+          "sha256": "13bc2c0f3a7ffc6e83417c22a1f7b03a937d2bbf8bdc7c89fb604ce683336d4b",
+          "bytes": 6138,
+          "encoding": "gzip"
+        },
+        {
+          "window": "w76",
+          "offset": 0,
+          "file": "data/swim/sources/raw/ie-water-hvd/w76-0.geojson.gz",
+          "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area%3E100000&geometry=-5.525052%2C54.402283000000004%2C-5.405052%2C54.472283&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CShape__Area&outSR=4326&geometryPrecision=6&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "retrievedAt": "2026-12-07T10:33:37.645Z",
+          "sha256": "c4017e34912b149678f98c39d8f5e296da16f2735daba5eb08440def7cc68419",
+          "bytes": 2789,
+          "encoding": "gzip"
+        },
+        {
+          "window": "w77",
+          "offset": 0,
+          "file": "data/swim/sources/raw/ie-water-hvd/w77-0.geojson.gz",
+          "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area%3E100000&geometry=-6.298074%2C54.678068%2C-6.1780740000000005%2C54.748067999999996&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CShape__Area&outSR=4326&geometryPrecision=6&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "retrievedAt": "2026-12-07T10:33:37.858Z",
+          "sha256": "1ce7eb457779acd1dc230a1bcb4692d06f27533481f26cbfe0e9e599134c0cd4",
+          "bytes": 98,
+          "encoding": "gzip"
+        },
+        {
+          "window": "w78",
+          "offset": 0,
+          "file": "data/swim/sources/raw/ie-water-hvd/w78-0.geojson.gz",
+          "url": "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services/Water/FeatureServer/6/query?where=Shape__Area%3E100000&geometry=-6.0470559999999995%2C54.949679%2C-5.927056%2C55.019679&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CShape__Area&outSR=4326&geometryPrecision=6&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "retrievedAt": "2026-12-07T10:33:37.984Z",
+          "sha256": "8c7d6cbe32762cfc492fde03909ec47c6adeee692b7539548e9d2285f6dc6d20",
+          "bytes": 2282,
+          "encoding": "gzip"
+        }
+      ],
+      "file": "data/swim/sources/geometry/ie-water-hvd.json"
+    }
+  },
+  "daeraBathingWaterAreas": {
+    "name": "DAERA Bathing Water Areas (BathingWatersDirectiveProtectedAreas) layer",
+    "publisher": "DAERA",
+    "licence": "UK Open Government Licence v3.0",
+    "url": "https://services-eu1.arcgis.com/kswen6BYexuc1SUk/arcgis/rest/services/BathingWatersDirectiveProtectedAreas/FeatureServer/0/query?where=1%3D1&outFields=*&f=geojson",
+    "itemUrl": "https://www.arcgis.com/home/item.html?id=aeda40124d52464eb347aa93db64b3d8",
+    "retrievedAt": "2026-12-07T14:39:34.000Z",
+    "retrievedAtNote": "HTTP Date header of the response. The response Last-Modified header was Mon, 22 Jun 2026 10:54:24 GMT.",
+    "raw": {
+      "file": "data/swim/sources/raw/daera-bathing-water-areas.geojson",
+      "encoding": "none",
+      "sha256": "32f72f2a43b3c0899560910ed4e9c595c01ce5d5c7d99e5f169d35f620929913",
+      "bytes": 148522
+    },
+    "recordCount": 33
+  }
+}

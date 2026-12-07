@@ -13,7 +13,7 @@ export const BUSINESS_PHONE_TEL = "tel:+447519640420";
 export const GITHUB_URL = "https://github.com/rdavidson5637";
 /** Public Formspree id. Set NEXT_PUBLIC_FORMSPREE_ID in Vercel. Not hardcoded. */
 export const FORMSPREE_FORM_ID = process.env.NEXT_PUBLIC_FORMSPREE_ID ?? "";
-export const WHATSAPP_URL = "https://wa.me/447378420418";
+export const WHATSAPP_URL = "https://wa.me/447519640420";
 
 /** GBP amounts the public site already shows. Display strings are built from these. */
 export const PRICE_WEBSITE_GBP = 650;

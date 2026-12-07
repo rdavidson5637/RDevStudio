@@ -6,6 +6,7 @@ export const metadata = createPageMetadata({
   description:
     "Reads one page for a title, headings, image alt text, the server response, and a few security headers. It is not a phone speed test.",
   path: "/toolkit/website-grader",
+  useRouteOgImage: true,
 });
 
 export default function WebsiteGraderPage() {
