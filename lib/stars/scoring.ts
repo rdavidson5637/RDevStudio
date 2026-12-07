@@ -53,16 +53,24 @@ const ALL_NIGHT_CLOUD_OVERRIDE_PERCENT = 80;
 const FULL_DARKNESS_HOURS = 6;
 const HOUR_MS = 3_600_000;
 const TWO_HOURS_MS = 2 * HOUR_MS;
-const WINDOW_END_TOLERANCE_MS = 15 * 60_000;
 
+/**
+ * Picks the best window from the hourly scores. Only hours that start at or
+ * after `nowMs` count, so a page opened (or left open) during the night never
+ * suggests a window that has already started. A full 2-hour window must end
+ * by `darkEnd`; there is no tolerance past the end of darkness.
+ */
 export function findBestTwoHourWindow(
   hourly: HourlyNightScore[],
   darkStart: Date | null,
   darkEnd: Date | null,
+  nowMs: number | null = null,
 ): BestWindow | null {
-  if (hourly.length === 0) return null;
+  const sorted = [...hourly]
+    .filter((h) => nowMs === null || h.timestampMs >= nowMs)
+    .sort((a, b) => a.timestampMs - b.timestampMs);
+  if (sorted.length === 0) return null;
 
-  const sorted = [...hourly].sort((a, b) => a.timestampMs - b.timestampMs);
   const darkEndMs = darkEnd?.getTime() ?? null;
 
   type Candidate = {
@@ -93,7 +101,7 @@ export function findBestTwoHourWindow(
     // Prefer pairs that stay inside the dark window; keep exact sub-point precision in exactScore tie-break.
     const candidate: Candidate = {
       startMs,
-      endMs: darkEndMs !== null && rawEndMs > darkEndMs + WINDOW_END_TOLERANCE_MS ? darkEndMs : rawEndMs,
+      endMs: darkEndMs !== null && rawEndMs > darkEndMs ? darkEndMs : rawEndMs,
       exactScore: exactScore + exactSubPoints * 0.001,
       avgEffectiveCloud,
       avgTotalCloud,
@@ -101,7 +109,7 @@ export function findBestTwoHourWindow(
     };
 
     allPairs.push(candidate);
-    if (darkEndMs === null || rawEndMs <= darkEndMs + WINDOW_END_TOLERANCE_MS) {
+    if (darkEndMs === null || rawEndMs <= darkEndMs) {
       fullPairs.push({ ...candidate, endMs: rawEndMs });
     }
   }
@@ -167,6 +175,8 @@ export interface ScoreNightInput {
   lightPollution: LightPollutionLevel;
   forecast: OpenMeteoForecastResponse;
   referenceDate?: Date;
+  /** Current time. Hours before this are left out of the best window. Defaults to referenceDate. */
+  now?: Date;
 }
 
 function average(values: number[]): number {
@@ -201,12 +211,29 @@ function buildSummary(
   return `Poor conditions tonight: ${cloudText} with the moon at ${moonIllumPercent}% lit.`;
 }
 
+/** Whole UTC hours (ms) inside [startMs, endMs], matching Open-Meteo's hourly steps. */
+function wholeHoursBetween(startMs: number, endMs: number): number[] {
+  const hours: number[] = [];
+  for (let ms = Math.ceil(startMs / HOUR_MS) * HOUR_MS; ms <= endMs; ms += HOUR_MS) {
+    hours.push(ms);
+  }
+  return hours;
+}
+
+function buildIncompleteSummary(missingDarkHours: number, expectedDarkHours: number): string {
+  if (expectedDarkHours === 0) {
+    return "The forecast has no cloud data for tonight's dark hours, so there is no verdict yet. Try again later.";
+  }
+  return `The forecast has no cloud data for ${missingDarkHours} of tonight's ${expectedDarkHours} dark hours, so there is no verdict yet. Try again later.`;
+}
+
 export function scoreStargazingNight({
   lat,
   lon,
   lightPollution,
   forecast,
   referenceDate = new Date(),
+  now = referenceDate,
 }: ScoreNightInput): StargazingResult {
   const twilight = getTwilightInfo(referenceDate, lat, lon);
   const nightMidMs =
@@ -230,6 +257,8 @@ export function scoreStargazingNight({
       summary: buildSummary("Too light", false, null, moon.illuminationPercent, lightPollution),
       cloudOverride: false,
       isTooLight: true,
+      forecastComplete: true,
+      missingDarkHours: 0,
       breakdown: {
         cloud: 0,
         moon: 0,
@@ -250,13 +279,20 @@ export function scoreStargazingNight({
   const allCloudPoints = parseForecastResponse(forecast);
   const darkStartMs = twilight.darkStart.getTime();
   const darkEndMs = twilight.darkEnd.getTime();
+  const expectedDarkHours = wholeHoursBetween(darkStartMs, darkEndMs);
 
   let darkCloudPoints = allCloudPoints.filter(
     (point) => point.timestampMs >= darkStartMs && point.timestampMs <= darkEndMs,
   );
 
+  // Every whole hour of the dark window must have usable cloud data. Hours the
+  // forecast does not cover (e.g. last evening when the request started at
+  // midnight) or returned as null are gaps, not clear sky.
+  const presentHourMs = new Set(darkCloudPoints.map((point) => point.timestampMs));
+  let missingDarkHours = expectedDarkHours.filter((ms) => !presentHourMs.has(ms)).length;
+
   // If darkness is short (e.g. 40 min between whole hours), match the nearest hour to midpoint.
-  if (darkCloudPoints.length === 0 && allCloudPoints.length > 0) {
+  if (expectedDarkHours.length === 0 && allCloudPoints.length > 0) {
     let closest = allCloudPoints[0];
     let bestDelta = Math.abs(closest.timestampMs - nightMidMs);
     for (const point of allCloudPoints) {
@@ -270,6 +306,10 @@ export function scoreStargazingNight({
       darkCloudPoints = [closest];
     }
   }
+  if (darkCloudPoints.length === 0) {
+    missingDarkHours = Math.max(missingDarkHours, 1);
+  }
+  const forecastComplete = missingDarkHours === 0;
 
   const darknessPointsExact = Math.min(10, (twilight.darkHours / FULL_DARKNESS_HOURS) * 10);
   const darknessPoints = Math.round(darknessPointsExact);
@@ -304,6 +344,33 @@ export function scoreStargazingNight({
       hourScore,
     };
   });
+
+  if (!forecastComplete) {
+    return {
+      verdict: "Not enough data",
+      score: null,
+      headline: "Not enough data",
+      summary: buildIncompleteSummary(missingDarkHours, expectedDarkHours.length),
+      cloudOverride: false,
+      isTooLight: false,
+      forecastComplete: false,
+      missingDarkHours,
+      breakdown: {
+        cloud: 0,
+        moon: 0,
+        lightPollution: lightPollutionPoints,
+        darkness: darknessPoints,
+        total: 0,
+      },
+      twilight,
+      moon,
+      avgEffectiveCloud: null,
+      avgTotalCloud: null,
+      hourly,
+      bestWindow: null,
+      nightAnchorIso: twilight.windowStart.toISOString(),
+    };
+  }
 
   const cloudScore = hourly.length > 0 ? Math.round(average(hourly.map((h) => h.cloudPoints))) : 0;
   const moonScore =
@@ -340,7 +407,12 @@ export function scoreStargazingNight({
     verdict = "No";
   }
 
-  const bestWindow = findBestTwoHourWindow(hourly, twilight.darkStart, twilight.darkEnd);
+  const bestWindow = findBestTwoHourWindow(
+    hourly,
+    twilight.darkStart,
+    twilight.darkEnd,
+    now.getTime(),
+  );
 
   return {
     verdict,
@@ -349,6 +421,8 @@ export function scoreStargazingNight({
     summary: buildSummary(verdict, cloudOverride, avgTotalCloud, moon.illuminationPercent, lightPollution),
     cloudOverride,
     isTooLight: false,
+    forecastComplete: true,
+    missingDarkHours: 0,
     breakdown: {
       cloud: cloudScore,
       moon: moonScore,

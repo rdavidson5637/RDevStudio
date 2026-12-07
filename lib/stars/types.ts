@@ -6,6 +6,7 @@ export interface StarLocation {
   lat: number;
   lon: number;
   lightPollution: LightPollutionLevel;
+  timeZone?: string;
 }
 
 export interface DarkSite {
@@ -15,6 +16,7 @@ export interface DarkSite {
   lat: number;
   lon: number;
   note: string;
+  timeZone: string;
 }
 
 export interface DarkSiteWithDistance extends DarkSite {
@@ -29,10 +31,11 @@ export interface OpenMeteoForecastResponse {
   timezone: string;
   hourly: {
     time: string[];
-    cloud_cover: number[];
-    cloud_cover_low: number[];
-    cloud_cover_mid: number[];
-    cloud_cover_high: number[];
+    // Open-Meteo returns null for hours it has no data for.
+    cloud_cover: Array<number | null>;
+    cloud_cover_low: Array<number | null>;
+    cloud_cover_mid: Array<number | null>;
+    cloud_cover_high: Array<number | null>;
   };
 }
 
@@ -46,6 +49,7 @@ export interface OpenMeteoGeocodingResult {
   admin1?: string;
   admin2?: string;
   population?: number;
+  timezone?: string;
 }
 
 export interface OpenMeteoGeocodingResponse {
@@ -59,6 +63,7 @@ export interface PlaceSuggestion {
   lat: number;
   lon: number;
   suggestedLightPollution: LightPollutionLevel;
+  timeZone?: string;
 }
 
 export interface HourlyCloudPoint {
@@ -130,7 +135,7 @@ export interface BestWindow {
   hours: HourlyNightScore[];
 }
 
-export type StargazingVerdict = "Yes" | "Maybe" | "No" | "Too light";
+export type StargazingVerdict = "Yes" | "Maybe" | "No" | "Too light" | "Not enough data";
 
 export interface StargazingScoreBreakdown {
   cloud: number;
@@ -147,6 +152,10 @@ export interface StargazingResult {
   summary: string;
   cloudOverride: boolean;
   isTooLight: boolean;
+  /** True when every whole hour of tonight's dark window has usable cloud data. */
+  forecastComplete: boolean;
+  /** Whole dark hours tonight with no usable cloud data (0 when complete). */
+  missingDarkHours: number;
   breakdown: StargazingScoreBreakdown;
   twilight: TwilightInfo;
   moon: MoonInfo;
@@ -224,7 +233,9 @@ export interface ConstellationCatalogEntry {
 
 export interface ConstellationCatalogFile {
   source: string;
+  sourceCommit?: string;
   sourceUrls: string[];
+  sourceSha256?: Record<string, string>;
   license: string;
   epoch: string;
   verifiedAtIso: string;
