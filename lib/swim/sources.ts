@@ -1,3 +1,4 @@
+import { formatDaeraStaleAgeText } from "./daera";
 import type {
   DaeraBeachSnapshot,
   EpaBeachSnapshot,
@@ -46,12 +47,35 @@ export const SWIM_DATA_SOURCES: readonly SwimDataSourceCredit[] = [
       "Wind speed, gusts, direction, air temperature, weather code and 48-hour rainfall totals.",
   },
   {
-    id: "osi-osni-coastline",
-    name: "Tailte Eireann and OSNI Open Data Boundaries",
+    id: "tailte-eireann",
+    name: "Tailte Eireann open data",
     url: "https://data-osi.opendata.arcgis.com/",
-    licence: "CC BY 4.0 / UK Open Government Licence v3.0",
+    licence: "CC BY 4.0",
     description:
-      "Official island coastline and lake polygons used to calculate each beach facing bearing.",
+      "Counties (Generalised 20m), Lakes and Reservoirs (250k) and Water polygons used to work out which way each Ireland beach faces.",
+  },
+  {
+    id: "osni",
+    name: "OSNI open data (SpatialNI)",
+    url: "https://www.spatialni.gov.uk/",
+    licence: "UK Open Government Licence v3.0",
+    description:
+      "NI Outline and County Boundaries used to work out which way each Northern Ireland beach faces and which county it is in.",
+  },
+  {
+    id: "daera-lakes",
+    name: "DAERA Lakes of Northern Ireland",
+    url: "https://www.arcgis.com/home/item.html?id=5acc99bfd09e432a9db6d72272b96174",
+    licence: "UK Open Government Licence v3.0",
+    description: "Lake polygons used for the facing of the Lough Neagh bathing site.",
+  },
+  {
+    id: "open-meteo-elevation",
+    name: "Open-Meteo Elevation API",
+    url: "https://open-meteo.com/en/docs/elevation-api",
+    licence: "CC BY 4.0",
+    description:
+      "Elevation fallback used by the seed generator when coastline polygons alone do not resolve which side of a beach faces open water.",
   },
   {
     id: "marine-institute-erddap",
@@ -191,7 +215,7 @@ export function buildSourceFreshnessList(params: {
     const staleNote =
       daera && daera.isStale
         ? daera.sampleAgeDays !== null
-          ? `Latest sample is ${daera.sampleAgeDays} days ago (outside active weekly monitoring). Do not treat as a current reading.`
+          ? `Latest sample is ${formatDaeraStaleAgeText(daera.sampleAgeDays)} (outside active weekly monitoring). Do not treat as a current reading.`
           : "Sample date missing; do not treat as a current reading."
         : daera?.blueGreenAlgaePresent
           ? "Blue-green algae reported on latest DAERA sample."
