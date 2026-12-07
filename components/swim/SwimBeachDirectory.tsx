@@ -94,8 +94,8 @@ export function SwimBeachDirectory({ beaches, metadata }: SwimBeachDirectoryProp
             {formatIsoDate(metadata.generatedAt)}
           </dd>
           <p className="mb-caption mt-1">
-            EPA records updated {formatIsoDate(metadata.sources.epaLocations.asOf)}; OpenDataNI
-            records dated {formatIsoDate(metadata.sources.openDataNi.asOf)}
+            EPA records updated {formatIsoDate(metadata.sources.epaLocations.asOf)}; DAERA
+            layer downloaded {formatIsoDate(metadata.sources.openDataNi.retrievedAt)}
           </p>
         </div>
       </dl>

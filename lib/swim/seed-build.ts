@@ -33,17 +33,20 @@ export interface SwimSeedInputs {
   manifest: {
     epaLocations: { url: string; retrievedAt: string };
     openDataNi: { url: string };
+    daeraBathingWaterAreas: { url: string; retrievedAt: string };
     layers: Record<string, ManifestLayer>;
   };
   epaLocations: { list: Array<EpaLocationRaw & { beach_type?: string; local_authority_name: string }> };
-  openDataNi: {
+  /** Raw DAERA Bathing Water Areas layer response (data/swim/sources/raw/). */
+  daeraBathingWaterAreas: {
     features: Array<{
       properties: {
         Name: string;
         PA_CD: string | null;
         MS_CD: string | null;
         HYPERLINK: string | null;
-        BEGIN_LIFE?: string | null;
+        /** Epoch milliseconds in the ArcGIS layer, HTTP date in the OpenDataNI export. */
+        BEGIN_LIFE?: number | string | null;
         centroidX: number;
         centroidY: number;
         GlobalID: string;
@@ -61,6 +64,29 @@ export interface SwimSeedInputs {
   marineAudit: {
     checkedAt: string;
     perBeach: Array<{ id: string; missingFields: string[] }>;
+  };
+  /**
+   * data/swim/sources/tide-station-map.json: per-beach Marine Institute ERDDAP tide station
+   * and DAERA monitoring site IDs (SWIM-DATA-02), plus their source credits.
+   */
+  stationMap: {
+    marineInstituteErddapTides: { name: string; url: string; licence: string };
+    daeraWaterQuality: {
+      name: string;
+      url: string;
+      dashboardUrl: string;
+      licence: string;
+      bathingSeason: string;
+      fallbackPolicy: string;
+    };
+    beaches: Record<
+      string,
+      {
+        erddapTideStationId: string | null;
+        erddapHighLowStationId: string | null;
+        daeraSiteId: number | null;
+      }
+    >;
   };
 }
 
@@ -97,8 +123,11 @@ export function slugify(value: string): string {
     .replace(/^-+|-+$/g, "");
 }
 
-function toIsoUtc(raw: string | null | undefined): string | null {
-  if (!raw) return null;
+function toIsoUtc(raw: number | string | null | undefined): string | null {
+  if (raw === null || raw === undefined) return null;
+  if (typeof raw === "number") {
+    return Number.isFinite(raw) ? new Date(raw).toISOString() : null;
+  }
   const trimmed = raw.trim();
   if (!trimmed) return null;
   const candidate = /^\d{4}-\d{2}-\d{2}T/.test(trimmed) && !/[zZ]|[+-]\d{2}:\d{2}$/.test(trimmed)
@@ -152,6 +181,15 @@ export function buildSwimSeed(
   const missingBearing: string[] = [];
 
   type Raw = Omit<SwimBeach, "slug"> & { baseSlug: string };
+  const stationsFor = (id: string) => {
+    const m = inputs.stationMap.beaches[id];
+    if (!m) throw new Error(`No tide station / DAERA site mapping for ${id}`);
+    return {
+      erddapTideStationId: m.erddapTideStationId,
+      erddapHighLowStationId: m.erddapHighLowStationId,
+      daeraSiteId: m.daeraSiteId,
+    };
+  };
   const raw: Raw[] = [];
 
   const epaIdentified = inputs.epaLocations.list.filter((b) => b.beach_type === "Identified Beach");
@@ -191,13 +229,15 @@ export function buildSwimSeed(
       sourceUrl: `https://www.beaches.ie/find-a-beach/#/${encodeURIComponent(b.beach_id)}`,
       seedAsOf,
       seedAsOfField: "EPA last_updated",
-      erddapTideStationId: null,
-      erddapHighLowStationId: null,
-      daeraSiteId: null,
+      siteRecordCreated: null,
+      ...stationsFor(b.beach_id),
     });
   }
 
-  for (const f of inputs.openDataNi.features) {
+  const daeraRetrievedAt = toIsoUtc(inputs.manifest.daeraBathingWaterAreas.retrievedAt);
+  if (!daeraRetrievedAt) throw new Error("DAERA layer has no retrievedAt in the manifest");
+
+  for (const f of inputs.daeraBathingWaterAreas.features) {
     const p = f.properties;
     const name = titleCaseNiName(p.Name);
     const lat = Number(p.centroidY.toFixed(6));
@@ -207,8 +247,9 @@ export function buildSwimSeed(
     const id = `daera-${stableSlug}`;
     const bearing = computeFacing(waterType, lat, lon, polys);
     if (bearing === null) missingBearing.push(id);
-    const seedAsOf = toIsoUtc(p.BEGIN_LIFE ?? null);
-    if (!seedAsOf) throw new Error(`OpenDataNI record ${name} has no BEGIN_LIFE`);
+    // BEGIN_LIFE is when the site record was created, not when its position was last
+    // checked, so it is kept as siteRecordCreated and never used as the data date.
+    const siteRecordCreated = toIsoUtc(p.BEGIN_LIFE ?? null);
     raw.push({
       id,
       baseSlug: stableSlug,
@@ -229,11 +270,10 @@ export function buildSwimSeed(
       restrictionReason: null,
       isBlueFlag: false,
       sourceUrl: p.HYPERLINK || "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
-      seedAsOf,
-      seedAsOfField: "OpenDataNI BEGIN_LIFE",
-      erddapTideStationId: null,
-      erddapHighLowStationId: null,
-      daeraSiteId: null,
+      seedAsOf: daeraRetrievedAt,
+      seedAsOfField: "DAERA layer retrieved",
+      siteRecordCreated,
+      ...stationsFor(id),
     });
   }
 
@@ -265,9 +305,10 @@ export function buildSwimSeed(
   }));
 
   const epaAsOf = maxIso(epaIdentified.map((b) => toIsoUtc(b.last_updated)));
-  const niAsOf = maxIso(inputs.openDataNi.features.map((f) => toIsoUtc(f.properties.BEGIN_LIFE)));
+  const niAsOf = daeraRetrievedAt;
   const generatedAt = maxIso([
     inputs.manifest.epaLocations.retrievedAt,
+    daeraRetrievedAt,
     inputs.marineAudit.checkedAt,
     ...Object.values(layers).map((l) => l.retrievedAt),
   ]);
@@ -289,7 +330,8 @@ export function buildSwimSeed(
         url: inputs.manifest.openDataNi.url,
         licence: "UK Open Government Licence v3.0",
         asOf: niAsOf,
-        count: inputs.openDataNi.features.length,
+        retrievedAt: daeraRetrievedAt,
+        count: inputs.daeraBathingWaterAreas.features.length,
       },
       openMeteoMarineVerification: {
         name: "Open-Meteo Marine API (cell_selection=sea)",
@@ -300,6 +342,17 @@ export function buildSwimSeed(
         inlandLakeExcludedCount: beaches.filter((b) => !b.marineCoverage).length,
       },
       geometry: geometrySources,
+      marineInstituteErddapTides: {
+        ...inputs.stationMap.marineInstituteErddapTides,
+        mappedCoastalEpaCount: beaches.filter((b) => b.erddapTideStationId !== null).length,
+        inlandLakesExcludedCount: beaches.filter(
+          (b) => b.authority === "EPA" && b.waterType === "lake",
+        ).length,
+      },
+      daeraWaterQuality: {
+        ...inputs.stationMap.daeraWaterQuality,
+        matchedNiSitesCount: beaches.filter((b) => b.daeraSiteId !== null).length,
+      },
     },
     beaches,
   };

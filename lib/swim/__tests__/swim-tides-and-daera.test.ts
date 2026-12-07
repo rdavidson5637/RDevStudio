@@ -772,7 +772,8 @@ describe("DAERA Northern Ireland water quality feed and stale/fallback handling"
     expect(siteNewer.dataAsOf.sample).toBe("2026-08-11T10:00:00.000Z");
     expect(siteNewer.isStale).toBe(false);
 
-    // 3. Site has WQI_Override active: pairs override indicator with site edit date, not sample date.
+    // 3. Site has WQI_Override active: uses the override indicator, but the sample time stays
+    // the newest real sample date and the edit time is reported separately.
     const siteOverride = buildDaeraBeachSnapshot({
       beachId: "NI-30052",
       site: {
@@ -787,7 +788,10 @@ describe("DAERA Northern Ireland water quality feed and stale/fallback handling"
       now: new Date("2026-08-12T10:00:00.000Z"),
     });
     expect(siteOverride.indicator).toBe("NoBathing");
-    expect(siteOverride.dataAsOf.sample).toBe("2026-08-11T16:00:00.000Z");
+    expect(siteOverride.overrideActive).toBe(true);
+    expect(siteOverride.dataAsOf.sample).toBe("2026-08-10T10:00:00.000Z");
+    expect(siteOverride.dataAsOf.overrideEditedAt).toBe("2026-08-11T16:00:00.000Z");
+    expect(siteOverride.isStale).toBe(false);
 
     // 4. Sample has null indicator while site has an old indicator: uses site indicator + old site date (stale).
     const sampleWithoutIndicator = buildDaeraBeachSnapshot({
@@ -803,6 +807,87 @@ describe("DAERA Northern Ireland water quality feed and stale/fallback handling"
   });
 });
 
+describe("DAERA override edit time is never a sample time (RD-FIX3-04)", () => {
+  const site: DaeraSiteSummary = {
+    siteId: 30052,
+    name: "Portrush Whiterocks",
+    region: "North Coast",
+    siteType: "Coastal",
+    status: "Confirmed",
+    operator: "Causeway Coast and Glens Borough Council",
+    profileUrl: null,
+    indicator: "NoBathing",
+    sampledAtIso: "2026-06-20T10:00:00.000Z",
+    lastEditedAtIso: "2026-08-14T09:00:00.000Z",
+    overrideActive: true,
+  };
+  const oldSample: DaeraSampleResult = {
+    objectId: 7,
+    siteId: 30052,
+    sampledAtIso: "2026-06-25T10:00:00.000Z",
+    indicator: "Excellent",
+    eColiCfuPer100ml: 12,
+    intestinalEnterococciCfuPer100ml: 8,
+    blueGreenAlgaePresent: false,
+  };
+  const now = "2026-08-15T10:00:00.000Z";
+
+  it("keeps an old sample stale even when the override was edited yesterday", () => {
+    const snap = buildDaeraBeachSnapshot({
+      beachId: "NI-30052",
+      site,
+      samples: [oldSample],
+      fetchedAtIso: now,
+      now: new Date(now),
+    });
+    expect(snap.indicator).toBe("NoBathing");
+    expect(snap.overrideActive).toBe(true);
+    expect(snap.dataAsOf.sample).toBe("2026-06-25T10:00:00.000Z");
+    expect(snap.dataAsOf.sample).not.toBe(site.lastEditedAtIso);
+    expect(snap.dataAsOf.overrideEditedAt).toBe("2026-08-14T09:00:00.000Z");
+    expect(snap.sampleAgeDays).toBe(51);
+    expect(snap.isStale).toBe(true);
+  });
+
+  it("uses the site sample date when there are no sample rows, and never the edit time", () => {
+    const snap = buildDaeraBeachSnapshot({
+      beachId: "NI-30052",
+      site,
+      samples: [],
+      fetchedAtIso: now,
+      now: new Date(now),
+    });
+    expect(snap.dataAsOf.sample).toBe("2026-06-20T10:00:00.000Z");
+    expect(snap.isStale).toBe(true);
+  });
+
+  it("has no sample date and stays stale when only the edit time is known", () => {
+    const snap = buildDaeraBeachSnapshot({
+      beachId: "NI-30052",
+      site: { ...site, sampledAtIso: null },
+      samples: [],
+      fetchedAtIso: now,
+      now: new Date(now),
+    });
+    expect(snap.dataAsOf.sample).toBeNull();
+    expect(snap.sampleAgeDays).toBeNull();
+    expect(snap.isStale).toBe(true);
+    expect(snap.dataAsOf.overrideEditedAt).toBe("2026-08-14T09:00:00.000Z");
+  });
+
+  it("reports no override edit time when no override is active", () => {
+    const snap = buildDaeraBeachSnapshot({
+      beachId: "NI-30052",
+      site: { ...site, overrideActive: false, indicator: "Good" },
+      samples: [oldSample],
+      fetchedAtIso: now,
+      now: new Date(now),
+    });
+    expect(snap.overrideActive).toBe(false);
+    expect(snap.dataAsOf.overrideEditedAt).toBeNull();
+  });
+});
+
 describe("Visible source credits and freshness entries for tides and DAERA", () => {
   it("credits Marine Institute ERDDAP, ADMIRALTY UK Tidal API, DAERA, Tailte Eireann and OSNI separately", () => {
     const ids = SWIM_DATA_SOURCES.map((s) => s.id);
@@ -810,7 +895,7 @@ describe("Visible source credits and freshness entries for tides and DAERA", () 
     expect(ids).toContain("tailte-eireann");
     expect(ids).toContain("osni");
     expect(ids).toContain("daera-lakes");
-    // Open-Meteo elevation is not credited: FIX-03 removed that seed fallback.
+    // The restacked seed (RD-FIX3-03) no longer uses an elevation fallback, so it is not credited.
     expect(ids).not.toContain("open-meteo-elevation");
     expect(ids).toContain("marine-institute-erddap");
     expect(ids).toContain("admiralty-uk-tidal-api");
