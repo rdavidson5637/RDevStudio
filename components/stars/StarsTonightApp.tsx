@@ -113,8 +113,18 @@ function formatMmDd(mmdd: string): string {
   return `${d} ${month}`;
 }
 
-function formatDaysUntilPeak(daysUntilPeak: number, isPeakTonight: boolean): string {
-  if (isPeakTonight || daysUntilPeak === 0) return "Peak tonight";
+function formatDaysUntilPeak(
+  daysUntilPeak: number,
+  isPeakTonight: boolean,
+  peakUtcIso: string | null,
+  bestNightStartMs: number,
+): string {
+  if (isPeakTonight || daysUntilPeak === 0) {
+    if (peakUtcIso !== null && Date.parse(peakUtcIso) < bestNightStartMs) {
+      return "Peak today";
+    }
+    return "Peak tonight";
+  }
   if (daysUntilPeak === 1) return "Peak tomorrow night";
   return `Peak in ${daysUntilPeak} days`;
 }
@@ -122,6 +132,7 @@ function formatDaysUntilPeak(daysUntilPeak: number, isPeakTonight: boolean): str
 export function StarsTonightApp() {
   const [location, setLocation] = useState<StarLocation>(DEFAULT_LOCATION);
   const [hydrated, setHydrated] = useState(false);
+  const [nowMs, setNowMs] = useState<number | null>(null);
 
   const [forecast, setForecast] = useState<OpenMeteoForecastResponse | null>(null);
   const [fetchedAt, setFetchedAt] = useState<Date | null>(null);
@@ -142,13 +153,29 @@ export function StarsTonightApp() {
   const [showAllConstellations, setShowAllConstellations] = useState(false);
   const [showAllShowers, setShowAllShowers] = useState(false);
 
-  // Load saved location on mount (client-only).
+  // Load saved location and initialize live wall clock on mount (client-only).
   useEffect(() => {
     const saved = loadSavedLocation();
     if (saved) {
       setLocation(saved);
     }
+    setNowMs(Date.now());
     setHydrated(true);
+  }, []);
+
+  // Keep the wall clock fresh on an open page so past meteor shower peaks drop
+  // out without waiting for a forecast refresh or page reload.
+  useEffect(() => {
+    const tick = () => setNowMs(Date.now());
+    const timer = window.setInterval(tick, 60_000);
+    const onVisible = () => {
+      if (document.visibilityState === "visible") tick();
+    };
+    document.addEventListener("visibilitychange", onVisible);
+    return () => {
+      window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", onVisible);
+    };
   }, []);
 
   // Persist changes once hydrated.
@@ -278,20 +305,21 @@ export function StarsTonightApp() {
     ? constellationsTonight.allVisible
     : constellationsTonight.highlights;
 
-  const meteorShowers = useMemo(
-    () =>
-      getUpcomingMeteorShowers({
-        lat: location.lat,
-        lon: location.lon,
-        referenceDate,
-      }),
-    [location.lat, location.lon, referenceDate],
-  );
+  const meteorShowers = useMemo(() => {
+    if (nowMs === null) return null;
+    return getUpcomingMeteorShowers({
+      lat: location.lat,
+      lon: location.lon,
+      referenceDate: new Date(nowMs),
+    });
+  }, [location.lat, location.lon, nowMs]);
 
   const INITIAL_SHOWER_COUNT = 5;
-  const displayedShowers = showAllShowers
-    ? meteorShowers.upcoming
-    : meteorShowers.upcoming.slice(0, INITIAL_SHOWER_COUNT);
+  const displayedShowers = meteorShowers
+    ? showAllShowers
+      ? meteorShowers.upcoming
+      : meteorShowers.upcoming.slice(0, INITIAL_SHOWER_COUNT)
+    : [];
 
   const bestWindowHourSet = useMemo(() => {
     const set = new Set<string>();
@@ -1025,7 +1053,11 @@ export function StarsTonightApp() {
             hidden automatically. ZHR is the zenithal hourly rate under ideal dark skies.
           </p>
 
-          {meteorShowers.calendarExpired || displayedShowers.length === 0 ? (
+          {meteorShowers === null ? (
+            <p className="mb-body mt-6" role="status" aria-live="polite">
+              Checking upcoming meteor showers for {location.name}.
+            </p>
+          ) : meteorShowers.calendarExpired || displayedShowers.length === 0 ? (
             <div className="mt-6 border-y border-[var(--mb-line)] py-5">
               <p className="mb-step-title">No verified upcoming showers in the loaded calendar</p>
               <p className="mb-prose mt-1">
@@ -1080,8 +1112,18 @@ export function StarsTonightApp() {
                           <p className="mb-caption">
                             {shower.iauCode} -{" "}
                             {shower.isActiveTonight && !shower.isPeakTonight
-                              ? `Active now - ${formatDaysUntilPeak(shower.daysUntilPeak, false)}`
-                              : formatDaysUntilPeak(shower.daysUntilPeak, shower.isPeakTonight)}
+                              ? `Active now - ${formatDaysUntilPeak(
+                                  shower.daysUntilPeak,
+                                  false,
+                                  shower.peakUtcIso,
+                                  shower.bestNightStartMs,
+                                )}`
+                              : formatDaysUntilPeak(
+                                  shower.daysUntilPeak,
+                                  shower.isPeakTonight,
+                                  shower.peakUtcIso,
+                                  shower.bestNightStartMs,
+                                )}
                           </p>
                         </div>
 
