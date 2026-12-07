@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
 import { SwimBeachDirectory } from "@/components/swim/SwimBeachDirectory";
 import { SwimDataFooter } from "@/components/swim/SwimDataFooter";
+import { SwimRatingRules } from "@/components/swim/SwimRatingRules";
 import { createPageMetadata } from "@/lib/metadata";
 import { getAllBeaches, getSeedMetadata } from "@/lib/swim/beaches";
 
 export const dynamic = "force-static";
 
 const baseMetadata = createPageMetadata({
-  title: "Sea Swim Beach Directory",
+  title: "Sea Swim: beach ratings for Ireland and Northern Ireland",
   description:
-    "Designated bathing waters across Ireland and Northern Ireland from EPA Ireland and OpenDataNI (DAERA), with coordinates, facing bearings and live Open-Meteo marine and weather data.",
+    "Red, Amber or Green for designated bathing waters across Ireland and Northern Ireland, from EPA, DAERA, Open-Meteo, Marine Institute and ADMIRALTY data.",
   path: "/swim",
 });
 
@@ -29,6 +30,7 @@ export default function SwimDirectoryPage() {
   return (
     <>
       <SwimBeachDirectory beaches={beaches} metadata={seedMetadata} />
+      <SwimRatingRules />
       <SwimDataFooter />
     </>
   );

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { bearingToCompass } from "@/lib/swim/coordinates";
+import { SwimNearMe } from "./SwimNearMe";
 import type { SwimAuthority, SwimBeach, SwimSeedMetadata } from "@/lib/swim/types";
 
 interface SwimBeachDirectoryProps {
@@ -66,9 +67,9 @@ export function SwimBeachDirectory({ beaches, metadata }: SwimBeachDirectoryProp
       <p className="mb-kicker">Sea swim data</p>
       <h1 className="mb-h1 mt-2 text-[var(--mb-ink)]">Sea swim beach directory</h1>
       <p className="mb-lede mt-4">
-        Official designated bathing waters across Ireland and Northern Ireland, each with
-        verified coordinates, coastline facing bearing, tide predictions and water quality
-        sources. Swim ratings follow in the next stage.
+        Official designated bathing waters across Ireland and Northern Ireland. Open a beach for
+        a Red, Amber or Green rating with the reasons, tides, sea and wind, or find the 5 nearest
+        to you below. The thresholds are starting values and not signed off yet.
       </p>
 
       <dl className="mt-8 grid gap-6 border-y border-[var(--mb-line)] py-6 sm:grid-cols-3">
@@ -97,6 +98,10 @@ export function SwimBeachDirectory({ beaches, metadata }: SwimBeachDirectoryProp
           </p>
         </div>
       </dl>
+
+      <SwimNearMe beaches={beaches} />
+
+      <h2 className="mb-h2 mt-12 text-[var(--mb-ink)]">All beaches</h2>
 
       <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-end">
         <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by authority">

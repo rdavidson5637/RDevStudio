@@ -10,6 +10,7 @@ import {
 } from "@/lib/swim/coordinates";
 import { buildSwimForecastUrl, parseSwimForecastResponse } from "@/lib/swim/open-meteo-forecast";
 import { buildMarineUrl, parseMarineResponse } from "@/lib/swim/open-meteo-marine";
+import { buildSwimRatingInput, exposureLabel, rateSwim } from "@/lib/swim/rating";
 import { buildSourceFreshnessList } from "@/lib/swim/sources";
 import type {
   DaeraBeachSnapshot,
@@ -22,6 +23,8 @@ import type {
   TideEvent,
   TideSnapshot,
 } from "@/lib/swim/types";
+import { SwimRatingBadge } from "./SwimRatingBadge";
+import { WindArrow } from "./WindArrow";
 
 interface SwimBeachDetailClientProps {
   beach: SwimBeach;
@@ -207,6 +210,14 @@ export function SwimBeachDetailClient({ beach }: SwimBeachDetailClientProps) {
   const offshoreMin = normalizeBearing(landwardBearing - OFFSHORE_HALF_CONE_DEG);
   const offshoreMax = normalizeBearing(landwardBearing + OFFSHORE_HALF_CONE_DEG);
 
+  const rating = useMemo(
+    () =>
+      loading
+        ? null
+        : rateSwim(buildSwimRatingInput({ beach, marine, forecast, epa, daera, now: new Date() })),
+    [loading, beach, marine, forecast, epa, daera],
+  );
+
   const freshnessEntries = useMemo(
     () => buildSourceFreshnessList({ beach, marine, forecast, epa, daera, tides }),
     [beach, marine, forecast, epa, daera, tides],
@@ -251,6 +262,56 @@ export function SwimBeachDetailClient({ beach }: SwimBeachDetailClientProps) {
           </ul>
         </div>
       )}
+
+      <section aria-labelledby="rating-heading" className="mt-10">
+        <h2 id="rating-heading" className="mb-h2 text-[var(--mb-ink)]">
+          Swim rating
+        </h2>
+        <div className="mt-4" role="status" aria-live="polite">
+          {rating ? (
+            <SwimRatingBadge rating={rating.rating} size="lg" />
+          ) : (
+            <span className="text-[var(--mb-muted)]">Checking the sources...</span>
+          )}
+        </div>
+        <p className="mb-caption mt-3">
+          Starting thresholds, not signed off yet.{" "}
+          <Link href="/swim#rating-rules" className="mb-text-link inline-flex min-h-[44px] items-center">
+            How the rating works
+          </Link>
+        </p>
+        {rating && (
+          <>
+            <h3 className="mb-step-title mt-6 text-[var(--mb-ink)]">
+              {rating.reasons.length === 0 ? "Nothing flagged" : "Reasons"}
+            </h3>
+            <ul className="mt-3 divide-y divide-[var(--mb-line)] border-y border-[var(--mb-line)]">
+              {[...rating.reasons, ...rating.factors.filter((f) => !rating.reasons.includes(f))].map(
+                (f) => (
+                  <li
+                    key={f.key}
+                    className="grid gap-1 py-3 sm:grid-cols-[16rem_7rem_minmax(0,1fr)] sm:gap-6"
+                  >
+                    <span className="text-[var(--mb-tertiary)]">{f.label}</span>
+                    <span className="font-bold text-[var(--mb-ink)]">
+                      {f.level === "red"
+                        ? "Red"
+                        : f.level === "amber"
+                          ? "Amber"
+                          : f.level === "unknown"
+                            ? "Unknown"
+                            : f.level === "ok"
+                              ? "Fine"
+                              : "Not checked"}
+                    </span>
+                    <span className="text-[var(--mb-muted)]">{f.detail}</span>
+                  </li>
+                ),
+              )}
+            </ul>
+          </>
+        )}
+      </section>
 
       <section aria-labelledby="beach-geometry-heading" className="mt-10">
         <h2 id="beach-geometry-heading" className="mb-h2 text-[var(--mb-ink)]">
@@ -298,8 +359,7 @@ export function SwimBeachDetailClient({ beach }: SwimBeachDetailClientProps) {
           Current readings
         </h2>
         <p className="mb-caption mt-2">
-          Raw source readings, next tides and water quality. Swim ratings are added in the next
-          stage.
+          Readings from each source, next tides and the latest water quality result.
         </p>
 
         <dl className="mt-4 divide-y divide-[var(--mb-line)] border-y border-[var(--mb-line)]">
@@ -340,11 +400,30 @@ export function SwimBeachDetailClient({ beach }: SwimBeachDetailClientProps) {
           <div className="grid gap-1 py-3 sm:grid-cols-[16rem_minmax(0,1fr)] sm:gap-6">
             <dt className="text-[var(--mb-tertiary)]">Wind relative to beach</dt>
             <dd className="text-[var(--mb-ink)]">
-              {loading && !forecast
-                ? "Loading..."
-                : windRelative
-                  ? formatExposureLabel(windRelative.exposure)
-                  : "Unknown"}
+              {loading && !forecast ? (
+                "Loading..."
+              ) : windRelative && forecast?.windDirectionDeg != null ? (
+                <span className="flex items-center gap-4">
+                  <WindArrow
+                    fromDeg={forecast.windDirectionDeg}
+                    facingBearing={beach.facingBearing}
+                  />
+                  <span>
+                    {formatExposureLabel(windRelative.exposure)}
+                    <span className="mb-caption mt-1 block">
+                      Solid arrow: the way the wind blows. Dashed line: the beach facing out to
+                      sea. {exposureLabel(windRelative.exposure)} wind{" "}
+                      {windRelative.exposure === "offshore"
+                        ? "pushes swimmers away from the shore."
+                        : windRelative.exposure === "onshore"
+                          ? "blows in from the sea."
+                          : "blows along the shore."}
+                    </span>
+                  </span>
+                </span>
+              ) : (
+                "Unknown"
+              )}
             </dd>
           </div>
           <div className="grid gap-1 py-3 sm:grid-cols-[16rem_minmax(0,1fr)] sm:gap-6">
