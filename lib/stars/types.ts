@@ -207,3 +207,65 @@ export interface IssVisiblePass {
   durationSeconds: number;
   directionSummary: string;
 }
+
+export type ConstellationRank = 1 | 2 | 3;
+
+export interface ConstellationCatalogEntry {
+  id: string;
+  name: string;
+  commonName: string;
+  rank: ConstellationRank;
+  raDeg: number;
+  decDeg: number;
+  brightestStarName: string;
+  brightestStarMag: number;
+  brightestStarHipId: number;
+}
+
+export interface ConstellationCatalogFile {
+  source: string;
+  sourceUrls: string[];
+  license: string;
+  epoch: string;
+  verifiedAtIso: string;
+  count: number;
+  constellations: ConstellationCatalogEntry[];
+}
+
+export interface ConstellationPosition {
+  altitudeDeg: number;
+  azimuthDeg: number;
+  direction: CompassDirection;
+}
+
+export interface TonightConstellation {
+  id: string;
+  name: string;
+  commonName: string;
+  rank: ConstellationRank;
+  brightestStarName: string;
+  brightestStarMag: number;
+  bestTimeMs: number;
+  bestTimeIso: string;
+  maxAltitudeDeg: number;
+  bestAzimuthDeg: number;
+  direction: CompassDirection;
+  directionLabel: string;
+  visibleFromMs: number;
+  visibleFromIso: string;
+  visibleUntilMs: number;
+  visibleUntilIso: string;
+  visibleHours: number;
+  aboveHorizonAllNight: boolean;
+}
+
+export interface ConstellationsTonightResult {
+  windowStartMs: number | null;
+  windowStartIso: string | null;
+  windowEndMs: number | null;
+  windowEndIso: string | null;
+  isTwilightFallback: boolean;
+  noDarkness: boolean;
+  highlights: TonightConstellation[];
+  allVisible: TonightConstellation[];
+}

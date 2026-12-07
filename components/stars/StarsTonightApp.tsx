@@ -6,6 +6,7 @@ import {
   QUICK_LOCATIONS,
   getDarkSitesWithDistance,
 } from "@/lib/stars/dark-sites";
+import { getConstellationsForTonight } from "@/lib/stars/constellations";
 import { isIssTleCacheFresh, predictVisibleIssPasses } from "@/lib/stars/iss";
 import {
   buildForecastUrl,
@@ -107,6 +108,7 @@ export function StarsTonightApp() {
   const [searching, setSearching] = useState(false);
   const [searchError, setSearchError] = useState<string | null>(null);
   const [suggestions, setSuggestions] = useState<PlaceSuggestion[]>([]);
+  const [showAllConstellations, setShowAllConstellations] = useState(false);
 
   // Load saved location on mount (client-only).
   useEffect(() => {
@@ -229,6 +231,21 @@ export function StarsTonightApp() {
     });
   }, [issTle, location.lat, location.lon, referenceDate]);
 
+  const constellationsTonight = useMemo(
+    () =>
+      getConstellationsForTonight({
+        lat: location.lat,
+        lon: location.lon,
+        referenceDate,
+        twilight: result?.twilight,
+      }),
+    [location.lat, location.lon, referenceDate, result?.twilight],
+  );
+
+  const displayedConstellations = showAllConstellations
+    ? constellationsTonight.allVisible
+    : constellationsTonight.highlights;
+
   const bestWindowHourSet = useMemo(() => {
     const set = new Set<string>();
     if (result?.bestWindow) {
@@ -264,6 +281,7 @@ export function StarsTonightApp() {
           lightPollution: prev.lightPollution,
         }));
         setSuggestions([]);
+        setShowAllConstellations(false);
         setGeoLoading(false);
       },
       (err) => {
@@ -315,6 +333,7 @@ export function StarsTonightApp() {
       lightPollution: place.suggestedLightPollution,
     });
     setSuggestions([]);
+    setShowAllConstellations(false);
     setSearchQuery("");
     setSearchError(null);
     setGeoError(null);
@@ -327,6 +346,7 @@ export function StarsTonightApp() {
   const handlePickLocation = (next: StarLocation) => {
     setLocation(next);
     setSuggestions([]);
+    setShowAllConstellations(false);
     setGeoError(null);
     setSearchError(null);
   };
@@ -340,7 +360,7 @@ export function StarsTonightApp() {
         <h1 className="mb-h1 mt-2 text-[var(--mb-ink)]">Is it worth going out tonight?</h1>
         <p className="mb-lede mt-4">
           One clear answer for tonight: hourly cloud layers from Open-Meteo, best 2-hour window,
-          moon and twilight on your device, and visible ISS passes in the next 24 hours.
+          moon and twilight, visible ISS passes, and constellations up tonight on your device.
         </p>
 
         <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)]">
@@ -829,10 +849,123 @@ export function StarsTonightApp() {
         </div>
       </section>
 
+      <section
+        aria-labelledby="constellations-heading"
+        className="border-t border-[var(--mb-line)]"
+        data-testid="stars-constellations-section"
+      >
+        <div className="mb-shell mb-section-pad max-w-6xl sm:px-6">
+          <h2 id="constellations-heading" className="mb-h2 text-[var(--mb-ink)]">
+            What to look for tonight
+          </h2>
+          {constellationsTonight.noDarkness ? (
+            <p className="mb-prose mt-2">
+              The sun stays above the horizon all night at {location.name}, so constellations are
+              not visible tonight.
+            </p>
+          ) : constellationsTonight.isTwilightFallback &&
+            constellationsTonight.windowStartMs !== null &&
+            constellationsTonight.windowEndMs !== null ? (
+            <p className="mb-prose mt-2">
+              Midsummer twilight at {location.name} (
+              {formatClock(new Date(constellationsTonight.windowStartMs))} to{" "}
+              {formatClock(new Date(constellationsTonight.windowEndMs))}). Only brighter
+              constellations stand out while the sun stays above -12 degrees.
+            </p>
+          ) : constellationsTonight.windowStartMs !== null &&
+            constellationsTonight.windowEndMs !== null ? (
+            <p className="mb-prose mt-2">
+              Named constellations visible from {location.name} between{" "}
+              {formatClock(new Date(constellationsTonight.windowStartMs))} and{" "}
+              {formatClock(new Date(constellationsTonight.windowEndMs))}. Best time is when each
+              reaches its highest point during tonight&apos;s dark hours.
+            </p>
+          ) : null}
+
+          {displayedConstellations.length === 0 ? (
+            <div className="mt-6 border-y border-[var(--mb-line)] py-5">
+              <p className="mb-step-title">No constellations visible tonight</p>
+              <p className="mb-prose mt-1">
+                Check back once the sun drops below the horizon at this latitude.
+              </p>
+            </div>
+          ) : (
+            <>
+              <div className="mt-6 divide-y divide-[var(--mb-line)] border-y border-[var(--mb-line)]">
+                <div className="hidden grid-cols-[minmax(0,1.35fr)_9rem_minmax(0,1fr)] gap-4 py-3 sm:grid">
+                  <span className="mb-kicker-muted">Constellation</span>
+                  <span className="mb-kicker-muted">Direction</span>
+                  <span className="mb-kicker-muted sm:text-right">Best time</span>
+                </div>
+                {displayedConstellations.map((item) => (
+                  <div
+                    key={item.id}
+                    className="grid gap-3 py-4 sm:grid-cols-[minmax(0,1.35fr)_9rem_minmax(0,1fr)] sm:items-baseline sm:gap-4"
+                    data-testid="stars-constellation-row"
+                  >
+                    <div>
+                      <p className="mb-fact-value">{item.name}</p>
+                      <p className="mb-caption">
+                        {item.commonName !== item.name ? `${item.commonName} - ` : ""}
+                        Brightest star: {item.brightestStarName} (mag{" "}
+                        {item.brightestStarMag.toFixed(1)})
+                      </p>
+                    </div>
+                    <div className="grid grid-cols-2 gap-4 sm:contents">
+                      <div>
+                        <p className="mb-caption sm:hidden">Direction</p>
+                        <p className="mb-fact-value">{item.directionLabel}</p>
+                        <p className="mb-caption">
+                          {item.directionLabel === "Overhead"
+                            ? `${item.maxAltitudeDeg} deg high (${item.direction})`
+                            : `${item.maxAltitudeDeg} deg high`}
+                        </p>
+                      </div>
+                      <div className="sm:text-right">
+                        <p className="mb-caption sm:hidden">Best time</p>
+                        <p className="mb-fact-value">
+                          {formatClock(new Date(item.bestTimeMs))}
+                        </p>
+                        <p className="mb-caption">
+                          {item.aboveHorizonAllNight
+                            ? "Up all dark window"
+                            : `Visible ${formatClock(new Date(item.visibleFromMs))} to ${formatClock(new Date(item.visibleUntilMs))}`}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {constellationsTonight.allVisible.length > constellationsTonight.highlights.length ? (
+                <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
+                  <button
+                    type="button"
+                    onClick={() => setShowAllConstellations((prev) => !prev)}
+                    aria-expanded={showAllConstellations}
+                    className="mb-btn-secondary w-full sm:w-auto"
+                    data-testid="stars-constellations-toggle"
+                  >
+                    {showAllConstellations
+                      ? `Show top ${constellationsTonight.highlights.length} constellations`
+                      : `Show all ${constellationsTonight.allVisible.length} visible constellations`}
+                  </button>
+                  <p className="mb-caption">
+                    Showing {displayedConstellations.length} of{" "}
+                    {constellationsTonight.allVisible.length} IAU constellations rising above 15
+                    degrees tonight.
+                  </p>
+                </div>
+              ) : null}
+            </>
+          )}
+        </div>
+      </section>
+
       {result ? (
         <section
           aria-labelledby="hourly-cloud-heading"
-          className="border-t border-[var(--mb-line)]"
+          className="border-t border-[var(--mb-line)] bg-[var(--mb-surface)]"
         >
           <div className="mb-shell mb-section-pad max-w-6xl sm:px-6">
             <h2 id="hourly-cloud-heading" className="mb-h2 text-[var(--mb-ink)]">
@@ -869,7 +1002,7 @@ export function StarsTonightApp() {
                       key={hour.timeIso}
                       className={
                         inBestWindow
-                          ? "grid grid-cols-[4.5rem_minmax(0,1fr)_4.5rem] items-baseline gap-x-3 gap-y-1 bg-[var(--mb-surface)] px-2 py-3.5 sm:grid-cols-[5.5rem_5rem_minmax(0,1fr)_5.5rem_5rem] sm:gap-4"
+                          ? "grid grid-cols-[4.5rem_minmax(0,1fr)_4.5rem] items-baseline gap-x-3 gap-y-1 bg-[var(--mb-raised)] px-2 py-3.5 sm:grid-cols-[5.5rem_5rem_minmax(0,1fr)_5.5rem_5rem] sm:gap-4"
                           : "grid grid-cols-[4.5rem_minmax(0,1fr)_4.5rem] items-baseline gap-x-3 gap-y-1 px-2 py-3.5 sm:grid-cols-[5.5rem_5rem_minmax(0,1fr)_5.5rem_5rem] sm:gap-4"
                       }
                     >
@@ -899,7 +1032,7 @@ export function StarsTonightApp() {
 
       <section
         aria-labelledby="dark-sites-heading"
-        className="border-t border-[var(--mb-line)] bg-[var(--mb-surface)]"
+        className="border-t border-[var(--mb-line)]"
       >
         <div className="mb-shell mb-section-pad max-w-6xl sm:px-6">
           <h2 id="dark-sites-heading" className="mb-h2 text-[var(--mb-ink)]">
@@ -916,7 +1049,7 @@ export function StarsTonightApp() {
               return (
                 <article
                   key={site.id}
-                  className="border border-[var(--mb-line)] bg-[var(--mb-bg)] p-5 sm:p-8"
+                  className="border border-[var(--mb-line)] bg-[var(--mb-surface)] p-5 sm:p-8"
                   data-testid={`dark-site-${site.id}`}
                 >
                   <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
@@ -967,14 +1100,17 @@ export function StarsTonightApp() {
         </div>
       </section>
 
-      <section aria-labelledby="data-sources-heading" className="border-t border-[var(--mb-line)]">
+      <section
+        aria-labelledby="data-sources-heading"
+        className="border-t border-[var(--mb-line)] bg-[var(--mb-surface)]"
+      >
         <div className="mb-shell mb-section-pad max-w-6xl sm:px-6">
           <h2 id="data-sources-heading" className="mb-h2 text-[var(--mb-ink)]">
             Data from
           </h2>
           <p className="mb-prose mt-2">
-            Free sources only. Cloud and place lookups run straight from your browser; sun, moon
-            and ISS pass geometry are calculated on your device.
+            Free sources only. Cloud and place lookups run straight from your browser; sun, moon,
+            ISS passes and constellation positions are calculated on your device.
           </p>
 
           <dl className="mt-6 divide-y divide-[var(--mb-line)] border-y border-[var(--mb-line)]">
@@ -1067,6 +1203,39 @@ export function StarsTonightApp() {
               <dd className="mb-prose">
                 Sun altitude, nautical twilight (-12 degrees), moon phase, moonrise and moonset
                 calculated locally on your device.
+              </dd>
+            </div>
+            <div className="grid gap-1 py-4 sm:grid-cols-[15rem_minmax(0,1fr)] sm:items-baseline sm:gap-6">
+              <dt className="mb-step-title">
+                <a
+                  href="https://github.com/ofrohn/d3-celestial"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mb-text-link"
+                >
+                  d3-celestial (IAU / Hipparcos)
+                </a>
+              </dt>
+              <dd className="mb-prose">
+                Verified J2000 coordinates for all 88 IAU constellations and Hipparcos brightest
+                star magnitudes (BSD 3-Clause), with tonight&apos;s altitudes and directions
+                calculated locally on your device.
+              </dd>
+            </div>
+            <div className="grid gap-1 py-4 sm:grid-cols-[15rem_minmax(0,1fr)] sm:items-baseline sm:gap-6">
+              <dt className="mb-step-title">
+                <a
+                  href="https://aa.usno.navy.mil/data/api"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mb-text-link"
+                >
+                  U.S. Naval Observatory (USNO)
+                </a>
+              </dt>
+              <dd className="mb-prose">
+                Sidereal time and celestial navigation API used to verify constellation visibility
+                and direction calculations in our test fixtures.
               </dd>
             </div>
             <div className="grid gap-1 py-4 sm:grid-cols-[15rem_minmax(0,1fr)] sm:items-baseline sm:gap-6">
