@@ -244,6 +244,27 @@ function interpolateDarkWindow(
   };
 }
 
+/**
+ * True only when cloud stays above the all-night threshold at every point of
+ * an interpolated dark window. Linear interpolation is monotonic between the
+ * two real hours, so the lowest value in the window is at one of its two
+ * ends: checking dark start and dark end covers every point in between. The
+ * averaged reading alone must never trigger the all-night claim.
+ */
+function interpolatedWindowStaysOvercast(
+  before: HourlyCloudPoint,
+  after: HourlyCloudPoint,
+  darkStartMs: number,
+  darkEndMs: number,
+): boolean {
+  const span = after.timestampMs - before.timestampMs;
+  const at = (a: number, b: number, ms: number) => a + (b - a) * ((ms - before.timestampMs) / span);
+  const aboveAtBothEnds = (a: number, b: number) =>
+    at(a, b, darkStartMs) > ALL_NIGHT_CLOUD_OVERRIDE_PERCENT &&
+    at(a, b, darkEndMs) > ALL_NIGHT_CLOUD_OVERRIDE_PERCENT;
+  return aboveAtBothEnds(before.total, after.total) || aboveAtBothEnds(before.effective, after.effective);
+}
+
 const INTERPOLATED_NOTE =
   " Tonight's dark spell falls between two forecast hours, so cloud is interpolated from the hours either side.";
 
@@ -315,6 +336,7 @@ export function scoreStargazingNight({
   // hour falls inside it. Only the two hours that bracket it describe it, and
   // both must have real data. Never borrow a reading from further away.
   let cloudInterpolated = false;
+  let interpolatedOvercast = false;
   if (expectedDarkHours.length === 0) {
     const beforeMs = Math.floor(darkStartMs / HOUR_MS) * HOUR_MS;
     const afterMs = beforeMs + HOUR_MS;
@@ -323,6 +345,7 @@ export function scoreStargazingNight({
     if (before && after) {
       darkCloudPoints = [interpolateDarkWindow(before, after, darkStartMs, darkEndMs)];
       cloudInterpolated = true;
+      interpolatedOvercast = interpolatedWindowStaysOvercast(before, after, darkStartMs, darkEndMs);
     } else {
       darkCloudPoints = [];
       missingDarkHours = (before ? 0 : 1) + (after ? 0 : 1);
@@ -411,13 +434,16 @@ export function scoreStargazingNight({
   const avgTotalCloud =
     hourly.length > 0 ? Math.round(average(hourly.map((h) => h.cloudTotal))) : null;
 
-  const cloudOverride =
-    hourly.length > 0 &&
-    hourly.every(
-      (h) =>
-        h.cloudTotal > ALL_NIGHT_CLOUD_OVERRIDE_PERCENT ||
-        h.cloudEffective > ALL_NIGHT_CLOUD_OVERRIDE_PERCENT,
-    );
+  // For an interpolated short night the single averaged point cannot prove
+  // the whole window was overcast, so the claim comes from both window ends.
+  const cloudOverride = cloudInterpolated
+    ? interpolatedOvercast
+    : hourly.length > 0 &&
+      hourly.every(
+        (h) =>
+          h.cloudTotal > ALL_NIGHT_CLOUD_OVERRIDE_PERCENT ||
+          h.cloudEffective > ALL_NIGHT_CLOUD_OVERRIDE_PERCENT,
+      );
 
   let verdict: StargazingVerdict;
   if (cloudOverride) {
