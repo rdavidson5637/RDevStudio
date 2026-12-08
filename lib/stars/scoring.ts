@@ -201,6 +201,22 @@ function buildSummary(
   return `Poor conditions tonight: ${cloudText} with the moon at ${moonIllumPercent}% lit.`;
 }
 
+/** Whole UTC hours (ms) inside [startMs, endMs], matching Open-Meteo's hourly steps. */
+function wholeHoursBetween(startMs: number, endMs: number): number[] {
+  const hours: number[] = [];
+  for (let ms = Math.ceil(startMs / HOUR_MS) * HOUR_MS; ms <= endMs; ms += HOUR_MS) {
+    hours.push(ms);
+  }
+  return hours;
+}
+
+function buildIncompleteSummary(missingDarkHours: number, expectedDarkHours: number): string {
+  if (expectedDarkHours === 0) {
+    return "The forecast has no cloud data for tonight's dark hours, so there is no verdict yet. Try again later.";
+  }
+  return `The forecast has no cloud data for ${missingDarkHours} of tonight's ${expectedDarkHours} dark hours, so there is no verdict yet. Try again later.`;
+}
+
 export function scoreStargazingNight({
   lat,
   lon,
@@ -230,6 +246,8 @@ export function scoreStargazingNight({
       summary: buildSummary("Too light", false, null, moon.illuminationPercent, lightPollution),
       cloudOverride: false,
       isTooLight: true,
+      forecastComplete: true,
+      missingDarkHours: 0,
       breakdown: {
         cloud: 0,
         moon: 0,
@@ -250,13 +268,20 @@ export function scoreStargazingNight({
   const allCloudPoints = parseForecastResponse(forecast);
   const darkStartMs = twilight.darkStart.getTime();
   const darkEndMs = twilight.darkEnd.getTime();
+  const expectedDarkHours = wholeHoursBetween(darkStartMs, darkEndMs);
 
   let darkCloudPoints = allCloudPoints.filter(
     (point) => point.timestampMs >= darkStartMs && point.timestampMs <= darkEndMs,
   );
 
+  // Every whole hour of the dark window must have usable cloud data. Hours the
+  // forecast does not cover (e.g. last evening when the request started at
+  // midnight) or returned as null are gaps, not clear sky.
+  const presentHourMs = new Set(darkCloudPoints.map((point) => point.timestampMs));
+  let missingDarkHours = expectedDarkHours.filter((ms) => !presentHourMs.has(ms)).length;
+
   // If darkness is short (e.g. 40 min between whole hours), match the nearest hour to midpoint.
-  if (darkCloudPoints.length === 0 && allCloudPoints.length > 0) {
+  if (expectedDarkHours.length === 0 && allCloudPoints.length > 0) {
     let closest = allCloudPoints[0];
     let bestDelta = Math.abs(closest.timestampMs - nightMidMs);
     for (const point of allCloudPoints) {
@@ -270,6 +295,10 @@ export function scoreStargazingNight({
       darkCloudPoints = [closest];
     }
   }
+  if (darkCloudPoints.length === 0) {
+    missingDarkHours = Math.max(missingDarkHours, 1);
+  }
+  const forecastComplete = missingDarkHours === 0;
 
   const darknessPointsExact = Math.min(10, (twilight.darkHours / FULL_DARKNESS_HOURS) * 10);
   const darknessPoints = Math.round(darknessPointsExact);
@@ -304,6 +333,33 @@ export function scoreStargazingNight({
       hourScore,
     };
   });
+
+  if (!forecastComplete) {
+    return {
+      verdict: "Not enough data",
+      score: null,
+      headline: "Not enough data",
+      summary: buildIncompleteSummary(missingDarkHours, expectedDarkHours.length),
+      cloudOverride: false,
+      isTooLight: false,
+      forecastComplete: false,
+      missingDarkHours,
+      breakdown: {
+        cloud: 0,
+        moon: 0,
+        lightPollution: lightPollutionPoints,
+        darkness: darknessPoints,
+        total: 0,
+      },
+      twilight,
+      moon,
+      avgEffectiveCloud: null,
+      avgTotalCloud: null,
+      hourly,
+      bestWindow: null,
+      nightAnchorIso: twilight.windowStart.toISOString(),
+    };
+  }
 
   const cloudScore = hourly.length > 0 ? Math.round(average(hourly.map((h) => h.cloudPoints))) : 0;
   const moonScore =
@@ -349,6 +405,8 @@ export function scoreStargazingNight({
     summary: buildSummary(verdict, cloudOverride, avgTotalCloud, moon.illuminationPercent, lightPollution),
     cloudOverride,
     isTooLight: false,
+    forecastComplete: true,
+    missingDarkHours: 0,
     breakdown: {
       cloud: cloudScore,
       moon: moonScore,

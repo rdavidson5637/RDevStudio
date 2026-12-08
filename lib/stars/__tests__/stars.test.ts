@@ -12,6 +12,7 @@ import {
   buildForecastUrl,
   buildGeocodingUrl,
   computeEffectiveCloud,
+  forecastForLocation,
   parseForecastResponse,
   parseGeocodingResponse,
 } from "../open-meteo";
@@ -285,7 +286,11 @@ describe("Real Open-Meteo fixtures", () => {
     expect(result.verdict).toBe("No");
     expect(result.twilight.darkHours).toBeGreaterThan(12);
 
-    // Real Belfast forecast clears on 2026-12-05 evening (0% cloud 18:00-22:00 UTC)
+    expect(result.forecastComplete).toBe(true);
+    expect(result.missingDarkHours).toBe(0);
+
+    // The fixture stops at 2026-12-05 23:00 UTC, so the 5 -> 6 Dec night is only
+    // part covered (the clear evening hours). A part night must not get a verdict.
     const nextEvening = scoreStargazingNight({
       lat: BELFAST.lat,
       lon: BELFAST.lon,
@@ -293,9 +298,93 @@ describe("Real Open-Meteo fixtures", () => {
       forecast: forecastFixture as OpenMeteoForecastResponse,
       referenceDate: new Date("2026-12-05T12:00:00Z"),
     });
+    expect(nextEvening.forecastComplete).toBe(false);
+    expect(nextEvening.missingDarkHours).toBeGreaterThan(0);
+    expect(nextEvening.verdict).toBe("Not enough data");
+    expect(nextEvening.score).toBeNull();
     expect(nextEvening.cloudOverride).toBe(false);
-    expect(nextEvening.hourly.length).toBeGreaterThanOrEqual(5);
-    expect(nextEvening.verdict).toBe("Yes");
+    expect(nextEvening.bestWindow).toBeNull();
+  });
+
+  it("does not score a night in progress from the hours after midnight only", () => {
+    // Same real fixture with 4 Dec removed, which is what a request starting on the
+    // current UTC date returns after midnight: the 4 Dec evening hours are gone.
+    const full = forecastFixture as OpenMeteoForecastResponse;
+    const keep = full.hourly.time.map((t) => t >= "2026-12-05T00:00");
+    const pick = <T,>(values: T[]) => values.filter((_, i) => keep[i]);
+    const fromMidnight: OpenMeteoForecastResponse = {
+      ...full,
+      hourly: {
+        time: pick(full.hourly.time),
+        cloud_cover: pick(full.hourly.cloud_cover),
+        cloud_cover_low: pick(full.hourly.cloud_cover_low),
+        cloud_cover_mid: pick(full.hourly.cloud_cover_mid),
+        cloud_cover_high: pick(full.hourly.cloud_cover_high),
+      },
+    };
+    const referenceDate = new Date("2026-12-05T02:00:00Z");
+
+    const partial = scoreStargazingNight({
+      lat: BELFAST.lat,
+      lon: BELFAST.lon,
+      lightPollution: "city",
+      forecast: fromMidnight,
+      referenceDate,
+    });
+    expect(partial.forecastComplete).toBe(false);
+    expect(partial.cloudOverride).toBe(false);
+    expect(partial.verdict).toBe("Not enough data");
+    expect(partial.score).toBeNull();
+    expect(partial.summary).not.toContain("80%");
+
+    // With the previous evening included the same night scores in full.
+    const whole = scoreStargazingNight({
+      lat: BELFAST.lat,
+      lon: BELFAST.lon,
+      lightPollution: "city",
+      forecast: full,
+      referenceDate,
+    });
+    expect(whole.forecastComplete).toBe(true);
+    expect(whole.cloudOverride).toBe(true);
+    expect(whole.verdict).toBe("No");
+  });
+
+  it("treats missing or null cloud values as no data, not clear sky", () => {
+    const forecast = makeUniformForecast("2026-01-18T00:00:00Z", 48, {
+      total: 100,
+      low: 100,
+      mid: 100,
+      high: 100,
+    });
+    // Null out 2026-01-18 18:00 to 23:00 (indexes 18..23). Dark starts after 18:00 at
+    // the park in January, so 19:00 to 23:00 are the 5 dark hours this removes.
+    for (let i = 18; i <= 23; i++) {
+      forecast.hourly.cloud_cover[i] = null;
+      forecast.hourly.cloud_cover_low[i] = null;
+      forecast.hourly.cloud_cover_mid[i] = null;
+      forecast.hourly.cloud_cover_high[i] = null;
+    }
+    // Drop one value off the end of the low cloud array entirely.
+    forecast.hourly.cloud_cover_low.length = 47;
+
+    const parsed = parseForecastResponse(forecast);
+    expect(parsed.length).toBe(48 - 6 - 1);
+    expect(parsed.some((p) => p.timeIso.startsWith("2026-01-18T20"))).toBe(false);
+    expect(parsed.every((p) => p.effective === 100)).toBe(true);
+
+    const result = scoreStargazingNight({
+      lat: OM_DARK_SKY_PARK.lat,
+      lon: OM_DARK_SKY_PARK.lon,
+      lightPollution: "dark_site",
+      forecast,
+      referenceDate: new Date("2026-01-18T12:00:00Z"),
+    });
+    expect(result.forecastComplete).toBe(false);
+    expect(result.missingDarkHours).toBe(5);
+    expect(result.verdict).toBe("Not enough data");
+    expect(result.score).toBeNull();
+    expect(result.hourly.every((h) => h.cloudTotal === 100)).toBe(true);
   });
 
   it("does not trigger cloud override when clear breaks appear during the night", () => {
@@ -343,9 +432,26 @@ describe("Real Open-Meteo fixtures", () => {
     expect(forecastUrl).toContain("cloud_cover_mid");
     expect(forecastUrl).toContain("cloud_cover_high");
 
+    // Includes the previous UTC day so a night in progress after midnight keeps its evening.
+    expect(new URL(forecastUrl).searchParams.get("past_days")).toBe("1");
+
     const geoUrl = buildGeocodingUrl("Omagh");
     expect(geoUrl).toContain("https://geocoding-api.open-meteo.com/v1/search");
     expect(geoUrl).toContain("name=Omagh");
+  });
+});
+
+describe("Forecast and location matching", () => {
+  it("only returns a loaded forecast for the coordinates it was fetched for", () => {
+    const loaded = {
+      data: forecastFixture as OpenMeteoForecastResponse,
+      lat: BELFAST.lat,
+      lon: BELFAST.lon,
+      fetchedAt: new Date("2026-12-04T16:50:00Z"),
+    };
+    expect(forecastForLocation(loaded, BELFAST.lat, BELFAST.lon)).toBe(loaded);
+    expect(forecastForLocation(loaded, OM_DARK_SKY_PARK.lat, OM_DARK_SKY_PARK.lon)).toBeNull();
+    expect(forecastForLocation(null, BELFAST.lat, BELFAST.lon)).toBeNull();
   });
 });
 

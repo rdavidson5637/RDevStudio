@@ -10,7 +10,9 @@ import { isIssTleCacheFresh, predictVisibleIssPasses } from "@/lib/stars/iss";
 import {
   buildForecastUrl,
   buildGeocodingUrl,
+  forecastForLocation,
   parseGeocodingResponse,
+  type LoadedForecast,
 } from "@/lib/stars/open-meteo";
 import { LIGHT_POLLUTION_OPTIONS, scoreStargazingNight } from "@/lib/stars/scoring";
 import {
@@ -91,9 +93,9 @@ export function StarsTonightApp() {
   const [location, setLocation] = useState<StarLocation>(DEFAULT_LOCATION);
   const [hydrated, setHydrated] = useState(false);
 
-  const [forecast, setForecast] = useState<OpenMeteoForecastResponse | null>(null);
-  const [fetchedAt, setFetchedAt] = useState<Date | null>(null);
-  const [loadingForecast, setLoadingForecast] = useState(true);
+  // The forecast is stored with the coordinates it was fetched for, so a place
+  // change can never score the previous place's cloud under the new name.
+  const [loadedForecast, setLoadedForecast] = useState<LoadedForecast | null>(null);
   const [forecastError, setForecastError] = useState<string | null>(null);
 
   const [issTle, setIssTle] = useState<IssTlePayload | null>(null);
@@ -124,8 +126,8 @@ export function StarsTonightApp() {
   }, [hydrated, location]);
 
   const fetchForecast = useCallback(async (lat: number, lon: number, signal?: AbortSignal) => {
-    setLoadingForecast(true);
     setForecastError(null);
+    setLoadedForecast((prev) => forecastForLocation(prev, lat, lon));
     try {
       const response = await fetch(buildForecastUrl(lat, lon), { signal });
       if (!response.ok) {
@@ -135,20 +137,15 @@ export function StarsTonightApp() {
       if (!data.hourly || !Array.isArray(data.hourly.time)) {
         throw new Error("Open-Meteo response was missing hourly cloud data.");
       }
-      setForecast(data);
-      setFetchedAt(new Date());
+      setLoadedForecast({ data, lat, lon, fetchedAt: new Date() });
     } catch (err) {
       if (signal?.aborted) return;
-      setForecast(null);
+      setLoadedForecast(null);
       setForecastError(
         err instanceof Error
           ? `Could not load cloud forecast (${err.message}).`
           : "Could not load cloud forecast right now.",
       );
-    } finally {
-      if (!signal?.aborted) {
-        setLoadingForecast(false);
-      }
     }
   }, []);
 
@@ -205,6 +202,11 @@ export function StarsTonightApp() {
     return () => controller.abort();
   }, [hydrated, fetchIssTle]);
 
+  // Only use a forecast fetched for the location on screen.
+  const currentForecast = forecastForLocation(loadedForecast, location.lat, location.lon);
+  const forecast = currentForecast?.data ?? null;
+  const fetchedAt = currentForecast?.fetchedAt ?? null;
+
   const referenceDate = useMemo(() => fetchedAt ?? new Date(), [fetchedAt]);
 
   const result = useMemo(() => {
@@ -217,6 +219,7 @@ export function StarsTonightApp() {
       referenceDate,
     });
   }, [forecast, location.lat, location.lon, location.lightPollution, referenceDate]);
+  const isScored = Boolean(result && !result.isTooLight && result.forecastComplete);
 
   const issPasses = useMemo(() => {
     if (!issTle) return [];
@@ -358,7 +361,7 @@ export function StarsTonightApp() {
               ) : null}
             </div>
 
-            {loadingForecast && !result ? (
+            {!result && !forecastError ? (
               <div className="py-8" role="status" aria-live="polite">
                 <p className="mb-h2 text-[var(--mb-ink)]">Checking tonight&apos;s sky</p>
                 <p className="mb-body mt-2">Fetching hourly cloud cover from Open-Meteo.</p>
@@ -402,6 +405,13 @@ export function StarsTonightApp() {
                       <p className="mb-step-title mt-1">No dark window tonight</p>
                       <p className="mb-caption mt-1">
                         The sun stays above -12 degrees all night at this latitude.
+                      </p>
+                    </>
+                  ) : !result.forecastComplete ? (
+                    <>
+                      <p className="mb-kicker-muted">Best 2-hour window</p>
+                      <p className="mb-caption mt-1">
+                        Needs cloud data for every dark hour tonight.
                       </p>
                     </>
                   ) : result.bestWindow ? (
@@ -460,13 +470,13 @@ export function StarsTonightApp() {
               <div className="flex items-baseline justify-between gap-4 py-3">
                 <dt className="mb-step-title">Cloud cover</dt>
                 <dd className="mb-fact-value">
-                  {result && !result.isTooLight ? `${result.breakdown.cloud} / 50` : "- / 50"}
+                  {result && isScored ? `${result.breakdown.cloud} / 50` : "- / 50"}
                 </dd>
               </div>
               <div className="flex items-baseline justify-between gap-4 py-3">
                 <dt className="mb-step-title">Moon</dt>
                 <dd className="mb-fact-value">
-                  {result && !result.isTooLight ? `${result.breakdown.moon} / 20` : "- / 20"}
+                  {result && isScored ? `${result.breakdown.moon} / 20` : "- / 20"}
                 </dd>
               </div>
               <div className="flex items-baseline justify-between gap-4 py-3">
@@ -729,7 +739,7 @@ export function StarsTonightApp() {
                   <div className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-4 py-3.5">
                     <dt className="mb-kicker-muted">Moon score tonight</dt>
                     <dd className="mb-fact-value">
-                      {result.isTooLight ? "Not scored" : `${result.breakdown.moon} / 20`}
+                      {isScored ? `${result.breakdown.moon} / 20` : "Not scored"}
                     </dd>
                   </div>
                 </dl>
