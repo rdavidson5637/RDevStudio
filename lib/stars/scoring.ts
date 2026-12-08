@@ -3,6 +3,7 @@ import { getMoonInfo, getTwilightInfo } from "./astronomy";
 import { parseForecastResponse } from "./open-meteo";
 import type {
   BestWindow,
+  HourlyCloudPoint,
   HourlyNightScore,
   LightPollutionLevel,
   OpenMeteoForecastResponse,
@@ -227,6 +228,56 @@ function buildIncompleteSummary(missingDarkHours: number, expectedDarkHours: num
   return `The forecast has no cloud data for ${missingDarkHours} of tonight's ${expectedDarkHours} dark hours, so there is no verdict yet. Try again later.`;
 }
 
+/**
+ * One cloud reading for a dark window that lies wholly between two adjacent
+ * forecast hours. Values are linearly interpolated between the two real hours
+ * and averaged over the window (which equals the value at its midpoint). The
+ * point is stamped at the window start so it stays inside the dark window.
+ */
+function interpolateDarkWindow(
+  before: HourlyCloudPoint,
+  after: HourlyCloudPoint,
+  darkStartMs: number,
+  darkEndMs: number,
+): HourlyCloudPoint {
+  const midMs = (darkStartMs + darkEndMs) / 2;
+  const t = (midMs - before.timestampMs) / (after.timestampMs - before.timestampMs);
+  const lerp = (a: number, b: number) => a + (b - a) * t;
+  return {
+    timeIso: new Date(darkStartMs).toISOString(),
+    timestampMs: darkStartMs,
+    total: lerp(before.total, after.total),
+    low: lerp(before.low, after.low),
+    mid: lerp(before.mid, after.mid),
+    high: lerp(before.high, after.high),
+    effective: lerp(before.effective, after.effective),
+  };
+}
+
+/**
+ * True only when cloud stays above the all-night threshold at every point of
+ * an interpolated dark window. Linear interpolation is monotonic between the
+ * two real hours, so the lowest value in the window is at one of its two
+ * ends: checking dark start and dark end covers every point in between. The
+ * averaged reading alone must never trigger the all-night claim.
+ */
+function interpolatedWindowStaysOvercast(
+  before: HourlyCloudPoint,
+  after: HourlyCloudPoint,
+  darkStartMs: number,
+  darkEndMs: number,
+): boolean {
+  const span = after.timestampMs - before.timestampMs;
+  const at = (a: number, b: number, ms: number) => a + (b - a) * ((ms - before.timestampMs) / span);
+  const aboveAtBothEnds = (a: number, b: number) =>
+    at(a, b, darkStartMs) > ALL_NIGHT_CLOUD_OVERRIDE_PERCENT &&
+    at(a, b, darkEndMs) > ALL_NIGHT_CLOUD_OVERRIDE_PERCENT;
+  return aboveAtBothEnds(before.total, after.total) || aboveAtBothEnds(before.effective, after.effective);
+}
+
+const INTERPOLATED_NOTE =
+  " Tonight's dark spell falls between two forecast hours, so cloud is interpolated from the hours either side.";
+
 export function scoreStargazingNight({
   lat,
   lon,
@@ -259,6 +310,7 @@ export function scoreStargazingNight({
       isTooLight: true,
       forecastComplete: true,
       missingDarkHours: 0,
+      cloudInterpolated: false,
       breakdown: {
         cloud: 0,
         moon: 0,
@@ -291,19 +343,23 @@ export function scoreStargazingNight({
   const presentHourMs = new Set(darkCloudPoints.map((point) => point.timestampMs));
   let missingDarkHours = expectedDarkHours.filter((ms) => !presentHourMs.has(ms)).length;
 
-  // If darkness is short (e.g. 40 min between whole hours), match the nearest hour to midpoint.
-  if (expectedDarkHours.length === 0 && allCloudPoints.length > 0) {
-    let closest = allCloudPoints[0];
-    let bestDelta = Math.abs(closest.timestampMs - nightMidMs);
-    for (const point of allCloudPoints) {
-      const delta = Math.abs(point.timestampMs - nightMidMs);
-      if (delta < bestDelta) {
-        closest = point;
-        bestDelta = delta;
-      }
-    }
-    if (bestDelta <= 3_600_000) {
-      darkCloudPoints = [closest];
+  // Short night: the dark window sits between two whole hours, so no forecast
+  // hour falls inside it. Only the two hours that bracket it describe it, and
+  // both must have real data. Never borrow a reading from further away.
+  let cloudInterpolated = false;
+  let interpolatedOvercast = false;
+  if (expectedDarkHours.length === 0) {
+    const beforeMs = Math.floor(darkStartMs / HOUR_MS) * HOUR_MS;
+    const afterMs = beforeMs + HOUR_MS;
+    const before = allCloudPoints.find((point) => point.timestampMs === beforeMs);
+    const after = allCloudPoints.find((point) => point.timestampMs === afterMs);
+    if (before && after) {
+      darkCloudPoints = [interpolateDarkWindow(before, after, darkStartMs, darkEndMs)];
+      cloudInterpolated = true;
+      interpolatedOvercast = interpolatedWindowStaysOvercast(before, after, darkStartMs, darkEndMs);
+    } else {
+      darkCloudPoints = [];
+      missingDarkHours = (before ? 0 : 1) + (after ? 0 : 1);
     }
   }
   if (darkCloudPoints.length === 0) {
@@ -355,6 +411,7 @@ export function scoreStargazingNight({
       isTooLight: false,
       forecastComplete: false,
       missingDarkHours,
+      cloudInterpolated: false,
       breakdown: {
         cloud: 0,
         moon: 0,
@@ -388,13 +445,16 @@ export function scoreStargazingNight({
   const avgTotalCloud =
     hourly.length > 0 ? Math.round(average(hourly.map((h) => h.cloudTotal))) : null;
 
-  const cloudOverride =
-    hourly.length > 0 &&
-    hourly.every(
-      (h) =>
-        h.cloudTotal > ALL_NIGHT_CLOUD_OVERRIDE_PERCENT ||
-        h.cloudEffective > ALL_NIGHT_CLOUD_OVERRIDE_PERCENT,
-    );
+  // For an interpolated short night the single averaged point cannot prove
+  // the whole window was overcast, so the claim comes from both window ends.
+  const cloudOverride = cloudInterpolated
+    ? interpolatedOvercast
+    : hourly.length > 0 &&
+      hourly.every(
+        (h) =>
+          h.cloudTotal > ALL_NIGHT_CLOUD_OVERRIDE_PERCENT ||
+          h.cloudEffective > ALL_NIGHT_CLOUD_OVERRIDE_PERCENT,
+      );
 
   let verdict: StargazingVerdict;
   if (cloudOverride) {
@@ -418,11 +478,14 @@ export function scoreStargazingNight({
     verdict,
     score: total,
     headline: verdict,
-    summary: buildSummary(verdict, cloudOverride, avgTotalCloud, moon.illuminationPercent, lightPollution),
+    summary:
+      buildSummary(verdict, cloudOverride, avgTotalCloud, moon.illuminationPercent, lightPollution) +
+      (cloudInterpolated ? INTERPOLATED_NOTE : ""),
     cloudOverride,
     isTooLight: false,
     forecastComplete: true,
     missingDarkHours: 0,
+    cloudInterpolated,
     breakdown: {
       cloud: cloudScore,
       moon: moonScore,
