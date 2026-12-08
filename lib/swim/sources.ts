@@ -1,10 +1,12 @@
 import type {
+  DaeraBeachSnapshot,
   EpaBeachSnapshot,
   ForecastConditions,
   MarineConditions,
   SourceFreshnessEntry,
   SwimBeach,
   SwimDataSourceCredit,
+  TideSnapshot,
 } from "./types";
 
 export const SWIM_SAFETY_FOOTER_TEXT =
@@ -51,6 +53,30 @@ export const SWIM_DATA_SOURCES: readonly SwimDataSourceCredit[] = [
     description:
       "Official island coastline and lake polygons used to calculate each beach facing bearing.",
   },
+  {
+    id: "marine-institute-erddap",
+    name: "Marine Institute Ireland Tide Predictions (ERDDAP)",
+    url: "https://erddap.marine.ie/erddap/tabledap/imiTidePredictionEpa.html",
+    licence: "CC BY 4.0",
+    description:
+      "Modelled tide levels for EPA Ireland beaches (imiTidePredictionEpa) and Irish coastal high/low tide times (IMI_TidePrediction_HighLow).",
+  },
+  {
+    id: "admiralty-uk-tidal-api",
+    name: "ADMIRALTY UK Tidal API - Discovery (UKHO)",
+    url: "https://admiraltyapi.portal.azure-api.net/",
+    licence: "UK Hydrographic Office Discovery tier (live only, never cached)",
+    description:
+      "Northern Ireland high and low water predictions (today plus 6 days), fetched live through the server proxy with no caching.",
+  },
+  {
+    id: "daera-bathing-water-feed",
+    name: "DAERA Northern Ireland Bathing Water Quality Feed",
+    url: "https://daerani.maps.arcgis.com/apps/dashboards/d676449ba9794912aa21ac8904e14cb8",
+    licence: "UK Open Government Licence v3.0",
+    description:
+      "Official public ArcGIS FeatureServer backing the DAERA Bathing Water Quality Dashboard (weekly in-season monitoring, 1 June to 15 September; weekly manual fallback if unavailable).",
+  },
 ] as const;
 
 export function buildSourceFreshnessList(params: {
@@ -58,8 +84,10 @@ export function buildSourceFreshnessList(params: {
   marine: MarineConditions | null;
   forecast: ForecastConditions | null;
   epa: EpaBeachSnapshot | null;
+  daera?: DaeraBeachSnapshot | null;
+  tides?: TideSnapshot | null;
 }): SourceFreshnessEntry[] {
-  const { beach, marine, forecast, epa } = params;
+  const { beach, marine, forecast, epa, daera = null, tides = null } = params;
 
   const entries: SourceFreshnessEntry[] = [
     {
@@ -99,6 +127,41 @@ export function buildSourceFreshnessList(params: {
       asOf: forecast?.dataAsOf ?? null,
       status: forecast?.available ? "ok" : "unavailable",
     },
+    {
+      key: "tides",
+      label: "Next high and low tide",
+      sourceName:
+        beach.waterType === "lake"
+          ? "Not tidal (inland lake)"
+          : beach.jurisdiction === "NI"
+            ? "ADMIRALTY UK Tidal API - Discovery"
+            : tides?.dataset
+              ? `Marine Institute ERDDAP (${tides.dataset})`
+              : "Marine Institute ERDDAP",
+      sourceUrl:
+        beach.jurisdiction === "NI"
+          ? "https://admiraltyapi.portal.azure-api.net/"
+          : "https://erddap.marine.ie/erddap/tabledap/imiTidePredictionEpa.html",
+      asOf: beach.waterType === "lake" ? null : (tides?.dataAsOf ?? null),
+      status:
+        beach.waterType === "lake"
+          ? "not_applicable"
+          : tides?.status === "ok"
+            ? "ok"
+            : tides?.status === "unconfigured"
+              ? "pending"
+              : "unavailable",
+      note:
+        beach.waterType === "lake"
+          ? "Inland freshwater lake: no ocean tide."
+          : beach.jurisdiction === "NI"
+            ? tides?.status === "unconfigured"
+              ? "Waiting on ADMIRALTY_API_KEY in Vercel environment variables. Never cached."
+              : "Live proxy only; NI tide data is never cached."
+            : tides?.stationName
+              ? `Station: ${tides.stationName}${tides.stationDistanceKm !== null ? ` (${tides.stationDistanceKm} km away)` : ""}.`
+              : undefined,
+    },
   ];
 
   if (beach.authority === "EPA") {
@@ -125,14 +188,26 @@ export function buildSourceFreshnessList(params: {
       },
     );
   } else {
+    const staleNote =
+      daera && daera.isStale
+        ? daera.sampleAgeDays !== null
+          ? `Latest sample is ${daera.sampleAgeDays} days ago (outside active weekly monitoring). Do not treat as a current reading.`
+          : "Sample date missing; do not treat as a current reading."
+        : daera?.blueGreenAlgaePresent
+          ? "Blue-green algae reported on latest DAERA sample."
+          : undefined;
+
     entries.push({
       key: "waterQuality",
       label: "Water quality results (NI)",
-      sourceName: "DAERA Bathing Water Quality",
-      sourceUrl: "https://www.daera-ni.gov.uk/articles/bathing-water-quality",
-      asOf: null,
-      status: "pending",
-      note: "NI water quality feed or manual seasonal update is wired in SWIM-DATA-02.",
+      sourceName: "DAERA Bathing Water Quality Feed (ArcGIS Public View)",
+      sourceUrl:
+        "https://daerani.maps.arcgis.com/apps/dashboards/d676449ba9794912aa21ac8904e14cb8",
+      asOf: daera?.dataAsOf.sample ?? daera?.dataAsOf.site ?? null,
+      status: daera ? "ok" : "unavailable",
+      note: daera
+        ? staleNote
+        : "DAERA feed unavailable; weekly manual update in season (1 June to 15 September) applies as fallback.",
     });
   }
 

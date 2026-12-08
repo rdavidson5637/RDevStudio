@@ -12,12 +12,15 @@ import { buildSwimForecastUrl, parseSwimForecastResponse } from "@/lib/swim/open
 import { buildMarineUrl, parseMarineResponse } from "@/lib/swim/open-meteo-marine";
 import { buildSourceFreshnessList } from "@/lib/swim/sources";
 import type {
+  DaeraBeachSnapshot,
   EpaBeachSnapshot,
   ForecastConditions,
   MarineConditions,
   OpenMeteoMarineResponse,
   OpenMeteoSwimForecastResponse,
   SwimBeach,
+  TideEvent,
+  TideSnapshot,
 } from "@/lib/swim/types";
 
 interface SwimBeachDetailClientProps {
@@ -42,6 +45,24 @@ function formatMetric(value: number | null, unit: string, digits = 1): string {
   return `${value.toFixed(digits)} ${unit}`;
 }
 
+function formatDateOnly(iso: string | null): string {
+  if (!iso) return "date unknown";
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return iso;
+  return new Intl.DateTimeFormat("en-GB", {
+    dateStyle: "medium",
+    timeZone: "UTC",
+  }).format(date);
+}
+
+function formatTideEvent(event: TideEvent | null, datum: string | null): string {
+  if (!event) return "Unknown";
+  const timeText = formatAsOf(event.timeIso);
+  if (event.heightM === null) return timeText;
+  const datumSuffix = datum ? ` (${datum})` : "";
+  return `${timeText}, ${event.heightM.toFixed(2)} m${datumSuffix}`;
+}
+
 function formatExposureLabel(exposure: "offshore" | "onshore" | "cross-shore"): string {
   if (exposure === "offshore") return "Offshore (blowing from land)";
   if (exposure === "onshore") return "Onshore (blowing from sea)";
@@ -52,6 +73,8 @@ export function SwimBeachDetailClient({ beach }: SwimBeachDetailClientProps) {
   const [marine, setMarine] = useState<MarineConditions | null>(null);
   const [forecast, setForecast] = useState<ForecastConditions | null>(null);
   const [epa, setEpa] = useState<EpaBeachSnapshot | null>(null);
+  const [daera, setDaera] = useState<DaeraBeachSnapshot | null>(null);
+  const [tides, setTides] = useState<TideSnapshot | null>(null);
   const [loading, setLoading] = useState(true);
   const [errors, setErrors] = useState<string[]>([]);
 
@@ -99,7 +122,31 @@ export function SwimBeachDetailClient({ beach }: SwimBeachDetailClientProps) {
           }),
       );
 
+      if (beach.waterType !== "lake") {
+        tasks.push(
+          fetch(`/api/swim-tides?beachId=${encodeURIComponent(beach.id)}`, {
+            signal,
+            cache: "no-store",
+          })
+            .then(async (res) => {
+              if (!res.ok) throw new Error(`Tide predictions HTTP ${res.status}`);
+              const json = (await res.json()) as TideSnapshot;
+              setTides(json);
+            })
+            .catch((err) => {
+              if (signal?.aborted) return;
+              setTides(null);
+              nextErrors.push(
+                err instanceof Error ? err.message : "Could not load tide predictions.",
+              );
+            }),
+        );
+      } else {
+        setTides(null);
+      }
+
       if (beach.authority === "EPA") {
+        setDaera(null);
         tasks.push(
           fetch(`/api/swim/epa?beachId=${encodeURIComponent(beach.id)}`, { signal })
             .then(async (res) => {
@@ -117,6 +164,21 @@ export function SwimBeachDetailClient({ beach }: SwimBeachDetailClientProps) {
         );
       } else {
         setEpa(null);
+        tasks.push(
+          fetch(`/api/swim/daera?beachId=${encodeURIComponent(beach.id)}`, { signal })
+            .then(async (res) => {
+              if (!res.ok) throw new Error(`DAERA water quality HTTP ${res.status}`);
+              const json = (await res.json()) as DaeraBeachSnapshot;
+              setDaera(json);
+            })
+            .catch((err) => {
+              if (signal?.aborted) return;
+              setDaera(null);
+              nextErrors.push(
+                err instanceof Error ? err.message : "Could not load DAERA water quality data.",
+              );
+            }),
+        );
       }
 
       await Promise.all(tasks);
@@ -146,8 +208,8 @@ export function SwimBeachDetailClient({ beach }: SwimBeachDetailClientProps) {
   const offshoreMax = normalizeBearing(landwardBearing + OFFSHORE_HALF_CONE_DEG);
 
   const freshnessEntries = useMemo(
-    () => buildSourceFreshnessList({ beach, marine, forecast, epa }),
-    [beach, marine, forecast, epa],
+    () => buildSourceFreshnessList({ beach, marine, forecast, epa, daera, tides }),
+    [beach, marine, forecast, epa, daera, tides],
   );
 
   return (
@@ -236,7 +298,8 @@ export function SwimBeachDetailClient({ beach }: SwimBeachDetailClientProps) {
           Current readings
         </h2>
         <p className="mb-caption mt-2">
-          Raw source readings only. Swim ratings and tide times are added in the next tasks.
+          Raw source readings, next tides and water quality. Swim ratings are added in the next
+          stage.
         </p>
 
         <dl className="mt-4 divide-y divide-[var(--mb-line)] border-y border-[var(--mb-line)]">
@@ -305,17 +368,93 @@ export function SwimBeachDetailClient({ beach }: SwimBeachDetailClientProps) {
             </dd>
           </div>
           <div className="grid gap-1 py-3 sm:grid-cols-[16rem_minmax(0,1fr)] sm:gap-6">
+            <dt className="text-[var(--mb-tertiary)]">Next high tide</dt>
+            <dd className="text-[var(--mb-ink)]">
+              {beach.waterType === "lake"
+                ? "Not applicable (inland freshwater lake)"
+                : loading && !tides
+                  ? "Loading..."
+                  : tides?.status === "unconfigured"
+                    ? "Waiting on ADMIRALTY_API_KEY in Vercel (live proxy ready, never cached)"
+                    : tides?.available && tides.nextHigh
+                      ? formatTideEvent(tides.nextHigh, tides.datum)
+                      : "Unknown"}
+            </dd>
+          </div>
+          <div className="grid gap-1 py-3 sm:grid-cols-[16rem_minmax(0,1fr)] sm:gap-6">
+            <dt className="text-[var(--mb-tertiary)]">Next low tide</dt>
+            <dd className="text-[var(--mb-ink)]">
+              {beach.waterType === "lake"
+                ? "Not applicable (inland freshwater lake)"
+                : loading && !tides
+                  ? "Loading..."
+                  : tides?.status === "unconfigured"
+                    ? "Waiting on ADMIRALTY_API_KEY in Vercel (live proxy ready, never cached)"
+                    : tides?.available && tides.nextLow
+                      ? formatTideEvent(tides.nextLow, tides.datum)
+                      : "Unknown"}
+              {tides?.available && tides.stationName && (
+                <span className="mb-caption mt-1 block">
+                  Station: {tides.stationName}
+                  {tides.stationDistanceKm !== null ? ` (${tides.stationDistanceKm} km away)` : ""}
+                  {tides.provider === "admiralty-discovery" ? " - live only, never cached" : ""}
+                </span>
+              )}
+            </dd>
+          </div>
+          <div className="grid gap-1 py-3 sm:grid-cols-[16rem_minmax(0,1fr)] sm:gap-6">
             <dt className="text-[var(--mb-tertiary)]">Water quality</dt>
             <dd className="text-[var(--mb-ink)]">
-              {beach.authority === "DAERA"
-                ? "Unknown (DAERA water quality source is wired in SWIM-DATA-02)"
-                : loading && !epa
-                  ? "Loading..."
-                  : epa?.latestMeasurement
-                    ? `${epa.latestMeasurement.status} (sample ${epa.latestMeasurement.resultDate}; annual: ${epa.annualClassification ?? "Not classified"})`
-                    : beach.epaAnnualClassification
-                      ? `${beach.epaAnnualClassification} (${beach.epaClassificationYear ?? "latest annual"}; no sample in recent pages)`
-                      : "Unknown"}
+              {beach.authority === "DAERA" ? (
+                loading && !daera ? (
+                  "Loading..."
+                ) : daera ? (
+                  <div>
+                    <span>
+                      {daera.indicatorLabel} (sample {formatDateOnly(daera.dataAsOf.sample)}
+                      {daera.latestSample?.eColiCfuPer100ml !== null &&
+                      daera.latestSample?.eColiCfuPer100ml !== undefined
+                        ? `; E. coli ${daera.latestSample.eColiCfuPer100ml}, intestinal enterococci ${daera.latestSample.intestinalEnterococciCfuPer100ml ?? "?"}`
+                        : ""}
+                      )
+                    </span>
+                    {daera.blueGreenAlgaePresent && (
+                      <span className="mt-1 block font-bold text-[var(--mb-accent)]">
+                        Blue-green algae reported on latest DAERA sample.
+                      </span>
+                    )}
+                    {daera.isStale && (
+                      <span className="mb-caption mt-1 block">
+                        Latest sample is{" "}
+                        {daera.sampleAgeDays !== null
+                          ? `${daera.sampleAgeDays} days ago`
+                          : "not recent"}{" "}
+                        (outside active weekly monitoring). Do not treat as a current reading.
+                      </span>
+                    )}
+                    {daera.profileUrl && (
+                      <a
+                        href={daera.profileUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mb-text-link mt-1 inline-flex min-h-[44px] items-center text-sm"
+                      >
+                        View DAERA bathing water profile (PDF)
+                      </a>
+                    )}
+                  </div>
+                ) : (
+                  "Unknown (DAERA feed unavailable; weekly manual update in season, 1 June to 15 September)"
+                )
+              ) : loading && !epa ? (
+                "Loading..."
+              ) : epa?.latestMeasurement ? (
+                `${epa.latestMeasurement.status} (sample ${epa.latestMeasurement.resultDate}; annual: ${epa.annualClassification ?? "Not classified"})`
+              ) : beach.epaAnnualClassification ? (
+                `${beach.epaAnnualClassification} (${beach.epaClassificationYear ?? "latest annual"}; no sample in recent pages)`
+              ) : (
+                "Unknown"
+              )}
             </dd>
           </div>
           {beach.authority === "EPA" && (
@@ -357,7 +496,7 @@ export function SwimBeachDetailClient({ beach }: SwimBeachDetailClientProps) {
                     : entry.status === "not_applicable"
                       ? "Not applicable"
                       : entry.status === "pending"
-                        ? "Pending (SWIM-DATA-02)"
+                        ? "Waiting on API key"
                         : "Unavailable"}
                 </span>{" "}
                 <span>from {entry.sourceName}</span>

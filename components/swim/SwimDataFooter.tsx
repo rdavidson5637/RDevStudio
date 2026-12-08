@@ -17,7 +17,8 @@ export function SwimDataFooter() {
         </h2>
         <p className="mb-prose mt-3 text-[var(--mb-muted)]">
           Every beach in this directory comes from official Ireland and Northern Ireland designated
-          bathing water lists. Weather and sea figures come from free public APIs.
+          bathing water lists. Weather, sea, tide and water quality figures come from free public
+          APIs.
         </p>
 
         <dl className="mt-6 divide-y divide-[var(--mb-line)] border-y border-[var(--mb-line)]">
