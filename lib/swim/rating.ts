@@ -417,8 +417,8 @@ export function maxHourlyRain(
 
 /**
  * Rainfall coverage for the look-back window. `complete` is true only when every
- * hour in the window has a precipitation reading, so a single calm hour cannot
- * clear the factor as fine.
+ * distinct hour in the window has a precipitation reading. Duplicate records for
+ * the same hour cannot conceal a missing hour.
  */
 export function rainHistoryCoverage(
   forecast: ForecastConditions,
@@ -428,19 +428,31 @@ export function rainHistoryCoverage(
   if (Number.isNaN(refMs)) return { maxMm: null, hourCount: 0, complete: false };
   const startMs = refMs - windowHours * HOUR_MS;
   let maxMm: number | null = null;
-  let hourCount = 0;
+  const hours = new Set<number>();
   for (const pt of forecast.hourly) {
     if (pt.timestampMs <= startMs || pt.timestampMs > refMs) continue;
     if (!isNum(pt.precipitationMm)) continue;
-    hourCount += 1;
+    hours.add(Math.floor(pt.timestampMs / HOUR_MS));
     maxMm = maxMm === null ? pt.precipitationMm : Math.max(maxMm, pt.precipitationMm);
   }
-  return { maxMm, hourCount, complete: hourCount >= windowHours };
+  // Required hours are the open-closed window (startMs, refMs] on hour boundaries.
+  const firstHour = Math.floor(startMs / HOUR_MS) + 1;
+  const lastHour = Math.floor(refMs / HOUR_MS);
+  let complete = lastHour >= firstHour;
+  for (let h = firstHour; h <= lastHour; h++) {
+    if (!hours.has(h)) {
+      complete = false;
+      break;
+    }
+  }
+  return { maxMm, hourCount: hours.size, complete };
 }
 
 /**
  * Distinct hours in `[dataAsOf, dataAsOf + thunderWindow]` that have a weather
- * code. The window is only complete when every hour is coded.
+ * code. The window is only complete when every hour from the start hour through
+ * the end hour is coded with no gaps (so 12:00, 13:00 and 15:00 cannot clear a
+ * missing 14:00).
  */
 export function next3HoursCoverage(
   forecast: ForecastConditions,
@@ -458,7 +470,16 @@ export function next3HoursCoverage(
     if (!isNum(pt.weatherCode)) continue;
     hours.add(Math.floor(pt.timestampMs / HOUR_MS));
   }
-  return { codedHours: hours.size, complete: hours.size >= windowHours };
+  const startHour = Math.floor(refMs / HOUR_MS);
+  const endHour = Math.floor(endMs / HOUR_MS);
+  let complete = endHour >= startHour;
+  for (let h = startHour; h <= endHour; h++) {
+    if (!hours.has(h)) {
+      complete = false;
+      break;
+    }
+  }
+  return { codedHours: hours.size, complete };
 }
 
 export function weatherInputFromForecast(forecast: ForecastConditions | null): SwimWeatherInput | null {
@@ -510,11 +531,31 @@ export function waterQualityInputFromDaera(
   daera: DaeraBeachSnapshot | null,
 ): SwimWaterQualityInput | null {
   if (!daera) return null;
-  const noBathing = daera.indicator?.trim().toLowerCase() === "nobathing";
+  const sampleIndicator = daera.latestSample?.indicator?.trim() || null;
+  const siteIndicator = daera.indicator?.trim() || null;
+  const overrideNoBathing =
+    Boolean(daera.overrideActive) && siteIndicator?.toLowerCase() === "nobathing";
+  const sampleNoBathing = sampleIndicator?.toLowerCase() === "nobathing";
+  const siteNoBathing = !daera.overrideActive && siteIndicator?.toLowerCase() === "nobathing";
+  const noBathing = overrideNoBathing || sampleNoBathing || siteNoBathing;
+
+  // Rating uses the latest sample's indicator. An override can add a NoBathing
+  // restriction but must never improve a Poor (or worse) sample to Good.
+  let latestResult = sampleIndicator;
+  if (!latestResult && !noBathing) {
+    latestResult = siteIndicator;
+  }
+  if (latestResult?.toLowerCase() === "nobathing") {
+    latestResult = null;
+  }
+  if (isPoor(sampleIndicator) && latestResult && !isPoor(latestResult)) {
+    latestResult = sampleIndicator;
+  }
+
   return {
     activeAlerts: [],
     restriction: noBathing ? "DAERA advises no bathing" : null,
-    latestResult: noBathing ? null : daera.indicator,
+    latestResult: noBathing && !isPoor(latestResult) ? null : latestResult,
     annualClassification: null,
     // Prefer the paired sample timestamp from buildDaeraBeachSnapshot so the
     // rating never uses a site-level indicator with an unrelated sample date.

@@ -533,7 +533,8 @@ export function SwimBeachDetailClient({ beach }: SwimBeachDetailClientProps) {
                   <div>
                     <span>
                       {daera.indicatorLabel} (sample {formatDateOnly(daera.dataAsOf.sample)}
-                      {daera.latestSample &&
+                      {!daera.overrideActive &&
+                      daera.latestSample &&
                       daera.latestSample.sampledAtIso === daera.dataAsOf.sample &&
                       daera.latestSample.eColiCfuPer100ml !== null &&
                       daera.latestSample.eColiCfuPer100ml !== undefined
@@ -541,6 +542,13 @@ export function SwimBeachDetailClient({ beach }: SwimBeachDetailClientProps) {
                         : ""}
                       )
                     </span>
+                    {daera.overrideActive && (
+                      <span className="mb-caption mt-1 block">
+                        Status set by a DAERA override, last edited{" "}
+                        {formatDateOnly(daera.dataAsOf.overrideEditedAt)}. The edit date is not a
+                        sample date.
+                      </span>
+                    )}
                     {daera.blueGreenAlgaePresent && (
                       <span className="mt-1 block font-bold text-[var(--mb-accent)]">
                         Blue-green algae reported on latest DAERA sample.

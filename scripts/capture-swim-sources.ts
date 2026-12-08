@@ -2,38 +2,42 @@
  * Captures every input that scripts/generate-swim-seed.ts needs and writes it into
  * data/swim/sources/, so the seed can be rebuilt from the repo alone.
  *
- * - EPA Bathing Water API Locations: full raw response, committed as-is.
- * - OpenDataNI DAERA Bathing Water Areas: the committed raw response in
- *   lib/swim/__fixtures__/opendatani-bathing-water-areas.json is used as-is.
- * - Tailte Eireann and OSNI land, county and lake layers, DAERA lakes and the Tailte
- *   Eireann 250k coast: the full raw responses are 1 MB to 11 MB each, so the script
- *   records their URL, retrieval time, feature count and SHA-256 in manifest.json and
- *   commits each layer clipped to a window around every beach. The bearing scan never
- *   probes outside those windows, so the clipped layers give the same bearings.
+ * - Every real HTTP response is saved in data/swim/sources/raw/, byte for byte. GIS
+ *   layers and EPA Locations are gzip-compressed (fixed header, so the same bytes give
+ *   the same file); the DAERA Bathing Water Areas layer is saved uncompressed.
+ *   manifest.json records each URL, retrieval time, size and SHA-256 of the raw bytes.
+ * - data/swim/sources/geometry/ holds layers derived from those raw responses by
+ *   lib/swim/seed-sources.ts: clipped to a window around every beach and simplified.
+ *   The bearing scan never probes outside those windows. The seed tests rebuild every
+ *   derived layer from the raw responses and compare.
  * - Open-Meteo Marine coverage audit for all 187 sites, keyed by seed beach id.
  *
  * Not run in tests or during `next build`. Run manually with:
  *   npx tsx scripts/capture-swim-sources.ts            (all sources)
  *   npx tsx scripts/capture-swim-sources.ts --geometry (EPA + geometry only)
  *   npx tsx scripts/capture-swim-sources.ts --marine   (marine audit only)
- * Raw downloads are cached in SWIM_RAW_DIR (default /tmp/swim-raw), outside the repo.
+ * Downloads are also cached in SWIM_RAW_DIR (default /tmp/swim-raw) so a rerun does not
+ * fetch again; delete that folder to force a fresh capture.
  */
 
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import { irishGridToWgs84 } from "../lib/swim/coordinates";
+import zlib from "node:zlib";
+import type { GeoJsonFeatureCollection } from "../lib/swim/seed-geometry";
 import {
-  clipPolygonsToWindows,
-  mergeWindows,
-  windowAround,
-  type ClipWindow,
-  type GeoJsonFeatureCollection,
-} from "../lib/swim/seed-geometry";
+  SINGLE_REQUEST_LAYERS,
+  WATER_LAYER_TOLERANCE_DEG,
+  beachWindows,
+  deriveLayer,
+  deriveWaterLayer,
+  loadSiteRefs,
+} from "../lib/swim/seed-sources";
 
 const ROOT = process.cwd();
 const OUT_DIR = path.join(ROOT, "data/swim/sources");
 const GEOM_DIR = path.join(OUT_DIR, "geometry");
+const REPO_RAW_DIR = path.join(OUT_DIR, "raw");
 const RAW_DIR = process.env.SWIM_RAW_DIR || "/tmp/swim-raw";
 const ODNI_FIXTURE = path.join(ROOT, "lib/swim/__fixtures__/opendatani-bathing-water-areas.json");
 
@@ -41,6 +45,8 @@ const ARCGIS_QUERY = "query?where=1%3D1&outFields=*&outSR=4326&geometryPrecision
 const TE = "https://services-eu1.arcgis.com/FH5XCsx8rYXqnjF5/arcgis/rest/services";
 const OSNI =
   "https://utility.arcgis.com/usrsvcs/servers/07a85d2e8e1c472580e8817efcf4ddce/rest/services/Boundaries/OSNIAdministrativeBoundaries/MapServer";
+const DAERA_BATHING_AREAS_URL =
+  "https://services-eu1.arcgis.com/kswen6BYexuc1SUk/arcgis/rest/services/BathingWatersDirectiveProtectedAreas/FeatureServer/0/query?where=1%3D1&outFields=*&f=geojson";
 const DAERA_LAKES =
   "https://services-eu1.arcgis.com/kswen6BYexuc1SUk/arcgis/rest/services/Lakes_of_Northern_Ireland/FeatureServer/0";
 
@@ -50,8 +56,6 @@ interface LayerSpec {
   publisher: string;
   licence: string;
   url: string;
-  keepProps: string[];
-  kind: "polygon" | "line";
 }
 
 const LAYERS: LayerSpec[] = [
@@ -61,8 +65,6 @@ const LAYERS: LayerSpec[] = [
     publisher: "Tailte Eireann",
     licence: "CC BY 4.0",
     url: `${TE}/Counties___OSi_National_Statutory_Boundaries___Generalised_20m/FeatureServer/0/${ARCGIS_QUERY}`,
-    keepProps: [],
-    kind: "polygon",
   },
   {
     key: "ni-outline",
@@ -70,8 +72,6 @@ const LAYERS: LayerSpec[] = [
     publisher: "Ordnance Survey of Northern Ireland (OSNI)",
     licence: "UK Open Government Licence v3.0",
     url: `${OSNI}/1/${ARCGIS_QUERY}`,
-    keepProps: [],
-    kind: "polygon",
   },
   {
     key: "ni-counties",
@@ -79,8 +79,6 @@ const LAYERS: LayerSpec[] = [
     publisher: "Ordnance Survey of Northern Ireland (OSNI)",
     licence: "UK Open Government Licence v3.0",
     url: `${OSNI}/2/${ARCGIS_QUERY}`,
-    keepProps: ["CountyName"],
-    kind: "polygon",
   },
   {
     key: "ie-lakes-250k",
@@ -88,8 +86,6 @@ const LAYERS: LayerSpec[] = [
     publisher: "Tailte Eireann",
     licence: "CC BY 4.0",
     url: `${TE}/Lakes___Reservoirs___OSi_National_250k_Map_Of_Ireland/FeatureServer/0/${ARCGIS_QUERY}`,
-    keepProps: [],
-    kind: "polygon",
   },
   {
     key: "ni-lakes",
@@ -97,8 +93,6 @@ const LAYERS: LayerSpec[] = [
     publisher: "DAERA",
     licence: "UK Open Government Licence v3.0",
     url: `${DAERA_LAKES}/${ARCGIS_QUERY}`,
-    keepProps: ["name"],
-    kind: "polygon",
   },
 ];
 
@@ -106,6 +100,19 @@ const EPA_LOCATIONS_URL = "https://data.epa.ie/bw/api/v1/Locations?per_page=1000
 
 function sha256(buf: Buffer): string {
   return crypto.createHash("sha256").update(buf).digest("hex");
+}
+
+/** Saves a raw response in the repo, unchanged. Returns provenance for manifest.json. */
+function saveRaw(buf: Buffer, relName: string, gzip: boolean) {
+  const file = path.join(REPO_RAW_DIR, gzip ? `${relName}.gz` : relName);
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, gzip ? zlib.gzipSync(buf, { level: 9 }) : buf);
+  return {
+    file: path.relative(ROOT, file),
+    encoding: gzip ? "gzip" : "none",
+    sha256: sha256(buf),
+    bytes: buf.length,
+  };
 }
 
 async function download(url: string, cacheName: string): Promise<{ buf: Buffer; retrievedAt: string }> {
@@ -125,58 +132,6 @@ async function download(url: string, cacheName: string): Promise<{ buf: Buffer; 
   return { buf, retrievedAt };
 }
 
-interface SiteRef {
-  id: string;
-  lat: number;
-  lon: number;
-  waterType: "coastal" | "transitional" | "lake";
-}
-
-function loadSites(epaList: Array<Record<string, unknown>>): SiteRef[] {
-  const sites: SiteRef[] = [];
-  for (const b of epaList) {
-    if (b.beach_type !== "Identified Beach") continue;
-    const id = String(b.beach_id);
-    const { lat, lon } = irishGridToWgs84(Number(b.easting), Number(b.northing));
-    const waterType = /^IE[A-Z]{2}BWL/.test(id)
-      ? "lake"
-      : /^IE[A-Z]{2}BWT/.test(id)
-        ? "transitional"
-        : "coastal";
-    sites.push({ id, lat, lon, waterType });
-  }
-  const odni = JSON.parse(fs.readFileSync(ODNI_FIXTURE, "utf8")) as {
-    features: Array<{ properties: { Name: string; centroidX: number; centroidY: number } }>;
-  };
-  for (const f of odni.features) {
-    const p = f.properties;
-    sites.push({
-      id: `daera-${slugify(titleCaseNiName(p.Name))}`,
-      lat: Number(p.centroidY.toFixed(6)),
-      lon: Number(p.centroidX.toFixed(6)),
-      waterType: p.Name.toLowerCase().includes("rea") ? "lake" : "coastal",
-    });
-  }
-  return sites;
-}
-
-export function titleCaseNiName(raw: string): string {
-  return raw
-    .trim()
-    .toLowerCase()
-    .replace(/(^|[\s-])([a-z])/g, (_, sep: string, ch: string) => `${sep}${ch.toUpperCase()}`);
-}
-
-export function slugify(value: string): string {
-  return value
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
-    .toLowerCase()
-    .replace(/['’]/g, "")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
-}
-
 function writeJson(file: string, data: unknown, pretty = false) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, `${pretty ? JSON.stringify(data, null, 2) : JSON.stringify(data)}\n`);
@@ -186,10 +141,14 @@ async function captureGeometry() {
   const epa = await download(EPA_LOCATIONS_URL, "epa-locations.json");
   writeJson(path.join(OUT_DIR, "epa-locations.json"), JSON.parse(epa.buf.toString("utf8")));
   const epaParsed = JSON.parse(epa.buf.toString("utf8")) as { list: Array<Record<string, unknown>> };
-  const sites = loadSites(epaParsed.list);
-  const windows: ClipWindow[] = mergeWindows(sites.map((s) => windowAround(s.id, s.lat, s.lon)));
-
   const odniBuf = fs.readFileSync(ODNI_FIXTURE);
+  const odniFeatures = (JSON.parse(odniBuf.toString("utf8")) as {
+    features: Array<{ properties: { Name: string; centroidX: number; centroidY: number } }>;
+  }).features;
+  const windows = beachWindows(loadSiteRefs(epaParsed.list, odniFeatures));
+  const daera = await download(DAERA_BATHING_AREAS_URL, "daera-bathing-water-areas.geojson");
+  const daeraCount = (JSON.parse(daera.buf.toString("utf8")) as { features: unknown[] }).features
+    .length;
   const manifest: Record<string, unknown> = {
     note:
       "Inputs for scripts/generate-swim-seed.ts. EPA and OpenDataNI responses are committed in full. GIS layers are committed clipped to a window of +/-0.035 deg latitude and +/-0.06 deg longitude around each beach (overlapping windows merged), after Douglas-Peucker simplification at 0.00003 deg (about 3 m); sha256 is of the full raw response as downloaded.",
@@ -202,6 +161,7 @@ async function captureGeometry() {
       sha256: sha256(epa.buf),
       file: "data/swim/sources/epa-locations.json",
       recordCount: epaParsed.list.length,
+      raw: saveRaw(epa.buf, "epa-locations.json", true),
     },
     openDataNi: {
       name: "OpenDataNI DAERA Bathing Water Areas GeoJSON",
@@ -213,7 +173,17 @@ async function captureGeometry() {
       recordCount: (JSON.parse(odniBuf.toString("utf8")) as { features: unknown[] }).features.length,
       retrievedAt: null,
       retrievedAtNote:
-        "Saved in SWIM-DATA-01 (PR #62) without a recorded retrieval time. Per-site record dates come from BEGIN_LIFE.",
+        "Saved in SWIM-DATA-01 (PR #62) without a recorded retrieval time. Used for parser tests only. The seed takes NI sites from daeraBathingWaterAreas, which the tests check holds the same 33 sites, names, codes and centroids.",
+    },
+    daeraBathingWaterAreas: {
+      name: "DAERA Bathing Water Areas (BathingWatersDirectiveProtectedAreas) layer",
+      publisher: "DAERA",
+      licence: "UK Open Government Licence v3.0",
+      url: DAERA_BATHING_AREAS_URL,
+      itemUrl: "https://www.arcgis.com/home/item.html?id=aeda40124d52464eb347aa93db64b3d8",
+      retrievedAt: daera.retrievedAt,
+      raw: saveRaw(daera.buf, "daera-bathing-water-areas.geojson", false),
+      recordCount: daeraCount,
     },
     layers: {} as Record<string, unknown>,
   };
@@ -221,8 +191,9 @@ async function captureGeometry() {
   for (const layer of LAYERS) {
     const raw = await download(layer.url, `${layer.key}.geojson`);
     const fc = JSON.parse(raw.buf.toString("utf8")) as GeoJsonFeatureCollection;
-    if (!Array.isArray(fc.features)) throw new Error(`No features in ${layer.key}`);
-    const clipped = clipPolygonsToWindows(fc, windows, layer.keepProps);
+    const spec = SINGLE_REQUEST_LAYERS.find((l) => l.key === layer.key);
+    if (!spec) throw new Error(`No derivation spec for ${layer.key}`);
+    const clipped = deriveLayer(fc, windows, spec);
     const file = path.join(GEOM_DIR, `${layer.key}.json`);
     writeJson(file, clipped);
     (manifest.layers as Record<string, unknown>)[layer.key] = {
@@ -235,6 +206,7 @@ async function captureGeometry() {
       rawFeatureCount: fc.features.length,
       file: path.relative(ROOT, file),
       clippedPieceCount: clipped.features.length,
+      raw: saveRaw(raw.buf, `${layer.key}.geojson`, true),
     };
     console.log(`${layer.key}: ${fc.features.length} raw features -> ${clipped.features.length} clipped pieces`);
   }
@@ -245,7 +217,8 @@ async function captureGeometry() {
     const key = "ie-water-hvd";
     const base = `${TE}/Water/FeatureServer/6/query`;
     const hash = crypto.createHash("sha256");
-    const byId = new Map<number, GeoJsonFeatureCollection["features"][number]>();
+    const pages: GeoJsonFeatureCollection[] = [];
+    const rawPages: Array<Record<string, unknown>> = [];
     let retrievedAt = "";
     let requestCount = 0;
     for (const w of windows) {
@@ -273,18 +246,21 @@ async function captureGeometry() {
           exceededTransferLimit?: boolean;
         };
         if (!Array.isArray(fc.features)) throw new Error(`No features in ${key} ${w.id}`);
-        for (const f of fc.features) {
-          const id = Number(f.properties?.OBJECTID);
-          if (!byId.has(id)) byId.set(id, f);
-        }
+        pages.push(fc);
+        rawPages.push({
+          window: w.id,
+          offset,
+          url: `${base}?${params.toString()}`,
+          retrievedAt: raw.retrievedAt,
+          ...saveRaw(raw.buf, `${key}/${w.id}-${offset}.geojson`, true),
+        });
         const more = fc.exceededTransferLimit || fc.properties?.exceededTransferLimit;
         if (!more) break;
       }
     }
-    const fc: GeoJsonFeatureCollection = { type: "FeatureCollection", features: [...byId.values()] };
     // Coarser simplification (0.0001 deg, about 8 m) keeps this layer small. It only
     // marks estuary and lake water, so metre-level edges do not change any bearing.
-    const clipped = clipPolygonsToWindows(fc, windows, [], 0.0001);
+    const { raw: fc, clipped } = deriveWaterLayer(pages, windows);
     const file = path.join(GEOM_DIR, `${key}.json`);
     writeJson(file, clipped);
     (manifest.layers as Record<string, unknown>)[key] = {
@@ -295,11 +271,12 @@ async function captureGeometry() {
       retrievedAt,
       sha256: hash.digest("hex"),
       sha256Note: "SHA-256 over every raw page response, in window then page order.",
-      simplifyToleranceDeg: 0.0001,
+      simplifyToleranceDeg: WATER_LAYER_TOLERANCE_DEG,
       requestCount,
       rawFeatureCount: fc.features.length,
       file: path.relative(ROOT, file),
       clippedPieceCount: clipped.features.length,
+      rawPages,
     };
     console.log(`${key}: ${fc.features.length} raw features -> ${clipped.features.length} clipped pieces`);
   }
@@ -323,7 +300,10 @@ async function captureMarineAudit() {
       list: Array<Record<string, unknown>>;
     }
   ).list;
-  const sites = loadSites(epaList);
+  const odniFeatures = (JSON.parse(fs.readFileSync(ODNI_FIXTURE, "utf8")) as {
+    features: Array<{ properties: { Name: string; centroidX: number; centroidY: number } }>;
+  }).features;
+  const sites = loadSiteRefs(epaList, odniFeatures);
   const startedAt = new Date().toISOString();
   const perBeach: Array<Record<string, unknown>> = [];
   for (const site of sites) {
