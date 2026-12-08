@@ -329,6 +329,200 @@ describe("Red rules", () => {
     expect(rateSwim(input).rating).toBe("red");
   });
 
+  it("Red: a Poor DAERA override worsens a Good or Excellent latest sample (RD-FIX3-09B)", () => {
+    const now = new Date("2026-08-12T10:00:00Z");
+    for (const sampleIndicator of ["Good", "Excellent"] as const) {
+      const daera = buildDaeraBeachSnapshot({
+        beachId: "NI-30052",
+        site: {
+          siteId: 30052,
+          name: "Portrush Whiterocks",
+          region: "North Coast",
+          siteType: "Coastal",
+          status: "Confirmed",
+          operator: "Causeway Coast and Glens Borough Council",
+          profileUrl: null,
+          indicator: "Poor",
+          sampledAtIso: "2026-08-01T10:00:00.000Z",
+          lastEditedAtIso: "2026-08-11T16:00:00.000Z",
+          overrideActive: true,
+        },
+        samples: [
+          {
+            objectId: 10,
+            siteId: 30052,
+            sampledAtIso: "2026-08-10T10:00:00.000Z",
+            indicator: sampleIndicator,
+            eColiCfuPer100ml: 20,
+            intestinalEnterococciCfuPer100ml: 10,
+            blueGreenAlgaePresent: false,
+          },
+        ],
+        fetchedAtIso: now.toISOString(),
+        now,
+      });
+      expect(daera.indicator).toBe("Poor");
+      expect(daera.indicatorSource).toBe("override");
+      const wq = waterQualityInputFromDaera(daera);
+      expect(wq?.latestResult).toBe("Poor");
+      expect(wq?.restriction).toBeNull();
+      const input = {
+        ...calmInput(),
+        now,
+        waterQuality: buildSwimRatingInput({
+          beach: portrush,
+          forecast: null,
+          marine: null,
+          epa: null,
+          daera,
+          now,
+        }).waterQuality,
+      };
+      expect(factor(input, "pollution").level).toBe("red");
+      expect(rateSwim(input).rating).toBe("red");
+    }
+  });
+
+  it("pairs result and sample date from the same record for an old Poor sample and a newer site date (RD-FIX3-09B)", () => {
+    const now = new Date("2026-08-12T10:00:00Z");
+
+    // 1. With Good override active: snapshot keeps old Poor sample AND its old date;
+    // rating flags pollution Red and waterQualityAge Amber (stale).
+    const withOverride = buildDaeraBeachSnapshot({
+      beachId: "NI-30052",
+      site: {
+        siteId: 30052,
+        name: "Portrush Whiterocks",
+        region: "North Coast",
+        siteType: "Coastal",
+        status: "Confirmed",
+        operator: "Causeway Coast and Glens Borough Council",
+        profileUrl: null,
+        indicator: "Good",
+        sampledAtIso: "2026-08-10T10:00:00.000Z",
+        lastEditedAtIso: "2026-08-11T16:00:00.000Z",
+        overrideActive: true,
+      },
+      samples: [
+        {
+          objectId: 11,
+          siteId: 30052,
+          sampledAtIso: "2026-06-25T10:00:00.000Z",
+          indicator: "Poor",
+          eColiCfuPer100ml: 600,
+          intestinalEnterococciCfuPer100ml: 250,
+          blueGreenAlgaePresent: false,
+        },
+      ],
+      fetchedAtIso: now.toISOString(),
+      now,
+    });
+    expect(withOverride.indicator).toBe("Poor");
+    expect(withOverride.dataAsOf.sample).toBe("2026-06-25T10:00:00.000Z");
+    expect(withOverride.isStale).toBe(true);
+    const wqOverride = waterQualityInputFromDaera(withOverride);
+    expect(wqOverride?.latestResult).toBe("Poor");
+    expect(wqOverride?.latestResultAt).toBe("2026-06-25T10:00:00.000Z");
+    const overrideInput = { ...calmInput(), now, waterQuality: wqOverride };
+    expect(factor(overrideInput, "pollution").level).toBe("red");
+    expect(factor(overrideInput, "waterQualityAge").level).toBe("amber");
+    expect(rateSwim(overrideInput).rating).toBe("red");
+
+    // 2. Without override when the site record is newer than the old Poor sample:
+    // both snapshot and rating use the newer site record's result and date together.
+    const siteNewerGood = buildDaeraBeachSnapshot({
+      beachId: "NI-30052",
+      site: {
+        siteId: 30052,
+        name: "Portrush Whiterocks",
+        region: "North Coast",
+        siteType: "Coastal",
+        status: "Confirmed",
+        operator: "Causeway Coast and Glens Borough Council",
+        profileUrl: null,
+        indicator: "Good",
+        sampledAtIso: "2026-08-10T10:00:00.000Z",
+        lastEditedAtIso: "2026-08-10T12:00:00.000Z",
+        overrideActive: false,
+      },
+      samples: [
+        {
+          objectId: 12,
+          siteId: 30052,
+          sampledAtIso: "2026-06-25T10:00:00.000Z",
+          indicator: "Poor",
+          eColiCfuPer100ml: 600,
+          intestinalEnterococciCfuPer100ml: 250,
+          blueGreenAlgaePresent: false,
+        },
+      ],
+      fetchedAtIso: now.toISOString(),
+      now,
+    });
+    expect(siteNewerGood.indicator).toBe("Good");
+    expect(siteNewerGood.indicatorSource).toBe("site");
+    expect(siteNewerGood.dataAsOf.sample).toBe("2026-08-10T10:00:00.000Z");
+    const wqSiteNewerGood = waterQualityInputFromDaera(siteNewerGood);
+    expect(wqSiteNewerGood?.latestResult).toBe("Good");
+    expect(wqSiteNewerGood?.latestResultAt).toBe("2026-08-10T10:00:00.000Z");
+    const siteNewerGoodInput = { ...calmInput(), now, waterQuality: wqSiteNewerGood };
+    expect(factor(siteNewerGoodInput, "pollution").level).toBe("ok");
+    expect(factor(siteNewerGoodInput, "waterQualityAge").level).toBe("ok");
+
+    // 3. Without override when the site record is newer and Poor while the old sample was Good:
+    // rating picks up the newer site Poor result and its date instead of clearing on the old sample.
+    const siteNewerPoor = buildDaeraBeachSnapshot({
+      beachId: "NI-30052",
+      site: {
+        siteId: 30052,
+        name: "Portrush Whiterocks",
+        region: "North Coast",
+        siteType: "Coastal",
+        status: "Confirmed",
+        operator: "Causeway Coast and Glens Borough Council",
+        profileUrl: null,
+        indicator: "Poor",
+        sampledAtIso: "2026-08-10T10:00:00.000Z",
+        lastEditedAtIso: "2026-08-10T12:00:00.000Z",
+        overrideActive: false,
+      },
+      samples: [
+        {
+          objectId: 13,
+          siteId: 30052,
+          sampledAtIso: "2026-06-25T10:00:00.000Z",
+          indicator: "Good",
+          eColiCfuPer100ml: 20,
+          intestinalEnterococciCfuPer100ml: 10,
+          blueGreenAlgaePresent: false,
+        },
+      ],
+      fetchedAtIso: now.toISOString(),
+      now,
+    });
+    expect(siteNewerPoor.indicator).toBe("Poor");
+    expect(siteNewerPoor.dataAsOf.sample).toBe("2026-08-10T10:00:00.000Z");
+    const wqSiteNewerPoor = waterQualityInputFromDaera(siteNewerPoor);
+    expect(wqSiteNewerPoor?.latestResult).toBe("Poor");
+    expect(wqSiteNewerPoor?.latestResultAt).toBe("2026-08-10T10:00:00.000Z");
+    const siteNewerPoorInput = { ...calmInput(), now, waterQuality: wqSiteNewerPoor };
+    expect(factor(siteNewerPoorInput, "pollution").level).toBe("red");
+    expect(factor(siteNewerPoorInput, "waterQualityAge").level).toBe("ok");
+
+    // 4. Defensive check: a hand-built override snapshot that tries to mask an old Poor sample
+    // with a newer date still keeps both the Poor indicator and the Poor sample's own date.
+    const rawMasked = waterQualityInputFromDaera({
+      ...withOverride,
+      indicator: "Good",
+      dataAsOf: {
+        ...withOverride.dataAsOf,
+        sample: "2026-08-10T10:00:00.000Z",
+      },
+    });
+    expect(rawMasked?.latestResult).toBe("Poor");
+    expect(rawMasked?.latestResultAt).toBe("2026-06-25T10:00:00.000Z");
+  });
+
   it("Red: Poor annual classification", () => {
     const input = { ...calmInput(), waterQuality: buildSwimRatingInput({
       beach: { authority: "EPA", facingBearing: 0, marineCoverage: true },
