@@ -520,6 +520,16 @@ function chooseBestNight(
   return nightBefore;
 }
 
+/** Evening date (YYYY-MM-DD) of the best night for a shower peak, from the same call used on /stars. */
+export function getShowerBestNightEveningDate(
+  shower: MeteorShowerCatalogEntry,
+  peak: MeteorShowerYearPeak,
+  lat: number,
+  lon: number,
+): string {
+  return chooseBestNight(shower, peak, lat, lon).eveningDate;
+}
+
 /**
  * Returns verified upcoming meteor showers from the IMO 2026 & 2027 calendars,
  * excluding past showers, with peak date, radiant, expected ZHR, dynamic moon

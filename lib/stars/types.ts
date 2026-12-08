@@ -516,3 +516,148 @@ export interface PlanetsTonightResult {
   allPlanets: TonightPlanet[];
   bestPlanet: BestPlanetTonightCall | null;
 }
+
+export type OmDarkSkyEventCategory = "observing" | "family" | "guided-walk" | "club";
+
+export interface OmDarkSkyEvent {
+  id: string;
+  title: string;
+  date: string;
+  timeLabel: string;
+  location: string;
+  category: OmDarkSkyEventCategory;
+  summary: string;
+  sourceUrl: string;
+}
+
+export interface OmDarkSkyEventsCatalogFile {
+  source: string;
+  sourceUrl: string;
+  verifiedAtIso: string;
+  publishedFrom: string;
+  publishedThrough: string;
+  count: number;
+  events: OmDarkSkyEvent[];
+}
+
+export interface MonthlyCloudClimatology {
+  month: number;
+  monthName: string;
+  meanNightCloudPercent: number;
+  lowCloudNightsPercent: number;
+  sampleNights: number;
+}
+
+export interface NiCloudClimatologyFile {
+  source: string;
+  sourceUrl: string;
+  apiQueryUrl: string;
+  model: string;
+  referenceSite: string;
+  latitude: number;
+  longitude: number;
+  gridLatitude: number;
+  gridLongitude: number;
+  period: string;
+  nightHoursUtc: string;
+  lowCloudThresholdPercent: number;
+  isForecast: false;
+  note: string;
+  verifiedAtIso: string;
+  months: MonthlyCloudClimatology[];
+}
+
+export type MoonKeyPhase = "new" | "first-quarter" | "full" | "last-quarter";
+
+export interface MoonPhaseDateEntry {
+  phase: MoonKeyPhase;
+  label: string;
+  date: string;
+  utcIso: string;
+}
+
+export interface CalendarMeteorPeak {
+  showerId: string;
+  iauCode: string;
+  name: string;
+  peakDate: string;
+  peakTimeLabel: string | null;
+  zhr: number;
+  zhrLabel: string;
+  isPeakDate: boolean;
+  isBestNight: boolean;
+}
+
+export interface CalendarNightForecast {
+  verdict: StargazingVerdict;
+  score: number | null;
+  avgTotalCloud: number | null;
+  cloudOverride: boolean;
+  sourceLabel: "Open-Meteo forecast";
+}
+
+export type DarkSkyNightTier = "best" | "good" | "bright-moon" | "too-light";
+
+export interface DarkSkyCalendarDay {
+  date: string;
+  dayOfMonth: number;
+  weekdayIndex: number;
+  isToday: boolean;
+  isPast: boolean;
+  darkHours: number;
+  darkStartIso: string | null;
+  darkEndIso: string | null;
+  isTooLight: boolean;
+  moonPhase: number;
+  moonPhaseName: string;
+  moonIlluminationPercent: number;
+  moonUpPercent: number;
+  moonRiseIso: string | null;
+  moonSetIso: string | null;
+  moonKeyPhase: MoonKeyPhase | null;
+  moonPoints: number;
+  darknessPoints: number;
+  astronomyScore: number;
+  tier: DarkSkyNightTier;
+  isBestDarkNight: boolean;
+  forecast: CalendarNightForecast | null;
+  meteorPeaks: CalendarMeteorPeak[];
+  omEvents: OmDarkSkyEvent[];
+}
+
+export interface DarkSkyMonthClimatology {
+  month: number;
+  monthName: string;
+  referenceSite: string;
+  period: string;
+  meanNightCloudPercent: number;
+  lowCloudNightsPercent: number;
+  lowCloudThresholdPercent: number;
+  sampleNights: number;
+  isForecast: false;
+  disclaimer: string;
+}
+
+export interface DarkSkyMonthCalendar {
+  year: number;
+  month: number;
+  monthLabel: string;
+  firstWeekdayIndex: number;
+  daysInMonth: number;
+  days: DarkSkyCalendarDay[];
+  bestDarkNights: DarkSkyCalendarDay[];
+  bestWindowLabels: string[];
+  keyMoonPhases: MoonPhaseDateEntry[];
+  meteorPeaks: Array<{ date: string; peak: CalendarMeteorPeak }>;
+  meteorCalendarVerified: boolean;
+  omEvents: OmDarkSkyEvent[];
+  omEventsScheduleStatus: "published" | "not-yet-published";
+  omEventsVerifiedAtIso: string;
+  omEventsPublishedThrough: string;
+  forecastHorizonDate: string | null;
+  forecastCoveredDaysCount: number;
+  midsummerTooLightDays: number;
+  allMonthTooLight: boolean;
+  climatology: DarkSkyMonthClimatology;
+  forecastDisclaimer: string;
+}
