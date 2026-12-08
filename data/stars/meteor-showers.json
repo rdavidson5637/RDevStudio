@@ -7,6 +7,10 @@
     "https://www.imo.net/files/meteor-shower/cal2027.pdf"
   ],
   "license": "Free to use with IMO source attribution (https://www.imo.net/about/using-imo-data/)",
+  "sourceSha256": {
+    "cal2026.pdf": "fde5388889ebda9fe13436d793da5e9935ae46b99edf20e0b19f7fe32ce1ed9f",
+    "cal2027.pdf": "9e6b9a1609fb89ebb8571756b15670b2ccf22e64ed22ae999ff604705d773eec"
+  },
   "verifiedYears": [2026, 2027],
   "verifiedAtIso": "2026-12-07T01:40:00Z",
   "count": 13,
