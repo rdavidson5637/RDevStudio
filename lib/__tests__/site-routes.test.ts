@@ -48,6 +48,16 @@ describe("site routes and sitemap", () => {
     expect(SITE_ROUTES.some((route) => route.path === "/hire")).toBe(false);
   });
 
+  it("indexes /stars and /swim in the sitemap without noindex on those pages", () => {
+    for (const path of ["/stars", "/swim"] as const) {
+      expect(SITE_ROUTES.some((route) => route.path === path), path).toBe(true);
+      const file = pageFileFor(path);
+      expect(file, path).toBeDefined();
+      const source = readFileSync(file as string, "utf8");
+      expect(/robots:\s*\{\s*index:\s*false/.test(source), path).toBe(false);
+    }
+  });
+
   it("builds every URL on www", () => {
     for (const entry of sitemap()) {
       expect(entry.url.startsWith("https://www.rdevstudio.co.uk")).toBe(true);

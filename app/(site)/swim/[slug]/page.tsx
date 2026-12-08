@@ -25,20 +25,11 @@ export async function generateMetadata({
     };
   }
 
-  const base = createPageMetadata({
+  return createPageMetadata({
     title: `${beach.name}, Co. ${beach.county} - Sea Swim`,
     description: `Designated bathing water data for ${beach.name} in Co. ${beach.county} (${beach.authority}), including coordinates, facing bearing and per-source timestamps.`,
     path: `/swim/${beach.slug}`,
   });
-
-  return {
-    ...base,
-    // Kept noindex until Ryan clears the SWIM-UI-01 thresholds gate.
-    robots: {
-      index: false,
-      follow: false,
-    },
-  };
 }
 
 export default async function SwimBeachPage({
