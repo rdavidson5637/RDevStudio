@@ -566,6 +566,78 @@ describe("Short-night fallback (dark window between two forecast hours)", () => 
     expect(result.hourly[0].cloudTotal).toBeLessThan(45);
   });
 
+  function setBracketingHours(
+    forecast: OpenMeteoForecastResponse,
+    midnightPercent: number,
+    oneAmPercent: number,
+  ) {
+    // Total cloud only, layers zero, so effective cloud equals total cloud and
+    // the test pins the reviewer's readings exactly.
+    forecast.hourly.cloud_cover[MIDNIGHT_INDEX] = midnightPercent;
+    forecast.hourly.cloud_cover[ONE_AM_INDEX] = oneAmPercent;
+    for (const key of ["cloud_cover_low", "cloud_cover_mid", "cloud_cover_high"] as const) {
+      forecast.hourly[key][MIDNIGHT_INDEX] = 0;
+      forecast.hourly[key][ONE_AM_INDEX] = 0;
+    }
+  }
+
+  function cloudAt(ms: number, midnightPercent: number, oneAmPercent: number) {
+    return midnightPercent + (oneAmPercent - midnightPercent) * ((ms - MIDNIGHT_MS) / (ONE_AM_MS - MIDNIGHT_MS));
+  }
+
+  it("makes no all-night claim when the average is above 80% but dark start is not (70% to 100%)", () => {
+    const forecast = overcastJuneForecast();
+    setBracketingHours(forecast, 70, 100);
+
+    const result = scoreShortNight(forecast);
+    const darkStartMs = result.twilight.darkStart!.getTime();
+    const darkEndMs = result.twilight.darkEnd!.getTime();
+
+    // The reviewer's case: averaged reading above 80%, value at dark start about 73%.
+    expect(result.hourly[0].cloudTotal).toBeGreaterThan(80);
+    expect(result.hourly[0].cloudEffective).toBeGreaterThan(80);
+    expect(cloudAt(darkStartMs, 70, 100)).toBeGreaterThan(72);
+    expect(cloudAt(darkStartMs, 70, 100)).toBeLessThan(74);
+    expect(cloudAt(darkEndMs, 70, 100)).toBeGreaterThan(80);
+
+    expect(result.forecastComplete).toBe(true);
+    expect(result.cloudInterpolated).toBe(true);
+    expect(result.cloudOverride).toBe(false);
+    expect(result.summary.toLowerCase()).not.toContain("cloud stays");
+    expect(result.summary).not.toContain("above 80%");
+    expect(result.summary.toLowerCase()).toContain("interpolated");
+  });
+
+  it("makes the all-night claim when both ends of the dark window are above 80%", () => {
+    const forecast = overcastJuneForecast();
+    setBracketingHours(forecast, 85, 95);
+
+    const result = scoreShortNight(forecast);
+    expect(cloudAt(result.twilight.darkStart!.getTime(), 85, 95)).toBeGreaterThan(80);
+    expect(cloudAt(result.twilight.darkEnd!.getTime(), 85, 95)).toBeGreaterThan(80);
+
+    expect(result.forecastComplete).toBe(true);
+    expect(result.cloudInterpolated).toBe(true);
+    expect(result.cloudOverride).toBe(true);
+    expect(result.verdict).toBe("No");
+    expect(result.summary).toContain("above 80%");
+    expect(result.summary.toLowerCase()).toContain("interpolated");
+  });
+
+  it("makes no all-night claim when dark start is above 80% but dark end is below", () => {
+    const forecast = overcastJuneForecast();
+    setBracketingHours(forecast, 100, 40);
+
+    const result = scoreShortNight(forecast);
+    expect(cloudAt(result.twilight.darkStart!.getTime(), 100, 40)).toBeGreaterThan(80);
+    expect(cloudAt(result.twilight.darkEnd!.getTime(), 100, 40)).toBeLessThan(80);
+
+    expect(result.forecastComplete).toBe(true);
+    expect(result.cloudInterpolated).toBe(true);
+    expect(result.cloudOverride).toBe(false);
+    expect(result.summary.toLowerCase()).not.toContain("cloud stays");
+  });
+
   it("still scores a normal full night from its own hours, without interpolation", () => {
     const forecast = makeUniformForecast("2026-01-18T00:00:00Z", 48, {
       total: 100,
