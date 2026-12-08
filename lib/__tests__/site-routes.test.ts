@@ -48,6 +48,11 @@ describe("site routes and sitemap", () => {
     expect(SITE_ROUTES.some((route) => route.path === "/hire")).toBe(false);
   });
 
+  it("keeps /swim out of the sitemap until Ryan clears the SWIM-UI-01 thresholds gate", () => {
+    const paths = SITE_ROUTES.map((route) => route.path);
+    expect(paths.some((path) => path === "/swim" || path.startsWith("/swim/"))).toBe(false);
+  });
+
   it("builds every URL on www", () => {
     for (const entry of sitemap()) {
       expect(entry.url.startsWith("https://www.rdevstudio.co.uk")).toBe(true);

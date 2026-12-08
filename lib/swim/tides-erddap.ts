@@ -10,6 +10,53 @@ import type {
 export const MARINE_INSTITUTE_ERDDAP_BASE = "https://erddap.marine.ie/erddap/tabledap";
 export const ERDDAP_EPA_TIDES_DATASET = "imiTidePredictionEpa";
 export const ERDDAP_HIGHLOW_DATASET = "IMI_TidePrediction_HighLow";
+export const IE_TIDE_MAX_CACHE_SECONDS = 3600;
+export const IE_TIDE_EXPIRY_BUFFER_SECONDS = 30;
+
+export const NO_STORE_TIDE_HEADERS = {
+  "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
+  Pragma: "no-cache",
+  "CDN-Cache-Control": "no-store",
+  "Vercel-CDN-Cache-Control": "no-store",
+} as const;
+
+/**
+ * Computes HTTP cache headers for an EPA (Marine Institute ERDDAP) tide snapshot
+ * so CDN caches expire before the earliest upcoming high or low tide and never
+ * serve a passed event as "next" (no stale-while-revalidate).
+ */
+export function buildEpaTideCacheHeaders(
+  snapshot: TideSnapshot,
+  now: Date,
+): Record<string, string> {
+  if (!snapshot.available || !snapshot.cacheable) {
+    return { ...NO_STORE_TIDE_HEADERS };
+  }
+
+  const upcomingTimesMs = [snapshot.nextHigh?.timeIso, snapshot.nextLow?.timeIso]
+    .filter((iso): iso is string => Boolean(iso))
+    .map((iso) => Date.parse(iso))
+    .filter((ms) => Number.isFinite(ms));
+
+  if (upcomingTimesMs.length === 0) {
+    return { ...NO_STORE_TIDE_HEADERS };
+  }
+
+  const earliestEventMs = Math.min(...upcomingTimesMs);
+  const secondsUntilEarliest = Math.floor((earliestEventMs - now.getTime()) / 1000);
+  const sMaxAge = Math.min(
+    IE_TIDE_MAX_CACHE_SECONDS,
+    secondsUntilEarliest - IE_TIDE_EXPIRY_BUFFER_SECONDS,
+  );
+
+  if (sMaxAge <= 0) {
+    return { ...NO_STORE_TIDE_HEADERS };
+  }
+
+  return {
+    "Cache-Control": `public, max-age=0, s-maxage=${sMaxAge}, must-revalidate`,
+  };
+}
 
 export function buildErddapEpaTidesUrl(
   stationId: string,

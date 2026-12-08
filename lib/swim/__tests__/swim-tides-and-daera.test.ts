@@ -2,8 +2,6 @@ import fs from "node:fs";
 import path from "node:path";
 import { NextRequest } from "next/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import admiraltyStationsFixture from "../__fixtures__/admiralty-stations.schema.json";
-import admiraltyTidalEventsFixture from "../__fixtures__/admiralty-tidal-events.schema.json";
 import daeraMonitoringPointsFixture from "../__fixtures__/daera-monitoring-points.json";
 import daeraSampleResultsFixture from "../__fixtures__/daera-sample-results.json";
 import erddapEpaTidesFixture from "../__fixtures__/erddap-epa-tides-dollymount.json";
@@ -13,6 +11,7 @@ import {
   DAERA_ARCGIS_BASE,
   DAERA_STALE_SAMPLE_DAYS,
   buildDaeraBeachSnapshot,
+  formatDaeraStaleAgeText,
   isInNiBathingSeason,
   parseDaeraMonitoringPointsResponse,
   parseDaeraSampleResultsResponse,
@@ -25,6 +24,9 @@ import {
   parseAdmiraltyTidalEvents,
 } from "../tides-admiralty";
 import {
+  IE_TIDE_EXPIRY_BUFFER_SECONDS,
+  IE_TIDE_MAX_CACHE_SECONDS,
+  buildEpaTideCacheHeaders,
   buildErddapEpaTidesUrl,
   buildErddapHighLowTidesUrl,
   extractTurningPointsFromSeries,
@@ -37,11 +39,59 @@ import type {
   AdmiraltyTidalEventRaw,
   DaeraArcGisQueryResponse,
   DaeraMonitoringPointRaw,
+  DaeraSampleResult,
   DaeraSampleResultRaw,
+  DaeraSiteSummary,
   ErddapTableResponse,
 } from "../types";
 import { GET as getSwimTidesRoute } from "@/app/api/swim-tides/route";
 import { GET as getDaeraRoute } from "@/app/api/swim/daera/route";
+
+/**
+ * Inline unit-test mocks for ADMIRALTY UK Tidal API parser and no-cache proof.
+ * These are NOT saved real API fixtures: live ADMIRALTY capture is blocked in
+ * this environment because ADMIRALTY_API_KEY is not configured (HTTP 401
+ * without a subscription key).
+ */
+const MOCK_ADMIRALTY_STATIONS: AdmiraltyStationsGeoJson = {
+  type: "FeatureCollection",
+  features: [
+    {
+      type: "Feature",
+      geometry: { type: "Point", coordinates: [-6.6567, 55.205] },
+      properties: { Id: "0634", Name: "Portrush", Country: "Northern Ireland" },
+    },
+    {
+      type: "Feature",
+      geometry: { type: "Point", coordinates: [-5.9167, 54.6] },
+      properties: { Id: "0622", Name: "Belfast", Country: "Northern Ireland" },
+    },
+  ],
+};
+
+const MOCK_ADMIRALTY_TIDAL_EVENTS: readonly AdmiraltyTidalEventRaw[] = [
+  {
+    EventType: "HighWater",
+    DateTime: "2026-12-07T06:54:00",
+    IsApproximateTime: false,
+    Height: 2.12,
+    IsApproximateHeight: false,
+  },
+  {
+    EventType: "LowWater",
+    DateTime: "2026-12-07T13:18:00",
+    IsApproximateTime: false,
+    Height: 0.56,
+    IsApproximateHeight: false,
+  },
+  {
+    EventType: "HighWater",
+    DateTime: "2026-12-07T19:27:00",
+    IsApproximateTime: false,
+    Height: 1.98,
+    IsApproximateHeight: false,
+  },
+];
 
 const ORIGINAL_ADMIRALTY_KEY = process.env.ADMIRALTY_API_KEY;
 
@@ -176,7 +226,7 @@ describe("ADMIRALTY UK Tidal API - Discovery (NI beaches) and strict no-cache pr
   it("finds nearest ADMIRALTY station and parses next high and low tide for Portrush Whiterocks", () => {
     const portrush = getBeachBySlug("portrush-whiterocks")!;
     const nearest = findNearestAdmiraltyStation(
-      admiraltyStationsFixture as AdmiraltyStationsGeoJson,
+      MOCK_ADMIRALTY_STATIONS,
       portrush.lat,
       portrush.lon,
     );
@@ -185,16 +235,13 @@ describe("ADMIRALTY UK Tidal API - Discovery (NI beaches) and strict no-cache pr
     expect(nearest?.name).toBe("Portrush");
     expect(nearest!.distanceKm).toBeLessThan(5);
 
-    const snapshot = parseAdmiraltyTidalEvents(
-      admiraltyTidalEventsFixture as AdmiraltyTidalEventRaw[],
-      {
-        beachId: portrush.id,
-        stationId: nearest!.id,
-        stationName: nearest!.name,
-        stationDistanceKm: nearest!.distanceKm,
-        now: new Date("2026-12-07T08:00:00Z"),
-      },
-    );
+    const snapshot = parseAdmiraltyTidalEvents(MOCK_ADMIRALTY_TIDAL_EVENTS, {
+      beachId: portrush.id,
+      stationId: nearest!.id,
+      stationName: nearest!.name,
+      stationDistanceKm: nearest!.distanceKm,
+      now: new Date("2026-12-07T08:00:00Z"),
+    });
 
     expect(snapshot.available).toBe(true);
     expect(snapshot.status).toBe("ok");
@@ -248,7 +295,7 @@ describe("ADMIRALTY UK Tidal API - Discovery (NI beaches) and strict no-cache pr
       seenFetchCalls.push({ url, init });
 
       if (url === `${ADMIRALTY_API_BASE}/Stations`) {
-        return new Response(JSON.stringify(admiraltyStationsFixture), {
+        return new Response(JSON.stringify(MOCK_ADMIRALTY_STATIONS), {
           status: 200,
           headers: { "Content-Type": "application/json" },
         });
@@ -257,7 +304,7 @@ describe("ADMIRALTY UK Tidal API - Discovery (NI beaches) and strict no-cache pr
       if (url.includes("/Stations/0634/TidalEvents")) {
         tidalEventsCallCount += 1;
         // Return distinct heights on call 1 vs call 2 to prove zero in-memory caching.
-        const mutated = (admiraltyTidalEventsFixture as AdmiraltyTidalEventRaw[]).map((evt) => ({
+        const mutated = MOCK_ADMIRALTY_TIDAL_EVENTS.map((evt) => ({
           ...evt,
           Height:
             typeof evt.Height === "number"
@@ -363,17 +410,22 @@ describe("ADMIRALTY UK Tidal API - Discovery (NI beaches) and strict no-cache pr
     // 3. .env.example lists ADMIRALTY_API_KEY with no value.
     const envExample = fs.readFileSync(path.join(repoRoot, ".env.example"), "utf8");
     expect(envExample).toMatch(/^ADMIRALTY_API_KEY=\s*$/m);
+
+    // 4. __fixtures__ contains only saved real API responses (no constructed .schema.json files).
+    const fixtureFiles = fs.readdirSync(path.join(repoRoot, "lib/swim/__fixtures__"));
+    expect(fixtureFiles.filter((f) => f.includes("schema"))).toEqual([]);
   });
 
   it("handles EPA beaches and inland lakes cleanly through /api/swim-tides", async () => {
     const dollymount = getBeachBySlug("dollymount-strand")!;
     const reasWood = getBeachBySlug("reas-wood")!;
 
-    vi.spyOn(globalThis, "fetch").mockResolvedValue(
-      new Response(JSON.stringify(erddapEpaTidesFixture), {
-        status: 200,
-        headers: { "Content-Type": "application/json" },
-      }),
+    vi.spyOn(globalThis, "fetch").mockImplementation(
+      async () =>
+        new Response(JSON.stringify(erddapEpaTidesFixture), {
+          status: 200,
+          headers: { "Content-Type": "application/json" },
+        }),
     );
 
     const epaReq = new NextRequest(
@@ -386,6 +438,38 @@ describe("ADMIRALTY UK Tidal API - Discovery (NI beaches) and strict no-cache pr
     expect(epaBody.available).toBe(true);
     expect(epaBody.nextHigh.timeIso).toBe("2026-12-07T10:10:00.000Z");
     expect(epaBody.nextLow.timeIso).toBe("2026-12-07T15:50:00.000Z");
+    expect(epaRes.headers.get("cache-control")).not.toContain("stale-while-revalidate");
+    expect(epaRes.headers.get("cache-control")).toContain(
+      `s-maxage=${IE_TIDE_MAX_CACHE_SECONDS}`,
+    );
+
+    // 10 minutes before the 10:10 high tide: cache TTL must expire before 10:10 so a passed event is never served as "next".
+    const nearTideReq = new NextRequest(
+      `http://localhost:3000/api/swim-tides?beachId=${encodeURIComponent(dollymount.id)}&at=2026-12-07T10:00:00Z`,
+    );
+    const nearTideRes = await getSwimTidesRoute(nearTideReq);
+    expect(nearTideRes.status).toBe(200);
+    expect(nearTideRes.headers.get("cache-control")).toBe(
+      `public, max-age=0, s-maxage=${600 - IE_TIDE_EXPIRY_BUFFER_SECONDS}, must-revalidate`,
+    );
+    expect(nearTideRes.headers.get("cache-control")).not.toContain("stale-while-revalidate");
+
+    // 20 seconds before the 10:10 high tide: inside the expiry buffer, so response must be no-store.
+    const imminentTideReq = new NextRequest(
+      `http://localhost:3000/api/swim-tides?beachId=${encodeURIComponent(dollymount.id)}&at=2026-12-07T10:09:40Z`,
+    );
+    const imminentTideRes = await getSwimTidesRoute(imminentTideReq);
+    expect(imminentTideRes.status).toBe(200);
+    expect(imminentTideRes.headers.get("cache-control")).toContain("no-store");
+    expect(imminentTideRes.headers.get("cdn-cache-control")).toBe("no-store");
+    expect(imminentTideRes.headers.get("vercel-cdn-cache-control")).toBe("no-store");
+
+    // Direct helper check: unavailable or non-cacheable snapshot always returns no-store.
+    const uncacheableHeaders = buildEpaTideCacheHeaders(
+      { ...epaBody, cacheable: false },
+      new Date("2026-12-07T08:00:00Z"),
+    );
+    expect(uncacheableHeaders["Cache-Control"]).toContain("no-store");
 
     const lakeReq = new NextRequest(
       `http://localhost:3000/api/swim-tides?beachId=${encodeURIComponent(reasWood.id)}`,
@@ -428,9 +512,9 @@ describe("DAERA Northern Ireland water quality feed and stale/fallback handling"
     }
 
     const meta = getSeedMetadata();
-    expect(meta.sources.daeraWaterQuality.matchedNiSitesCount).toBe(33);
-    expect(meta.sources.daeraWaterQuality.fallbackPolicy).toMatch(/weekly/i);
-    expect(meta.sources.daeraWaterQuality.fallbackPolicy).toMatch(/1 June to 15 September/i);
+    expect(meta.sources.daeraWaterQuality?.matchedNiSitesCount).toBe(33);
+    expect(meta.sources.daeraWaterQuality?.fallbackPolicy).toMatch(/weekly/i);
+    expect(meta.sources.daeraWaterQuality?.fallbackPolicy).toMatch(/1 June to 15 September/i);
   });
 
   it("parses real DAERA monitoring points and sample results for Portrush Whiterocks and Rea's Wood", () => {
@@ -567,14 +651,175 @@ describe("DAERA Northern Ireland water quality feed and stale/fallback handling"
     expect(body.indicator).toBe("Excellent");
     expect(body.latestSample.eColiCfuPer100ml).toBe(10);
   });
+
+  it("enforces the exact 14-day staleness limit without flooring away fractional days", () => {
+    const sampleIso = "2026-08-01T10:00:00.000Z";
+    const site: DaeraSiteSummary = {
+      siteId: 30052,
+      name: "Portrush Whiterocks",
+      region: "North Coast",
+      siteType: "Coastal",
+      status: "Confirmed",
+      operator: "Causeway Coast and Glens Borough Council",
+      profileUrl: null,
+      indicator: "Excellent",
+      sampledAtIso: sampleIso,
+      lastEditedAtIso: sampleIso,
+      overrideActive: false,
+    };
+    const samples: DaeraSampleResult[] = [
+      {
+        objectId: 1,
+        siteId: 30052,
+        sampledAtIso: sampleIso,
+        indicator: "Excellent",
+        eColiCfuPer100ml: 10,
+        intestinalEnterococciCfuPer100ml: 10,
+        blueGreenAlgaePresent: false,
+      },
+    ];
+
+    // Exactly 14 days (14d 00h 00m 00s) is still within the 14-day window.
+    const atExactLimit = buildDaeraBeachSnapshot({
+      beachId: "NI-30052",
+      site,
+      samples,
+      fetchedAtIso: "2026-08-15T10:00:00.000Z",
+      now: new Date("2026-08-15T10:00:00.000Z"),
+    });
+    expect(atExactLimit.isStale).toBe(false);
+    expect(atExactLimit.sampleAgeDays).toBe(14);
+
+    // 14 days + 1 second MUST be flagged stale (never delayed until day 15).
+    const oneSecondOver = buildDaeraBeachSnapshot({
+      beachId: "NI-30052",
+      site,
+      samples,
+      fetchedAtIso: "2026-08-15T10:00:01.000Z",
+      now: new Date("2026-08-15T10:00:01.000Z"),
+    });
+    expect(oneSecondOver.isStale).toBe(true);
+    expect(oneSecondOver.sampleAgeDays).toBe(14);
+    expect(formatDaeraStaleAgeText(oneSecondOver.sampleAgeDays)).toBe("over 14 days ago");
+
+    // 14 days + 12 hours MUST be flagged stale.
+    const twelveHoursOver = buildDaeraBeachSnapshot({
+      beachId: "NI-30052",
+      site,
+      samples,
+      fetchedAtIso: "2026-08-15T22:00:00.000Z",
+      now: new Date("2026-08-15T22:00:00.000Z"),
+    });
+    expect(twelveHoursOver.isStale).toBe(true);
+    expect(twelveHoursOver.sampleAgeDays).toBe(14);
+  });
+
+  it("never pairs a site indicator with a different sample timestamp", () => {
+    const baseSite: DaeraSiteSummary = {
+      siteId: 30052,
+      name: "Portrush Whiterocks",
+      region: "North Coast",
+      siteType: "Coastal",
+      status: "Confirmed",
+      operator: "Causeway Coast and Glens Borough Council",
+      profileUrl: null,
+      indicator: "Poor",
+      sampledAtIso: "2026-07-01T10:00:00.000Z",
+      lastEditedAtIso: "2026-07-01T10:00:00.000Z",
+      overrideActive: false,
+    };
+    const newerSample: DaeraSampleResult = {
+      objectId: 2,
+      siteId: 30052,
+      sampledAtIso: "2026-08-10T10:00:00.000Z",
+      indicator: "Excellent",
+      eColiCfuPer100ml: 10,
+      intestinalEnterococciCfuPer100ml: 10,
+      blueGreenAlgaePresent: false,
+    };
+
+    // 1. Sample is newer than site: uses sample indicator AND sample timestamp together.
+    const sampleNewer = buildDaeraBeachSnapshot({
+      beachId: "NI-30052",
+      site: baseSite,
+      samples: [newerSample],
+      fetchedAtIso: "2026-08-12T10:00:00.000Z",
+      now: new Date("2026-08-12T10:00:00.000Z"),
+    });
+    expect(sampleNewer.indicator).toBe("Excellent");
+    expect(sampleNewer.dataAsOf.sample).toBe("2026-08-10T10:00:00.000Z");
+    expect(sampleNewer.isStale).toBe(false);
+
+    // 2. Site is newer than sample: uses site indicator AND site timestamp together.
+    const siteNewer = buildDaeraBeachSnapshot({
+      beachId: "NI-30052",
+      site: {
+        ...baseSite,
+        indicator: "Good",
+        sampledAtIso: "2026-08-11T10:00:00.000Z",
+      },
+      samples: [
+        {
+          ...newerSample,
+          indicator: "Excellent",
+          sampledAtIso: "2026-07-20T10:00:00.000Z",
+        },
+      ],
+      fetchedAtIso: "2026-08-12T10:00:00.000Z",
+      now: new Date("2026-08-12T10:00:00.000Z"),
+    });
+    expect(siteNewer.indicator).toBe("Good");
+    expect(siteNewer.dataAsOf.sample).toBe("2026-08-11T10:00:00.000Z");
+    expect(siteNewer.isStale).toBe(false);
+
+    // 3. Site has WQI_Override active: pairs override indicator with site edit date, not sample date.
+    const siteOverride = buildDaeraBeachSnapshot({
+      beachId: "NI-30052",
+      site: {
+        ...baseSite,
+        indicator: "NoBathing",
+        sampledAtIso: "2026-08-01T10:00:00.000Z",
+        lastEditedAtIso: "2026-08-11T16:00:00.000Z",
+        overrideActive: true,
+      },
+      samples: [newerSample],
+      fetchedAtIso: "2026-08-12T10:00:00.000Z",
+      now: new Date("2026-08-12T10:00:00.000Z"),
+    });
+    expect(siteOverride.indicator).toBe("NoBathing");
+    expect(siteOverride.dataAsOf.sample).toBe("2026-08-11T16:00:00.000Z");
+
+    // 4. Sample has null indicator while site has an old indicator: uses site indicator + old site date (stale).
+    const sampleWithoutIndicator = buildDaeraBeachSnapshot({
+      beachId: "NI-30052",
+      site: baseSite,
+      samples: [{ ...newerSample, indicator: null }],
+      fetchedAtIso: "2026-08-12T10:00:00.000Z",
+      now: new Date("2026-08-12T10:00:00.000Z"),
+    });
+    expect(sampleWithoutIndicator.indicator).toBe("Poor");
+    expect(sampleWithoutIndicator.dataAsOf.sample).toBe("2026-07-01T10:00:00.000Z");
+    expect(sampleWithoutIndicator.isStale).toBe(true);
+  });
 });
 
 describe("Visible source credits and freshness entries for tides and DAERA", () => {
-  it("credits Marine Institute ERDDAP, ADMIRALTY UK Tidal API and DAERA feed in SWIM_DATA_SOURCES", () => {
+  it("credits Marine Institute ERDDAP, ADMIRALTY UK Tidal API, DAERA, Tailte Eireann and OSNI separately", () => {
     const ids = SWIM_DATA_SOURCES.map((s) => s.id);
+    expect(ids).not.toContain("osi-osni-coastline");
+    expect(ids).toContain("tailte-eireann");
+    expect(ids).toContain("osni");
+    expect(ids).toContain("daera-lakes");
+    // Open-Meteo elevation is not credited: FIX-03 removed that seed fallback.
+    expect(ids).not.toContain("open-meteo-elevation");
     expect(ids).toContain("marine-institute-erddap");
     expect(ids).toContain("admiralty-uk-tidal-api");
     expect(ids).toContain("daera-bathing-water-feed");
+
+    const tailte = SWIM_DATA_SOURCES.find((s) => s.id === "tailte-eireann")!;
+    const osni = SWIM_DATA_SOURCES.find((s) => s.id === "osni")!;
+    expect(tailte.url).not.toBe(osni.url);
+    expect(osni.url).toContain("spatialni.gov.uk");
 
     for (const src of SWIM_DATA_SOURCES) {
       expect(src.url).toMatch(/^https:\/\//);

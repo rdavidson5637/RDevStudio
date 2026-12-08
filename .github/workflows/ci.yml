@@ -25,6 +25,9 @@ jobs:
       - name: Lint
         run: npm run lint
 
+      - name: Design lint
+        run: npm run lint:design
+
       - name: Generate Next.js types
         run: npx next typegen
 
@@ -34,4 +37,5 @@ jobs:
       - name: Test
         run: npm test
 
-      # No next build. It needs env vars this workflow does not have.
+      - name: Build
+        run: npm run build

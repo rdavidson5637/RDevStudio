@@ -63,7 +63,8 @@ const STATIC_ROUTES: SiteRoute[] = [
   { path: "/stars", lastModified: "2026-12-04" },
 ];
 
-/** Every indexable route: the static list plus the indexed toolkit tools. */
+
+/** Every indexable route: static pages and indexed toolkit tools. */
 export const SITE_ROUTES: SiteRoute[] = [
   ...STATIC_ROUTES,
   ...getIndexedTools().map((tool) => ({

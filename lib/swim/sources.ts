@@ -1,3 +1,4 @@
+import { formatDaeraStaleAgeText } from "./daera";
 import type {
   DaeraBeachSnapshot,
   EpaBeachSnapshot,
@@ -46,12 +47,27 @@ export const SWIM_DATA_SOURCES: readonly SwimDataSourceCredit[] = [
       "Wind speed, gusts, direction, air temperature, weather code and 48-hour rainfall totals.",
   },
   {
-    id: "osi-osni-coastline",
-    name: "Tailte Eireann and OSNI Open Data Boundaries",
+    id: "tailte-eireann",
+    name: "Tailte Eireann open data",
     url: "https://data-osi.opendata.arcgis.com/",
-    licence: "CC BY 4.0 / UK Open Government Licence v3.0",
+    licence: "CC BY 4.0",
     description:
-      "Official island coastline and lake polygons used to calculate each beach facing bearing.",
+      "Counties (Generalised 20m), Lakes and Reservoirs (250k) and Water polygons used to work out which way each Ireland beach faces.",
+  },
+  {
+    id: "osni",
+    name: "OSNI open data (SpatialNI)",
+    url: "https://www.spatialni.gov.uk/",
+    licence: "UK Open Government Licence v3.0",
+    description:
+      "NI Outline and County Boundaries used to work out which way each Northern Ireland beach faces and which county it is in.",
+  },
+  {
+    id: "daera-lakes",
+    name: "DAERA Lakes of Northern Ireland",
+    url: "https://www.arcgis.com/home/item.html?id=5acc99bfd09e432a9db6d72272b96174",
+    licence: "UK Open Government Licence v3.0",
+    description: "Lake polygons used for the facing of the Lough Neagh bathing site.",
   },
   {
     id: "marine-institute-erddap",
@@ -103,6 +119,10 @@ export function buildSourceFreshnessList(params: {
           : "https://find.opendatani.gov.uk/dataset/bathing-water-areas",
       asOf: beach.seedAsOf,
       status: "ok",
+      note:
+        beach.authority === "EPA"
+          ? "Time EPA last updated this beach record."
+          : "Date of this site record in the OpenDataNI dataset.",
     },
     {
       key: "marine",
@@ -171,11 +191,11 @@ export function buildSourceFreshnessList(params: {
         label: "Water quality measurements",
         sourceName: "EPA Bathing Water API (Measurements)",
         sourceUrl: "https://www.beaches.ie/",
-        asOf: epa?.dataAsOf.measurement ?? epa?.dataAsOf.location ?? null,
-        status: epa ? "ok" : "unavailable",
+        asOf: epa?.dataAsOf.measurement ?? null,
+        status: epa?.dataAsOf.measurement ? "ok" : "unavailable",
         note:
-          epa && !epa.latestMeasurement
-            ? "No sample in the most recent EPA measurement pages; showing annual classification."
+          epa && !epa.dataAsOf.measurement
+            ? "No sample in the most recent EPA measurement pages, so there is no sample date. The annual classification is shown instead."
             : undefined,
       },
       {
@@ -184,14 +204,18 @@ export function buildSourceFreshnessList(params: {
         sourceName: "EPA Bathing Water API (Alerts)",
         sourceUrl: "https://www.beaches.ie/",
         asOf: epa?.dataAsOf.alerts ?? null,
-        status: epa ? "ok" : "unavailable",
+        status: epa?.dataAsOf.alerts ? "ok" : "unavailable",
+        note:
+          epa && !epa.dataAsOf.alerts
+            ? "EPA did not send a response time with the alerts feed."
+            : "Time EPA sent the alerts feed. All-season restrictions come from the beach record.",
       },
     );
   } else {
     const staleNote =
       daera && daera.isStale
         ? daera.sampleAgeDays !== null
-          ? `Latest sample is ${daera.sampleAgeDays} days ago (outside active weekly monitoring). Do not treat as a current reading.`
+          ? `Latest sample is ${formatDaeraStaleAgeText(daera.sampleAgeDays)} (outside active weekly monitoring). Do not treat as a current reading.`
           : "Sample date missing; do not treat as a current reading."
         : daera?.blueGreenAlgaePresent
           ? "Blue-green algae reported on latest DAERA sample."
