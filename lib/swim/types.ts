@@ -22,9 +22,14 @@ export interface SwimBeach {
   epaAnnualClassification: string | null;
   epaClassificationYear: number | null;
   hasAllSeasonRestriction: boolean;
+  /** EPA reason_for_all_season_bathing_restriction, when a restriction is in place. */
+  restrictionReason: string | null;
   isBlueFlag: boolean;
   sourceUrl: string;
-  /** ISO UTC timestamp for when this beach record was last updated in the official source. */
+  /**
+   * ISO UTC "data as of" time for this record: EPA last_updated for Ireland, the time the
+   * DAERA Bathing Water Areas layer was downloaded for Northern Ireland.
+   */
   seedAsOf: string;
   /** Verified Marine Institute ERDDAP imiTidePredictionEpa station ID (coastal/transitional EPA beaches only). */
   erddapTideStationId: string | null;
@@ -32,6 +37,21 @@ export interface SwimBeach {
   erddapHighLowStationId: string | null;
   /** Verified DAERA ArcGIS Monitoring Points Unique_Site_ID_Code (NI DAERA beaches only). */
   daeraSiteId: number | null;
+  /** Which source field seedAsOf comes from. */
+  seedAsOfField: "EPA last_updated" | "DAERA layer retrieved";
+  /**
+   * NI only: DAERA BEGIN_LIFE, the date the site record was created. Not when its
+   * coordinates or facing were last updated. Null for EPA beaches.
+   */
+  siteRecordCreated: string | null;
+}
+
+export interface SwimGeometrySourceCredit {
+  name: string;
+  publisher: string;
+  url: string;
+  licence: string;
+  retrievedAt: string;
 }
 
 export interface SwimSeedMetadata {
@@ -42,13 +62,16 @@ export interface SwimSeedMetadata {
       url: string;
       licence: string;
       asOf: string;
+      retrievedAt: string;
       count: number;
     };
     openDataNi: {
       name: string;
       url: string;
       licence: string;
+      /** Same as retrievedAt: the time the DAERA layer was downloaded. */
       asOf: string;
+      retrievedAt: string;
       count: number;
     };
     openMeteoMarineVerification: {
@@ -59,11 +82,7 @@ export interface SwimSeedMetadata {
       coveredCount: number;
       inlandLakeExcludedCount: number;
     };
-    coastline: {
-      name: string;
-      url: string;
-      licence: string;
-    };
+    geometry: SwimGeometrySourceCredit[];
     marineInstituteErddapTides: {
       name: string;
       url: string;
@@ -302,7 +321,8 @@ export interface EpaBeachSnapshot {
   dataAsOf: {
     location: string | null;
     measurement: string | null;
-    alerts: string;
+    /** EPA alerts response time (HTTP Date header), not our fetch time. */
+    alerts: string | null;
   };
 }
 
@@ -498,6 +518,8 @@ export interface DaeraBeachSnapshot {
   profileUrl: string | null;
   indicator: string | null;
   indicatorLabel: string;
+  /** True when DAERA's WQI_Override set the indicator instead of a sample result. */
+  overrideActive: boolean;
   blueGreenAlgaePresent: boolean;
   latestSample: DaeraSampleResult | null;
   siteSampledAtIso: string | null;
@@ -506,7 +528,10 @@ export interface DaeraBeachSnapshot {
   inBathingSeason: boolean;
   dataAsOf: {
     site: string | null;
+    /** Newest real sample date. Never a record edit time. Drives the 14-day stale check. */
     sample: string | null;
+    /** When an active override was last edited on the DAERA site record, else null. */
+    overrideEditedAt: string | null;
     fetchedAt: string;
   };
   fallbackPolicy: string;

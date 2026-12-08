@@ -120,6 +120,20 @@ export function parseDaeraSampleResultsResponse(
   return results.sort((a, b) => Date.parse(b.sampledAtIso) - Date.parse(a.sampledAtIso));
 }
 
+function latestIso(values: ReadonlyArray<string | null>): string | null {
+  let best: string | null = null;
+  let bestMs = -Infinity;
+  for (const v of values) {
+    if (!v) continue;
+    const ms = Date.parse(v);
+    if (!Number.isNaN(ms) && ms > bestMs) {
+      best = v;
+      bestMs = ms;
+    }
+  }
+  return best;
+}
+
 export function buildDaeraBeachSnapshot(params: {
   beachId: string;
   site: DaeraSiteSummary;
@@ -140,9 +154,14 @@ export function buildDaeraBeachSnapshot(params: {
   let indicator: string | null = null;
   let effectiveSampleIso: string | null = null;
 
-  if (site.overrideActive && site.indicator) {
+  // An override replaces the indicator only. Its edit time is when someone changed the
+  // site record, not when water was sampled, so it is never used as the sample time or
+  // for the stale check. The sample time stays the newest real sample date we have.
+  const overrideApplied = Boolean(site.overrideActive && site.indicator);
+
+  if (overrideApplied) {
     indicator = site.indicator;
-    effectiveSampleIso = site.lastEditedAtIso ?? site.sampledAtIso;
+    effectiveSampleIso = latestIso([latestSample?.sampledAtIso ?? null, site.sampledAtIso]);
   } else if (latestSample?.indicator && site.indicator) {
     const latestSampleMs = Date.parse(latestSample.sampledAtIso);
     const siteSampleMs = site.sampledAtIso ? Date.parse(site.sampledAtIso) : NaN;
@@ -181,6 +200,7 @@ export function buildDaeraBeachSnapshot(params: {
     profileUrl: site.profileUrl,
     indicator,
     indicatorLabel: formatDaeraIndicatorLabel(indicator),
+    overrideActive: overrideApplied,
     blueGreenAlgaePresent: latestSample?.blueGreenAlgaePresent ?? false,
     latestSample,
     siteSampledAtIso: site.sampledAtIso,
@@ -190,6 +210,7 @@ export function buildDaeraBeachSnapshot(params: {
     dataAsOf: {
       site: site.lastEditedAtIso ?? site.sampledAtIso,
       sample: effectiveSampleIso,
+      overrideEditedAt: overrideApplied ? site.lastEditedAtIso : null,
       fetchedAt: fetchedAtIso,
     },
     fallbackPolicy: DAERA_FALLBACK_POLICY,
