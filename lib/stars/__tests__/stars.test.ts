@@ -441,6 +441,155 @@ describe("Real Open-Meteo fixtures", () => {
   });
 });
 
+describe("Short-night fallback (dark window between two forecast hours)", () => {
+  // Belfast, night of 7 to 8 June 2026: dark from about 00:06 to 00:38 UTC on 8 June,
+  // so no whole forecast hour falls inside the dark window. Inline data, no live calls.
+  const SHORT_NIGHT_REF = new Date("2026-06-07T12:00:00Z");
+  const MIDNIGHT_INDEX = 24; // 2026-06-08T00:00 UTC
+  const ONE_AM_INDEX = 25; // 2026-06-08T01:00 UTC
+  const MIDNIGHT_MS = Date.parse("2026-06-08T00:00:00Z");
+  const ONE_AM_MS = Date.parse("2026-06-08T01:00:00Z");
+
+  function overcastJuneForecast(): OpenMeteoForecastResponse {
+    return makeUniformForecast("2026-06-07T00:00:00Z", 48, {
+      total: 100,
+      low: 100,
+      mid: 100,
+      high: 100,
+    });
+  }
+
+  function nullHour(forecast: OpenMeteoForecastResponse, index: number) {
+    forecast.hourly.cloud_cover[index] = null;
+    forecast.hourly.cloud_cover_low[index] = null;
+    forecast.hourly.cloud_cover_mid[index] = null;
+    forecast.hourly.cloud_cover_high[index] = null;
+  }
+
+  function scoreShortNight(forecast: OpenMeteoForecastResponse) {
+    return scoreStargazingNight({
+      lat: BELFAST.lat,
+      lon: BELFAST.lon,
+      lightPollution: "town",
+      forecast,
+      referenceDate: SHORT_NIGHT_REF,
+    });
+  }
+
+  function expectIncompleteWithNoCloudClaim(result: ReturnType<typeof scoreShortNight>) {
+    expect(result.isTooLight).toBe(false);
+    expect(result.forecastComplete).toBe(false);
+    expect(result.verdict).toBe("Not enough data");
+    expect(result.score).toBeNull();
+    expect(result.cloudOverride).toBe(false);
+    expect(result.cloudInterpolated).toBe(false);
+    expect(result.avgTotalCloud).toBeNull();
+    expect(result.summary).not.toContain("80%");
+    expect(result.summary.toLowerCase()).not.toContain("cloud stays");
+    expect(result.hourly).toHaveLength(0);
+    expect(result.bestWindow).toBeNull();
+  }
+
+  it("has a dark window of about 00:06 to 00:38 UTC with no whole hour inside it", () => {
+    const twilight = getTwilightInfo(SHORT_NIGHT_REF, BELFAST.lat, BELFAST.lon);
+    expect(twilight.isTooLight).toBe(false);
+    expect(twilight.darkStart!.getTime()).toBeGreaterThan(MIDNIGHT_MS);
+    expect(twilight.darkEnd!.getTime()).toBeLessThan(ONE_AM_MS);
+    expect(twilight.darkStart!.toISOString().slice(11, 16)).toBe("00:06");
+    expect(twilight.darkEnd!.toISOString().slice(11, 16)).toBe("00:38");
+  });
+
+  it("is incomplete, with no all-night cloud claim, when 00:00 is null and 01:00 is 100%", () => {
+    const forecast = overcastJuneForecast();
+    nullHour(forecast, MIDNIGHT_INDEX);
+
+    const result = scoreShortNight(forecast);
+    expectIncompleteWithNoCloudClaim(result);
+    expect(result.missingDarkHours).toBe(1);
+    expect(result.hourly.some((h) => h.timestampMs === ONE_AM_MS)).toBe(false);
+  });
+
+  it("is incomplete when 01:00 is null and 00:00 is present", () => {
+    const forecast = overcastJuneForecast();
+    nullHour(forecast, ONE_AM_INDEX);
+
+    const result = scoreShortNight(forecast);
+    expectIncompleteWithNoCloudClaim(result);
+    expect(result.missingDarkHours).toBe(1);
+    expect(result.hourly.some((h) => h.timestampMs === MIDNIGHT_MS)).toBe(false);
+  });
+
+  it("is incomplete when both bracketing hours are null, even with data further away", () => {
+    const forecast = overcastJuneForecast();
+    nullHour(forecast, MIDNIGHT_INDEX);
+    nullHour(forecast, ONE_AM_INDEX);
+
+    const result = scoreShortNight(forecast);
+    expectIncompleteWithNoCloudClaim(result);
+    expect(result.missingDarkHours).toBe(2);
+  });
+
+  it("interpolates between both bracketing hours when both are present and says so", () => {
+    const result = scoreShortNight(overcastJuneForecast());
+    const twilight = result.twilight;
+
+    expect(result.forecastComplete).toBe(true);
+    expect(result.cloudInterpolated).toBe(true);
+    expect(result.cloudOverride).toBe(true);
+    expect(result.verdict).toBe("No");
+    expect(result.summary.toLowerCase()).toContain("interpolated");
+    expect(result.hourly).toHaveLength(1);
+    const [point] = result.hourly;
+    expect(point.timestampMs).toBeGreaterThanOrEqual(twilight.darkStart!.getTime());
+    expect(point.timestampMs).toBeLessThanOrEqual(twilight.darkEnd!.getTime());
+    expect(point.cloudTotal).toBe(100);
+  });
+
+  it("weights the interpolation by where the dark window sits between the two hours", () => {
+    const forecast = overcastJuneForecast();
+    for (const key of ["cloud_cover", "cloud_cover_low", "cloud_cover_mid", "cloud_cover_high"] as const) {
+      forecast.hourly[key][MIDNIGHT_INDEX] = 0;
+      forecast.hourly[key][ONE_AM_INDEX] = 100;
+    }
+
+    const result = scoreShortNight(forecast);
+    const darkStartMs = result.twilight.darkStart!.getTime();
+    const darkEndMs = result.twilight.darkEnd!.getTime();
+    const expected = (((darkStartMs + darkEndMs) / 2 - MIDNIGHT_MS) / (ONE_AM_MS - MIDNIGHT_MS)) * 100;
+
+    expect(result.forecastComplete).toBe(true);
+    expect(result.cloudInterpolated).toBe(true);
+    expect(result.cloudOverride).toBe(false);
+    expect(result.hourly).toHaveLength(1);
+    expect(result.hourly[0].cloudTotal).toBeCloseTo(expected, 6);
+    expect(result.hourly[0].cloudTotal).toBeGreaterThan(30);
+    expect(result.hourly[0].cloudTotal).toBeLessThan(45);
+  });
+
+  it("still scores a normal full night from its own hours, without interpolation", () => {
+    const forecast = makeUniformForecast("2026-01-18T00:00:00Z", 48, {
+      total: 100,
+      low: 100,
+      mid: 100,
+      high: 100,
+    });
+    const result = scoreStargazingNight({
+      lat: BELFAST.lat,
+      lon: BELFAST.lon,
+      lightPollution: "town",
+      forecast,
+      referenceDate: new Date("2026-01-18T12:00:00Z"),
+    });
+    expect(result.forecastComplete).toBe(true);
+    expect(result.missingDarkHours).toBe(0);
+    expect(result.cloudInterpolated).toBe(false);
+    expect(result.cloudOverride).toBe(true);
+    expect(result.verdict).toBe("No");
+    expect(result.hourly.length).toBeGreaterThan(6);
+    expect(result.summary.toLowerCase()).not.toContain("interpolated");
+  });
+});
+
 describe("Forecast and location matching", () => {
   it("only returns a loaded forecast for the coordinates it was fetched for", () => {
     const loaded = {
