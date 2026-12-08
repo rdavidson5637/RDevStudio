@@ -4,8 +4,10 @@
  * Inputs (captured by scripts/capture-swim-sources.ts, provenance in
  * data/swim/sources/manifest.json):
  * - data/swim/sources/epa-locations.json: EPA Bathing Water API Locations (CC BY 4.0)
- * - lib/swim/__fixtures__/opendatani-bathing-water-areas.json: DAERA via OpenDataNI (UK OGL)
- * - data/swim/sources/geometry/*.json: Tailte Eireann counties and lakes (CC BY 4.0),
+ * - data/swim/sources/raw/daera-bathing-water-areas.geojson: DAERA Bathing Water Areas
+ *   layer, raw response (UK OGL)
+ * - data/swim/sources/geometry/*.json: derived from the raw responses in
+ *   data/swim/sources/raw/ by lib/swim/seed-sources.ts. Tailte Eireann counties and lakes (CC BY 4.0),
  *   Tailte Eireann Water (high value dataset, areas over 10 ha), OSNI NI outline and
  *   counties (UK OGL), DAERA Lakes of Northern Ireland (UK OGL)
  * - data/swim/sources/marine-audit.json: Open-Meteo Marine coverage audit (CC BY 4.0)
@@ -30,7 +32,7 @@ function main() {
   const inputs: SwimSeedInputs = {
     manifest: readJson("data/swim/sources/manifest.json"),
     epaLocations: readJson("data/swim/sources/epa-locations.json"),
-    openDataNi: readJson("lib/swim/__fixtures__/opendatani-bathing-water-areas.json"),
+    daeraBathingWaterAreas: readJson("data/swim/sources/raw/daera-bathing-water-areas.geojson"),
     geometry: {
       ieCounties: readJson("data/swim/sources/geometry/ie-counties-20m.json"),
       niOutline: readJson("data/swim/sources/geometry/ni-outline.json"),

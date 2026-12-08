@@ -68,6 +68,23 @@ export const SWIM_DATA_SOURCES: readonly SwimDataSourceCredit[] = [
   },
 ] as const;
 
+function formatUtcDate(iso: string): string {
+  return new Intl.DateTimeFormat("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(iso));
+}
+
+/** BEGIN_LIFE is only shown as "site record created", never as the data date. */
+export function niSeedNote(siteRecordCreated: string | null): string {
+  const base = "Time the DAERA bathing water layer was downloaded for this site list.";
+  return siteRecordCreated
+    ? `${base} Site record created ${formatUtcDate(siteRecordCreated)}.`
+    : base;
+}
+
 export function buildSourceFreshnessList(params: {
   beach: SwimBeach;
   marine: MarineConditions | null;
@@ -93,7 +110,7 @@ export function buildSourceFreshnessList(params: {
       note:
         beach.authority === "EPA"
           ? "Time EPA last updated this beach record."
-          : "Date of this site record in the OpenDataNI dataset.",
+          : niSeedNote(beach.siteRecordCreated),
     },
     {
       key: "marine",
