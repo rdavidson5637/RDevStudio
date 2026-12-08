@@ -703,12 +703,21 @@ const MAX_TIMEOUT_MS = 2_147_483_647;
  * Sets one timer for the next meteor shower change in `upcoming` and calls
  * `onChange` exactly then, so a passed peak leaves the page at its cutoff
  * instead of on the next minute tick. Returns a cancel function.
+ *
+ * A cutoff can pass between the render that built `upcoming` and this rearm
+ * (for example render at 13:59:59.999, effect at 14:00:00.001). In that case
+ * getNextMeteorShowerChangeMs skips the already-passed cutoff, so refresh
+ * immediately rather than leave the peak visible until the next minute tick.
  */
 export function scheduleMeteorShowerRefresh(
   upcoming: readonly UpcomingMeteorShower[],
   nowMs: number,
   onChange: () => void,
 ): () => void {
+  if (upcoming.some((shower) => nowMs > shower.peakCutoffMs)) {
+    onChange();
+    return () => {};
+  }
   const nextMs = getNextMeteorShowerChangeMs(upcoming, nowMs);
   if (nextMs === null) return () => {};
   const timer = setTimeout(onChange, Math.min(nextMs - nowMs, MAX_TIMEOUT_MS));

@@ -505,6 +505,42 @@ describe("RD-FIX3-06: an open page drops a passed peak at the peak instant, not 
     expect(rendered[0].id).toBe("ursids");
   });
 
+  it("rearm after the cutoff immediately drops a peak that passed between render and effect", () => {
+    vi.useFakeTimers();
+    // Render just before 14:00 - the committed list still includes Geminids.
+    vi.setSystemTime(new Date("2026-12-14T13:59:59.500Z"));
+    const shown = getUpcomingMeteorShowers({
+      lat: BELFAST.lat,
+      lon: BELFAST.lon,
+      referenceDate: new Date(Date.now()),
+    }).upcoming;
+    expect(shown.find(isGem2026)?.peakCutoffMs).toBe(Date.parse("2026-12-14T14:00:00Z"));
+    expect(selectUnpassedMeteorShowers(shown, Date.now()).some(isGem2026)).toBe(true);
+
+    // Effect runs after 14:00:00.001 - the helper would otherwise skip the
+    // already-passed cutoff and leave Geminids until a minute tick.
+    vi.setSystemTime(new Date("2026-12-14T14:00:00.001Z"));
+    expect(getNextMeteorShowerChangeMs(shown, Date.now())).not.toBe(
+      Date.parse("2026-12-14T14:00:00.001Z"),
+    );
+
+    let refreshes = 0;
+    let liveShown = shown;
+    scheduleMeteorShowerRefresh(shown, Date.now(), () => {
+      refreshes += 1;
+      liveShown = getUpcomingMeteorShowers({
+        lat: BELFAST.lat,
+        lon: BELFAST.lon,
+        referenceDate: new Date(Date.now()),
+      }).upcoming;
+    });
+
+    // Immediate refresh: peak gone with no 60-second tick and no pending timer.
+    expect(refreshes).toBe(1);
+    expect(liveShown.some(isGem2026)).toBe(false);
+    expect(vi.getTimerCount()).toBe(0);
+  });
+
   it("location change at 13:59:50 rearms the peak timer from a fresh clock, not the 13:59:30 tick", () => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date("2026-12-14T13:59:30Z"));
