@@ -7,10 +7,11 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "tsx scripts/verify-constellations.ts && next build",
     "start": "next start",
     "lint": "eslint .",
     "test": "vitest run",
+    "verify:constellations": "tsx scripts/verify-constellations.ts",
     "capture:work": "tsx scripts/capture-work.ts",
     "test:smoke": "tsx scripts/smoke.ts",
     "screenshots": "tsx scripts/screenshots.ts",
