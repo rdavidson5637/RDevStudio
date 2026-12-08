@@ -534,7 +534,7 @@ export function SwimBeachDetailClient({ beach }: SwimBeachDetailClientProps) {
                     <span>
                       {daera.overrideActive && daera.indicatorSource !== "sample" ? (
                         <>
-                          {daera.indicatorLabel} (DAERA override; latest sample{" "}
+                          {daera.indicatorLabel} (DAERA override; sample{" "}
                           {formatDateOnly(daera.dataAsOf.sample)})
                         </>
                       ) : (

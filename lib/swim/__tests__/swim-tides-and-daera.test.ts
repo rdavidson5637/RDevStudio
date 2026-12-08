@@ -382,7 +382,7 @@ describe("ADMIRALTY UK Tidal API - Discovery (NI beaches) and strict no-cache pr
     expect(text).not.toContain(testKey);
   });
 
-  it("PROVES seed file, ADMIRALTY client, proxy route and .env.example uphold no-cache and secret hygiene", () => {
+  it("PROVES seed file, ADMIRALTY client and proxy route uphold no-cache and secret hygiene", () => {
     const repoRoot = path.resolve(__dirname, "../../..");
 
     // 1. Seed file never stores tide times, tide heights, or ADMIRALTY data.
@@ -407,9 +407,10 @@ describe("ADMIRALTY UK Tidal API - Discovery (NI beaches) and strict no-cache pr
     expect(routeSrc).toContain('export const dynamic = "force-dynamic"');
     expect(routeSrc).toContain("no-store");
 
-    // 3. .env.example lists ADMIRALTY_API_KEY with no value.
-    const envExample = fs.readFileSync(path.join(repoRoot, ".env.example"), "utf8");
-    expect(envExample).toMatch(/^ADMIRALTY_API_KEY=\s*$/m);
+    // 3. ADMIRALTY key is read server-side from process.env (never NEXT_PUBLIC_, never from disk).
+    expect(admiraltySrc).toContain("process.env.ADMIRALTY_API_KEY");
+    expect(admiraltySrc).not.toContain("NEXT_PUBLIC_ADMIRALTY");
+    expect(routeSrc).not.toContain("NEXT_PUBLIC_ADMIRALTY");
 
     // 4. __fixtures__ contains only saved real API responses (no constructed .schema.json files).
     const fixtureFiles = fs.readdirSync(path.join(repoRoot, "lib/swim/__fixtures__"));
@@ -772,8 +773,8 @@ describe("DAERA Northern Ireland water quality feed and stale/fallback handling"
     expect(siteNewer.dataAsOf.sample).toBe("2026-08-11T10:00:00.000Z");
     expect(siteNewer.isStale).toBe(false);
 
-    // 3. Site has WQI_Override active: uses the override indicator, but the sample time stays
-    // the newest real sample date and the edit time is reported separately.
+    // 3. Site has WQI_Override active: uses the override indicator AND the site record's own
+    // sample date (not the unrelated newer Table 1 sample's date), with edit time separate.
     const siteOverride = buildDaeraBeachSnapshot({
       beachId: "NI-30052",
       site: {
@@ -788,8 +789,9 @@ describe("DAERA Northern Ireland water quality feed and stale/fallback handling"
       now: new Date("2026-08-12T10:00:00.000Z"),
     });
     expect(siteOverride.indicator).toBe("NoBathing");
+    expect(siteOverride.indicatorSource).toBe("override");
     expect(siteOverride.overrideActive).toBe(true);
-    expect(siteOverride.dataAsOf.sample).toBe("2026-08-10T10:00:00.000Z");
+    expect(siteOverride.dataAsOf.sample).toBe("2026-08-01T10:00:00.000Z");
     expect(siteOverride.dataAsOf.overrideEditedAt).toBe("2026-08-11T16:00:00.000Z");
     expect(siteOverride.isStale).toBe(false);
 
@@ -825,13 +827,14 @@ describe("DAERA Northern Ireland water quality feed and stale/fallback handling"
     expect(poorSampleMasked.dataAsOf.sample).toBe("2026-08-10T10:00:00.000Z");
     expect(poorSampleMasked.dataAsOf.overrideEditedAt).toBe("2026-08-11T16:00:00.000Z");
 
-    // 6. Poor override worsens a Good latest sample (RD-FIX3-09B).
+    // 6. Poor override worsens a Good latest sample and stays paired with the site override's
+    // own sample date rather than borrowing the later Good sample's date (RD-FIX3-09C).
     const poorOverrideOverGood = buildDaeraBeachSnapshot({
       beachId: "NI-30052",
       site: {
         ...baseSite,
         indicator: "Poor",
-        sampledAtIso: "2026-08-01T10:00:00.000Z",
+        sampledAtIso: "2026-07-20T10:00:00.000Z",
         lastEditedAtIso: "2026-08-11T16:00:00.000Z",
         overrideActive: true,
       },
@@ -842,8 +845,10 @@ describe("DAERA Northern Ireland water quality feed and stale/fallback handling"
     expect(poorOverrideOverGood.indicator).toBe("Poor");
     expect(poorOverrideOverGood.indicatorSource).toBe("override");
     expect(poorOverrideOverGood.overrideActive).toBe(true);
-    expect(poorOverrideOverGood.dataAsOf.sample).toBe("2026-08-10T10:00:00.000Z");
+    expect(poorOverrideOverGood.dataAsOf.sample).toBe("2026-07-20T10:00:00.000Z");
     expect(poorOverrideOverGood.dataAsOf.overrideEditedAt).toBe("2026-08-11T16:00:00.000Z");
+    expect(poorOverrideOverGood.isStale).toBe(true);
+    expect(poorOverrideOverGood.sampleAgeDays).toBe(23);
 
     // 7. Old Poor sample + newer site sample date with Good override must keep the
     // Poor sample's OWN old date rather than stamping it with the newer site date (RD-FIX3-09B).
@@ -865,6 +870,26 @@ describe("DAERA Northern Ireland water quality feed and stale/fallback handling"
     expect(oldPoorWithNewerSiteDate.dataAsOf.sample).toBe("2026-06-25T10:00:00.000Z");
     expect(oldPoorWithNewerSiteDate.isStale).toBe(true);
     expect(oldPoorWithNewerSiteDate.sampleAgeDays).toBe(48);
+
+    // 8. Poor override with no site sample date does not borrow a Good sample's date (RD-FIX3-09C).
+    const poorOverrideWithoutSiteDate = buildDaeraBeachSnapshot({
+      beachId: "NI-30052",
+      site: {
+        ...baseSite,
+        indicator: "Poor",
+        sampledAtIso: null,
+        lastEditedAtIso: "2026-08-11T16:00:00.000Z",
+        overrideActive: true,
+      },
+      samples: [{ ...newerSample, indicator: "Good", sampledAtIso: "2026-08-10T10:00:00.000Z" }],
+      fetchedAtIso: "2026-08-12T10:00:00.000Z",
+      now: new Date("2026-08-12T10:00:00.000Z"),
+    });
+    expect(poorOverrideWithoutSiteDate.indicator).toBe("Poor");
+    expect(poorOverrideWithoutSiteDate.indicatorSource).toBe("override");
+    expect(poorOverrideWithoutSiteDate.dataAsOf.sample).toBeNull();
+    expect(poorOverrideWithoutSiteDate.sampleAgeDays).toBeNull();
+    expect(poorOverrideWithoutSiteDate.isStale).toBe(true);
   });
 });
 
@@ -893,7 +918,7 @@ describe("DAERA override edit time is never a sample time (RD-FIX3-04)", () => {
   };
   const now = "2026-08-15T10:00:00.000Z";
 
-  it("keeps an old sample stale even when the override was edited yesterday", () => {
+  it("keeps an old override sample stale even when the override was edited yesterday", () => {
     const snap = buildDaeraBeachSnapshot({
       beachId: "NI-30052",
       site,
@@ -902,11 +927,12 @@ describe("DAERA override edit time is never a sample time (RD-FIX3-04)", () => {
       now: new Date(now),
     });
     expect(snap.indicator).toBe("NoBathing");
+    expect(snap.indicatorSource).toBe("override");
     expect(snap.overrideActive).toBe(true);
-    expect(snap.dataAsOf.sample).toBe("2026-06-25T10:00:00.000Z");
+    expect(snap.dataAsOf.sample).toBe("2026-06-20T10:00:00.000Z");
     expect(snap.dataAsOf.sample).not.toBe(site.lastEditedAtIso);
     expect(snap.dataAsOf.overrideEditedAt).toBe("2026-08-14T09:00:00.000Z");
-    expect(snap.sampleAgeDays).toBe(51);
+    expect(snap.sampleAgeDays).toBe(56);
     expect(snap.isStale).toBe(true);
   });
 

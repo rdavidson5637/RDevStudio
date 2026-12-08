@@ -142,20 +142,6 @@ export function parseDaeraSampleResultsResponse(
   return results.sort((a, b) => Date.parse(b.sampledAtIso) - Date.parse(a.sampledAtIso));
 }
 
-function latestIso(values: ReadonlyArray<string | null>): string | null {
-  let best: string | null = null;
-  let bestMs = -Infinity;
-  for (const v of values) {
-    if (!v) continue;
-    const ms = Date.parse(v);
-    if (!Number.isNaN(ms) && ms > bestMs) {
-      best = v;
-      bestMs = ms;
-    }
-  }
-  return best;
-}
-
 export function buildDaeraBeachSnapshot(params: {
   beachId: string;
   site: DaeraSiteSummary;
@@ -180,9 +166,10 @@ export function buildDaeraBeachSnapshot(params: {
   // An override can worsen the displayed status (for example Poor or NoBathing over a
   // Good/Excellent sample), but never improves a worse latest sample. Its edit time is
   // when someone changed the site record, not when water was sampled, so it is never
-  // used as the sample time or for the stale check. When a worse latest sample is kept
-  // over an override, its own sampling timestamp stays paired with it rather than a
-  // newer site sample date.
+  // used as the sample time or for the stale check. Whichever record supplies the
+  // indicator also supplies the sample date: when the override wins, its own site
+  // sample date stays paired with it rather than borrowing a newer Table 1 sample's
+  // date; when a worse latest sample wins, its own sampling timestamp stays paired.
   const overrideApplied = Boolean(site.overrideActive && site.indicator);
 
   if (overrideApplied) {
@@ -198,7 +185,7 @@ export function buildDaeraBeachSnapshot(params: {
     } else {
       indicator = overrideInd;
       indicatorSource = "override";
-      effectiveSampleIso = latestIso([latestSample?.sampledAtIso ?? null, site.sampledAtIso]);
+      effectiveSampleIso = site.sampledAtIso;
     }
   } else if (latestSample?.indicator && site.indicator) {
     const latestSampleMs = Date.parse(latestSample.sampledAtIso);
