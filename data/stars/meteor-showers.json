@@ -1,0 +1,470 @@
+{
+  "source": "International Meteor Organization (IMO) - www.imo.net (Meteor Shower Calendars 2026 and 2027, Table 5 Working List of Visual Meteor Showers)",
+  "sourceUrls": [
+    "https://www.imo.net",
+    "https://www.imo.net/calendar/",
+    "https://www.imo.net/files/meteor-shower/cal2026.pdf",
+    "https://www.imo.net/files/meteor-shower/cal2027.pdf"
+  ],
+  "license": "Free to use with IMO source attribution (https://www.imo.net/about/using-imo-data/)",
+  "verifiedYears": [2026, 2027],
+  "verifiedAtIso": "2026-12-07T01:40:00Z",
+  "count": 13,
+  "showers": [
+    {
+      "id": "quadrantids",
+      "iauCode": "010 QUA",
+      "name": "Quadrantids",
+      "radiantConstellation": "Boötes",
+      "radiantRaDeg": 230,
+      "radiantDecDeg": 49,
+      "radiantRaLabel": "15h 20m",
+      "radiantDecLabel": "+49 deg",
+      "activityStart": "12-28",
+      "activityEnd": "01-12",
+      "velocityKmSec": 41,
+      "parentObject": "2003 EH1 (Asteroid)",
+      "peakBroadness": "narrow",
+      "hemisphereHint": "north",
+      "viewingNote": "Short, sharp peak lasting about 6 hours; best from northern latitudes after midnight.",
+      "peaksByYear": {
+        "2026": {
+          "peakDate": "2026-01-03",
+          "peakUtcIso": "2026-01-03T21:00:00Z",
+          "peakTimeLabel": "21:00 UTC",
+          "solarLongitudeDeg": 283.15,
+          "zhr": 80,
+          "zhrLabel": "80"
+        },
+        "2027": {
+          "peakDate": "2027-01-04",
+          "peakUtcIso": "2027-01-04T03:25:00Z",
+          "peakTimeLabel": "03:25 UTC",
+          "solarLongitudeDeg": 283.15,
+          "zhr": 80,
+          "zhrLabel": "80+"
+        }
+      }
+    },
+    {
+      "id": "lyrids",
+      "iauCode": "006 LYR",
+      "name": "April Lyrids",
+      "radiantConstellation": "Lyra",
+      "radiantRaDeg": 271,
+      "radiantDecDeg": 34,
+      "radiantRaLabel": "18h 04m",
+      "radiantDecLabel": "+34 deg",
+      "activityStart": "04-14",
+      "activityEnd": "04-30",
+      "velocityKmSec": 49,
+      "parentObject": "C/1861 G1 (Thatcher)",
+      "peakBroadness": "moderate",
+      "hemisphereHint": "north",
+      "viewingNote": "Reliable medium-strength shower that can drop occasional bright fireballs; best from late evening to dawn.",
+      "peaksByYear": {
+        "2026": {
+          "peakDate": "2026-04-22",
+          "peakUtcIso": "2026-04-22T19:40:00Z",
+          "peakTimeLabel": "19:40 UTC",
+          "solarLongitudeDeg": 32.32,
+          "zhr": 18,
+          "zhrLabel": "18"
+        },
+        "2027": {
+          "peakDate": "2027-04-23",
+          "peakUtcIso": "2027-04-23T01:40:00Z",
+          "peakTimeLabel": "01:40 UTC",
+          "solarLongitudeDeg": 32.32,
+          "zhr": 18,
+          "zhrLabel": "18"
+        }
+      }
+    },
+    {
+      "id": "eta-aquariids",
+      "iauCode": "031 ETA",
+      "name": "Eta Aquariids",
+      "radiantConstellation": "Aquarius",
+      "radiantRaDeg": 338,
+      "radiantDecDeg": -1,
+      "radiantRaLabel": "22h 32m",
+      "radiantDecLabel": "-1 deg",
+      "activityStart": "04-19",
+      "activityEnd": "05-28",
+      "velocityKmSec": 66,
+      "parentObject": "1P/Halley",
+      "peakBroadness": "broad",
+      "hemisphereHint": "south",
+      "viewingNote": "Fast meteors from Halley's Comet, strongest in the southern tropics; from NI look low in the east just before dawn.",
+      "peaksByYear": {
+        "2026": {
+          "peakDate": "2026-05-06",
+          "peakUtcIso": null,
+          "peakTimeLabel": null,
+          "solarLongitudeDeg": 45.5,
+          "zhr": 50,
+          "zhrLabel": "50"
+        },
+        "2027": {
+          "peakDate": "2027-05-06",
+          "peakUtcIso": "2027-05-06T09:00:00Z",
+          "peakTimeLabel": "09:00 UTC",
+          "solarLongitudeDeg": 45.5,
+          "zhr": 50,
+          "zhrLabel": "50"
+        }
+      }
+    },
+    {
+      "id": "southern-delta-aquariids",
+      "iauCode": "005 SDA",
+      "name": "Southern Delta Aquariids",
+      "radiantConstellation": "Aquarius",
+      "radiantRaDeg": 340,
+      "radiantDecDeg": -16,
+      "radiantRaLabel": "22h 40m",
+      "radiantDecLabel": "-16 deg",
+      "activityStart": "07-12",
+      "activityEnd": "08-23",
+      "velocityKmSec": 41,
+      "parentObject": "96P/Machholz (probable)",
+      "peakBroadness": "broad",
+      "hemisphereHint": "south",
+      "viewingNote": "Broad late-July peak of fainter meteors, best viewed from southern skies; low in the south from NI.",
+      "peaksByYear": {
+        "2026": {
+          "peakDate": "2026-07-31",
+          "peakUtcIso": null,
+          "peakTimeLabel": null,
+          "solarLongitudeDeg": 128,
+          "zhr": 25,
+          "zhrLabel": "25"
+        },
+        "2027": {
+          "peakDate": "2027-07-31",
+          "peakUtcIso": null,
+          "peakTimeLabel": null,
+          "solarLongitudeDeg": 128,
+          "zhr": 25,
+          "zhrLabel": "25"
+        }
+      }
+    },
+    {
+      "id": "alpha-capricornids",
+      "iauCode": "001 CAP",
+      "name": "Alpha Capricornids",
+      "radiantConstellation": "Capricornus",
+      "radiantRaDeg": 307,
+      "radiantDecDeg": -10,
+      "radiantRaLabel": "20h 28m",
+      "radiantDecLabel": "-10 deg",
+      "activityStart": "07-03",
+      "activityEnd": "08-15",
+      "velocityKmSec": 23,
+      "parentObject": "169P/NEAT",
+      "peakBroadness": "broad",
+      "hemisphereHint": "both",
+      "viewingNote": "Low hourly count, but slow and known for occasional bright fireballs around the end of July.",
+      "peaksByYear": {
+        "2026": {
+          "peakDate": "2026-07-31",
+          "peakUtcIso": null,
+          "peakTimeLabel": null,
+          "solarLongitudeDeg": 128,
+          "zhr": 5,
+          "zhrLabel": "5"
+        },
+        "2027": {
+          "peakDate": "2027-07-31",
+          "peakUtcIso": null,
+          "peakTimeLabel": null,
+          "solarLongitudeDeg": 128,
+          "zhr": 5,
+          "zhrLabel": "5"
+        }
+      }
+    },
+    {
+      "id": "perseids",
+      "iauCode": "007 PER",
+      "name": "Perseids",
+      "radiantConstellation": "Perseus",
+      "radiantRaDeg": 48,
+      "radiantDecDeg": 58,
+      "radiantRaLabel": "03h 12m",
+      "radiantDecLabel": "+58 deg",
+      "activityStart": "07-17",
+      "activityEnd": "08-24",
+      "velocityKmSec": 59,
+      "parentObject": "109P/Swift-Tuttle",
+      "peakBroadness": "moderate",
+      "hemisphereHint": "north",
+      "viewingNote": "Bright, fast summer meteors with frequent trains; radiant climbs high in the northeast after midnight.",
+      "peaksByYear": {
+        "2026": {
+          "peakDate": "2026-08-13",
+          "peakUtcIso": "2026-08-13T03:00:00Z",
+          "peakTimeLabel": "02:00-04:00 UTC",
+          "solarLongitudeDeg": 140.0,
+          "zhr": 100,
+          "zhrLabel": "100"
+        },
+        "2027": {
+          "peakDate": "2027-08-13",
+          "peakUtcIso": "2027-08-13T09:00:00Z",
+          "peakTimeLabel": "08:00-10:00 UTC",
+          "solarLongitudeDeg": 140.0,
+          "zhr": 110,
+          "zhrLabel": "110+"
+        }
+      }
+    },
+    {
+      "id": "draconids",
+      "iauCode": "009 DRA",
+      "name": "Draconids",
+      "radiantConstellation": "Draco",
+      "radiantRaDeg": 263,
+      "radiantDecDeg": 56,
+      "radiantRaLabel": "17h 32m",
+      "radiantDecLabel": "+56 deg",
+      "activityStart": "10-06",
+      "activityEnd": "10-10",
+      "velocityKmSec": 20,
+      "parentObject": "21P/Giacobini-Zinner",
+      "peakBroadness": "narrow",
+      "hemisphereHint": "north",
+      "viewingNote": "Very slow meteors best watched in the early evening right after dusk, when Draco sits highest.",
+      "peaksByYear": {
+        "2026": {
+          "peakDate": "2026-10-09",
+          "peakUtcIso": "2026-10-09T01:00:00Z",
+          "peakTimeLabel": "01:00 UTC",
+          "solarLongitudeDeg": 195.4,
+          "zhr": 5,
+          "zhrLabel": "5"
+        },
+        "2027": {
+          "peakDate": "2027-10-09",
+          "peakUtcIso": "2027-10-09T07:00:00Z",
+          "peakTimeLabel": "07:00 UTC",
+          "solarLongitudeDeg": 195.4,
+          "zhr": 5,
+          "zhrLabel": "5"
+        }
+      }
+    },
+    {
+      "id": "orionids",
+      "iauCode": "008 ORI",
+      "name": "Orionids",
+      "radiantConstellation": "Orion",
+      "radiantRaDeg": 95,
+      "radiantDecDeg": 16,
+      "radiantRaLabel": "06h 20m",
+      "radiantDecLabel": "+16 deg",
+      "activityStart": "10-02",
+      "activityEnd": "11-07",
+      "velocityKmSec": 66,
+      "parentObject": "1P/Halley",
+      "peakBroadness": "broad",
+      "hemisphereHint": "both",
+      "viewingNote": "Swift meteors from Halley's Comet with a broad peak; radiant climbs to a useful height after midnight.",
+      "peaksByYear": {
+        "2026": {
+          "peakDate": "2026-10-21",
+          "peakUtcIso": null,
+          "peakTimeLabel": null,
+          "solarLongitudeDeg": 208,
+          "zhr": 20,
+          "zhrLabel": "20+"
+        },
+        "2027": {
+          "peakDate": "2027-10-22",
+          "peakUtcIso": null,
+          "peakTimeLabel": null,
+          "solarLongitudeDeg": 208,
+          "zhr": 20,
+          "zhrLabel": "20"
+        }
+      }
+    },
+    {
+      "id": "southern-taurids",
+      "iauCode": "002 STA",
+      "name": "Southern Taurids",
+      "radiantConstellation": "Taurus",
+      "radiantRaDeg": 52,
+      "radiantDecDeg": 15,
+      "radiantRaLabel": "03h 28m",
+      "radiantDecLabel": "+15 deg",
+      "activityStart": "09-20",
+      "activityEnd": "11-20",
+      "velocityKmSec": 27,
+      "parentObject": "2P/Encke",
+      "peakBroadness": "broad",
+      "hemisphereHint": "both",
+      "viewingNote": "Slow meteors spread over weeks, watched mostly for occasional bright fireballs rather than high counts.",
+      "peaksByYear": {
+        "2026": {
+          "peakDate": "2026-11-05",
+          "peakUtcIso": null,
+          "peakTimeLabel": null,
+          "solarLongitudeDeg": 223,
+          "zhr": 7,
+          "zhrLabel": "5-10"
+        },
+        "2027": {
+          "peakDate": "2027-11-06",
+          "peakUtcIso": null,
+          "peakTimeLabel": null,
+          "solarLongitudeDeg": 223,
+          "zhr": 7,
+          "zhrLabel": "5-10"
+        }
+      }
+    },
+    {
+      "id": "northern-taurids",
+      "iauCode": "017 NTA",
+      "name": "Northern Taurids",
+      "radiantConstellation": "Taurus",
+      "radiantRaDeg": 58,
+      "radiantDecDeg": 22,
+      "radiantRaLabel": "03h 52m",
+      "radiantDecLabel": "+22 deg",
+      "activityStart": "10-20",
+      "activityEnd": "12-10",
+      "velocityKmSec": 29,
+      "parentObject": "2P/Encke",
+      "peakBroadness": "broad",
+      "hemisphereHint": "both",
+      "viewingNote": "Broad mid-November plateau overlapping the Southern Taurids; low hourly rate with slow, bright meteors.",
+      "peaksByYear": {
+        "2026": {
+          "peakDate": "2026-11-12",
+          "peakUtcIso": null,
+          "peakTimeLabel": null,
+          "solarLongitudeDeg": 230,
+          "zhr": 5,
+          "zhrLabel": "5"
+        },
+        "2027": {
+          "peakDate": "2027-11-13",
+          "peakUtcIso": null,
+          "peakTimeLabel": null,
+          "solarLongitudeDeg": 230,
+          "zhr": 5,
+          "zhrLabel": "5"
+        }
+      }
+    },
+    {
+      "id": "leonids",
+      "iauCode": "013 LEO",
+      "name": "Leonids",
+      "radiantConstellation": "Leo",
+      "radiantRaDeg": 152,
+      "radiantDecDeg": 22,
+      "radiantRaLabel": "10h 08m",
+      "radiantDecLabel": "+22 deg",
+      "activityStart": "11-06",
+      "activityEnd": "11-30",
+      "velocityKmSec": 71,
+      "parentObject": "55P/Tempel-Tuttle",
+      "peakBroadness": "moderate",
+      "hemisphereHint": "both",
+      "viewingNote": "Very fast meteors that often leave glowing trails; radiant rises around local midnight and peaks before dawn.",
+      "peaksByYear": {
+        "2026": {
+          "peakDate": "2026-11-17",
+          "peakUtcIso": "2026-11-17T23:45:00Z",
+          "peakTimeLabel": "23:45 UTC",
+          "solarLongitudeDeg": 235.27,
+          "zhr": 15,
+          "zhrLabel": "15"
+        },
+        "2027": {
+          "peakDate": "2027-11-18",
+          "peakUtcIso": "2027-11-18T06:00:00Z",
+          "peakTimeLabel": "06:00 UTC",
+          "solarLongitudeDeg": 235.27,
+          "zhr": 15,
+          "zhrLabel": "15+"
+        }
+      }
+    },
+    {
+      "id": "geminids",
+      "iauCode": "004 GEM",
+      "name": "Geminids",
+      "radiantConstellation": "Gemini",
+      "radiantRaDeg": 112,
+      "radiantDecDeg": 33,
+      "radiantRaLabel": "07h 28m",
+      "radiantDecLabel": "+33 deg",
+      "activityStart": "12-04",
+      "activityEnd": "12-20",
+      "velocityKmSec": 35,
+      "parentObject": "3200 Phaethon (Asteroid)",
+      "peakBroadness": "moderate",
+      "hemisphereHint": "north",
+      "viewingNote": "Strongest reliable annual shower; Gemini is already well placed from mid-evening and peaks around 02:00.",
+      "peaksByYear": {
+        "2026": {
+          "peakDate": "2026-12-14",
+          "peakUtcIso": "2026-12-14T14:00:00Z",
+          "peakTimeLabel": "14:00 UTC",
+          "solarLongitudeDeg": 262.2,
+          "zhr": 150,
+          "zhrLabel": "150"
+        },
+        "2027": {
+          "peakDate": "2027-12-14",
+          "peakUtcIso": "2027-12-14T20:00:00Z",
+          "peakTimeLabel": "20:00 UTC",
+          "solarLongitudeDeg": 262.2,
+          "zhr": 150,
+          "zhrLabel": "150"
+        }
+      }
+    },
+    {
+      "id": "ursids",
+      "iauCode": "015 URS",
+      "name": "Ursids",
+      "radiantConstellation": "Ursa Minor",
+      "radiantRaDeg": 217,
+      "radiantDecDeg": 76,
+      "radiantRaLabel": "14h 28m",
+      "radiantDecLabel": "+76 deg",
+      "activityStart": "12-17",
+      "activityEnd": "12-26",
+      "velocityKmSec": 33,
+      "parentObject": "8P/Tuttle",
+      "peakBroadness": "narrow",
+      "hemisphereHint": "north",
+      "viewingNote": "Northern circumpolar shower peaking near the December solstice; modest counts unless a brief outburst occurs.",
+      "peaksByYear": {
+        "2026": {
+          "peakDate": "2026-12-22",
+          "peakUtcIso": "2026-12-22T22:00:00Z",
+          "peakTimeLabel": "22:00 UTC",
+          "solarLongitudeDeg": 270.7,
+          "zhr": 10,
+          "zhrLabel": "10"
+        },
+        "2027": {
+          "peakDate": "2027-12-23",
+          "peakUtcIso": "2027-12-23T04:00:00Z",
+          "peakTimeLabel": "04:00 UTC",
+          "solarLongitudeDeg": 270.7,
+          "zhr": 10,
+          "zhrLabel": "10"
+        }
+      }
+    }
+  ]
+}

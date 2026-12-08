@@ -269,3 +269,102 @@ export interface ConstellationsTonightResult {
   highlights: TonightConstellation[];
   allVisible: TonightConstellation[];
 }
+
+export type MeteorPeakBroadness = "narrow" | "moderate" | "broad";
+export type MeteorHemisphereHint = "north" | "south" | "both";
+export type MoonInterferenceLevel = "none" | "low" | "moderate" | "high";
+
+export interface MeteorShowerYearPeak {
+  peakDate: string;
+  peakUtcIso: string | null;
+  peakTimeLabel: string | null;
+  solarLongitudeDeg: number;
+  zhr: number;
+  zhrLabel: string;
+}
+
+export interface MeteorShowerCatalogEntry {
+  id: string;
+  iauCode: string;
+  name: string;
+  radiantConstellation: string;
+  radiantRaDeg: number;
+  radiantDecDeg: number;
+  radiantRaLabel: string;
+  radiantDecLabel: string;
+  activityStart: string;
+  activityEnd: string;
+  velocityKmSec: number;
+  parentObject: string;
+  peakBroadness: MeteorPeakBroadness;
+  hemisphereHint: MeteorHemisphereHint;
+  viewingNote: string;
+  peaksByYear: Record<string, MeteorShowerYearPeak>;
+}
+
+export interface MeteorShowerCatalogFile {
+  source: string;
+  sourceUrls: string[];
+  license: string;
+  verifiedYears: number[];
+  verifiedAtIso: string;
+  count: number;
+  showers: MeteorShowerCatalogEntry[];
+}
+
+export interface ShowerMoonInterference {
+  level: MoonInterferenceLevel;
+  label: string;
+  washedOut: boolean;
+  phaseName: string;
+  illuminationPercent: number;
+  moonUpPercent: number;
+  effectiveGlare: number;
+  moonRiseIso: string | null;
+  moonSetIso: string | null;
+  summary: string;
+}
+
+export interface UpcomingMeteorShower {
+  id: string;
+  iauCode: string;
+  name: string;
+  peakYear: number;
+  peakDate: string;
+  peakUtcIso: string | null;
+  peakTimeLabel: string | null;
+  peakSortMs: number;
+  activityStart: string;
+  activityEnd: string;
+  zhr: number;
+  zhrLabel: string;
+  velocityKmSec: number;
+  parentObject: string;
+  radiantConstellation: string;
+  radiantRaDeg: number;
+  radiantDecDeg: number;
+  radiantRaLabel: string;
+  radiantDecLabel: string;
+  radiantRises: boolean;
+  maxRadiantAltitudeDeg: number;
+  bestRadiantDirection: CompassDirection;
+  bestNightEveningDate: string;
+  bestNightMorningDate: string;
+  bestNightLabel: string;
+  bestNightStartMs: number;
+  bestNightDarkEndMs: number;
+  bestNightEndMs: number;
+  bestNightCall: string;
+  daysUntilPeak: number;
+  isPeakTonight: boolean;
+  isActiveTonight: boolean;
+  moonInterference: ShowerMoonInterference;
+  viewingNote: string;
+}
+
+export interface MeteorShowersResult {
+  referenceDateIso: string;
+  verifiedYears: number[];
+  calendarExpired: boolean;
+  upcoming: UpcomingMeteorShower[];
+}

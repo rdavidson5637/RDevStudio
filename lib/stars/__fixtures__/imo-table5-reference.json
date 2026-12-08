@@ -1,0 +1,40 @@
+{
+  "source": "International Meteor Organization (IMO) Meteor Shower Calendars 2026 (IMO INFO 3-25) and 2027 (IMO INFO 3-26), Table 5",
+  "sourceUrls": [
+    "https://www.imo.net/files/meteor-shower/cal2026.pdf",
+    "https://www.imo.net/files/meteor-shower/cal2027.pdf"
+  ],
+  "verifiedAtIso": "2026-12-07T01:40:00Z",
+  "years": {
+    "2026": {
+      "quadrantids": { "peakDate": "2026-01-03", "zhr": 80, "expectedMoon": "high" },
+      "lyrids": { "peakDate": "2026-04-22", "zhr": 18, "expectedMoon": "moderate" },
+      "eta-aquariids": { "peakDate": "2026-05-06", "zhr": 50, "expectedMoon": "moderate" },
+      "southern-delta-aquariids": { "peakDate": "2026-07-31", "zhr": 25, "expectedMoon": "high" },
+      "alpha-capricornids": { "peakDate": "2026-07-31", "zhr": 5, "expectedMoon": "high" },
+      "perseids": { "peakDate": "2026-08-13", "zhr": 100, "expectedMoon": "none" },
+      "draconids": { "peakDate": "2026-10-09", "zhr": 5, "expectedMoon": "none" },
+      "orionids": { "peakDate": "2026-10-21", "zhr": 20, "expectedMoon": "moderate" },
+      "southern-taurids": { "peakDate": "2026-11-05", "zhr": 7, "expectedMoon": "none" },
+      "northern-taurids": { "peakDate": "2026-11-12", "zhr": 5, "expectedMoon": "none" },
+      "leonids": { "peakDate": "2026-11-17", "zhr": 15, "expectedMoon": "moderate" },
+      "geminids": { "peakDate": "2026-12-14", "zhr": 150, "expectedMoon": "low" },
+      "ursids": { "peakDate": "2026-12-22", "zhr": 10, "expectedMoon": "high" }
+    },
+    "2027": {
+      "quadrantids": { "peakDate": "2027-01-04", "zhr": 80, "expectedMoon": "none" },
+      "lyrids": { "peakDate": "2027-04-23", "zhr": 18, "expectedMoon": "high" },
+      "eta-aquariids": { "peakDate": "2027-05-06", "zhr": 50, "expectedMoon": "none" },
+      "southern-delta-aquariids": { "peakDate": "2027-07-31", "zhr": 25, "expectedMoon": "none" },
+      "alpha-capricornids": { "peakDate": "2027-07-31", "zhr": 5, "expectedMoon": "none" },
+      "perseids": { "peakDate": "2027-08-13", "zhr": 110, "expectedMoon": "moderate" },
+      "draconids": { "peakDate": "2027-10-09", "zhr": 5, "expectedMoon": "moderate" },
+      "orionids": { "peakDate": "2027-10-22", "zhr": 20, "expectedMoon": "moderate" },
+      "southern-taurids": { "peakDate": "2027-11-06", "zhr": 7, "expectedMoon": "moderate" },
+      "northern-taurids": { "peakDate": "2027-11-13", "zhr": 5, "expectedMoon": "high" },
+      "leonids": { "peakDate": "2027-11-18", "zhr": 15, "expectedMoon": "high" },
+      "geminids": { "peakDate": "2027-12-14", "zhr": 150, "expectedMoon": "high" },
+      "ursids": { "peakDate": "2027-12-23", "zhr": 10, "expectedMoon": "low" }
+    }
+  }
+}

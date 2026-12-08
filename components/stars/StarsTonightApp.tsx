@@ -9,6 +9,10 @@ import {
 import { getConstellationsForTonight } from "@/lib/stars/constellations";
 import { isIssTleCacheFresh, predictVisibleIssPasses } from "@/lib/stars/iss";
 import {
+  formatShortUtcDate,
+  getUpcomingMeteorShowers,
+} from "@/lib/stars/meteor-showers";
+import {
   buildForecastUrl,
   buildGeocodingUrl,
   parseGeocodingResponse,
@@ -88,6 +92,33 @@ function formatCoords(lat: number, lon: number): string {
   return `${Math.abs(lat).toFixed(4)} deg ${ns}, ${Math.abs(lon).toFixed(4)} deg ${ew}`;
 }
 
+const SHORT_MONTH_LABELS = [
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov",
+  "Dec",
+] as const;
+
+function formatMmDd(mmdd: string): string {
+  const [m, d] = mmdd.split("-").map(Number);
+  const month = SHORT_MONTH_LABELS[m - 1] ?? "";
+  return `${d} ${month}`;
+}
+
+function formatDaysUntilPeak(daysUntilPeak: number, isPeakTonight: boolean): string {
+  if (isPeakTonight || daysUntilPeak === 0) return "Peak tonight";
+  if (daysUntilPeak === 1) return "Peak tomorrow night";
+  return `Peak in ${daysUntilPeak} days`;
+}
+
 export function StarsTonightApp() {
   const [location, setLocation] = useState<StarLocation>(DEFAULT_LOCATION);
   const [hydrated, setHydrated] = useState(false);
@@ -109,6 +140,7 @@ export function StarsTonightApp() {
   const [searchError, setSearchError] = useState<string | null>(null);
   const [suggestions, setSuggestions] = useState<PlaceSuggestion[]>([]);
   const [showAllConstellations, setShowAllConstellations] = useState(false);
+  const [showAllShowers, setShowAllShowers] = useState(false);
 
   // Load saved location on mount (client-only).
   useEffect(() => {
@@ -246,6 +278,21 @@ export function StarsTonightApp() {
     ? constellationsTonight.allVisible
     : constellationsTonight.highlights;
 
+  const meteorShowers = useMemo(
+    () =>
+      getUpcomingMeteorShowers({
+        lat: location.lat,
+        lon: location.lon,
+        referenceDate,
+      }),
+    [location.lat, location.lon, referenceDate],
+  );
+
+  const INITIAL_SHOWER_COUNT = 5;
+  const displayedShowers = showAllShowers
+    ? meteorShowers.upcoming
+    : meteorShowers.upcoming.slice(0, INITIAL_SHOWER_COUNT);
+
   const bestWindowHourSet = useMemo(() => {
     const set = new Set<string>();
     if (result?.bestWindow) {
@@ -360,7 +407,8 @@ export function StarsTonightApp() {
         <h1 className="mb-h1 mt-2 text-[var(--mb-ink)]">Is it worth going out tonight?</h1>
         <p className="mb-lede mt-4">
           One clear answer for tonight: hourly cloud layers from Open-Meteo, best 2-hour window,
-          moon and twilight, visible ISS passes, and constellations up tonight on your device.
+          moon and twilight, visible ISS passes, constellations up tonight, and upcoming meteor
+          showers on your device.
         </p>
 
         <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)]">
@@ -962,10 +1010,161 @@ export function StarsTonightApp() {
         </div>
       </section>
 
+      <section
+        aria-labelledby="meteor-showers-heading"
+        className="border-t border-[var(--mb-line)] bg-[var(--mb-surface)]"
+        data-testid="stars-meteor-showers-section"
+      >
+        <div className="mb-shell mb-section-pad max-w-6xl sm:px-6">
+          <h2 id="meteor-showers-heading" className="mb-h2 text-[var(--mb-ink)]">
+            Upcoming meteor showers
+          </h2>
+          <p className="mb-prose mt-2">
+            Verified peak dates from the International Meteor Organization (IMO) calendar, paired
+            with moonlight interference and radiant height for {location.name}. Past showers are
+            hidden automatically. ZHR is the zenithal hourly rate under ideal dark skies.
+          </p>
+
+          {meteorShowers.calendarExpired || displayedShowers.length === 0 ? (
+            <div className="mt-6 border-y border-[var(--mb-line)] py-5">
+              <p className="mb-step-title">No verified upcoming showers in the loaded calendar</p>
+              <p className="mb-prose mt-1">
+                This page holds verified IMO peak dates for{" "}
+                {meteorShowers.verifiedYears.join(" and ")}. Check{" "}
+                <a
+                  href="https://www.imo.net"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mb-text-link"
+                >
+                  imo.net
+                </a>{" "}
+                for newer predictions.
+              </p>
+            </div>
+          ) : (
+            <>
+              <div className="mt-6 divide-y divide-[var(--mb-line)] border-y border-[var(--mb-line)]">
+                <div className="hidden grid-cols-[minmax(0,1.25fr)_minmax(0,0.9fr)_minmax(0,0.9fr)_minmax(0,1fr)] gap-4 py-3 md:grid">
+                  <span className="mb-kicker-muted">Shower</span>
+                  <span className="mb-kicker-muted">Peak date</span>
+                  <span className="mb-kicker-muted">Expected rate</span>
+                  <span className="mb-kicker-muted md:text-right">Moon interference</span>
+                </div>
+
+                {displayedShowers.map((shower) => {
+                  const moonSetMs = shower.moonInterference.moonSetIso
+                    ? Date.parse(shower.moonInterference.moonSetIso)
+                    : null;
+                  const moonRiseMs = shower.moonInterference.moonRiseIso
+                    ? Date.parse(shower.moonInterference.moonRiseIso)
+                    : null;
+                  const moonSetInDark =
+                    moonSetMs !== null &&
+                    moonSetMs > shower.bestNightStartMs &&
+                    moonSetMs < shower.bestNightDarkEndMs;
+                  const moonRiseInDark =
+                    moonRiseMs !== null &&
+                    moonRiseMs > shower.bestNightStartMs &&
+                    moonRiseMs < shower.bestNightDarkEndMs;
+
+                  return (
+                    <article
+                      key={`${shower.id}-${shower.peakYear}`}
+                      className="py-5"
+                      data-testid="stars-meteor-shower-row"
+                    >
+                      <div className="grid gap-3 md:grid-cols-[minmax(0,1.25fr)_minmax(0,0.9fr)_minmax(0,0.9fr)_minmax(0,1fr)] md:items-baseline md:gap-4">
+                        <div>
+                          <p className="mb-fact-value">{shower.name}</p>
+                          <p className="mb-caption">
+                            {shower.iauCode} -{" "}
+                            {shower.isActiveTonight && !shower.isPeakTonight
+                              ? `Active now - ${formatDaysUntilPeak(shower.daysUntilPeak, false)}`
+                              : formatDaysUntilPeak(shower.daysUntilPeak, shower.isPeakTonight)}
+                          </p>
+                        </div>
+
+                        <div className="grid grid-cols-2 gap-4 md:contents">
+                          <div>
+                            <p className="mb-caption md:hidden">Peak date</p>
+                            <p className="mb-fact-value">
+                              {formatShortUtcDate(shower.peakDate, true)}
+                            </p>
+                            <p className="mb-caption">
+                              {shower.peakTimeLabel ? shower.peakTimeLabel : "Broad peak"}
+                            </p>
+                          </div>
+
+                          <div>
+                            <p className="mb-caption md:hidden">Expected rate</p>
+                            <p className="mb-fact-value">ZHR {shower.zhrLabel} / hr</p>
+                            <p className="mb-caption">{shower.velocityKmSec} km/s</p>
+                          </div>
+                        </div>
+
+                        <div className="md:text-right">
+                          <p className="mb-caption md:hidden">Moon interference</p>
+                          <p className="mb-fact-value">{shower.moonInterference.label}</p>
+                          <p className="mb-caption">
+                            {shower.moonInterference.phaseName} (
+                            {shower.moonInterference.illuminationPercent}% lit)
+                            {moonSetInDark && moonSetMs !== null
+                              ? ` - sets ${formatClock(new Date(moonSetMs))}`
+                              : moonRiseInDark && moonRiseMs !== null
+                                ? ` - rises ${formatClock(new Date(moonRiseMs))}`
+                                : ""}
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="mt-3 space-y-1">
+                        <p className="mb-body text-[var(--mb-ink)]">
+                          <span className="font-bold">Best night:</span> {shower.bestNightCall}
+                        </p>
+                        <p className="mb-caption">
+                          Radiant: {shower.radiantConstellation} ({shower.radiantRaLabel},{" "}
+                          {shower.radiantDecLabel}) -{" "}
+                          {shower.radiantRises
+                            ? `up to ${shower.maxRadiantAltitudeDeg} deg ${shower.bestRadiantDirection} from ${location.name}`
+                            : `stays below the horizon from ${location.name}`}{" "}
+                          - Active {formatMmDd(shower.activityStart)} to{" "}
+                          {formatMmDd(shower.activityEnd)}
+                        </p>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+
+              {meteorShowers.upcoming.length > INITIAL_SHOWER_COUNT ? (
+                <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
+                  <button
+                    type="button"
+                    onClick={() => setShowAllShowers((prev) => !prev)}
+                    aria-expanded={showAllShowers}
+                    className="mb-btn-secondary w-full sm:w-auto"
+                    data-testid="stars-meteor-showers-toggle"
+                  >
+                    {showAllShowers
+                      ? `Show next ${INITIAL_SHOWER_COUNT} upcoming showers`
+                      : `Show all ${meteorShowers.upcoming.length} upcoming showers`}
+                  </button>
+                  <p className="mb-caption">
+                    Showing {displayedShowers.length} of {meteorShowers.upcoming.length} verified
+                    upcoming showers ({meteorShowers.verifiedYears.join(" and ")} IMO calendar).
+                  </p>
+                </div>
+              ) : null}
+            </>
+          )}
+        </div>
+      </section>
+
       {result ? (
         <section
           aria-labelledby="hourly-cloud-heading"
-          className="border-t border-[var(--mb-line)] bg-[var(--mb-surface)]"
+          className="border-t border-[var(--mb-line)]"
         >
           <div className="mb-shell mb-section-pad max-w-6xl sm:px-6">
             <h2 id="hourly-cloud-heading" className="mb-h2 text-[var(--mb-ink)]">
@@ -1110,7 +1309,8 @@ export function StarsTonightApp() {
           </h2>
           <p className="mb-prose mt-2">
             Free sources only. Cloud and place lookups run straight from your browser; sun, moon,
-            ISS passes and constellation positions are calculated on your device.
+            ISS passes, constellation positions and meteor shower moon interference are calculated
+            on your device.
           </p>
 
           <dl className="mt-6 divide-y divide-[var(--mb-line)] border-y border-[var(--mb-line)]">
@@ -1236,6 +1436,24 @@ export function StarsTonightApp() {
               <dd className="mb-prose">
                 Sidereal time and celestial navigation API used to verify constellation visibility
                 and direction calculations in our test fixtures.
+              </dd>
+            </div>
+            <div className="grid gap-1 py-4 sm:grid-cols-[15rem_minmax(0,1fr)] sm:items-baseline sm:gap-6">
+              <dt className="mb-step-title">
+                <a
+                  href="https://www.imo.net"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mb-text-link"
+                >
+                  International Meteor Organization (IMO)
+                </a>
+              </dt>
+              <dd className="mb-prose">
+                Source: International Meteor Organization (IMO) - www.imo.net (IMO Meteor Shower
+                Calendars 2026 and 2027, Table 5 Working List of Visual Meteor Showers). Moon
+                interference, radiant height and best-night calls are calculated locally on your
+                device from IMO peak data and SunCalc.
               </dd>
             </div>
             <div className="grid gap-1 py-4 sm:grid-cols-[15rem_minmax(0,1fr)] sm:items-baseline sm:gap-6">
