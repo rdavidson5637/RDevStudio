@@ -368,3 +368,151 @@ export interface MeteorShowersResult {
   calendarExpired: boolean;
   upcoming: UpcomingMeteorShower[];
 }
+
+export type PlanetId =
+  | "mercury"
+  | "venus"
+  | "mars"
+  | "jupiter"
+  | "saturn"
+  | "uranus"
+  | "neptune";
+
+export type SolarSystemBodyId = PlanetId | "earth";
+
+export type PlanetViewingEquipment = "naked-eye" | "binoculars";
+
+export type PlanetVisibilityWindow =
+  | "all-night"
+  | "evening"
+  | "late-night"
+  | "pre-dawn"
+  | "twilight"
+  | "not-visible";
+
+export interface PlanetOrbitalElements {
+  id: SolarSystemBodyId;
+  name: string;
+  orderFromSun: number;
+  viewingEquipment: PlanetViewingEquipment;
+  a: number;
+  aRate: number;
+  e: number;
+  eRate: number;
+  iDeg: number;
+  iRate: number;
+  lDeg: number;
+  lRate: number;
+  longPeriDeg: number;
+  longPeriRate: number;
+  longNodeDeg: number;
+  longNodeRate: number;
+}
+
+export interface PlanetElementsCatalogFile {
+  source: string;
+  sourceUrl: string;
+  validRange: string;
+  frame: string;
+  verifiedAtIso: string;
+  obliquityJ2000Deg: number;
+  bodies: Record<SolarSystemBodyId, PlanetOrbitalElements>;
+}
+
+export interface PlanetEphemerisState {
+  id: PlanetId;
+  name: string;
+  raDeg: number;
+  decDeg: number;
+  altitudeDeg: number;
+  azimuthDeg: number;
+  direction: CompassDirection;
+  magnitude: number;
+  elongationDeg: number;
+  phaseAngleDeg: number;
+  distanceAu: number;
+  helioDistanceAu: number;
+}
+
+export type PlanetHorizonEventType = "rise" | "transit" | "set";
+
+export interface PlanetHorizonEvent {
+  type: PlanetHorizonEventType;
+  timestampMs: number;
+  utcIso: string;
+  azimuthDeg: number;
+  direction: CompassDirection;
+  altitudeDeg: number;
+  magnitude: number;
+  elongationDeg: number;
+}
+
+export interface TonightPlanet {
+  id: PlanetId;
+  name: string;
+  viewingEquipment: PlanetViewingEquipment;
+  visible: boolean;
+  visibilityWindow: PlanetVisibilityWindow;
+  visibilityLabel: string;
+  notVisibleReason: string | null;
+  riseTimeMs: number | null;
+  riseTimeIso: string | null;
+  riseDirection: CompassDirection | null;
+  transitTimeMs: number | null;
+  transitTimeIso: string | null;
+  setTimeMs: number | null;
+  setTimeIso: string | null;
+  setDirection: CompassDirection | null;
+  alwaysUp: boolean;
+  alwaysDown: boolean;
+  bestTimeMs: number | null;
+  bestTimeIso: string | null;
+  maxAltitudeDeg: number;
+  bestAzimuthDeg: number;
+  direction: CompassDirection;
+  directionLabel: string;
+  visibleFromMs: number | null;
+  visibleFromIso: string | null;
+  visibleUntilMs: number | null;
+  visibleUntilIso: string | null;
+  visibleHours: number;
+  magnitude: number;
+  brightnessLabel: string;
+  elongationDeg: number;
+  viewingScore: number;
+}
+
+export interface BestPlanetTonightCall {
+  planetId: PlanetId;
+  planetName: string;
+  viewingEquipment: PlanetViewingEquipment;
+  magnitude: number;
+  brightnessLabel: string;
+  visibilityLabel: string;
+  bestTimeMs: number;
+  bestTimeIso: string;
+  maxAltitudeDeg: number;
+  direction: CompassDirection;
+  directionLabel: string;
+  riseTimeMs: number | null;
+  riseDirection: CompassDirection | null;
+  setTimeMs: number | null;
+  setDirection: CompassDirection | null;
+  visibleHours: number;
+  summary: string;
+}
+
+export interface PlanetsTonightResult {
+  windowStartMs: number;
+  windowStartIso: string;
+  windowEndMs: number;
+  windowEndIso: string;
+  sunsetMs: number | null;
+  sunriseMs: number | null;
+  isTwilightFallback: boolean;
+  noDarkness: boolean;
+  visible: TonightPlanet[];
+  notVisible: TonightPlanet[];
+  allPlanets: TonightPlanet[];
+  bestPlanet: BestPlanetTonightCall | null;
+}
