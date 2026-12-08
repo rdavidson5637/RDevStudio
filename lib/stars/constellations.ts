@@ -26,7 +26,9 @@ const rawCatalog = catalogJson as ConstellationCatalogFile;
 
 export const CONSTELLATION_CATALOG_META = {
   source: rawCatalog.source,
+  sourceCommit: rawCatalog.sourceCommit,
   sourceUrls: rawCatalog.sourceUrls,
+  sourceSha256: rawCatalog.sourceSha256,
   license: rawCatalog.license,
   epoch: rawCatalog.epoch,
   verifiedAtIso: rawCatalog.verifiedAtIso,
@@ -54,6 +56,38 @@ export interface RawD3CelestialFeature {
 export interface RawD3CelestialCollection {
   type: string;
   features: RawD3CelestialFeature[];
+}
+
+export interface RawD3CelestialStarNameEntry {
+  name?: string;
+  bayer?: string;
+  flam?: string;
+  var?: string;
+  hd?: string;
+  gl?: string;
+  hip?: string;
+  c?: string;
+  desig?: string;
+}
+
+export type RawD3CelestialStarNamesMap = Record<string, RawD3CelestialStarNameEntry>;
+
+export interface RawD3CelestialStarFeature {
+  type: string;
+  id: number | string;
+  properties: {
+    mag: number;
+    bv?: string | number;
+  };
+  geometry: {
+    type: string;
+    coordinates: number[];
+  };
+}
+
+export interface RawD3CelestialStarsCollection {
+  type: string;
+  features: RawD3CelestialStarFeature[];
 }
 
 export interface ParsedConstellationGeometry {
@@ -113,6 +147,78 @@ export function parseD3CelestialConstellations(
   }
 
   return parsed;
+}
+
+/**
+ * Deterministically builds all 88 IAU constellation catalog entries from the
+ * three raw d3-celestial data files (constellations.json, starnames.json,
+ * stars.6.json). Used for reproducible build-time verification and unit tests.
+ */
+export function buildConstellationCatalogFromD3Celestial(params: {
+  constellations: RawD3CelestialCollection;
+  starnames: RawD3CelestialStarNamesMap;
+  stars: RawD3CelestialStarsCollection;
+}): ConstellationCatalogEntry[] {
+  const { constellations, starnames, stars } = params;
+  const geometries = parseD3CelestialConstellations(constellations);
+
+  const magByHip = new Map<string, number>();
+  for (const feature of stars.features) {
+    const hipKey = String(feature.id);
+    const mag = feature.properties?.mag;
+    if (typeof mag === "number" && Number.isFinite(mag)) {
+      magByHip.set(hipKey, mag);
+    }
+  }
+
+  const brightestByConstellation = new Map<
+    string,
+    { hipId: number; mag: number; name: string }
+  >();
+
+  for (const [hipKey, meta] of Object.entries(starnames)) {
+    const constellationId = meta.c?.trim();
+    if (!constellationId) continue;
+    const mag = magByHip.get(hipKey);
+    if (mag === undefined) continue;
+    const hipId = Number(hipKey);
+    if (!Number.isInteger(hipId) || hipId <= 0) continue;
+
+    const existing = brightestByConstellation.get(constellationId);
+    if (!existing || mag < existing.mag || (mag === existing.mag && hipId < existing.hipId)) {
+      const properName = meta.name ? normalizeLabel(meta.name) : "";
+      const fallbackDesig = normalizeLabel(
+        meta.desig || meta.bayer || meta.flam || `HIP ${hipId}`,
+      );
+      const starLabel = properName || `${fallbackDesig} ${constellationId}`;
+      brightestByConstellation.set(constellationId, {
+        hipId,
+        mag,
+        name: starLabel,
+      });
+    }
+  }
+
+  const entries: ConstellationCatalogEntry[] = [];
+  for (const geom of geometries) {
+    const brightest = brightestByConstellation.get(geom.id);
+    if (!brightest) {
+      throw new Error(`No Hipparcos star found in d3-celestial sources for ${geom.id}`);
+    }
+    entries.push({
+      id: geom.id,
+      name: geom.name,
+      commonName: geom.commonName,
+      rank: geom.rank,
+      raDeg: geom.raDeg,
+      decDeg: geom.decDeg,
+      brightestStarName: brightest.name,
+      brightestStarMag: brightest.mag,
+      brightestStarHipId: brightest.hipId,
+    });
+  }
+
+  return entries.sort((a, b) => a.name.localeCompare(b.name));
 }
 
 /**
