@@ -23,10 +23,15 @@ import type {
 
 const MS_PER_MINUTE = 60_000;
 const MS_PER_HOUR = 3_600_000;
+const MS_PER_DAY = 86_400_000;
 const MOON_SAMPLE_STEP_MINUTES = 20;
 const FULL_DARKNESS_HOURS = 6;
-/** A night counts as forecast-covered only when this share of its dark hours has forecast data. */
-const FORECAST_COVERAGE_MIN = 0.75;
+/**
+ * A night gets a cloud forecast only when every dark-hour sample is inside the
+ * loaded Open-Meteo response. Partial nights are left without a forecast rather
+ * than presented as that night's full forecast.
+ */
+const FORECAST_COVERAGE_MIN = 1;
 /** Darkest nights: the moon is up for no more than this share of the dark hours... */
 const BEST_MAX_MOON_UP_PERCENT = 10;
 /** ...or is no more than this percent lit. */
@@ -84,7 +89,7 @@ export const CLIMATOLOGY_DISCLAIMER =
   "This is a 10-year average for the time of year, not a forecast for any night.";
 
 export const FORECAST_DISCLAIMER =
-  "Cloud is shown only for nights inside the Open-Meteo forecast. Every other night is rated on moon and darkness alone and is not a weather forecast.";
+  "Cloud is shown only for nights where the Open-Meteo forecast covers the whole dark window. Every other night is rated on moon and darkness alone and is not a weather forecast.";
 
 function pad2(n: number): string {
   return String(n).padStart(2, "0");
@@ -92,11 +97,6 @@ function pad2(n: number): string {
 
 function isoDate(year: number, month: number, day: number): string {
   return `${year}-${pad2(month)}-${pad2(day)}`;
-}
-
-function utcDateString(ms: number): string {
-  const d = new Date(ms);
-  return isoDate(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate());
 }
 
 /** Calendar date for "now" in the UK (Europe/London), used for today/past markers. */
@@ -167,14 +167,18 @@ function phaseOffset(ms: number, target: number): number {
 }
 
 /**
- * Finds new moon, first quarter, full moon and last quarter instants that fall in the
- * given UTC month, from the SunCalc lunar model (checked against USNO in tests).
+ * Finds new moon, first quarter, full moon and last quarter instants whose
+ * Europe/London calendar date falls in the given month. The date field is the
+ * UK civil date (matching the clock shown on the page), not the UTC date.
+ * Instants are checked against USNO in tests.
  */
 export function findMonthKeyMoonPhases(year: number, month: number): MoonPhaseDateEntry[] {
-  const startMs = Date.UTC(year, month - 1, 1);
-  const endMs = Date.UTC(year, month, 1);
+  // Pad the UTC search window so a UK-date phase near a month edge is still found.
+  const startMs = Date.UTC(year, month - 1, 1) - 2 * MS_PER_DAY;
+  const endMs = Date.UTC(year, month, 1) + 2 * MS_PER_DAY;
   const stepMs = 6 * MS_PER_HOUR;
   const results: MoonPhaseDateEntry[] = [];
+  const monthPrefix = `${year}-${pad2(month)}-`;
 
   for (const key of KEY_PHASES) {
     let prevMs = startMs - stepMs;
@@ -191,11 +195,12 @@ export function findMonthKeyMoonPhases(year: number, month: number): MoonPhaseDa
           else hi = mid;
         }
         const hitMs = Math.round((lo + hi) / 2 / MS_PER_MINUTE) * MS_PER_MINUTE;
-        if (hitMs >= startMs && hitMs < endMs) {
+        const londonDate = londonDateString(new Date(hitMs));
+        if (londonDate.startsWith(monthPrefix)) {
           results.push({
             phase: key.phase,
             label: key.label,
-            date: utcDateString(hitMs),
+            date: londonDate,
             utcIso: new Date(hitMs).toISOString(),
           });
         }

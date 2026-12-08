@@ -1,0 +1,10 @@
+{
+  "source": "NASA/JPL Solar System Dynamics - Approximate Positions of the Planets (Table 1)",
+  "url": "https://ssd.jpl.nasa.gov/planets/approx_pos.html",
+  "fetchedAtIso": "2026-12-07T11:51:14.962Z",
+  "filename": "approx_pos.html",
+  "bytes": 29585,
+  "sha256": "9f7b30ca81cc548a879565bb3f70e6899a38ff5877cb1ff16bb04892f9c4d742",
+  "lastModified": "Fri, 04 Dec 2026 18:54:58 GMT",
+  "etag": "\"6b130c82-7391\""
+}

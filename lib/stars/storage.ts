@@ -26,7 +26,8 @@ function isValidStarLocation(value: unknown): value is StarLocation {
     record.lon <= 180 &&
     typeof record.lightPollution === "string" &&
     VALID_LIGHT_POLLUTION.has(record.lightPollution as LightPollutionLevel) &&
-    (record.region === undefined || typeof record.region === "string")
+    (record.region === undefined || typeof record.region === "string") &&
+    (record.timeZone === undefined || typeof record.timeZone === "string")
   );
 }
 

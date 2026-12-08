@@ -1,0 +1,10 @@
+{
+  "noradId": 25544,
+  "name": "ISS (ZARYA)",
+  "capturedAtIso": "2026-12-07T10:16:12Z",
+  "capturedFrom": "https://live.ariss.org/iss.txt",
+  "note": "Real ARISS response captured 7 Dec 2026 with curl. Same epoch as the CelesTrak capture taken at the same time (26340.93944252). ARISS writes the BSTAR exponent sign and line 1 checksum differently from CelesTrak.",
+  "line1": "1 25544U 98067A   26340.93944252  .00008972  00000-0  16631-3 0  9999",
+  "line2": "2 25544  51.6298 165.1374 0007394 102.8447 257.3368 15.49758380598533",
+  "rawTle": "ISS (ZARYA)\r\n1 25544U 98067A   26340.93944252  .00008972  00000-0  16631-3 0  9999\r\n2 25544  51.6298 165.1374 0007394 102.8447 257.3368 15.49758380598533\r\n"
+}

@@ -292,7 +292,7 @@ export function DarkSkyCalendar({
                   ))}
                   {day.forecast ? (
                     <p className="mb-caption">
-                      Open-Meteo forecast: {day.forecast.verdict}
+                      Open-Meteo forecast for the whole dark window: {day.forecast.verdict}
                       {day.forecast.avgTotalCloud !== null
                         ? `, ${day.forecast.avgTotalCloud}% average cloud`
                         : ""}

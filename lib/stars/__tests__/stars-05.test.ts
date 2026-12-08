@@ -1,6 +1,14 @@
+import { createHash } from "node:crypto";
+import fs from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import elementsJson from "@/data/stars/planet-elements.json";
-import horizonsFixture from "../__fixtures__/jpl-horizons-belfast-planets.json";
+import { getNightWindow } from "../astronomy";
+import {
+  HORIZONS_PLANET_COMMANDS,
+  parseHorizonsApiResponse,
+  verifyPlanetElementsAgainstJplTable1,
+} from "../jpl-horizons";
 import {
   OBSERVABLE_PLANET_IDS,
   PLANET_ELEMENTS_META,
@@ -9,23 +17,88 @@ import {
   findPlanetRiseTransitSet,
   getPlanetsForTonight,
 } from "../planets";
-import type { PlanetId } from "../types";
+import {
+  formatClock,
+  formatLocationTimeZoneLabel,
+  formatTimeZoneShort,
+} from "../time";
+import type { PlanetElementsCatalogFile, PlanetId } from "../types";
+
+interface JplSsdManifest {
+  url: string;
+  filename: string;
+  bytes: number;
+  sha256: string;
+}
+
+interface HorizonsPlanetFixtureEntry {
+  command: string;
+  filename: string;
+  requestUrl: string;
+  bytes: number;
+  sha256: string;
+}
+
+interface HorizonsCaseEntry {
+  id: string;
+  label: string;
+  referenceIso: string;
+  start: string;
+  stop: string;
+  planets: Record<PlanetId, HorizonsPlanetFixtureEntry>;
+}
+
+interface HorizonsManifest {
+  source: string;
+  endpoint: string;
+  observer: {
+    name: string;
+    lat: number;
+    lon: number;
+    elevationKm: number;
+  };
+  cases: HorizonsCaseEntry[];
+}
+
+const FIXTURES_ROOT = path.resolve(process.cwd(), "lib", "stars", "__fixtures__");
+const SSD_DIR = path.join(FIXTURES_ROOT, "jpl-ssd");
+const HORIZONS_DIR = path.join(FIXTURES_ROOT, "jpl-horizons");
+
+const ssdManifest = JSON.parse(
+  fs.readFileSync(path.join(SSD_DIR, "manifest.json"), "utf8"),
+) as JplSsdManifest;
+const horizonsManifest = JSON.parse(
+  fs.readFileSync(path.join(HORIZONS_DIR, "manifest.json"), "utf8"),
+) as HorizonsManifest;
 
 const BELFAST = { lat: 54.5973, lon: -5.9301 };
 const SYDNEY = { lat: -33.8688, lon: 151.2093 };
 const TROMSO = { lat: 69.6492, lon: 18.9553 };
+
+function sha256Hex(buffer: Buffer): string {
+  return createHash("sha256").update(buffer).digest("hex");
+}
 
 function angularDiffDeg(a: number, b: number): number {
   return Math.abs((((a - b) % 360) + 540) % 360 - 180);
 }
 
 describe("STARS-05: Verified NASA/JPL planetary orbital elements catalog", () => {
-  it("contains all 8 solar system bodies (Earth + 7 observable planets) with NASA/JPL metadata", () => {
+  it("matches the saved raw NASA/JPL approx_pos.html Table 1 bit-for-bit across all 8 bodies", () => {
+    const rawHtmlBuf = fs.readFileSync(path.join(SSD_DIR, ssdManifest.filename));
+    expect(rawHtmlBuf.length).toBe(ssdManifest.bytes);
+    expect(sha256Hex(rawHtmlBuf)).toBe(ssdManifest.sha256);
+
+    const catalog = elementsJson as PlanetElementsCatalogFile;
+    expect(catalog.sourceSha256).toBe(ssdManifest.sha256);
     expect(PLANET_ELEMENTS_META.sourceUrl).toBe(
       "https://ssd.jpl.nasa.gov/planets/approx_pos.html",
     );
     expect(PLANET_ELEMENTS_META.frame).toContain("J2000");
     expect(OBSERVABLE_PLANET_IDS).toHaveLength(7);
+
+    const mismatches = verifyPlanetElementsAgainstJplTable1(catalog, rawHtmlBuf.toString("utf8"));
+    expect(mismatches).toEqual([]);
 
     expect(PLANET_ORBITAL_ELEMENTS.earth.a).toBeCloseTo(1.0, 4);
     for (const id of OBSERVABLE_PLANET_IDS) {
@@ -44,29 +117,46 @@ describe("STARS-05: Verified NASA/JPL planetary orbital elements catalog", () =>
   });
 });
 
-describe("STARS-05: Acceptance test - Rise/set times match NASA/JPL Horizons for 3 Belfast dates", () => {
-  it.each(horizonsFixture.cases)(
-    "matches NASA/JPL Horizons rise, transit, set, direction, and magnitude for all 7 planets on $label",
+describe("STARS-05: Acceptance test - Rise/set times match raw NASA/JPL Horizons API v1.2 responses for 3 Belfast dates", () => {
+  const expectedEastLon = ((horizonsManifest.observer.lon % 360) + 360) % 360;
+
+  it.each(horizonsManifest.cases)(
+    "parses raw unmodified NASA/JPL Horizons API responses and matches rise, transit, set, direction, and magnitude for all 7 planets on $label",
     (refCase) => {
       const startMs = Date.parse(refCase.start.replace(" ", "T") + ":00Z");
       const stopMs = Date.parse(refCase.stop.replace(" ", "T") + ":00Z");
 
       let totalRiseSetChecked = 0;
+      let totalEventsChecked = 0;
 
       for (const planetId of OBSERVABLE_PLANET_IDS) {
-        const refEvents = refCase.planets[planetId as PlanetId];
-        expect(refEvents.length).toBeGreaterThanOrEqual(2);
+        const entry = refCase.planets[planetId];
+        expect(entry).toBeDefined();
+
+        const rawBuf = fs.readFileSync(path.join(HORIZONS_DIR, entry.filename));
+        expect(rawBuf.length).toBe(entry.bytes);
+        expect(sha256Hex(rawBuf)).toBe(entry.sha256);
+
+        const parsed = parseHorizonsApiResponse(rawBuf.toString("utf8"));
+        expect(parsed.signatureSource).toBe("NASA/JPL Horizons API");
+        expect(parsed.signatureVersion).toBe("1.2");
+        expect(parsed.targetCommand).toBe(HORIZONS_PLANET_COMMANDS[planetId]);
+        expect(parsed.refractionEnabled).toBe(true);
+        expect(parsed.rtsOnlyPrint).toBe("TVH");
+        expect(parsed.observerLatDeg).toBeCloseTo(horizonsManifest.observer.lat, 3);
+        expect(parsed.observerEastLonDeg).toBeCloseTo(expectedEastLon, 3);
+        expect(parsed.events.length).toBeGreaterThanOrEqual(2);
 
         const calculated = findPlanetRiseTransitSet({
           id: planetId,
           startMs,
           endMs: stopMs,
-          lat: horizonsFixture.observer.lat,
-          lon: horizonsFixture.observer.lon,
+          lat: horizonsManifest.observer.lat,
+          lon: horizonsManifest.observer.lon,
         });
 
         for (const eventType of ["rise", "set", "transit"] as const) {
-          const refs = refEvents.filter((e) => e.type === eventType);
+          const refs = parsed.events.filter((e) => e.type === eventType);
           const calcs = calculated.filter((e) => e.type === eventType);
 
           expect(
@@ -77,8 +167,7 @@ describe("STARS-05: Acceptance test - Rise/set times match NASA/JPL Horizons for
           for (let i = 0; i < refs.length; i++) {
             const ref = refs[i];
             const calc = calcs[i];
-            const refMs = Date.parse(ref.utcIso);
-            const diffMin = Math.abs(calc.timestampMs - refMs) / 60_000;
+            const diffMin = Math.abs(calc.timestampMs - ref.timestampMs) / 60_000;
 
             // NASA/JPL Horizons outputs 1-minute rounded timestamps; JPL Table 1
             // elements + IAU 1976 precession match within 2 minutes on every event.
@@ -99,6 +188,7 @@ describe("STARS-05: Acceptance test - Rise/set times match NASA/JPL Horizons for
               ).toBeLessThan(0.15);
             }
 
+            totalEventsChecked += 1;
             if (eventType === "rise" || eventType === "set") {
               totalRiseSetChecked += 1;
             }
@@ -108,6 +198,7 @@ describe("STARS-05: Acceptance test - Rise/set times match NASA/JPL Horizons for
 
       // Every Belfast test date verifies at least 14 rise/set events across all 7 planets.
       expect(totalRiseSetChecked).toBeGreaterThanOrEqual(14);
+      expect(totalEventsChecked).toBeGreaterThanOrEqual(21);
     },
   );
 });
@@ -249,7 +340,7 @@ describe("STARS-05: Planet visibility tonight and 'best planet tonight' call ove
   });
 });
 
-describe("STARS-05: Seasonal, brightness, and latitude edge cases", () => {
+describe("STARS-05: Seasonal, brightness, timezone, rollover, and latitude edge cases", () => {
   it("labels brightness tiers cleanly from Venus down to Neptune", () => {
     expect(describePlanetBrightness(-4.5)).toBe("Very bright");
     expect(describePlanetBrightness(-2.2)).toBe("Very bright");
@@ -285,16 +376,55 @@ describe("STARS-05: Seasonal, brightness, and latitude edge cases", () => {
     expect(res.bestPlanet).toBeNull();
   });
 
-  it("computes southern hemisphere planet directions correctly (Sydney, 18 Jan 2026)", () => {
+  it("computes southern hemisphere planet directions correctly and formats Sydney times in Australia/Sydney", () => {
+    const refDate = new Date("2026-01-18T02:00:00Z");
     const res = getPlanetsForTonight({
       lat: SYDNEY.lat,
       lon: SYDNEY.lon,
-      referenceDate: new Date("2026-01-18T02:00:00Z"),
+      referenceDate: refDate,
     });
 
     expect(res.noDarkness).toBe(false);
     expect(res.bestPlanet?.planetId).toBe("jupiter");
     // From Sydney (33.9 deg S), northern-declination Jupiter culminates toward the North
     expect(["N", "NNE", "NNW"]).toContain(res.bestPlanet?.direction);
+
+    // Formatting in Australia/Sydney (AEDT, UTC+11 in January) shows Sydney evening/night clock times,
+    // not UTC/London midday times, and explicitly labels the zone.
+    const bestTimeSydney = formatClock(new Date(res.bestPlanet!.bestTimeMs), "Australia/Sydney");
+    const bestHourSydney = Number(bestTimeSydney.split(":")[0]);
+    expect(bestHourSydney >= 20 || bestHourSydney <= 5).toBe(true);
+
+    const tzLabel = formatLocationTimeZoneLabel(refDate, "Australia/Sydney");
+    expect(tzLabel).toContain("Australia/Sydney");
+    expect(formatTimeZoneShort(refDate, "Australia/Sydney")).toMatch(/AEDT|GMT\+11/);
+  });
+
+  it("rolls planets tonight forward to the next observing night when the wall clock passes sunrise", () => {
+    // Open page during the night of 18 Jan 2026 (22:00 UTC)
+    const night1Window = getNightWindow(new Date("2026-01-18T22:00:00Z"), BELFAST.lat, BELFAST.lon);
+    const night1Planets = getPlanetsForTonight({
+      lat: BELFAST.lat,
+      lon: BELFAST.lon,
+      referenceDate: new Date(night1Window.windowStart.getTime() + 60_000),
+    });
+
+    // Leave page open past sunrise into the afternoon of 19 Jan 2026 (14:00 UTC)
+    const night2Window = getNightWindow(new Date("2026-01-19T14:00:00Z"), BELFAST.lat, BELFAST.lon);
+    const night2Planets = getPlanetsForTonight({
+      lat: BELFAST.lat,
+      lon: BELFAST.lon,
+      referenceDate: new Date(night2Window.windowStart.getTime() + 60_000),
+    });
+
+    expect(night2Window.windowStart.getTime()).toBeGreaterThan(night1Window.windowStart.getTime());
+    expect(night2Planets.windowStartIso).not.toBe(night1Planets.windowStartIso);
+
+    const jup1 = night1Planets.visible.find((p) => p.id === "jupiter")!;
+    const jup2 = night2Planets.visible.find((p) => p.id === "jupiter")!;
+    // Jupiter's rise advances by ~23h 56m from 18 Jan to 19 Jan
+    const riseDeltaHours = (jup2.riseTimeMs! - jup1.riseTimeMs!) / 3_600_000;
+    expect(riseDeltaHours).toBeGreaterThan(23.5);
+    expect(riseDeltaHours).toBeLessThan(24.2);
   });
 });
