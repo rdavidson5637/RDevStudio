@@ -1,0 +1,257 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "Cas",
+      "properties": {
+        "name": "Cassiopeia",
+        "desig": "Cas",
+        "gen": "Cassiopeiae",
+        "rank": "1",
+        "en": "Cassiopeia",
+        "la": "Cassiopeia",
+        "ar": "الكرسي",
+        "zh": "仙后座",
+        "cz": "Kasiopeja",
+        "fa": "خداوندِ اورُنگ",
+        "ee": "Kassiopeia",
+        "fi": "Kassiopeia",
+        "fr": "Cassiopée",
+        "de": "Kassiopeia",
+        "el": "Κασσιόπη",
+        "it": "Cassiopeia",
+        "ja": "カシオペヤ座",
+        "ko": "카시오페이아자리",
+        "hi": "शर्मिष्ठा",
+        "ru": "Кассиопея",
+        "es": "Casiopea",
+        "tr": "Koltuk",
+        "he": "קסיופאה",
+        "sw": "Mke wa Kurusi",
+        "display": [
+          -340.2111,
+          62.184,
+          106
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6,
+          55.5
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "Cru",
+      "properties": {
+        "name": "Crux",
+        "desig": "Cru",
+        "gen": "Crux",
+        "rank": "2",
+        "en": "Cross",
+        "la": "Crux",
+        "ar": "صليب الجنوب",
+        "zh": "南十字座",
+        "cz": "Jižní kříž",
+        "fa": "چَلیپا",
+        "ee": "Lõunarist",
+        "fi": "Etelän risti",
+        "fr": "Croix du Sud",
+        "de": "Kreuz des Südens",
+        "el": "Σταυρός Νότιος",
+        "it": "Croce del Sud",
+        "ja": "みなみじゅうじ座",
+        "ko": "남십자자리",
+        "hi": "त्रिशंकु",
+        "ru": "Южный Крест",
+        "es": "Cruz del Sur",
+        "tr": "Haç",
+        "he": "הצלב הדרומי",
+        "sw": "Salibu",
+        "display": [
+          -173.2521,
+          -60.1864,
+          50
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -166.5,
+          -62
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "Ori",
+      "properties": {
+        "name": "Orion",
+        "desig": "Ori",
+        "gen": "Orionis",
+        "rank": "1",
+        "en": "Orion",
+        "la": "Orion",
+        "ar": "الجبار",
+        "zh": "獵戶座",
+        "cz": "Orion",
+        "fa": "شکارچی",
+        "ee": "Orion",
+        "fi": "Orion",
+        "fr": "Orion",
+        "de": "Orion",
+        "el": "Ωρίων",
+        "it": "Orione",
+        "ja": "オリオン座",
+        "ko": "오리온자리",
+        "hi": "मृग",
+        "ru": "Орион",
+        "es": "Orión",
+        "tr": "Avcı",
+        "he": "אוריון",
+        "sw": "Jabari",
+        "display": [
+          83,
+          6,
+          75
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          84,
+          13
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "Ser",
+      "properties": {
+        "name": "Serpens Caput",
+        "desig": "Ser",
+        "gen": "Serpentis",
+        "rank": "3",
+        "en": "Serpent",
+        "la": "Serpens",
+        "ar": "الحية",
+        "zh": "巨蛇座",
+        "cz": "Had",
+        "fa": "افعی",
+        "ee": "Madu",
+        "fi": "Käärme",
+        "fr": "Serpent",
+        "de": "Schlange",
+        "el": "Όφις",
+        "it": "Serpente",
+        "ja": "へび座",
+        "ko": "뱀자리",
+        "hi": "भुजंग",
+        "ru": "Змея",
+        "es": "Serpiente",
+        "tr": "Yılan",
+        "he": "נחש",
+        "sw": "Hayya",
+        "display": [
+          -104,
+          5,
+          145
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -127.5,
+          5
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "Ser",
+      "properties": {
+        "name": "Serpens Cauda",
+        "desig": "Ser",
+        "gen": "Serpentis",
+        "rank": "3",
+        "en": "Serpent",
+        "la": "Serpens",
+        "ar": "الحية",
+        "zh": "巨蛇座",
+        "cz": "Had",
+        "fa": "افعی",
+        "ee": "Madu",
+        "fi": "Käärme",
+        "fr": "Serpent",
+        "de": "Schlange",
+        "el": "Όφις",
+        "it": "Serpente",
+        "ja": "へび座",
+        "ko": "뱀자리",
+        "hi": "भुजंग",
+        "ru": "Змея",
+        "es": "Serpiente",
+        "tr": "Yılan",
+        "he": "נחש",
+        "sw": "Hayya",
+        "display": [
+          -104,
+          5,
+          145
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.5,
+          3
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "UMa",
+      "properties": {
+        "name": "Ursa Major",
+        "desig": "UMa",
+        "gen": "Ursae Majoris",
+        "rank": "1",
+        "en": "Big Dipper",
+        "la": "Ursa Maior",
+        "ar": "الدب الأكبر",
+        "zh": "大熊座",
+        "cz": "Velká medvědice",
+        "fa": "خِرسِ مِهتَر",
+        "ee": "Suur Vanker",
+        "fi": "Iso karhu",
+        "fr": "Grande Ourse",
+        "de": "Großer Bär",
+        "el": "Άρκτος Μεγάλη",
+        "it": "Orsa Maggiore",
+        "ja": "おおぐま座",
+        "ko": "큰곰자리",
+        "hi": "सप्तर्षी",
+        "ru": "Большая Медведица",
+        "es": "Osa Mayor",
+        "tr": "Büyük Ayı",
+        "he": "הדובה הגדולה",
+        "sw": "Dubu Mkubwa",
+        "display": [
+          169.6902,
+          50.7212,
+          130
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          165,
+          48
+        ]
+      }
+    }
+  ]
+}
