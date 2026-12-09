@@ -3,14 +3,17 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-/** Header menu. Contact sits in the header button, so it is not repeated here. */
+/**
+ * Header menu. Contact sits in the header button, so it is not repeated here.
+ * Hobby apps (Stars, Swim) live on /lab and in the footer, not up here: the
+ * header is for clients and recruiters, and every header link is prefetched
+ * on every page.
+ */
 export const SITE_NAV_ITEMS = [
   { href: "/work", label: "Work" },
   { href: "/services", label: "Services" },
   { href: "/games", label: "Games" },
   { href: "/toolkit", label: "Tools" },
-  { href: "/stars", label: "Stars" },
-  { href: "/swim", label: "Swim" },
   { href: "/about", label: "About" },
 ] as const;
 
