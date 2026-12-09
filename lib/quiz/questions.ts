@@ -26,9 +26,15 @@ function getFormatFallbackQuestions(
   return getFallbackQuestions(round.category, count);
 }
 
+export type GenerateOptions = {
+  /** false skips Claude and uses the built-in question bank. Default true. */
+  useAI?: boolean;
+};
+
 export async function generateQuestionsForRound(
   round: RoundConfig,
   gameId: string,
+  { useAI = true }: GenerateOptions = {},
 ): Promise<Question[]> {
   if (round.questionCount <= 0) {
     return [];
@@ -36,20 +42,22 @@ export async function generateQuestionsForRound(
 
   let questions: Question[] = [];
 
-  try {
-    questions = await generateQuestionsFromAI({
-      category: round.category,
-      format: round.format,
-      difficulty: round.difficulty,
-      count: round.questionCount,
-      roundName: round.name,
-      gameId,
-    });
-  } catch (error) {
-    console.error(
-      `AI generation failed for ${round.name}, using fallback:`,
-      error,
-    );
+  if (useAI) {
+    try {
+      questions = await generateQuestionsFromAI({
+        category: round.category,
+        format: round.format,
+        difficulty: round.difficulty,
+        count: round.questionCount,
+        roundName: round.name,
+        gameId,
+      });
+    } catch (error) {
+      console.error(
+        `AI generation failed for ${round.name}, using fallback:`,
+        error,
+      );
+    }
   }
 
   if (questions.length < round.questionCount) {
@@ -93,13 +101,16 @@ export async function generateQuestionsForRound(
 export async function generateQuestionsForGame(
   roundConfigs: RoundConfig[],
   gameId: string,
+  options: GenerateOptions = {},
 ): Promise<Question[]> {
   if (roundConfigs.length === 0) {
     return [];
   }
 
   const questionSets = await Promise.all(
-    roundConfigs.map((round) => generateQuestionsForRound(round, gameId)),
+    roundConfigs.map((round) =>
+      generateQuestionsForRound(round, gameId, options),
+    ),
   );
 
   return questionSets.flat();
