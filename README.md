@@ -1,5 +1,7 @@
 # RDev Studio
 
+[![CI](https://github.com/rdavidson5637/RDevStudio/actions/workflows/ci.yml/badge.svg)](https://github.com/rdavidson5637/RDevStudio/actions/workflows/ci.yml)
+
 A one-person web studio site, plus live games and tools, at [www.rdevstudio.co.uk](https://www.rdevstudio.co.uk).
 
 Next.js 15 App Router, TypeScript, Tailwind, Supabase, Pusher, Upstash Redis, Vercel, Formspree, and the Anthropic API. Node 22.
@@ -111,6 +113,21 @@ SMOKE_BASE
 
 ### Testing
 
-Unit tests sit next to the draft and FPL code. `lib/__tests__/csp.test.ts` locks the content security policy. `.github/workflows/ci.yml` runs lint, typecheck, and tests on pull requests and on pushes to `main`. It does not run `next build`, because that needs env vars the workflow does not have. `.github/workflows/smoke.yml` runs the smoke script against the live site every day at 07:00 UTC.
+Vitest. Site-wide tests are in `lib/__tests__` (sitemap, structured data, rate limits, the content security policy). Feature tests sit next to their code, for example `lib/draft/__tests__` and `lib/stars/__tests__`. `lib/__tests__/csp.test.ts` locks the content security policy.
+
+`.github/workflows/ci.yml` runs on pull requests and on pushes to `main`: lint, the design check, the stars data checks, typecheck, tests, and a full `next build` with no env vars. `.github/workflows/smoke.yml` runs the smoke script against the live site every day at 07:00 UTC.
+
+## Repo layout
+
+| Folder | What's in it |
+| --- | --- |
+| `app/` | Routes. `(site)` is the studio and tools, `(game)` the full-screen games, `api/` the route handlers and crons. |
+| `components/` | UI, grouped by feature. |
+| `lib/` | Logic, data access, content and tests. |
+| `data/` | Static data: game squads, astronomy data for Stars, the beach list for Swim. |
+| `supabase/` | Migrations. |
+| `scripts/` | Build checks, smoke test, screenshot tools. |
+| `docs/` | Briefs, specs, and the screenshots taken to check each UI change. See `docs/README.md`. |
+| `wip/` | Parked code, excluded from the build. See `wip/README.md`. |
 
 Email [ryan@rdevstudio.co.uk](mailto:ryan@rdevstudio.co.uk).
