@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { supabase } from "@/lib/wardrobe/supabase";
 import { scoreOutfit } from "@/lib/wardrobe/scoring";
-import { allow, clientIp } from "@/lib/wardrobe/rate-limit";
+import { limitRequest } from "@/lib/rate-limit";
 import type { Item } from "@/lib/wardrobe/types";
 
 export const runtime = "nodejs";
@@ -11,12 +11,13 @@ const USER_ID = 1;
 
 // POST /api/wardrobe/score - honest AI verdict (tags only). Rate limited: 20 per 10 min per IP.
 export async function POST(req: Request) {
-  if (!allow(clientIp(req), { windowMs: 10 * 60 * 1000, max: 20 })) {
-    return NextResponse.json(
-      { error: "Slow down a sec - too many requests. Try again shortly." },
-      { status: 429 },
-    );
-  }
+  const limited = await limitRequest(
+    req,
+    "wardrobe-score",
+    { perIp: { windowMs: 10 * 60 * 1000, max: 20 } },
+    "Slow down a sec - too many requests. Try again shortly.",
+  );
+  if (limited) return limited;
 
   let itemIds: unknown;
   try {
