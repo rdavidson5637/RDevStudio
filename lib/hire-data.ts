@@ -17,8 +17,6 @@ export const HIRE_ABOUT_POINTS = [
   "MSc with Commendation, completed while working full time",
   "End-to-end UX and product ownership",
   "Real client work through RDev Studio",
-  "Strong communication under pressure",
-  "Evidence-based problem solving",
   "AI-assisted development in production workflows",
 ] as const;
 
