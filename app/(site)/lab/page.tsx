@@ -35,7 +35,7 @@ const LAB_CARDS = [
     href: "/toolkit",
     title: "Business and developer toolkit",
     description:
-      "Free website graders, SEO and accessibility checkers, QR code and invoice generators.",
+      "Free website grader, SEO and accessibility checkers, a Google Business Profile audit and a landing page check.",
     cta: "Open toolkit",
   },
   {
