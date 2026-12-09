@@ -9,7 +9,6 @@ export const metadata: Metadata = {
       "Ryan Davidson - designer and developer in Northern Ireland. Qualifications, experience, and selected work.",
     path: "/hire",
   }),
-  robots: { index: false, follow: false },
 };
 
 export default function HirePage() {
