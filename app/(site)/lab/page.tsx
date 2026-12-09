@@ -12,9 +12,40 @@ import stoutFinderPhone from "@/public/images/stout-finder/home-390.png";
 export const metadata = createPageMetadata({
   title: "The Lab - Stout Finder, games, and browser tools",
   description:
-    "Stout Finder, Champions Draft, Rugby Draft, Pub Quiz, Longest Word, Draft Analyser, and free small-business tools built by Ryan Davidson.",
+    "Stout Finder, Stargazing Tonight, Sea Swim Checker, Champions Draft, Rugby Draft, Pub Quiz, Longest Word, Draft Analyser, and free small-business tools built by Ryan Davidson.",
   path: "/lab",
 });
+
+const LAB_CARDS = [
+  {
+    href: "/stars",
+    title: "Stargazing Tonight",
+    description:
+      "Is it worth going out tonight? Cloud, moon, ISS passes and dark sky sites for Belfast and beyond.",
+    cta: "Open Stargazing Tonight",
+  },
+  {
+    href: "/swim",
+    title: "Sea Swim Checker",
+    description:
+      "Red, Amber or Green ratings for 187 designated beaches in Ireland and Northern Ireland.",
+    cta: "Open Sea Swim Checker",
+  },
+  {
+    href: "/toolkit",
+    title: "Business and developer toolkit",
+    description:
+      "Free website graders, SEO and accessibility checkers, QR code and invoice generators.",
+    cta: "Open toolkit",
+  },
+  {
+    href: "/interactive",
+    title: "Interactive tools",
+    description:
+      "Browser tools for parties, pub nights, and group decisions: wheels, brackets, tier lists, and bingo.",
+    cta: "Open interactive tools",
+  },
+] as const;
 
 export default async function LabPage() {
   const pubCount = await getStoutFinderPubCount();
@@ -80,39 +111,24 @@ export default async function LabPage() {
 
       <section className="border-t border-studio-line">
         <div className="mx-auto grid max-w-studio gap-6 px-6 py-12 md:grid-cols-2 md:px-8">
-          <Link
-            href="/toolkit"
-            className="group flex flex-col justify-between border border-studio-border bg-studio-surface p-6 transition-colors hover:bg-studio-surface-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-studio-text"
-          >
-            <div>
-              <h2 className="font-studio-display text-2xl text-studio-text">
-                Business and developer toolkit
-              </h2>
-              <p className="type-body mt-2 text-studio-muted">
-                Free website graders, SEO and accessibility checkers, QR code and invoice generators.
-              </p>
-            </div>
-            <span className="mt-6 text-sm font-bold text-studio-text underline decoration-studio-line-strong underline-offset-4 group-hover:text-studio-accent">
-              Open toolkit
-            </span>
-          </Link>
-
-          <Link
-            href="/interactive"
-            className="group flex flex-col justify-between border border-studio-border bg-studio-surface p-6 transition-colors hover:bg-studio-surface-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-studio-text"
-          >
-            <div>
-              <h2 className="font-studio-display text-2xl text-studio-text">
-                Interactive tools
-              </h2>
-              <p className="type-body mt-2 text-studio-muted">
-                Browser tools for parties, pub nights, and group decisions: wheels, brackets, tier lists, and bingo.
-              </p>
-            </div>
-            <span className="mt-6 text-sm font-bold text-studio-text underline decoration-studio-line-strong underline-offset-4 group-hover:text-studio-accent">
-              Open interactive tools
-            </span>
-          </Link>
+          {LAB_CARDS.map((card) => (
+            <Link
+              key={card.href}
+              href={card.href}
+              prefetch={false}
+              className="group flex flex-col justify-between border border-studio-border bg-studio-surface p-6 transition-colors hover:bg-studio-surface-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-studio-text"
+            >
+              <div>
+                <h2 className="font-studio-display text-2xl text-studio-text">
+                  {card.title}
+                </h2>
+                <p className="type-body mt-2 text-studio-muted">{card.description}</p>
+              </div>
+              <span className="mt-6 text-sm font-bold text-studio-text underline decoration-studio-line-strong underline-offset-4 group-hover:text-studio-accent">
+                {card.cta}
+              </span>
+            </Link>
+          ))}
         </div>
       </section>
 

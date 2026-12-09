@@ -26,6 +26,9 @@ export function ProductCard({ product }: { product: Product }) {
   return (
     <Link
       href={product.href}
+      // Each game is a big client bundle. Prefetching every card on /games
+      // loaded ~118 KB nobody had asked for yet. Load it on click instead.
+      prefetch={false}
       className={className}
       {...(product.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
     >
