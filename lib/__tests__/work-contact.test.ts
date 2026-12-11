@@ -7,10 +7,9 @@ import { validateQuoteField } from "@/components/studio/QuoteForm";
 const ROOT = process.cwd();
 
 describe("Work section links and status labels", () => {
-  it("maps all five homepage carousel slugs to real CASE_STUDIES entries and work page routes", () => {
+  it("maps all four homepage carousel slugs to real CASE_STUDIES entries and work page routes", () => {
     expect(HOME_CASE_SLUGS).toEqual([
       "rvs-cold-brew",
-      "rondo",
       "shelterlink",
       "crosskennan",
       "assisi",

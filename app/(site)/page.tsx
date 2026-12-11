@@ -143,11 +143,11 @@ export default function HomePage() {
       >
         <div className="mb-shell max-w-6xl sm:px-6">
           <h2 id="work-heading" className="mb-h2 max-w-[22ch] text-[var(--mb-ink)]">
-            Built for Assisi, Crosskennan Lane and Grove United 3rds
+            Built for Assisi, Crosskennan Lane and RV&apos;s Cold Brew
           </h2>
           <p className="mb-body mt-4 max-w-[var(--mb-measure)]">
-            Sanctuaries, a football team and a cold brew counter in the Great Northern Mall. Each one
-            links to the real thing where it&apos;s public.
+            Sanctuaries and a cold brew counter in the Great Northern Mall. Each one links to the real
+            thing where it&apos;s public.
           </p>
 
           <WorkCarousel items={WORK} />
@@ -158,7 +158,76 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. Games: a plain ruled list, small real screenshots */}
+      {/* 3. How a job runs (a real sequence) and what you own at the end */}
+      <section
+        id="process"
+        aria-labelledby="process-heading"
+        className="mb-section-pad scroll-mt-24 border-t border-[var(--mb-line)] bg-[var(--mb-surface)]"
+      >
+        <div className="mb-shell grid max-w-6xl gap-12 sm:px-6 lg:grid-cols-12 lg:gap-14">
+          <div className="lg:col-span-7">
+            <h2 id="process-heading" className="mb-h2 max-w-[20ch] text-[var(--mb-ink)]">
+              A fixed quote in writing, half up front, half at launch
+            </h2>
+            <ol className="mt-10 divide-y divide-[var(--mb-line)] border-y border-[var(--mb-line)]">
+              {STUDIO_RHYTHM.map((item) => (
+                <li
+                  key={item.step}
+                  className="grid gap-2 py-5 sm:grid-cols-[3.5rem_minmax(0,1fr)] sm:items-baseline sm:gap-6"
+                >
+                  <span className="mb-num">{Number(item.step)}</span>
+                  <div className="min-w-0 max-w-[var(--mb-measure)]">
+                    <p className="mb-step-title">{item.title}</p>
+                    <p className="mb-prose mt-1.5">{item.body}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          <div className="lg:col-span-5 lg:pt-2">
+            <h3 className="mb-h3 text-[var(--mb-ink)]">What you own at launch</h3>
+            <dl className="mt-6 space-y-5">
+              {HANDOVER.map((item) => (
+                <div key={item.term}>
+                  <dt className="mb-step-title">{item.term}</dt>
+                  <dd className="mb-prose mt-1">{item.detail}</dd>
+                </div>
+              ))}
+            </dl>
+            <Link href="/services" className="mb-text-link mt-8">
+              What I build: websites, social and content
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Questions people ask before they get in touch. HOME_FAQ also drives the FAQPage JSON-LD. */}
+      <section
+        id="faq"
+        aria-labelledby="faq-heading"
+        className="mb-section-pad scroll-mt-24 border-t border-[var(--mb-line)]"
+      >
+        <FAQStructuredData items={HOME_FAQ} />
+        <div className="mb-shell grid max-w-6xl gap-10 sm:px-6 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <h2 id="faq-heading" className="mb-h2 text-[var(--mb-ink)]">
+              Common questions
+            </h2>
+          </div>
+
+          <ul className="divide-y divide-[var(--mb-line)] border-y border-[var(--mb-line)] lg:col-span-8">
+            {HOME_FAQ.map((item) => (
+              <li key={item.question} className="py-5">
+                <h3 className="mb-faq-q text-[var(--mb-ink)]">{item.question}</h3>
+                <p className="mb-prose mt-1.5 max-w-[var(--mb-measure)]">{item.answer}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* 5. Games and tools: a plain ruled list, below the client path. Everything else lives in the Lab. */}
       <section
         id="games"
         aria-labelledby="games-heading"
@@ -263,79 +332,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. How a job runs (a real sequence) and what you own at the end */}
-      <section
-        id="process"
-        aria-labelledby="process-heading"
-        className="mb-section-pad scroll-mt-24 border-t border-[var(--mb-line)] bg-[var(--mb-surface)]"
-      >
-        <div className="mb-shell grid max-w-6xl gap-12 sm:px-6 lg:grid-cols-12 lg:gap-14">
-          <div className="lg:col-span-7">
-            <h2 id="process-heading" className="mb-h2 max-w-[20ch] text-[var(--mb-ink)]">
-              A fixed quote in writing, half up front, half at launch
-            </h2>
-            <ol className="mt-10 divide-y divide-[var(--mb-line)] border-y border-[var(--mb-line)]">
-              {STUDIO_RHYTHM.map((item) => (
-                <li
-                  key={item.step}
-                  className="grid gap-2 py-5 sm:grid-cols-[3.5rem_minmax(0,1fr)] sm:items-baseline sm:gap-6"
-                >
-                  <span className="mb-num">{Number(item.step)}</span>
-                  <div className="min-w-0 max-w-[var(--mb-measure)]">
-                    <p className="mb-step-title">{item.title}</p>
-                    <p className="mb-prose mt-1.5">{item.body}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
-
-          <div className="lg:col-span-5 lg:pt-2">
-            <h3 className="mb-h3 text-[var(--mb-ink)]">What you own at launch</h3>
-            <dl className="mt-6 space-y-5">
-              {HANDOVER.map((item) => (
-                <div key={item.term}>
-                  <dt className="mb-step-title">{item.term}</dt>
-                  <dd className="mb-prose mt-1">{item.detail}</dd>
-                </div>
-              ))}
-            </dl>
-            <Link href="/services" className="mb-text-link mt-8">
-              What I build: websites, social and content
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* 5. Questions people ask before they get in touch. HOME_FAQ also drives the FAQPage JSON-LD. */}
-      <section
-        id="faq"
-        aria-labelledby="faq-heading"
-        className="mb-section-pad scroll-mt-24 border-t border-[var(--mb-line)]"
-      >
-        <FAQStructuredData items={HOME_FAQ} />
-        <div className="mb-shell grid max-w-6xl gap-10 sm:px-6 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <h2 id="faq-heading" className="mb-h2 text-[var(--mb-ink)]">
-              Common questions
-            </h2>
-          </div>
-
-          <ul className="divide-y divide-[var(--mb-line)] border-y border-[var(--mb-line)] lg:col-span-8">
-            {HOME_FAQ.map((item) => (
-              <li key={item.question} className="py-5">
-                <h3 className="mb-faq-q text-[var(--mb-ink)]">{item.question}</h3>
-                <p className="mb-prose mt-1.5 max-w-[var(--mb-measure)]">{item.answer}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
       {/* 6. Ryan and Rudi, then the quote form. Slate: the Naples footer is the page's one light block. */}
       <section
-        id="quote"
-        aria-labelledby="quote-heading"
+        id="about"
+        aria-labelledby="about-heading"
         className="mb-section-pad scroll-mt-24 border-t border-[var(--mb-line)] text-[var(--mb-ink)]"
       >
         <div className="mb-shell max-w-6xl sm:px-6">
@@ -368,7 +368,7 @@ export default function HomePage() {
             </div>
 
             <div className="lg:col-span-7">
-              <h2 id="quote-heading" className="mb-h2 text-[var(--mb-ink)]">
+              <h2 id="about-heading" className="mb-h2 text-[var(--mb-ink)]">
                 Ryan and Rudi, Carrickfergus
               </h2>
               <p className="mb-body mt-5 max-w-[var(--mb-measure)]">
@@ -386,7 +386,10 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="mt-16 grid gap-10 border-t border-[var(--mb-line)] pt-12 lg:grid-cols-12 lg:gap-14">
+          <div
+            id="quote"
+            className="mt-16 grid scroll-mt-24 gap-10 border-t border-[var(--mb-line)] pt-12 lg:grid-cols-12 lg:gap-14"
+          >
             <div className="lg:col-span-5">
               <h3 className="mb-h3 text-[var(--mb-ink)]">Tell me what you need</h3>
               <p className="mb-body mt-2">I reply within one working day.</p>
