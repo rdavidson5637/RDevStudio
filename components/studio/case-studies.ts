@@ -170,7 +170,7 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
     context: "RV's Cold Brew, Great Northern Mall, Belfast",
     role: "Design and development",
     year: "2026",
-    status: "Live site - nearly finished",
+    status: "Live preview",
     statusDetail:
       "Nearly finished. Square is linked and the last details are being finished.",
     summary:
@@ -706,10 +706,12 @@ export function getAdjacentCaseStudies(slug: string) {
   };
 }
 
-/** Projects shown on the home page, in order. */
+/**
+ * Projects shown in the home page carousel, in order. Rondo is not here because it is the
+ * hero featured card until RV's Cold Brew moves to its own domain.
+ */
 export const HOME_CASE_SLUGS = [
   "rvs-cold-brew",
-  "rondo",
   "shelterlink",
   "crosskennan",
   "assisi",
