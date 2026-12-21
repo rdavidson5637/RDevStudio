@@ -7,17 +7,17 @@ import { LAB_NAV_LINKS } from "@/lib/constants";
 const ROOT = process.cwd();
 
 describe("Homepage and navigation Stars and Swim links", () => {
-  it("includes Stars and Swim in the header nav alongside Games and Tools", () => {
-    expect(SITE_NAV_ITEMS).toContainEqual({ href: "/stars", label: "Stars" });
-    expect(SITE_NAV_ITEMS).toContainEqual({ href: "/swim", label: "Swim" });
+  it("keeps Stars and Swim out of the header nav (they live on /lab)", () => {
+    const hrefs = SITE_NAV_ITEMS.map((item) => item.href as string);
+    expect(hrefs).not.toContain("/stars");
+    expect(hrefs).not.toContain("/swim");
+  });
 
-    const toolsIndex = SITE_NAV_ITEMS.findIndex((item) => item.href === "/toolkit");
-    const starsIndex = SITE_NAV_ITEMS.findIndex((item) => item.href === "/stars");
-    const swimIndex = SITE_NAV_ITEMS.findIndex((item) => item.href === "/swim");
-
-    expect(toolsIndex).toBeGreaterThanOrEqual(0);
-    expect(starsIndex).toBe(toolsIndex + 1);
-    expect(swimIndex).toBe(starsIndex + 1);
+  it("lists Stars and Swim on The Lab page", () => {
+    const labSource = readFileSync(path.join(ROOT, "app/(site)/lab/page.tsx"), "utf8");
+    expect(labSource).toContain('href: "/stars"');
+    expect(labSource).toContain('href: "/swim"');
+    expect(labSource).not.toMatch(/safe to swim|safety rating|swim safety/i);
   });
 
   it("includes Stars and Swim in the footer Games and tools nav", () => {

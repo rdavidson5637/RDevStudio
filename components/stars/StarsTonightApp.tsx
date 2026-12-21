@@ -144,6 +144,9 @@ export function StarsTonightApp() {
   const [showAllConstellations, setShowAllConstellations] = useState(false);
   const [showHiddenPlanets, setShowHiddenPlanets] = useState(false);
   const [showAllShowers, setShowAllShowers] = useState(false);
+  // The month calendar is the slowest thing on the page and sits below the
+  // fold. Build it once the browser is idle so the top of the page is usable first.
+  const [calendarReady, setCalendarReady] = useState(false);
 
   // Load saved location and initialize live wall clock on mount (client-only).
   useEffect(() => {
@@ -154,6 +157,17 @@ export function StarsTonightApp() {
     setNowMs(Date.now());
     setHydrated(true);
   }, []);
+
+  useEffect(() => {
+    if (!hydrated) return;
+    const markReady = () => setCalendarReady(true);
+    if (typeof window.requestIdleCallback === "function") {
+      const id = window.requestIdleCallback(markReady, { timeout: 1500 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const id = window.setTimeout(markReady, 200);
+    return () => window.clearTimeout(id);
+  }, [hydrated]);
 
   // Persist changes once hydrated.
   useEffect(() => {
@@ -403,6 +417,13 @@ export function StarsTonightApp() {
     }
     return set;
   }, [result]);
+
+  // One Date per clock tick. A fresh Date on every render broke the calendar's
+  // useMemo, so it rebuilt the whole month on every keystroke in place search.
+  const calendarReferenceDate = useMemo(
+    () => (nowMs === null ? null : new Date(nowMs)),
+    [nowMs],
+  );
 
   const darkSites = useMemo(
     () => getDarkSitesWithDistance(location.lat, location.lon),
@@ -1529,14 +1550,14 @@ export function StarsTonightApp() {
         </div>
       </section>
 
-      {nowMs !== null ? (
+      {calendarReady && calendarReferenceDate ? (
         <DarkSkyCalendar
           lat={location.lat}
           lon={location.lon}
           locationName={location.name}
           lightPollution={location.lightPollution}
           forecast={forecast}
-          referenceDate={new Date(nowMs)}
+          referenceDate={calendarReferenceDate}
         />
       ) : null}
 
