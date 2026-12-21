@@ -15,9 +15,7 @@ export type SiteRoute = {
  * app/sitemap.ts. Only list routes that exist and are meant to be indexed.
  *
  * Left out on purpose:
- * - /hire: noindex until Ryan decides. When he does, add
- *   { path: "/hire", lastModified: "<date>" } here.
- * - /hire/rudi, /covers (dev), /gig-radar and /guitar-lab (noindex),
+ * - /hire/rudi (redirects to /hire?rudi), /covers (dev), /gig-radar and /guitar-lab (noindex),
  *   dynamic routes (/draft/player/[id], /pub-quiz/[gameId]).
  * - Toolkit tools with indexed: false in lib/business-toolkit/catalog.ts.
  */
@@ -36,6 +34,7 @@ const STATIC_ROUTES: SiteRoute[] = [
   { path: "/work/rondo", lastModified: "2026-12-04" },
   { path: "/work/stout-finder", lastModified: "2026-12-04" },
   { path: "/about", lastModified: "2026-11-25" },
+  { path: "/hire", lastModified: "2026-12-09" },
   { path: "/contact", lastModified: "2026-11-25" },
   { path: "/privacy", lastModified: "2026-10-25" },
   { path: "/lab", lastModified: "2026-11-04" },

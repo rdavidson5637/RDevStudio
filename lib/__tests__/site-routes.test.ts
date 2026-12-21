@@ -44,8 +44,8 @@ describe("site routes and sitemap", () => {
     }
   });
 
-  it("leaves /hire out while it is noindex", () => {
-    expect(SITE_ROUTES.some((route) => route.path === "/hire")).toBe(false);
+  it("lists /hire so recruiters searching Ryan's name can find it", () => {
+    expect(SITE_ROUTES.some((route) => route.path === "/hire")).toBe(true);
   });
 
   it("indexes /stars and /swim in the sitemap without noindex on those pages", () => {
@@ -84,11 +84,11 @@ describe("site routes and sitemap", () => {
     }
   });
 
-  it("keeps /hire marked noindex while Ryan's indexing decision is open", () => {
+  it("leaves /hire indexable (Ryan decided 9 Dec 2026)", () => {
     const hirePage = pageFileFor("/hire");
     expect(hirePage).toBeDefined();
     const source = readFileSync(hirePage as string, "utf8");
-    expect(source).toMatch(/robots:\s*\{\s*index:\s*false,\s*follow:\s*false\s*\}/);
+    expect(/robots:\s*\{\s*index:\s*false/.test(source)).toBe(false);
   });
 
   it("advertises the www sitemap in robots.txt and allows crawling", () => {
