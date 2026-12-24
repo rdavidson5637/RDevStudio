@@ -81,35 +81,31 @@ export type CaseStudy = {
 
 const SHELTERLINK_SHOTS: readonly Shot[] = [
   {
-    src: "/images/work/shelterlink-admin-dashboard.webp",
-    alt: "ShelterLink admin dashboard with volunteer metrics and recent activity",
-    caption: "Admin dashboard",
-    width: 1024,
-    height: 640,
-  },
-  {
-    src: "/images/work/shelterlink.png",
-    alt: "ShelterLink volunteer landing page with a sign-up call to action",
+    src: "/images/work/shelterlink-home-2026-12.jpg",
+    alt: "ShelterLink volunteer page for Assisi Animal Sanctuary, with buttons to become a volunteer and see open shifts",
     caption: "Volunteer landing page",
-    width: 1024,
-    height: 546,
+    width: 1376,
+    height: 860,
   },
+];
+
+const RONDO_SHOTS: readonly Shot[] = [
   {
-    src: "/images/work/shelterlink-browse-shifts.png",
-    alt: "ShelterLink browse shifts page showing available opportunities",
-    caption: "Shift planner with role allocation",
-    width: 1024,
-    height: 640,
+    src: "/images/work/rondo-home-2026-12.jpg",
+    alt: "Rondo home page, headed Train with whoever turns up, with a passing drill diagram",
+    caption: "Rondo, the free coaching app",
+    width: 1337,
+    height: 836,
   },
 ];
 
 const RVS_SHOTS: readonly Shot[] = [
   {
-    src: "/images/work/rvs-coldbrew-hero.jpg",
-    alt: "RV's Cold Brew landing page hero",
+    src: "/images/work/rvs-coldbrew-home-2026-12.jpg",
+    alt: "RV's Cold Brew home page with matcha and cold brew being poured",
     caption: "Landing page, Great Northern Mall",
-    width: 1440,
-    height: 900,
+    width: 1337,
+    height: 836,
   },
   {
     src: "/images/work/rvs-coldbrew-product-row.jpg",
@@ -178,7 +174,7 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
     stack: ["Next.js", "Tailwind"],
     link: { href: "https://rvscoldbrew.vercel.app", label: "Open the site", external: true },
     shots: RVS_SHOTS,
-    visualNote: "Screens from the live site.",
+    visualNote: "Screens from the preview.",
     sections: [
       {
         kicker: "Context",
@@ -218,6 +214,7 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
       "A free coaching app for grassroots football. Players tap in from WhatsApp. Coaches plan training, share line-ups, run the match and track fees.",
     stack: ["Next.js", "Tailwind", "Supabase"],
     link: { href: "https://rondo-cyan.vercel.app", label: "Open the pilot", external: true },
+    shots: RONDO_SHOTS,
     panel: {
       label: "rondo-cyan.vercel.app",
       title: "Coaching app for grassroots football",
