@@ -63,7 +63,7 @@ const HOME_LAB_PROJECTS = [
     shortLabel: "Sea Swim",
     href: "/swim",
     description:
-      "Red, Amber or Green ratings for 187 designated beaches in Ireland and Northern Ireland.",
+      "Red, Amber or Green ratings for 187 designated beaches in Ireland and Northern Ireland. The thresholds are starting values, not signed off yet.",
     cta: "Open Sea Swim Checker",
   },
 ] as const;
@@ -96,6 +96,9 @@ export default function HomePage() {
           <p className="mb-body mt-3 max-w-[var(--mb-measure)]">
             Registered charities get theirs free.
           </p>
+          <a href="#quote" className="mb-btn-primary mt-6 w-full sm:w-auto">
+            Ask me for a quote
+          </a>
         </div>
 
         {FEATURED ? (
@@ -111,7 +114,7 @@ export default function HomePage() {
                 </Link>
               </h2>
               <p className="mb-caption mt-1 text-[var(--mb-tertiary)]">
-                {FEATURED.context}. {FEATURED.status}.
+                {FEATURED.context}.
               </p>
               <p className="mb-prose mt-2 max-w-[var(--mb-measure)]">{FEATURED.summary}</p>
               <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -126,9 +129,6 @@ export default function HomePage() {
                     <span className="sr-only"> (opens in a new tab)</span>
                   </a>
                 ) : null}
-                <a href="#quote" className="mb-btn-primary w-full sm:w-auto">
-                  Ask me for a quote
-                </a>
               </div>
             </div>
           </>
@@ -415,7 +415,7 @@ export default function HomePage() {
                 </a>
                 <p className="mb-prose">
                   Or email{" "}
-                  <a href={`mailto:${CONTACT_EMAIL}`} className="mb-inline-link">
+                  <a href={`mailto:${CONTACT_EMAIL}`} className="mb-text-link">
                     {CONTACT_EMAIL}
                   </a>
                 </p>

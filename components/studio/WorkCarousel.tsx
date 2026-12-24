@@ -46,7 +46,7 @@ export function WorkCarousel({ items }: { items: readonly CaseStudy[] }) {
         event.preventDefault();
         const active = document.activeElement;
         const focusInsideSlide =
-          active instanceof HTMLElement && active.closest("article") !== null;
+          active instanceof HTMLElement && active.closest("[data-slide]") !== null;
         goTo(index + (event.key === "ArrowRight" ? 1 : -1));
         // Only pull focus back to the region if the active element lives inside the slide being hidden.
         if (focusInsideSlide) {
@@ -86,8 +86,9 @@ export function WorkCarousel({ items }: { items: readonly CaseStudy[] }) {
         const slideLive = slideStudy.link?.external ? slideStudy.link : undefined;
         const current = slideIndex === index;
         return (
-          <article
+          <div
             key={slideStudy.slug}
+            data-slide
             role="group"
             aria-roledescription="slide"
             aria-label={`${slideIndex + 1} of ${count}: ${slideStudy.name}`}
@@ -126,7 +127,7 @@ export function WorkCarousel({ items }: { items: readonly CaseStudy[] }) {
                 ) : null}
               </div>
             </div>
-          </article>
+          </div>
         );
       })}
 
