@@ -107,7 +107,7 @@ export const HIRE_PROJECTS: readonly HireProject[] = [
     problem:
       "The sanctuary has no developer on staff, so whatever I left had to still make sense in a few years to whoever opens the folder next.",
     fix: "Plain JavaScript with no build step and PicoCSS on the front end: nothing to update, nothing to break, nothing to relearn. Auth, rate limiting and a strict content security policy are in because it holds volunteer details.",
-    image: "/images/work/shelterlink.png",
+    image: "/images/work/shelterlink-home-2026-12.jpg",
     links: [
       { label: "Open shelterlink.online", href: "https://shelterlink.online", external: true },
       { label: "GitHub", href: "https://github.com/rdavidson5637/ShelterLinkMain", external: true },
@@ -185,8 +185,7 @@ export const HIRE_PROJECTS: readonly HireProject[] = [
       "A site for a cold brew and matcha counter: menu, hours and where to find Unit 11.",
     highlight: "Client work",
     stack: ["Next.js", "Tailwind", "Vercel"],
-    image: "/images/work/rvs-coldbrew.png",
-    imageFit: "contain",
+    image: "/images/work/rvs-coldbrew-home-2026-12.jpg",
     links: [
       { label: "Open the site", href: "https://rvscoldbrew.vercel.app", external: true },
     ],

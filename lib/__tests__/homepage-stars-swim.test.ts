@@ -40,6 +40,12 @@ describe("Homepage and navigation Stars and Swim links", () => {
       "Red, Amber or Green ratings for 187 designated beaches in Ireland and Northern Ireland.",
     );
 
+    // Every page that shows the Swim card has to say the thresholds are not signed off.
+    const labSource = readFileSync(path.join(ROOT, "app/(site)/lab/page.tsx"), "utf8");
+    for (const source of [homeSource, labSource]) {
+      expect(source).toContain("The thresholds are starting values, not signed off yet.");
+    }
+
     // Swim card must not make safety claims while thresholds remain un-signed-off
     expect(homeSource).not.toMatch(/safe to swim|safety rating|swim safety/i);
   });
