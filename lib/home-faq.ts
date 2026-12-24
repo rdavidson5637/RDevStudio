@@ -40,6 +40,6 @@ export const HOME_FAQ = [
   {
     question: "Can you update a site I already have?",
     answer:
-      "Yes. The Assisi site was a full rebuild of their public website. Send me a link to your current site and I'll come back with a fixed quote, and you can keep the domain you already have.",
+      "Yes. I've rebuilt the Assisi site from the one they had, and it's with them for sign-off. Send me a link to your current site and I'll come back with a fixed quote, and you can keep the domain you already have.",
   },
 ] as const;
