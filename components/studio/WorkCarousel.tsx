@@ -8,13 +8,19 @@ import { ProjectPreview } from "@/components/studio/ProjectVisual";
 
 const SWIPE_THRESHOLD_PX = 40;
 
+/** Matches Tailwind's md breakpoint, where the stack becomes one project at a time. */
+function isStacked() {
+  return !window.matchMedia("(min-width: 768px)").matches;
+}
+
 /**
  * Selected Work carousel for the homepage Work section.
  * Reads name, context, status, summary, visual and links straight from CaseStudy
  * so homepage slides cannot drift from /work or /work/[slug].
- * One project at a time, with previous/next buttons, numbered slide
- * buttons, swipe on touch screens and arrow-key navigation when focus
- * is inside the carousel. No autoplay.
+ * Phones (below md): every project stacked down the page, no controls.
+ * Wider screens: one project at a time, with previous/next buttons, numbered
+ * buttons, swipe on touch screens and arrow-key navigation when focus is
+ * inside the section. No autoplay.
  */
 export function WorkCarousel({ items }: { items: readonly CaseStudy[] }) {
   const [index, setIndex] = useState(0);
@@ -37,12 +43,12 @@ export function WorkCarousel({ items }: { items: readonly CaseStudy[] }) {
     <div
       ref={regionRef}
       role="region"
-      aria-roledescription="carousel"
       aria-label="Selected work"
       tabIndex={-1}
       className="mt-12"
       onKeyDown={(event) => {
         if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+        if (isStacked()) return;
         event.preventDefault();
         const active = document.activeElement;
         const focusInsideSlide =
@@ -60,7 +66,7 @@ export function WorkCarousel({ items }: { items: readonly CaseStudy[] }) {
       onTouchEnd={(event) => {
         const start = touchStart.current;
         touchStart.current = null;
-        if (!start) return;
+        if (!start || isStacked()) return;
         const touch = event.changedTouches[0];
         const dx = touch.clientX - start.x;
         const dy = touch.clientY - start.y;
@@ -80,8 +86,8 @@ export function WorkCarousel({ items }: { items: readonly CaseStudy[] }) {
         {`Project ${index + 1} of ${count}: ${study.name}`}
       </div>
 
-      {/* Every slide is in the page HTML so each case study link is crawlable;
-          only the current one is shown. */}
+      {/* Every project is in the page HTML so each case study link is crawlable.
+          Phones show them all; from md up only the current one is shown. */}
       {items.map((slideStudy, slideIndex) => {
         const slideLive = slideStudy.link?.external ? slideStudy.link : undefined;
         const current = slideIndex === index;
@@ -90,10 +96,14 @@ export function WorkCarousel({ items }: { items: readonly CaseStudy[] }) {
             key={slideStudy.slug}
             data-slide
             role="group"
-            aria-roledescription="slide"
             aria-label={`${slideIndex + 1} of ${count}: ${slideStudy.name}`}
-            hidden={!current}
-            className={`${current ? "grid" : "hidden"} gap-8 md:grid-cols-12 md:items-center md:gap-10`}
+            className={`grid gap-8 md:grid-cols-12 md:items-center md:gap-10 ${
+              current ? "" : "md:hidden"
+            } ${
+              slideIndex > 0
+                ? "mt-12 border-t border-[var(--mb-line)] pt-12 md:mt-0 md:border-t-0 md:pt-0"
+                : ""
+            }`}
           >
             <div className="min-w-0 md:col-span-7">
               <ProjectPreview study={slideStudy} size="compact" />
@@ -131,9 +141,8 @@ export function WorkCarousel({ items }: { items: readonly CaseStudy[] }) {
         );
       })}
 
-      {/* Phones: Previous and Next share the first row, the numbers sit below.
-          Wider screens: one row, numbers between the two buttons. */}
-      <div className="mt-10 grid grid-cols-[auto_1fr_auto] items-center gap-x-4 gap-y-3 border-t border-[var(--mb-line)] pt-6">
+      {/* Hidden on phones, where every project is already on the page. */}
+      <div className="mt-10 hidden md:grid grid-cols-[auto_1fr_auto] items-center gap-x-4 gap-y-3 border-t border-[var(--mb-line)] pt-6">
         <button
           type="button"
           onClick={() => goTo(index - 1)}
@@ -146,7 +155,7 @@ export function WorkCarousel({ items }: { items: readonly CaseStudy[] }) {
         <div
           role="group"
           aria-label="Choose project"
-          className="col-span-3 row-start-2 flex flex-wrap items-center gap-1 sm:col-span-1 sm:col-start-2 sm:row-start-1"
+          className="col-start-2 row-start-1 flex flex-wrap items-center gap-1"
         >
           {items.map((slideStudy, slideIndex) => (
             <button
