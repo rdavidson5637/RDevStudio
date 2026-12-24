@@ -28,7 +28,7 @@ const LAB_CARDS = [
     href: "/swim",
     title: "Sea Swim Checker",
     description:
-      "Red, Amber or Green ratings for 187 designated beaches in Ireland and Northern Ireland.",
+      "Red, Amber or Green ratings for 187 designated beaches in Ireland and Northern Ireland. The thresholds are starting values, not signed off yet.",
     cta: "Open Sea Swim Checker",
   },
   {
