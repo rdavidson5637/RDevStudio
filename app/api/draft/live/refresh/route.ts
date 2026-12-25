@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { allow, clientIp } from "@/lib/wardrobe/rate-limit";
+import { limitRequest } from "@/lib/rate-limit";
 import { refreshLiveBoard } from "@/lib/draft/live";
 import { getCurrentEvent } from "@/lib/draft/queries";
 
@@ -7,9 +7,13 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export async function POST(request: NextRequest) {
-  if (!allow(clientIp(request), { windowMs: 60_000, max: 4 })) {
-    return NextResponse.json({ error: "Rate limited" }, { status: 429 });
-  }
+  const limited = await limitRequest(
+    request,
+    "draft-refresh",
+    { perIp: { windowMs: 60_000, max: 4 } },
+    "Rate limited",
+  );
+  if (limited) return limited;
 
   const eventParam = Number(request.nextUrl.searchParams.get("event"));
   const event = Number.isFinite(eventParam) && eventParam > 0 ? eventParam : (await getCurrentEvent())?.id;

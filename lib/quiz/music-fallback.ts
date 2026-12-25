@@ -1,5 +1,5 @@
 import { MUSIC_CLIPS } from "./music-clips";
-import { filterUnusedQuestions } from "./question-history";
+import { preferUnusedQuestions } from "./question-history";
 import { QuestionType, QuizCategory, type Question } from "./types";
 
 const musicTriviaFallback: Question[] = [
@@ -115,6 +115,5 @@ function shuffleArray<T>(items: T[]): T[] {
 }
 
 export function getMusicFallbackQuestions(count: number): Question[] {
-  const unused = filterUnusedQuestions(shuffleArray(musicFallbackQuestions));
-  return unused.slice(0, count);
+  return preferUnusedQuestions(shuffleArray(musicFallbackQuestions)).slice(0, count);
 }

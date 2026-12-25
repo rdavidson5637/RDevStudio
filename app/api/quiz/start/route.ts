@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getGame, setGame } from "@/lib/quiz/game-store";
 import { toPublicGameState } from "@/lib/quiz/public-state";
 import { generateQuestionsForGame } from "@/lib/quiz/questions";
+import { clientIp, rateLimit } from "@/lib/rate-limit";
 import { broadcastQuestion } from "@/lib/quiz/question-events";
 import { buildRoundsFromQuestions } from "@/lib/quiz/rounds";
 import { triggerGameEvent } from "@/lib/quiz/pusher";
@@ -67,7 +68,20 @@ export async function POST(request: NextRequest) {
       }
     }
 
-    const questions = await generateQuestionsForGame(game.roundConfigs, gameId);
+    // Each start calls Claude once per round. Past the limit the game still
+    // starts, with questions from the built-in bank instead of Claude.
+    const perIp = await rateLimit(`quiz-start:ip:${clientIp(request)}`, {
+      windowMs: 60 * 60 * 1000,
+      max: 10,
+    });
+    const overall = perIp.ok
+      ? await rateLimit("quiz-start:all", { windowMs: 24 * 60 * 60 * 1000, max: 150 })
+      : perIp;
+    const useAI = perIp.ok && overall.ok;
+
+    const questions = await generateQuestionsForGame(game.roundConfigs, gameId, {
+      useAI,
+    });
 
     if (questions.length === 0) {
       return NextResponse.json(

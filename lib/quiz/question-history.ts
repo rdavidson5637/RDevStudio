@@ -53,3 +53,12 @@ export function markQuestionsAsUsed(questions: Question[]): void {
 export function filterUnusedQuestions(questions: Question[]): Question[] {
   return questions.filter((question) => !isRecentlyUsed(question.text));
 }
+
+/**
+ * Fresh questions first, then ones already asked, so the built-in bank never
+ * runs dry. A repeat question is better than a game that will not start.
+ */
+export function preferUnusedQuestions(questions: Question[]): Question[] {
+  const unused = filterUnusedQuestions(questions);
+  return [...unused, ...questions.filter((question) => !unused.includes(question))];
+}

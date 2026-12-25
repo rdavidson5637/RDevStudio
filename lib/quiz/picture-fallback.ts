@@ -1,4 +1,4 @@
-import { filterUnusedQuestions } from "./question-history";
+import { preferUnusedQuestions } from "./question-history";
 import { QuestionType, QuizCategory, type Question } from "./types";
 
 export const pictureFallbackQuestions: Question[] = [
@@ -184,6 +184,5 @@ function shuffleArray<T>(items: T[]): T[] {
 }
 
 export function getPictureFallbackQuestions(count: number): Question[] {
-  const unused = filterUnusedQuestions(shuffleArray(pictureFallbackQuestions));
-  return unused.slice(0, count);
+  return preferUnusedQuestions(shuffleArray(pictureFallbackQuestions)).slice(0, count);
 }

@@ -1,4 +1,4 @@
-import { filterUnusedQuestions } from "./question-history";
+import { preferUnusedQuestions } from "./question-history";
 import { QuestionType, QuizCategory, type Question } from "./types";
 
 export const fallbackQuestions: Record<QuizCategory, Question[]> = {
@@ -476,13 +476,5 @@ export function getFallbackQuestions(
     );
   }
 
-  const shuffled = shuffleArray(pool);
-  const unused = filterUnusedQuestions(shuffled);
-
-  if (unused.length >= count) {
-    return unused.slice(0, count);
-  }
-
-  // Reuse questions when the global history pool is exhausted.
-  return shuffled.slice(0, count);
+  return preferUnusedQuestions(shuffleArray(pool)).slice(0, count);
 }

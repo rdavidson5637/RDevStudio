@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { extractJsonObject, parseRoastPayload } from "@/lib/logo-roast/parse";
+import { limitRequest } from "@/lib/rate-limit";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -31,6 +32,18 @@ export async function POST(request: Request) {
   if (!sameSite(request)) {
     return NextResponse.json({ error: "Send the logo from the roast page." }, { status: 403 });
   }
+
+  // The same-site check stops other websites, not scripts. Each roast is a Claude call.
+  const limited = await limitRequest(
+    request,
+    "logo-roast",
+    {
+      perIp: { windowMs: 60 * 60 * 1000, max: 5 },
+      global: { windowMs: 24 * 60 * 60 * 1000, max: 60 },
+    },
+    "That's enough roasting for now. Try again in an hour, or email ryan@rdevstudio.co.uk.",
+  );
+  if (limited) return limited;
 
   let form: FormData;
   try {

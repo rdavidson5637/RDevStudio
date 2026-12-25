@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 
 import { generateQuestionsForRound } from "@/lib/quiz/questions";
 import { createDefaultRound } from "@/lib/quiz/rounds";
+import { limitRequest } from "@/lib/rate-limit";
 import { Difficulty, QuizCategory, RoundFormat } from "@/lib/quiz/types";
 
 function isValidCategory(value: string): value is QuizCategory {
@@ -17,6 +18,13 @@ function isValidDifficulty(value: string): value is Difficulty {
 }
 
 export async function GET(request: NextRequest) {
+  // Every preview is a Claude call.
+  const limited = await limitRequest(request, "quiz-preview", {
+    perIp: { windowMs: 10 * 60 * 1000, max: 10 },
+    global: { windowMs: 24 * 60 * 60 * 1000, max: 300 },
+  });
+  if (limited) return limited;
+
   const { searchParams } = new URL(request.url);
   const categoryParam = searchParams.get("category");
   const countParam = searchParams.get("count");
