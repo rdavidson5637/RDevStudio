@@ -7,7 +7,7 @@ import { Section } from "@/components/ui/Section";
 import { STOUT_FINDER } from "@/lib/constants";
 import { getStoutFinderPubCount } from "@/lib/stout-finder-stats";
 import { createPageMetadata } from "@/lib/metadata";
-import stoutFinderPhone from "@/public/images/stout-finder/home-390.png";
+import stoutFinderPhone from "@/public/images/stout-finder/home-phone-2026-12.jpg";
 
 export const metadata = createPageMetadata({
   title: "The Lab - Stout Finder, games, and browser tools",
@@ -74,8 +74,8 @@ export default async function LabPage() {
             </p>
             <p className="type-body mt-4 max-w-prose text-studio-muted">
               {pubCount
-                ? `${pubCount.toLocaleString("en-GB")} pubs across the UK, from OpenStreetMap.`
-                : "Every pub in the UK, from OpenStreetMap."}{" "}
+                ? `${pubCount.toLocaleString("en-GB")} pubs across the UK and Ireland, from OpenStreetMap and Food Standards Agency data.`
+                : "Pubs across the UK and Ireland, from OpenStreetMap and Food Standards Agency data."}{" "}
               The ones with a recent report show up as a pint.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-6">

@@ -13,6 +13,8 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import {
   ACHIEVEMENTS,
   HIRE_ABOUT_POINTS,
+  HIRE_CV_MAILTO,
+  HIRE_ROLE_MAILTO,
   HIRE_CHAOS_TRANSITION,
   HIRE_MILESTONES_TITLE,
   HIRE_EXPERIENCE,
@@ -26,6 +28,7 @@ import {
   HIRE_STRENGTHS,
   HIRE_WEAKNESSES,
 } from "@/lib/hire-data";
+import { CONTACT_EMAIL } from "@/lib/constants";
 
 export function HireRyanPage() {
   const [rudiModalOpen, setRudiModalOpen] = useState(false);
@@ -101,12 +104,12 @@ export function HireRyanPage() {
             </p>
 
             <div className="mt-10 flex flex-col gap-4 sm:flex-row">
-              <Link href="/contact" className="btn-primary">
-                Get in touch
-              </Link>
-              <Link href="/contact" className="btn-secondary">
-                CV on request
-              </Link>
+              <a href={HIRE_ROLE_MAILTO} className="btn-primary">
+                Email me about a role
+              </a>
+              <a href={HIRE_CV_MAILTO} className="btn-secondary">
+                Ask for my CV
+              </a>
             </div>
 
             <dl className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -142,7 +145,7 @@ export function HireRyanPage() {
                 className="flex items-start gap-3 rounded-xl border border-border bg-studio-bg px-5 py-4"
               >
                 <span
-                  className="mt-2 h-2 w-2 shrink-0 rounded-full bg-blue-500"
+                  className="mt-2 h-2 w-2 shrink-0 rounded-full bg-accent"
                   aria-hidden="true"
                 />
                 <span className="text-secondary">{point}</span>
@@ -163,10 +166,10 @@ export function HireRyanPage() {
             {HIRE_QUALIFICATIONS.map((item, index) => (
               <li key={item.title} className="relative pb-12 last:pb-0">
                 <span
-                  className="absolute -left-[2.05rem] top-1 flex h-4 w-4 items-center justify-center rounded-full border-2 border-blue-500 bg-paper sm:-left-[2.35rem]"
+                  className="absolute -left-[2.05rem] top-1 flex h-4 w-4 items-center justify-center rounded-full border-2 border-accent bg-paper sm:-left-[2.35rem]"
                   aria-hidden="true"
                 >
-                  <span className="h-1.5 w-1.5 rounded-full bg-blue-500" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-accent" />
                 </span>
                 <p className="text-sm font-semibold uppercase tracking-widest text-accent">
                   {item.year}
@@ -487,7 +490,7 @@ export function HireRyanPage() {
                 : "heading-display text-4xl sm:text-5xl"
             }`}
           >
-            {chaosStarted ? "Thanks for reading" : "Need a site or a hand?"}
+            {chaosStarted ? "Thanks for reading" : "Hiring a developer?"}
           </h2>
 
           {chaosStarted ? (
@@ -512,7 +515,12 @@ export function HireRyanPage() {
             </>
           ) : (
             <p className="lead-text mx-auto mt-6 max-w-2xl">
-              For a project, start on the contact page. This page is the CV.
+              Email {CONTACT_EMAIL} and I&apos;ll send my CV. After a website
+              instead?{" "}
+              <Link href="/contact" className="text-accent underline underline-offset-4">
+                Start a project
+              </Link>
+              .
             </p>
           )}
 
@@ -525,9 +533,9 @@ export function HireRyanPage() {
             ref={registerSection("final-cta")}
             className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row"
           >
-            <Link href="/contact" className="btn-primary">
-              Start a project
-            </Link>
+            <a href={HIRE_ROLE_MAILTO} className="btn-primary">
+              Email me about a role
+            </a>
             <Link href="/work" className="btn-secondary">
               See the work
             </Link>
