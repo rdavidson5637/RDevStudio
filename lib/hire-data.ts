@@ -1,8 +1,14 @@
+import { CONTACT_EMAIL } from "@/lib/constants";
+
 export const HIRE_CHAOS_TRANSITION = "Still here? Fine. Here's the rest.";
 
 export const HIRE_MILESTONES_TITLE = "Milestones";
 
-export const HIRE_TAGLINE = "Software Developer & Product Designer";
+/** Employers email Ryan directly. The contact form asks about website projects. */
+export const HIRE_ROLE_MAILTO = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Developer role")}`;
+export const HIRE_CV_MAILTO = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("CV request")}`;
+
+export const HIRE_TAGLINE = "Full-stack developer who builds with AI";
 
 export const HIRE_PROFILE =
   "Software developer. MSc Software Development, Queen's University Belfast - Commendation. Genuine interest in product design, particularly where technology meets real human behaviour. I've built ShelterLink in close collaboration with Assisi Animal Sanctuary, making every UX decision myself. I also run RDev Studio, serving local NI businesses. I work extensively with AI tools including Cursor and Claude to stay focused on what actually matters: solving the right problem well.";
@@ -78,6 +84,7 @@ export const HIRE_PROJECTS: readonly HireProject[] = [
     description:
       "A free coaching app for grassroots football: availability, training plans, line-ups, match day and fees.",
     highlight: "Live pilot with Grove United 3rds",
+    image: "/images/work/rondo-home-2026-12.jpg",
     stack: ["Next.js", "Tailwind", "Supabase"],
     problem:
       "Players will not make another account just to say if they are in on Saturday.",
@@ -92,6 +99,11 @@ export const HIRE_PROJECTS: readonly HireProject[] = [
     title: "Stout Finder",
     description:
       "Which stouts are on in which pub, from pints people log themselves.",
+    highlight: "Live at stoutfinder.com",
+    stack: ["Next.js", "TypeScript", "Supabase/PostGIS", "Leaflet"],
+    problem: "What's on tap changes, so a yes from last year can't look like a yes from today.",
+    fix: "Reports are only ever added, never edited. Postgres works out how fresh each one is when the page is read: on inside 90 days, probably on inside a year, then it fades. A newer no beats an older yes.",
+    image: "/images/stout-finder/pub-2026-12.jpg",
     links: [
       { label: "Open Stout Finder", href: "https://stoutfinder.com", external: true },
     ],

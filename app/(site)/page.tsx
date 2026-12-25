@@ -275,7 +275,7 @@ export default function HomePage() {
             })}
             <li className="grid grid-cols-[7rem_minmax(0,1fr)] items-center gap-5 py-5 sm:grid-cols-[10rem_minmax(0,1fr)_auto] sm:gap-6">
               <Image
-                src="/images/stout-finder/pub-1280.png"
+                src="/images/stout-finder/pub-2026-12.jpg"
                 alt="Stout Finder screenshot"
                 width={1280}
                 height={800}

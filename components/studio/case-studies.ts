@@ -473,11 +473,11 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
     statusDetail:
       "Live at stoutfinder.com. It is my own product, not a client build, and it runs as its own app separate from this site.",
     summary: "Which stouts are on in which pub, from pints people log themselves.",
-    stack: [],
+    stack: ["Next.js", "TypeScript", "Supabase", "PostGIS", "Leaflet"],
     link: { href: "https://stoutfinder.com", label: "Open Stout Finder", external: true },
     shots: [
       {
-        src: "/images/stout-finder/pub-1280.png",
+        src: "/images/stout-finder/pub-2026-12.jpg",
         alt: "Stout Finder page for Ownie's in Carrickfergus, showing which stouts are on, when each was last reported, and a map below",
         caption: "A pub page",
         width: 1280,
