@@ -7,7 +7,7 @@ import { enrichMusicRoundQuestions } from "./music-enrichment";
 import { getMusicFallbackQuestions } from "./music-fallback";
 import { buildPictureRoundQuestions } from "./picture-questions";
 import { getPictureFallbackQuestions } from "./picture-fallback";
-import { filterUnusedQuestions } from "./question-history";
+import { questionFingerprint } from "./question-history";
 import { RoundFormat, type Question, type RoundConfig } from "./types";
 import { normalizeWikimediaImageUrl } from "./wikimedia";
 
@@ -62,9 +62,11 @@ export async function generateQuestionsForRound(
 
   if (questions.length < round.questionCount) {
     const needed = round.questionCount - questions.length;
-    const fallback = filterUnusedQuestions(
-      getFormatFallbackQuestions(round, needed * 2),
-    ).slice(0, needed);
+    const taken = new Set(questions.map((question) => questionFingerprint(question.text)));
+    // The bank puts unasked questions first and repeats only when it has to.
+    const fallback = getFormatFallbackQuestions(round, round.questionCount + needed)
+      .filter((question) => !taken.has(questionFingerprint(question.text)))
+      .slice(0, needed);
 
     questions = [...questions, ...fallback];
   }
@@ -76,17 +78,12 @@ export async function generateQuestionsForRound(
     );
   } else if (round.format === RoundFormat.MUSIC) {
     questions = enrichMusicRoundQuestions(questions);
-  } else {
-    questions = filterUnusedQuestions(questions).slice(0, round.questionCount);
   }
 
-  const unique =
-    round.format === RoundFormat.PICTURE
-      ? questions
-      : filterUnusedQuestions(questions).slice(0, round.questionCount);
-
+  // Claude's questions were already checked against the history when they were
+  // generated. Checking again here would throw away repeats from the bank.
   return finalizeGeneratedQuestions(
-    unique.map((question, index) => ({
+    questions.slice(0, round.questionCount).map((question, index) => ({
       ...question,
       id: `${round.id}_q${index + 1}`,
       roundId: round.id,
