@@ -26,8 +26,8 @@ export async function GET(request: NextRequest) {
       },
     });
   } catch (err) {
-    const message =
-      err instanceof Error ? err.message : "Could not reach DAERA Bathing Water Quality feed.";
-    return NextResponse.json({ error: message }, { status: 502 });
+    // The upstream address and status stay in the server log.
+    console.error("[swim] DAERA lookup failed", beach.id, err);
+    return NextResponse.json({ error: "Water quality unavailable." }, { status: 502 });
   }
 }

@@ -26,7 +26,8 @@ export async function GET(request: NextRequest) {
       },
     });
   } catch (err) {
-    const message = err instanceof Error ? err.message : "Could not reach EPA Bathing Water API.";
-    return NextResponse.json({ error: message }, { status: 502 });
+    // The upstream address and status stay in the server log.
+    console.error("[swim] EPA lookup failed", beach.id, err);
+    return NextResponse.json({ error: "Water quality unavailable." }, { status: 502 });
   }
 }

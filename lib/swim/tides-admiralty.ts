@@ -20,6 +20,9 @@ import type {
 export const ADMIRALTY_API_BASE = "https://admiraltyapi.azure-api.net/uktidalapi/api/V1";
 export const ADMIRALTY_DISCOVERY_DURATION_DAYS = 7;
 
+/** What visitors see when no tide source is set up for a beach. */
+export const TIDES_NOT_AVAILABLE_TEXT = "Tide times aren't available here yet";
+
 function normalizeAdmiraltyUtcIso(raw: string): string | null {
   const trimmed = raw.trim();
   if (!trimmed) return null;
@@ -152,7 +155,7 @@ export async function fetchAdmiraltyTidesForBeach(
       upcomingEvents: [],
       dataAsOf: null,
       cacheable: false,
-      note: "NI tide predictions require ADMIRALTY_API_KEY in Vercel environment variables. Never cached.",
+      note: TIDES_NOT_AVAILABLE_TEXT,
     };
   }
 
