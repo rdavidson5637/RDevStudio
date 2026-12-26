@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { limitRequest } from "@/lib/rate-limit";
 import {
   buildAccessibilityResult,
   buildGraderResult,
@@ -25,6 +26,13 @@ export async function GET(request: Request) {
   if (blocked) {
     return NextResponse.json({ error: blocked }, { status: 400 });
   }
+
+  // Each check fetches someone else's site from our server.
+  const limited = await limitRequest(request, "site-audit", {
+    perIp: { windowMs: 10 * 60 * 1000, max: 10 },
+  });
+  if (limited) return limited;
+
   const target = new URL(normalizeUrl(raw));
 
   const tool = (searchParams.get("tool") ?? "grader").toLowerCase();

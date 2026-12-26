@@ -2,6 +2,7 @@ import type { LandingPageAuditResult } from "@/types/landing-page-auditor";
 import type { AuditCategoryScore } from "@/types/toolkit-audit";
 import type { UrlAuditResult } from "@/types/url-audit-tool";
 import { SITE_URL } from "@/lib/site";
+import { getPublic } from "./public-fetch";
 
 /**
  * Real server-side site analysis. Fetches the URL (server-side, so no CORS),
@@ -144,15 +145,12 @@ async function fetchPublic(start: URL): Promise<{ response: Response; finalUrl: 
   let current = start;
 
   for (let hop = 0; hop < 5; hop += 1) {
-    const response = await fetch(current, {
-      redirect: "manual",
-      headers: { "User-Agent": `RDevStudioGrader/1.0 (+${SITE_URL})` },
-      signal: AbortSignal.timeout(12_000),
-    });
+    const response = await getPublic(current, `RDevStudioGrader/1.0 (+${SITE_URL})`, 12_000);
     if (response.status < 300 || response.status >= 400) {
       return { response, finalUrl: current.toString() };
     }
     const location = response.headers.get("location");
+    await response.body?.cancel();
     if (!location) break;
     const next = new URL(location, current);
     if (scanUrlError(next.toString())) {
