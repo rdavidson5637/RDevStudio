@@ -18,7 +18,17 @@ const SIGNALS: NewsSignal[] = [
 ];
 
 function norm(value: string): string {
-  return value.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  return value
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/\u00f8/g, "o")
+    .replace(/\u00e6/g, "ae")
+    .replace(/\u00df/g, "ss")
+    .replace(/\u0142/g, "l")
+    .replace(/\u0111/g, "d")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
 }
 
 export function matchPlayerId(
@@ -32,6 +42,8 @@ export function matchPlayerId(
   const pool = teamId != null ? players.filter((p) => p.team_id === teamId) : players;
   const search = pool.length > 0 ? pool : players;
 
+  const words = needle.split(" ");
+
   let best: { id: number; score: number } | null = null;
   for (const player of search) {
     const web = norm(player.web_name);
@@ -41,10 +53,29 @@ export function matchPlayerId(
     if (needle === web || needle === full) score = 3;
     else if (needle === last && last.length > 2) score = 2;
     else if (full.includes(needle) || needle.includes(web) || needle.endsWith(` ${last}`)) score = 1;
+    // A different first name is a different person: "Lauren James" is not Reece James.
+    if (score === 1 && words.length > 1 && !sameFirstName(words[0], norm(player.first_name), web)) score = 0;
     if (score > 0 && (!best || score > best.score)) best = { id: player.id, score };
   }
 
   return best?.id ?? null;
+}
+
+function sameFirstName(reported: string, first: string, web: string): boolean {
+  if (web.split(" ").includes(reported)) return true;
+  return first.split(" ").some((name) => {
+    if (!name) return false;
+    if (name === reported) return true;
+    // "M Salah", or a short form such as "Matt" for Matthew.
+    return name.startsWith(reported) || (name.length > 2 && reported.startsWith(name));
+  });
+}
+
+const WOMENS_STORY = /\b(women(?:'|\u2019)?s?|ladies|lionesses|wsl|uwcl|nwsl)\b|womens-football/i;
+
+/** FPL is men's football only, so these never go to Claude. */
+export function isWomensStory(title: string, description = "", link = ""): boolean {
+  return WOMENS_STORY.test(`${title} ${description} ${link}`);
 }
 
 export function isNewsSignal(value: string): value is NewsSignal {

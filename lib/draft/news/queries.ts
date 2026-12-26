@@ -4,6 +4,13 @@ import type { ReportedSignal } from "@/lib/draft/availability";
 import { isNewsSignal, type NewsSignal } from "./match";
 
 const FRESH_MS = 48 * 60 * 60 * 1000;
+/** Anything older is history, not news, so pages stop showing it. */
+const SHOW_MS = 14 * 24 * 60 * 60 * 1000;
+
+export function isShowable(publishedAt: string, now = Date.now()): boolean {
+  const at = new Date(publishedAt).getTime();
+  return Number.isFinite(at) && now - at <= SHOW_MS;
+}
 
 export type ReportedNewsItem = {
   playerId: number;
@@ -60,9 +67,14 @@ async function fetchRecentNews(limit = 20): Promise<ReportedNewsItem[]> {
   return items.map((item) => ({ ...item, webName: nameById.get(item.playerId) }));
 }
 
-export const getRecentNews = unstable_cache(fetchRecentNews, ["draft-news"], {
+const getCachedNews = unstable_cache(fetchRecentNews, ["draft-news"], {
   tags: ["fpl-players"],
 });
+
+/** The age check sits outside the cache, so old stories go even if the daily job stops. */
+export async function getRecentNews(limit = 20): Promise<ReportedNewsItem[]> {
+  return (await getCachedNews(limit)).filter((item) => isShowable(item.publishedAt));
+}
 
 export async function getNewsForPlayer(playerId: number): Promise<ReportedNewsItem[]> {
   const { data } = await supabasePublic
@@ -71,7 +83,9 @@ export async function getNewsForPlayer(playerId: number): Promise<ReportedNewsIt
     .eq("player_id", playerId)
     .order("published_at", { ascending: false })
     .limit(8);
-  return (data ?? []).map(toItem).filter((row): row is ReportedNewsItem => row != null);
+  return (data ?? [])
+    .map(toItem)
+    .filter((row): row is ReportedNewsItem => row != null && isShowable(row.publishedAt));
 }
 
 export async function getLatestSignalsForPlayers(

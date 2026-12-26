@@ -4,7 +4,7 @@ import { supabaseAdmin } from "@/lib/supabase/admin";
 import { clubFeed, SHARED_FEEDS } from "./feeds";
 import { isFresh, parseRss, type RssItem } from "./parse-rss";
 import { extractSignals } from "./extract";
-import { looksLikeAvailabilityNews, matchPlayerId } from "./match";
+import { isWomensStory, looksLikeAvailabilityNews, matchPlayerId } from "./match";
 
 const MAX_AGE_MS = 48 * 60 * 60 * 1000;
 const FETCH_TIMEOUT_MS = 8_000;
@@ -59,6 +59,26 @@ function mentionsClub(item: RssItem, team: TeamRow): boolean {
   return hay.includes(team.name.toLowerCase()) || hay.includes(team.short_name.toLowerCase());
 }
 
+/** How long the feed can store nothing before the daily job counts as failing. */
+export const NEWS_STALE_AFTER_MS = 3 * 24 * 60 * 60 * 1000;
+
+export function newsIsStale(lastStoredAt: string | null, now = Date.now()): boolean {
+  if (!lastStoredAt) return true;
+  const at = new Date(lastStoredAt).getTime();
+  return !Number.isFinite(at) || now - at > NEWS_STALE_AFTER_MS;
+}
+
+/** When a story was last saved, from the table itself, so a duplicate never counts as fresh. */
+export async function lastNewsStoredAt(): Promise<string | null> {
+  const { data, error } = await supabaseAdmin
+    .from("fpl_news_items")
+    .select("created_at")
+    .order("created_at", { ascending: false })
+    .limit(1);
+  if (error) throw new Error(`Could not read fpl_news_items: ${error.message}`);
+  return data?.[0]?.created_at ?? null;
+}
+
 export async function ingestNewsLayer(): Promise<{
   feeds: number;
   itemsSeen: number;
@@ -108,6 +128,7 @@ export async function ingestNewsLayer(): Promise<{
       (item) =>
         isFresh(item, MAX_AGE_MS) &&
         !seenUrls.has(item.link) &&
+        !isWomensStory(item.title, item.description, item.link) &&
         looksLikeAvailabilityNews(item.title, item.description),
     );
     itemsSeen += parsed.length;
