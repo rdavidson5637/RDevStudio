@@ -48,7 +48,8 @@ export default async function DraftOverviewPage() {
         position: p.position,
         cells: buildTickerRow(byTeam.get(p.teamId) ?? [], event.id, 6),
       }));
-    } catch {
+    } catch (error) {
+      console.error("[draft] fixture ticker failed", error);
       ticker = null;
     }
   }
