@@ -105,7 +105,10 @@ export function WorkCarousel({ items }: { items: readonly CaseStudy[] }) {
                 : ""
             }`}
           >
-            <div className="min-w-0 md:col-span-7">
+            {/* With no screenshot yet, the visual is a box repeating the text below it. Phones skip it. */}
+            <div
+              className={`min-w-0 md:col-span-7 ${slideStudy.shots?.length ? "" : "hidden md:block"}`}
+            >
               <ProjectPreview study={slideStudy} size="compact" />
             </div>
 
