@@ -55,7 +55,6 @@ const HOME_LAB_PROJECTS = [
     href: "/stars",
     description:
       "Is it worth going out tonight? Cloud, moon, ISS passes and dark sky sites for Belfast and beyond.",
-    cta: "Open Stargazing Tonight",
   },
   {
     id: "swim",
@@ -64,7 +63,6 @@ const HOME_LAB_PROJECTS = [
     href: "/swim",
     description:
       "Red, Amber or Green ratings for 187 designated beaches in Ireland and Northern Ireland. The thresholds are starting values, not signed off yet.",
-    cta: "Open Sea Swim Checker",
   },
 ] as const;
 
@@ -227,7 +225,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. Games and tools: a plain ruled list, below the client path. Everything else lives in the Lab. */}
+      {/* 5. Games and tools: a plain ruled list, below the client path. Phones get the name and a link only. Everything else lives in the Lab. */}
       <section
         id="games"
         aria-labelledby="games-heading"
@@ -251,7 +249,7 @@ export default function HomePage() {
             {GAMES_CATALOG.map((game) => {
               const name = GAME_NAMES[game.id] ?? game.title;
               return (
-                <li key={game.id} className="grid grid-cols-[7rem_minmax(0,1fr)] items-center gap-5 py-5 sm:grid-cols-[10rem_minmax(0,1fr)_auto] sm:gap-6">
+                <li key={game.id} className="grid grid-cols-[5.5rem_minmax(0,1fr)_auto] items-center gap-4 py-3 sm:grid-cols-[10rem_minmax(0,1fr)_auto] sm:gap-6 sm:py-5">
                   <Image
                     src={game.screenshotSrc}
                     alt={`${name} screenshot`}
@@ -262,18 +260,21 @@ export default function HomePage() {
                   />
                   <div className="min-w-0">
                     <h3 className="mb-step-title text-[var(--mb-ink)]">{name}</h3>
-                    <p className="mb-prose mt-1">{game.description}</p>
+                    <p className="mb-prose mt-1 hidden sm:block">{game.description}</p>
                   </div>
                   <Link
                     href={game.href}
-                    className="mb-text-link col-span-2 sm:col-span-1 sm:justify-self-end"
+                    className="mb-text-link min-h-11 justify-self-end"
                   >
-                    Play {name}
+                    <span>
+                      Play
+                      <span className="sr-only sm:not-sr-only"> {name}</span>
+                    </span>
                   </Link>
                 </li>
               );
             })}
-            <li className="grid grid-cols-[7rem_minmax(0,1fr)] items-center gap-5 py-5 sm:grid-cols-[10rem_minmax(0,1fr)_auto] sm:gap-6">
+            <li className="grid grid-cols-[5.5rem_minmax(0,1fr)_auto] items-center gap-4 py-3 sm:grid-cols-[10rem_minmax(0,1fr)_auto] sm:gap-6 sm:py-5">
               <Image
                 src="/images/stout-finder/pub-1280.png"
                 alt="Stout Finder screenshot"
@@ -284,22 +285,25 @@ export default function HomePage() {
               />
               <div className="min-w-0">
                 <h3 className="mb-step-title text-[var(--mb-ink)]">{STOUT_FINDER.label}</h3>
-                <p className="mb-prose mt-1">{STOUT_FINDER.description}</p>
+                <p className="mb-prose mt-1 hidden sm:block">{STOUT_FINDER.description}</p>
               </div>
               <a
                 href={STOUT_FINDER.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mb-text-link col-span-2 sm:col-span-1 sm:justify-self-end"
+                className="mb-text-link min-h-11 justify-self-end"
               >
-                Open Stout Finder
+                <span>
+                  Open
+                  <span className="sr-only sm:not-sr-only"> Stout Finder</span>
+                </span>
                 <span className="sr-only"> (opens in a new tab)</span>
               </a>
             </li>
             {HOME_LAB_PROJECTS.map((project) => (
               <li
                 key={project.id}
-                className="grid grid-cols-[7rem_minmax(0,1fr)] items-center gap-5 py-5 sm:grid-cols-[10rem_minmax(0,1fr)_auto] sm:gap-6"
+                className="grid grid-cols-[5.5rem_minmax(0,1fr)_auto] items-center gap-4 py-3 sm:grid-cols-[10rem_minmax(0,1fr)_auto] sm:gap-6 sm:py-5"
               >
                 <div
                   aria-hidden="true"
@@ -318,13 +322,16 @@ export default function HomePage() {
                 </div>
                 <div className="min-w-0">
                   <h3 className="mb-step-title text-[var(--mb-ink)]">{project.title}</h3>
-                  <p className="mb-prose mt-1">{project.description}</p>
+                  <p className="mb-prose mt-1 hidden sm:block">{project.description}</p>
                 </div>
                 <Link
                   href={project.href}
-                  className="mb-text-link col-span-2 sm:col-span-1 sm:justify-self-end"
+                  className="mb-text-link min-h-11 justify-self-end"
                 >
-                  {project.cta}
+                  <span>
+                    Open
+                    <span className="sr-only sm:not-sr-only"> {project.title}</span>
+                  </span>
                 </Link>
               </li>
             ))}
