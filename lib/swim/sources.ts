@@ -1,4 +1,5 @@
 import { formatDaeraStaleAgeText } from "./daera";
+import { TIDES_NOT_AVAILABLE_TEXT } from "./tides-admiralty";
 import type {
   DaeraBeachSnapshot,
   EpaBeachSnapshot,
@@ -193,7 +194,7 @@ export function buildSourceFreshnessList(params: {
           ? "Inland freshwater lake: no ocean tide."
           : beach.jurisdiction === "NI"
             ? tides?.status === "unconfigured"
-              ? "Waiting on ADMIRALTY_API_KEY in Vercel environment variables. Never cached."
+              ? `${TIDES_NOT_AVAILABLE_TEXT}.`
               : "Live proxy only; NI tide data is never cached."
             : tides?.stationName
               ? `Station: ${tides.stationName}${tides.stationDistanceKm !== null ? ` (${tides.stationDistanceKm} km away)` : ""}.`

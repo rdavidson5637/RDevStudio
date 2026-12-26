@@ -7,6 +7,10 @@ import type {
   EpaMeasurementsResponse,
   SwimBeach,
 } from "./types";
+import { SITE_URL } from "@/lib/site";
+
+/** Says plainly who is asking, so EPA can contact us or allow the site. */
+export const EPA_USER_AGENT = `RDevStudio-Swim/1.0 (+${SITE_URL}/swim; ryan@rdevstudio.co.uk)`;
 
 export const EPA_BW_API_BASE = "https://data.epa.ie/bw/api/v1";
 
@@ -146,7 +150,7 @@ async function fetchJsonWithDate<T>(
 ): Promise<{ data: T; sourceDateIso: string | null }> {
   const res = await fetch(url, {
     signal: AbortSignal.timeout(timeoutMs),
-    headers: { Accept: "application/json" },
+    headers: { Accept: "application/json", "User-Agent": EPA_USER_AGENT },
     next: { revalidate: 900 },
   });
   if (!res.ok) {

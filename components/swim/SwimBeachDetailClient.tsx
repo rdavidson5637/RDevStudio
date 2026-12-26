@@ -13,7 +13,9 @@ import { resolveEpaAllSeasonRestriction } from "@/lib/swim/epa";
 import { buildSwimForecastUrl, parseSwimForecastResponse } from "@/lib/swim/open-meteo-forecast";
 import { buildMarineUrl, parseMarineResponse } from "@/lib/swim/open-meteo-marine";
 import { buildSwimRatingInput, exposureLabel, rateSwim } from "@/lib/swim/rating";
+import { EPA_UNAVAILABLE_TEXT, fetchSource } from "@/lib/swim/fetch-source";
 import { buildSourceFreshnessList } from "@/lib/swim/sources";
+import { TIDES_NOT_AVAILABLE_TEXT } from "@/lib/swim/tides-admiralty";
 import type {
   DaeraBeachSnapshot,
   EpaBeachSnapshot,
@@ -93,18 +95,15 @@ export function SwimBeachDetailClient({ beach }: SwimBeachDetailClientProps) {
 
       if (beach.marineCoverage) {
         tasks.push(
-          fetch(buildMarineUrl(beach.lat, beach.lon), { signal })
-            .then(async (res) => {
-              if (!res.ok) throw new Error(`Marine API HTTP ${res.status}`);
-              const json = (await res.json()) as OpenMeteoMarineResponse;
-              setMarine(parseMarineResponse(json, fetchedAtIso));
-            })
+          fetchSource<OpenMeteoMarineResponse>(buildMarineUrl(beach.lat, beach.lon), {
+            signal,
+            failureText: "Waves and water temperature unavailable",
+          })
+            .then((json) => setMarine(parseMarineResponse(json, fetchedAtIso)))
             .catch((err) => {
               if (signal?.aborted) return;
               setMarine(null);
-              nextErrors.push(
-                err instanceof Error ? err.message : "Could not load Open-Meteo Marine data.",
-              );
+              nextErrors.push(err instanceof Error ? err.message : "Waves and water temperature unavailable");
             }),
         );
       } else {
@@ -112,38 +111,30 @@ export function SwimBeachDetailClient({ beach }: SwimBeachDetailClientProps) {
       }
 
       tasks.push(
-        fetch(buildSwimForecastUrl(beach.lat, beach.lon), { signal })
-          .then(async (res) => {
-            if (!res.ok) throw new Error(`Forecast API HTTP ${res.status}`);
-            const json = (await res.json()) as OpenMeteoSwimForecastResponse;
-            setForecast(parseSwimForecastResponse(json, fetchedAtIso));
-          })
+        fetchSource<OpenMeteoSwimForecastResponse>(buildSwimForecastUrl(beach.lat, beach.lon), {
+          signal,
+          failureText: "Weather unavailable",
+        })
+          .then((json) => setForecast(parseSwimForecastResponse(json, fetchedAtIso)))
           .catch((err) => {
             if (signal?.aborted) return;
             setForecast(null);
-            nextErrors.push(
-              err instanceof Error ? err.message : "Could not load Open-Meteo Forecast data.",
-            );
+            nextErrors.push(err instanceof Error ? err.message : "Weather unavailable");
           }),
       );
 
       if (beach.waterType !== "lake") {
         tasks.push(
-          fetch(`/api/swim-tides?beachId=${encodeURIComponent(beach.id)}`, {
+          fetchSource<TideSnapshot>(`/api/swim-tides?beachId=${encodeURIComponent(beach.id)}`, {
             signal,
-            cache: "no-store",
+            failureText: "Tide times unavailable",
+            init: { cache: "no-store" },
           })
-            .then(async (res) => {
-              if (!res.ok) throw new Error(`Tide predictions HTTP ${res.status}`);
-              const json = (await res.json()) as TideSnapshot;
-              setTides(json);
-            })
+            .then((json) => setTides(json))
             .catch((err) => {
               if (signal?.aborted) return;
               setTides(null);
-              nextErrors.push(
-                err instanceof Error ? err.message : "Could not load tide predictions.",
-              );
+              nextErrors.push(err instanceof Error ? err.message : "Tide times unavailable");
             }),
         );
       } else {
@@ -153,35 +144,29 @@ export function SwimBeachDetailClient({ beach }: SwimBeachDetailClientProps) {
       if (beach.authority === "EPA") {
         setDaera(null);
         tasks.push(
-          fetch(`/api/swim/epa?beachId=${encodeURIComponent(beach.id)}`, { signal })
-            .then(async (res) => {
-              if (!res.ok) throw new Error(`EPA water quality HTTP ${res.status}`);
-              const json = (await res.json()) as EpaBeachSnapshot;
-              setEpa(json);
-            })
+          fetchSource<EpaBeachSnapshot>(`/api/swim/epa?beachId=${encodeURIComponent(beach.id)}`, {
+            signal,
+            failureText: EPA_UNAVAILABLE_TEXT,
+          })
+            .then((json) => setEpa(json))
             .catch((err) => {
               if (signal?.aborted) return;
               setEpa(null);
-              nextErrors.push(
-                err instanceof Error ? err.message : "Could not load EPA water quality data.",
-              );
+              nextErrors.push(err instanceof Error ? err.message : EPA_UNAVAILABLE_TEXT);
             }),
         );
       } else {
         setEpa(null);
         tasks.push(
-          fetch(`/api/swim/daera?beachId=${encodeURIComponent(beach.id)}`, { signal })
-            .then(async (res) => {
-              if (!res.ok) throw new Error(`DAERA water quality HTTP ${res.status}`);
-              const json = (await res.json()) as DaeraBeachSnapshot;
-              setDaera(json);
-            })
+          fetchSource<DaeraBeachSnapshot>(`/api/swim/daera?beachId=${encodeURIComponent(beach.id)}`, {
+            signal,
+            failureText: "Water quality unavailable, check the DAERA page",
+          })
+            .then((json) => setDaera(json))
             .catch((err) => {
               if (signal?.aborted) return;
               setDaera(null);
-              nextErrors.push(
-                err instanceof Error ? err.message : "Could not load DAERA water quality data.",
-              );
+              nextErrors.push(err instanceof Error ? err.message : "Water quality unavailable, check the DAERA page");
             }),
         );
       }
@@ -496,7 +481,7 @@ export function SwimBeachDetailClient({ beach }: SwimBeachDetailClientProps) {
                 : loading && !tides
                   ? "Loading..."
                   : tides?.status === "unconfigured"
-                    ? "Waiting on ADMIRALTY_API_KEY in Vercel (live proxy ready, never cached)"
+                    ? TIDES_NOT_AVAILABLE_TEXT
                     : tides?.available && tides.nextHigh
                       ? formatTideEvent(tides.nextHigh, tides.datum)
                       : "Unknown"}
@@ -510,7 +495,7 @@ export function SwimBeachDetailClient({ beach }: SwimBeachDetailClientProps) {
                 : loading && !tides
                   ? "Loading..."
                   : tides?.status === "unconfigured"
-                    ? "Waiting on ADMIRALTY_API_KEY in Vercel (live proxy ready, never cached)"
+                    ? TIDES_NOT_AVAILABLE_TEXT
                     : tides?.available && tides.nextLow
                       ? formatTideEvent(tides.nextLow, tides.datum)
                       : "Unknown"}
@@ -595,7 +580,24 @@ export function SwimBeachDetailClient({ beach }: SwimBeachDetailClientProps) {
                 )
               ) : loading && !epa ? (
                 "Loading..."
-              ) : epa?.latestMeasurement ? (
+              ) : !epa ? (
+                <>
+                  <a
+                    href={beach.sourceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mb-text-link inline-flex min-h-[44px] items-center"
+                  >
+                    {EPA_UNAVAILABLE_TEXT}
+                  </a>
+                  {beach.epaAnnualClassification && (
+                    <span className="mb-caption mt-1 block">
+                      Last annual rating we hold: {beach.epaAnnualClassification} (
+                      {beach.epaClassificationYear ?? "year unknown"}). Not a current reading.
+                    </span>
+                  )}
+                </>
+              ) : epa.latestMeasurement ? (
                 `${epa.latestMeasurement.status} (sample ${epa.latestMeasurement.resultDate}; annual: ${epa.annualClassification ?? "Not classified"})`
               ) : beach.epaAnnualClassification ? (
                 `${beach.epaAnnualClassification} (${beach.epaClassificationYear ?? "latest annual"}; no sample in recent pages)`
@@ -645,7 +647,7 @@ export function SwimBeachDetailClient({ beach }: SwimBeachDetailClientProps) {
                     : entry.status === "not_applicable"
                       ? "Not applicable"
                       : entry.status === "pending"
-                        ? "Waiting on API key"
+                        ? "Not available yet"
                         : "Unavailable"}
                 </span>{" "}
                 <span>from {entry.sourceName}</span>

@@ -27,7 +27,11 @@ const ROUTES = [
   "/wardrobe-ai",
   "/gig-radar",
   "/guitar-lab",
+  "/swim/portrush-whiterocks",
+  "/swim/ardmore-beach",
 ];
+
+const EPA_FALLBACK = "Water quality unavailable, check beaches.ie";
 
 async function check(page: Page, route: string) {
   const errors: string[] = [];
@@ -46,6 +50,8 @@ async function check(page: Page, route: string) {
   });
   page.on("response", (response) => {
     const url = response.url();
+    // EPA can refuse our server. assertSwimSettled checks the page says so.
+    if (url.includes("/api/swim/epa") && response.status() === 502) return;
     if (response.status() >= 400 && !ignore(url) && url.startsWith(BASE)) {
       errors.push(`${response.status()} ${url}`);
     }
@@ -57,6 +63,12 @@ async function check(page: Page, route: string) {
   if (status !== 200) {
     throw new Error(`${route} returned ${status}`);
   }
+  if (route.startsWith("/swim/")) {
+    await assertSwimSettled(page, route);
+  }
+  if ((await page.locator("body").innerText()).includes("API_KEY")) {
+    throw new Error(`${route} shows a setup note (API_KEY) to visitors`);
+  }
   if (route === "/contact") {
     await assertFormspreeAllowed(page);
   }
@@ -64,6 +76,22 @@ async function check(page: Page, route: string) {
     throw new Error(`${route} console errors:\n${errors.join("\n")}`);
   }
   console.log(`200 ${route} ${heading?.trim() ?? ""}`);
+}
+
+/** The rating must settle, and an Irish beach must show EPA data or say it has none. */
+async function assertSwimSettled(page: Page, route: string) {
+  await page
+    .getByText("Checking the sources...")
+    .waitFor({ state: "detached", timeout: 12000 })
+    .catch(() => {
+      throw new Error(`${route} was still checking its sources after 12 seconds`);
+    });
+  const text = await page.locator("body").innerText();
+  if (text.includes("beaches.ie") && !text.includes(EPA_FALLBACK) && !text.includes("(sample ")) {
+    if (!text.includes("no sample in recent pages")) {
+      throw new Error(`${route} shows neither water quality nor the fallback message`);
+    }
+  }
 }
 
 async function assertFormspreeAllowed(page: Page) {

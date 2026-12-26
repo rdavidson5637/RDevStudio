@@ -1035,7 +1035,7 @@ describe("Visible source credits and freshness entries for tides and DAERA", () 
         upcomingEvents: [],
         dataAsOf: null,
         cacheable: false,
-        note: "Waiting on ADMIRALTY_API_KEY in Vercel environment variables.",
+        note: "Tide times aren't available here yet",
       },
     });
 
