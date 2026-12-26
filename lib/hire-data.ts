@@ -77,7 +77,7 @@ export const HIRE_PROJECTS: readonly HireProject[] = [
     title: "Rondo",
     description:
       "A free coaching app for grassroots football: availability, training plans, line-ups, match day and fees.",
-    highlight: "Live pilot with Grove United 3rds",
+    highlight: "Built for Grove United 3rds, in testing",
     stack: ["Next.js", "Tailwind", "Supabase"],
     problem:
       "Players will not make another account just to say if they are in on Saturday.",

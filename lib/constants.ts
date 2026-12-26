@@ -189,7 +189,7 @@ export const SOCIAL_PROOF_ITEMS = [
   },
   {
     title: "Rondo",
-    detail: "Grassroots football coaching app. Live pilot with Grove United 3rds.",
+    detail: "Grassroots football coaching app. Built for Grove United 3rds, in testing.",
   },
 ] as const;
 
@@ -404,12 +404,12 @@ export const PROJECTS = [
     type: "Coaching app",
     summary: "Studio · football",
     description:
-      "Free coaching app for grassroots football. Availability, training plans, match day and fees. Pilot with Grove United 3rds.",
+      "Free coaching app for grassroots football. Availability, training plans, match day and fees. Built for Grove United 3rds, in testing.",
     highlights: ["Availability", "Session planner", "Match tracker"],
     tags: ["Next.js", "Tailwind", "Supabase"],
     buttonLabel: "Read the case study",
     href: "/work/rondo",
-    outcome: "Live pilot",
+    outcome: "In testing",
   },
   {
     id: "concept-builds",
