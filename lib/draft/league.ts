@@ -3,6 +3,7 @@ import { supabasePublic } from "@/lib/supabase/public";
 import { getLeagueDetails } from "@/lib/fpl/client";
 import { availabilityFor, projectWindow } from "./project-player";
 import { getTeamsAndFixtures } from "./fixtures";
+import { getPositionAverages } from "./position-averages";
 import { simulateMatchup, simulateSeason } from "./simulate";
 import type { LeagueBoardData, PostMortemRow, RivalPlayer, RivalTeam, TradePiece } from "./league-types";
 import { getLatestSignalsForPlayers } from "./news/queries";
@@ -18,11 +19,12 @@ type StandingRow = {
 };
 
 async function fetchLeagueBoard(eventId: number, leagueId: number, myEntryId: number): Promise<LeagueBoardData> {
-  const [{ data: entries }, { data: picks }, { data: matches }, { byTeam }] = await Promise.all([
+  const [{ data: entries }, { data: picks }, { data: matches }, { byTeam }, averages] = await Promise.all([
     supabasePublic.from("fpl_league_entries").select("entry_id, entry_name, player_first_name, player_last_name, waiver_pick, short_name"),
     supabasePublic.from("fpl_picks").select("entry_id, player_id, position, multiplier").eq("event", eventId).limit(2000),
     supabasePublic.from("fpl_league_matches").select("event, entry_1_entry, entry_1_points, entry_2_entry, entry_2_points, finished").eq("event", eventId),
     getTeamsAndFixtures(eventId, 6),
+    getPositionAverages(),
   ]);
 
   const playerIds = Array.from(new Set((picks ?? []).map((p) => p.player_id)));
@@ -66,6 +68,7 @@ async function fetchLeagueBoard(eventId: number, leagueId: number, myEntryId: nu
         row,
         upcoming.map((f) => ({ event: f.event, difficulty: f.difficulty, isHome: f.isHome })),
         avail,
+        averages,
       );
       mapped.push({
         id: row.id,
@@ -164,6 +167,7 @@ async function fetchLeagueBoard(eventId: number, leagueId: number, myEntryId: nu
             row,
             upcoming.map((f) => ({ event: f.event, difficulty: f.difficulty, isHome: f.isHome })),
             player.availabilityScore,
+            averages,
           ).gw6
         : player.projectedPoints * 6;
       return {

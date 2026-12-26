@@ -5,6 +5,7 @@ import { chunk, parseDate, parseNum } from "@/lib/fpl/parse";
 import { captureSnapshots } from "@/lib/fpl/snapshots";
 import { availabilityScore, type Status } from "@/lib/draft/availability";
 import { projectPoints, resolveScoringSettings } from "@/lib/draft/projection";
+import { positionAverages, steadyRates } from "@/lib/draft/sample-size";
 import {
   getDraftBootstrap,
   getElementStatus,
@@ -441,6 +442,14 @@ export async function GET(request: NextRequest) {
           )
           .in("id", projectionPlayerIds);
 
+        const { data: ratePool } = await supabaseAdmin
+          .from("fpl_players")
+          .select(
+            "element_type, minutes, bps, starts_per_90, expected_goals_per_90, expected_assists_per_90, defensive_contribution_per_90",
+          )
+          .limit(1000);
+        const averages = positionAverages(ratePool ?? []);
+
         const projTeamIds = Array.from(new Set((projPlayers ?? []).map((p) => p.team_id)));
 
         const { data: projFixtures } = await supabaseAdmin
@@ -483,16 +492,10 @@ export async function GET(request: NextRequest) {
             now,
           });
 
-          const bpsPer90 = player.minutes > 0 ? (player.bps / player.minutes) * 90 : 0;
-
           const projection = projectPoints({
             position: player.element_type as 1 | 2 | 3 | 4,
             availabilityScore: avail.score,
-            startsPer90: parseNum(player.starts_per_90) ?? 0,
-            xG90: parseNum(player.expected_goals_per_90) ?? 0,
-            xA90: parseNum(player.expected_assists_per_90) ?? 0,
-            defconPer90: parseNum(player.defensive_contribution_per_90) ?? 0,
-            bpsPer90,
+            ...steadyRates(player, averages),
             fixtureDifficulty: fixture.difficulty,
             isHome: fixture.isHome,
             settings: scoring,

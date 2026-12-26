@@ -2,6 +2,8 @@ import { unstable_cache } from "next/cache";
 import { supabasePublic } from "@/lib/supabase/public";
 import { availabilityFor, projectWindow, type ProjectablePlayer } from "./project-player";
 import { getTeamsAndFixtures } from "./fixtures";
+import { getPositionAverages } from "./position-averages";
+import { SMALL_SAMPLE_MINUTES } from "./sample-size";
 import { buildTickerRow } from "./ticker";
 import type { DropPlayer } from "./drop";
 import { defconLimit } from "./positions";
@@ -27,10 +29,11 @@ function num(value: number | string | null | undefined): number {
 }
 
 async function fetchWaiverBoard(eventId: number, entryId: number): Promise<WaiverBoardData> {
-  const [{ data: ownership }, { teamById, byTeam }, squad] = await Promise.all([
+  const [{ data: ownership }, { teamById, byTeam }, squad, averages] = await Promise.all([
     supabasePublic.from("fpl_ownership").select("player_id, owner_entry_id").limit(2000),
     getTeamsAndFixtures(eventId, 6),
     getSquad(entryId, eventId),
+    getPositionAverages(),
   ]);
 
   const freeIds = (ownership ?? [])
@@ -92,6 +95,7 @@ async function fetchWaiverBoard(eventId: number, entryId: number): Promise<Waive
       player,
       upcoming.map((f) => ({ event: f.event, difficulty: f.difficulty, isHome: f.isHome })),
       avail,
+      averages,
     );
     const cells = buildTickerRow(upcoming, eventId, 6);
     const defconPer90 = num(player.defensive_contribution_per_90);
@@ -114,6 +118,7 @@ async function fetchWaiverBoard(eventId: number, entryId: number): Promise<Waive
       })),
       form: num(player.form) || null,
       minutes: num(player.minutes),
+      smallSample: num(player.minutes) < SMALL_SAMPLE_MINUTES,
       starts: num(player.starts),
       defconPer90,
       defconRate: limit > 0 ? Math.min(1, defconPer90 / limit) : 0,
@@ -159,6 +164,7 @@ async function fetchWaiverBoard(eventId: number, entryId: number): Promise<Waive
           row,
           upcoming.map((f) => ({ event: f.event, difficulty: f.difficulty, isHome: f.isHome })),
           p.availabilityScore,
+          averages,
         ).gw6
       : (p.projectedPoints ?? 0) * 6;
     return {
@@ -176,6 +182,6 @@ async function fetchWaiverBoard(eventId: number, entryId: number): Promise<Waive
   };
 }
 
-export const getWaiverBoard = unstable_cache(fetchWaiverBoard, ["draft-waivers"], {
+export const getWaiverBoard = unstable_cache(fetchWaiverBoard, ["draft-waivers-steady"], {
   tags: ["fpl-players", "fpl-league", "fpl-ownership", "fpl-fixtures"],
 });

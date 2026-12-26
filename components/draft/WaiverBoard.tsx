@@ -157,6 +157,7 @@ export function WaiverBoard({ board }: Props) {
                     <span className="shell-label text-secondary">
                       {player.teamShortName} · {POSITION_LABELS[player.position]}
                     </span>
+                    {player.smallSample ? <SmallSample /> : null}
                   </div>
                 </td>
                 <td className="px-2 py-2 tabular-nums">{player.projected1.toFixed(1)}</td>
@@ -206,6 +207,14 @@ export function WaiverBoard({ board }: Props) {
   );
 }
 
+function SmallSample() {
+  return (
+    <span className="whitespace-nowrap rounded border border-border px-1.5 py-0.5 text-xs text-secondary">
+      small sample
+    </span>
+  );
+}
+
 function SortHead({
   label,
   active,
@@ -245,6 +254,7 @@ function WireCard({
         <AvailabilityDot score={player.availabilityScore} />
         <span className="font-medium text-primary">{player.webName}</span>
         <span className="shell-label text-secondary">{POSITION_LABELS[player.position]}</span>
+        {player.smallSample ? <SmallSample /> : null}
       </div>
       <p className="mt-2 tabular-nums text-primary">{player.projected3.toFixed(1)} pts over 3 GW</p>
     </button>

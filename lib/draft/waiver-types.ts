@@ -14,6 +14,7 @@ export type WirePlayer = {
   next3: { opponent: string; isHome: boolean; difficulty: number }[];
   form: number | null;
   minutes: number;
+  smallSample: boolean;
   starts: number;
   defconPer90: number;
   defconRate: number;
