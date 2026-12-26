@@ -204,25 +204,25 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
     name: "Rondo",
     type: "Coaching app",
     group: "showcase",
-    context: "Grassroots football, NIFD pilot with Grove United 3rds",
+    context: "Grassroots football, built for Grove United 3rds",
     role: "Design and development, solo",
     year: "2026",
-    status: "Live pilot - Grove Utd 3rds",
+    status: "In testing",
     statusDetail:
-      "Live as a pilot with Grove United 3rds as part of NIFD. Further clubs wait on review.",
+      "Built for Grove United 3rds and in testing, as part of NIFD. Further clubs wait on review.",
     summary:
       "A free coaching app for grassroots football. Players tap in from WhatsApp. Coaches plan training, share line-ups, run the match and track fees.",
     stack: ["Next.js", "Tailwind", "Supabase"],
-    link: { href: "https://rondo-cyan.vercel.app", label: "Open the pilot", external: true },
+    link: { href: "https://rondo-cyan.vercel.app", label: "Open Rondo", external: true },
     shots: RONDO_SHOTS,
     panel: {
       label: "rondo-cyan.vercel.app",
       title: "Coaching app for grassroots football",
       lede: "Availability, training, line-ups, match day and fees in one phone-first app.",
       items: ["Player availability", "Training planner", "Line-ups and match day", "Subs and fees"],
-      footer: "Live pilot: Grove United 3rds",
+      footer: "Built for Grove United 3rds",
     },
-    visualNote: "Open the pilot to see the player and coach views.",
+    visualNote: "Open Rondo to see the player and coach views.",
     sections: [
       {
         kicker: "Context",

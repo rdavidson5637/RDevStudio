@@ -172,9 +172,9 @@ export const clientWork: ClientWork[] = [
     name: "Rondo",
     href: "/work/rondo",
     siteUrl: "https://rondo-cyan.vercel.app",
-    statusLabel: "Live pilot",
+    statusLabel: "In testing",
     summary:
-      "Free coaching app for grassroots football. Availability, training plans, match day and fees. Pilot with Grove United 3rds.",
+      "Free coaching app for grassroots football. Availability, training plans, match day and fees. Built for Grove United 3rds, in testing.",
     stack: ["Next.js", "Tailwind", "Supabase"],
   },
 ];
