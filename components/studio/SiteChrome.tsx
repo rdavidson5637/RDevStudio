@@ -140,7 +140,7 @@ export function SiteShell({
 
           <div className="flex flex-col gap-2 border-t border-[var(--mb-line)] pt-4 md:flex-row md:flex-wrap md:items-center md:justify-between">
             <p className="mb-caption">
-              &copy; 2026 Ryan Davidson / Carrickfergus, Northern Ireland
+              &copy; {new Date().getFullYear()} Ryan Davidson / Carrickfergus, Northern Ireland
             </p>
             <div className="flex flex-wrap items-center gap-x-5 gap-y-0">
               <a

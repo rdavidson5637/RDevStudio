@@ -7,7 +7,7 @@ import { validateQuoteField } from "@/components/studio/QuoteForm";
 const ROOT = process.cwd();
 
 describe("Work section links and status labels", () => {
-  it("maps all four homepage carousel slugs to real CASE_STUDIES entries and work page routes", () => {
+  it("maps all four homepage client slugs to real CASE_STUDIES entries and work page routes", () => {
     expect(HOME_CASE_SLUGS).toEqual([
       "rvs-cold-brew",
       "shelterlink",
@@ -35,16 +35,16 @@ describe("Work section links and status labels", () => {
     }
   });
 
-  it("has no manual statusLabel overrides in app/(site)/page.tsx or WorkCarousel.tsx", () => {
+  it("has no manual statusLabel overrides in app/(site)/page.tsx or HomeWork.tsx", () => {
     const homeSource = readFileSync(path.join(ROOT, "app/(site)/page.tsx"), "utf8");
-    const carouselSource = readFileSync(
-      path.join(ROOT, "components/studio/WorkCarousel.tsx"),
+    const workSource = readFileSync(
+      path.join(ROOT, "components/studio/HomeWork.tsx"),
       "utf8",
     );
 
     expect(homeSource).not.toContain("statusLabel");
-    expect(carouselSource).not.toContain("statusLabel");
-    expect(carouselSource).toContain("{slideStudy.status}");
+    expect(workSource).not.toContain("statusLabel");
+    expect(workSource).toContain("{study.status}");
   });
 });
 
